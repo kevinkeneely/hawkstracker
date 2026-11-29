@@ -363,7 +363,7 @@ function MoreTab() {
       <button
         type="button"
         className={`tab more-tab-button ${isActive ? 'active' : ''}`}
-        onClick={(e) => { e.stopPropagation(); setOpen((v) => !v) }}
+        onPointerDown={(e) => { e.stopPropagation(); setOpen((v) => !v) }}
         aria-haspopup="menu"
         aria-expanded={open}
       >
@@ -378,7 +378,7 @@ function MoreTab() {
               type="button"
               role="menuitem"
               className={`more-tab-item ${it.match(location.pathname) ? 'active' : ''}`}
-              onClick={() => selectItem(it.to)}
+              onPointerDown={(e) => { e.stopPropagation(); selectItem(it.to) }}
             >
               {it.label}
             </button>

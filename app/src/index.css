@@ -6448,6 +6448,15 @@ header {
   border: none;
   font: inherit;
   cursor: pointer;
+  /* iOS: kill the 300ms tap delay and ensure the whole pill is the hit
+     target rather than the text run inside it. */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 36px;
+}
+.more-tab-item {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 .more-tab-caret {
   font-size: 10px;
