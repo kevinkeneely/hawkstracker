@@ -227,16 +227,6 @@ function CareerRapmChart({ history }) {
   const absMax = vals.length ? Math.max(...vals.map(Math.abs)) : 2
   const bound = Math.max(2, Math.ceil(absMax + 0.5))
 
-  // Single-season careers (rookies) → chart would be one dot with no
-  // line; render a note instead to keep the layout honest.
-  if (data.length < 2) {
-    return (
-      <div className="rapm-chart-empty">
-        Chart appears after a player has at least two seasons of data.
-      </div>
-    )
-  }
-
   return (
     <div className="rapm-chart-wrap">
       <ResponsiveContainer width="100%" height={260}>
