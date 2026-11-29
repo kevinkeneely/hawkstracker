@@ -6141,3 +6141,154 @@ header {
   background: var(--border);
   margin: 0;
 }
+
+/* ============================================================
+ * RAPM tab (Nov 28, Session N+1)
+ * Shown on PlayerStatsPage (all Hawks) and on each PlayerProfilePage
+ * (single-player mode). Expandable rows reveal Off/Def/Tot sub-rows.
+ * Each value cell is tinted by pctile via colorForPctile() in
+ * RapmTab.jsx (mirrors the convention used in PlayerStatsTable /
+ * CareerPage / ComparePage / PlayerProfilePage).
+ * ============================================================ */
+
+.rapm-tab {
+  padding: 16px 0;
+}
+
+.rapm-intro {
+  margin: 0 0 20px;
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.rapm-intro p { margin: 0 0 8px; }
+.rapm-intro p:last-child { margin-bottom: 0; }
+.rapm-intro-hint {
+  font-style: italic;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.rapm-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.rapm-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 540px;  /* keeps 4 columns readable on narrow phones */
+}
+.rapm-table th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle, transparent);
+}
+.rapm-table th.rapm-col-val,
+.rapm-table th.rapm-col-poss {
+  text-align: center;
+}
+
+.rapm-row {
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.rapm-row:hover {
+  background: var(--bg-hover, rgba(255,255,255,0.03));
+}
+.rapm-row.is-open {
+  background: var(--bg-hover, rgba(255,255,255,0.04));
+}
+.rapm-row td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.rapm-row .rapm-col-name {
+  font-weight: 500;
+  white-space: nowrap;
+}
+.rapm-chevron {
+  display: inline-block;
+  width: 14px;
+  color: var(--text-dim);
+  font-size: 11px;
+  margin-right: 4px;
+}
+
+/* Value cells: whole <td> contains a .rapm-cell with the pctile bg.
+ * Center the cell within the td so it reads as a chip. */
+.rapm-row td:nth-child(2),
+.rapm-row td:nth-child(3),
+.rapm-sub-row td:nth-child(2),
+.rapm-sub-row td:nth-child(3) {
+  text-align: center;
+  padding: 4px 6px;
+}
+.rapm-cell {
+  display: inline-block;
+  min-width: 96px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  font-size: 14px;
+}
+.rapm-value { font-weight: 600; }
+.rapm-pctile {
+  font-weight: 400;
+  opacity: 0.88;
+  font-size: 12px;
+}
+.rapm-missing {
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+.rapm-col-poss {
+  text-align: center;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Expanded sub-rows */
+.rapm-sub-row td {
+  padding: 4px 10px;
+  border-bottom: 1px dashed var(--border);
+  background: var(--bg-sub, rgba(255,255,255,0.015));
+  font-size: 13px;
+}
+.rapm-sub-row-last td {
+  border-bottom: 1px solid var(--border);
+}
+.rapm-sub-label {
+  text-align: right;
+  padding-right: 16px !important;
+  color: var(--text-dim);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+
+/* Attribution footer: small, dim, left-aligned under the table. */
+.rapm-credit {
+  margin: 20px 0 0;
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.5;
+  opacity: 0.8;
+}
+.rapm-credit a {
+  color: inherit;
+  text-decoration: underline;
+}

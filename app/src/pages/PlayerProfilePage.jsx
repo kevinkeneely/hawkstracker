@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useParams, Link, useNavigate, useSearchParams } from 'react-router-dom'
 import ShotChart from '../components/ShotChart'
 import Tabs from '../components/Tabs'
+import RapmTab from '../components/RapmTab'
 import {
   PlayerTrendRow,
   PLAYER_STATS,
@@ -114,6 +115,11 @@ export default function PlayerProfilePage({ playerData, season, leagueBaseline, 
             key: 'trend',
             label: 'Trends',
             content: <TrendTab player={player} gameLogs={gameLogs} onoff={onoff} />,
+          },
+          {
+            key: 'rapm',
+            label: 'RAPM',
+            content: <RapmTab players={[player]} singlePlayer={true} />,
           },
         ]}
         initialTab={initialTab}
