@@ -73,6 +73,10 @@ export default function RapmTab({ players, singlePlayer = false }) {
         </div>
       </div>
 
+      {singlePlayer && players[0]?.rapm_history && (
+        <CareerHistory history={players[0].rapm_history} />
+      )}
+
       <div className="rapm-table-wrap">
         <table className="rapm-table">
           <thead>
@@ -165,6 +169,45 @@ function rapmCell(value, pctile) {
 function possPair(p1, p3) {
   const fmt = (v) => (v == null ? '—' : v.toLocaleString())
   return <span className="rapm-poss">{fmt(p1)} / {fmt(p3)}</span>
+}
+
+
+// Per-season history list shown on single-player views (above the 1yr/3yr
+// table). Just totals — simpler to scan at a glance — with the same
+// pctile-tinted cell + yellow percentile convention as the main table.
+// Seasons sorted newest first.
+function CareerHistory({ history }) {
+  const seasons = Object.keys(history).sort().reverse()
+  return (
+    <section className="rapm-history">
+      <h3 className="rapm-history-title">Season-by-Season</h3>
+      <div className="rapm-table-wrap">
+        <table className="rapm-table rapm-history-table">
+          <thead>
+            <tr>
+              <th className="rapm-col-name">Season</th>
+              <th className="rapm-col-val">Total RAPM</th>
+              <th className="rapm-col-poss">Possessions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {seasons.map((season) => {
+              const rec = history[season]
+              return (
+                <tr key={season}>
+                  <td className="rapm-col-name">{season}</td>
+                  <td>{rapmCell(rec?.total, rec?.total_pctile)}</td>
+                  <td className="rapm-col-poss">
+                    {rec?.poss != null ? rec.poss.toLocaleString() : '—'}
+                  </td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )
 }
 
 // Mirror of colorForPctile() in PlayerStatsTable.jsx / CareerPage.jsx /

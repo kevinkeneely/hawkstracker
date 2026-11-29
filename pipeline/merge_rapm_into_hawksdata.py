@@ -1,34 +1,45 @@
 """
-Merge Hawks-only RAPM subset into hawksData-2026-27.json.
+Merge Hawks-only RAPM subsets into hawksData-{season}.json.
 
-Pulls each Hawks player's RAPM record from both windows and attaches as:
-    player.rapm = {
-        "1yr": { off, def, total, off_pctile, def_pctile, total_pctile, poss },
-        "3yr": { ... },
-    }
-Only Hawks get this; the full league file stays on disk for the Player Stats
-RAPM tab to load on demand.
+For each Hawks player we attach two shapes:
+
+1. player.rapm = {
+       "1yr": { off, def, total, off_pctile, def_pctile, total_pctile, poss },
+       "3yr": { ... },
+   }
+   The compact "current snapshot" shown in the main table of the RAPM tab.
+
+2. player.rapm_history = {
+       "2026-27": { ... },
+       "2025-26": { ... },
+       ...
+   }
+   Per-season Total RAPM for every year the player appears in Jerry's data,
+   shown as a per-year list above the main table on each player profile.
+   A season is included only when the player actually appears in that
+   year's RAPM output (i.e. they were in the league and logged possessions);
+   rookies' pre-NBA years simply don't exist in the dict.
+
+Only Hawks get this data. The full league files stay on disk for potential
+league-leaderboard work later.
 """
 import json
 from pathlib import Path
+import re
 
 PUB = Path("app/public")
 HAWKS_PATH = PUB / "hawksData-2026-27.json"
-RAPM_1YR_PATH = PUB / "engelmann_rapm-1yr-2026-27.json"
-RAPM_3YR_PATH = PUB / "engelmann_rapm-3yr-2026-27.json"
+RAPM_1YR_CURRENT = PUB / "engelmann_rapm-1yr-2026-27.json"
+RAPM_3YR_CURRENT = PUB / "engelmann_rapm-3yr-2026-27.json"
+
+# Any file matching this pattern becomes an entry in rapm_history.
+RAPM_HISTORY_GLOB = "engelmann_rapm-1yr-*.json"
+SEASON_FROM_PATH = re.compile(r"engelmann_rapm-1yr-(\d{4}-\d{2})\.json")
 
 def load(p): return json.loads(p.read_text())
 
-hawks_data = load(HAWKS_PATH)
-rapm_1yr = load(RAPM_1YR_PATH)
-rapm_3yr = load(RAPM_3YR_PATH)
-
-# index-by-player-id for O(1) lookup
-idx_1 = {p["player_id"]: p for p in rapm_1yr["players"]}
-idx_3 = {p["player_id"]: p for p in rapm_3yr["players"]}
-
 def subset(p):
-    """Extract just the fields the frontend needs."""
+    """Compact per-player RAPM record used by the frontend."""
     if p is None:
         return None
     return {
@@ -41,20 +52,50 @@ def subset(p):
         "poss":         p.get("possessions_played", 0),
     }
 
-attached = 0
+hawks_data = load(HAWKS_PATH)
+
+# --- 1. Current-snapshot RAPM (1yr + 3yr) ---------------------------------
+rapm_1yr = load(RAPM_1YR_CURRENT)
+rapm_3yr = load(RAPM_3YR_CURRENT)
+idx_1 = {p["player_id"]: p for p in rapm_1yr["players"]}
+idx_3 = {p["player_id"]: p for p in rapm_3yr["players"]}
+
+attached_current = 0
 for player in hawks_data["players"]:
     pid = player["id"]
-    r1 = idx_1.get(pid)
-    r3 = idx_3.get(pid)
+    r1, r3 = idx_1.get(pid), idx_3.get(pid)
     if r1 is None and r3 is None:
         continue
-    player["rapm"] = {
-        "1yr": subset(r1),
-        "3yr": subset(r3),
-    }
-    attached += 1
+    player["rapm"] = {"1yr": subset(r1), "3yr": subset(r3)}
+    attached_current += 1
 
-# Also record provenance so a future reader knows where this came from
+# --- 2. Per-season history (every 1yr file on disk) -----------------------
+history_files = sorted(PUB.glob(RAPM_HISTORY_GLOB))
+# Build { season_str: { player_id: subset } } once, then pivot per player
+by_season = {}
+for f in history_files:
+    m = SEASON_FROM_PATH.search(f.name)
+    if not m:
+        continue
+    season = m.group(1)
+    data = load(f)
+    by_season[season] = {p["player_id"]: subset(p) for p in data["players"]}
+
+seasons_sorted_desc = sorted(by_season.keys(), reverse=True)  # newest first
+
+history_counts = []
+for player in hawks_data["players"]:
+    pid = player["id"]
+    history = {}
+    for season in seasons_sorted_desc:
+        rec = by_season[season].get(pid)
+        if rec is not None:
+            history[season] = rec
+    if history:
+        player["rapm_history"] = history
+        history_counts.append((player["name"], len(history)))
+
+# --- Provenance / metadata -----------------------------------------------
 hawks_data["rapm_meta"] = {
     "source":       "Jeremias Engelmann (@JerryEngelmann), Nov 2026 snapshot",
     "method":       "sklearn.linear_model.Ridge, alpha=2000, X=±1 lineup matrix",
@@ -64,22 +105,17 @@ hawks_data["rapm_meta"] = {
         "1yr": {"seasons": ["2026-27"],                           "n_players": rapm_1yr["n_players"], "n_poss": rapm_1yr["n_possessions"]},
         "3yr": {"seasons": ["2024-25", "2025-26", "2026-27"],     "n_players": rapm_3yr["n_players"], "n_poss": rapm_3yr["n_possessions"]},
     },
+    "history_seasons": seasons_sorted_desc,
 }
 
 HAWKS_PATH.write_text(json.dumps(hawks_data, indent=2))
-print(f"[merge-rapm] attached RAPM to {attached} Hawks players")
-print(f"[merge-rapm] 1yr pool: {rapm_1yr['n_players']} players / {rapm_1yr['n_possessions']:,} poss")
-print(f"[merge-rapm] 3yr pool: {rapm_3yr['n_players']} players / {rapm_3yr['n_possessions']:,} poss")
-print(f"[merge-rapm] wrote {HAWKS_PATH}")
 
-# Show the Hawks players with RAPM, sorted by 3yr total:
-hawks_with_rapm = [p for p in hawks_data["players"] if "rapm" in p]
-hawks_with_rapm.sort(key=lambda p: (p["rapm"]["3yr"] or {"total": -99})["total"], reverse=True)
+print(f"[merge-rapm] current-snapshot RAPM: {attached_current} Hawks")
+print(f"[merge-rapm] per-season history: {len(seasons_sorted_desc)} seasons on disk")
+print(f"[merge-rapm] history seasons: {seasons_sorted_desc[-1]} → {seasons_sorted_desc[0]}")
 print()
-print(f"{'Name':<22} {'1yr Total':>10} {'3yr Total':>10}")
-for p in hawks_with_rapm:
-    r1 = p["rapm"]["1yr"]
-    r3 = p["rapm"]["3yr"]
-    t1 = f'{r1["total"]:+.2f}' if r1 else '  —  '
-    t3 = f'{r3["total"]:+.2f}' if r3 else '  —  '
-    print(f'{p["name"]:<22} {t1:>10} {t3:>10}')
+print(f"{'Name':<22} {'History seasons':>16}")
+for name, n in sorted(history_counts, key=lambda x: -x[1]):
+    print(f"  {name:<20} {n:>14}")
+print()
+print(f"[merge-rapm] wrote {HAWKS_PATH}")

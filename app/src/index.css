@@ -6287,3 +6287,27 @@ header {
   color: inherit;
   text-decoration: underline;
 }
+
+/* Career history section on single-player RAPM tab — sits above the
+ * 1yr/3yr snapshot table. Reuses .rapm-table styles for the inner table. */
+.rapm-history {
+  margin-bottom: 24px;
+}
+.rapm-history-title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  margin: 0 0 10px;
+}
+.rapm-history-table .rapm-col-name {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.rapm-history-table tr {
+  cursor: default;
+}
+.rapm-history-table tr:hover {
+  background: transparent;
+}
