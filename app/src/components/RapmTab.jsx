@@ -1,4 +1,8 @@
 import { Fragment, useState } from 'react'
+import {
+  ResponsiveContainer, LineChart, Line, XAxis, YAxis,
+  CartesianGrid, Tooltip, ReferenceLine,
+} from 'recharts'
 
 /**
  * RAPM tab — shown on the Player Stats page (all Hawks) and on each
@@ -165,32 +169,140 @@ function rapmCell(value, pctile) {
 // pctile-tinted cell + yellow percentile convention as the main table.
 // Seasons sorted newest first.
 function CareerHistory({ history }) {
-  const seasons = Object.keys(history).sort().reverse()
+  const seasonsDesc = Object.keys(history).sort().reverse()
   return (
     <section className="rapm-history">
       <h3 className="rapm-history-title">Season-by-Season</h3>
-      <div className="rapm-table-wrap">
-        <table className="rapm-table rapm-history-table">
-          <thead>
-            <tr>
-              <th className="rapm-col-name">Season</th>
-              <th className="rapm-col-val">Total RAPM</th>
-            </tr>
-          </thead>
-          <tbody>
-            {seasons.map((season) => {
-              const rec = history[season]
-              return (
-                <tr key={season}>
-                  <td className="rapm-col-name">{season}</td>
-                  <td>{rapmCell(rec?.total, rec?.total_pctile)}</td>
+      <div className="rapm-history-grid">
+        <div className="rapm-history-table-col">
+          <div className="rapm-table-wrap">
+            <table className="rapm-table rapm-history-table">
+              <thead>
+                <tr>
+                  <th className="rapm-col-name">Season</th>
+                  <th className="rapm-col-val">Total RAPM</th>
                 </tr>
-              )
-            })}
-          </tbody>
-        </table>
+              </thead>
+              <tbody>
+                {seasonsDesc.map((season) => {
+                  const rec = history[season]
+                  return (
+                    <tr key={season}>
+                      <td className="rapm-col-name">{season}</td>
+                      <td>{rapmCell(rec?.total, rec?.total_pctile)}</td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div className="rapm-history-chart-col">
+          <CareerRapmChart history={history} />
+        </div>
       </div>
     </section>
+  )
+}
+
+// Line chart of Total RAPM across every season in the player's history.
+// X-axis read oldest → newest (left-to-right trajectory); dots tinted by
+// each season's percentile using the same colorForPctile() curve as the
+// cells; dashed reference line at 0 so +/- is instantly readable.
+function CareerRapmChart({ history }) {
+  // Data ordered oldest → newest for a readable trajectory
+  const data = Object.keys(history).sort().map((season) => {
+    const rec = history[season]
+    return {
+      season,
+      total: rec?.total ?? null,
+      pctile: rec?.total_pctile ?? null,
+    }
+  })
+
+  // Padded y-domain centered on 0 so negative seasons stay visually
+  // balanced vs positive ones; min 2pt range to avoid a flat-looking chart
+  // for low-variance careers.
+  const vals = data.map((d) => d.total).filter((v) => v != null)
+  const absMax = vals.length ? Math.max(...vals.map(Math.abs)) : 2
+  const bound = Math.max(2, Math.ceil(absMax + 0.5))
+
+  // Single-season careers (rookies) → chart would be one dot with no
+  // line; render a note instead to keep the layout honest.
+  if (data.length < 2) {
+    return (
+      <div className="rapm-chart-empty">
+        Chart appears after a player has at least two seasons of data.
+      </div>
+    )
+  }
+
+  return (
+    <div className="rapm-chart-wrap">
+      <ResponsiveContainer width="100%" height={260}>
+        <LineChart data={data} margin={{ top: 10, right: 16, left: 0, bottom: 10 }}>
+          <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
+          <XAxis
+            dataKey="season"
+            stroke="var(--text-dim)"
+            fontSize={11}
+            tickLine={false}
+            axisLine={{ stroke: 'rgba(255,255,255,0.15)' }}
+            interval="preserveStartEnd"
+            minTickGap={16}
+          />
+          <YAxis
+            stroke="var(--text-dim)"
+            fontSize={11}
+            tickLine={false}
+            axisLine={{ stroke: 'rgba(255,255,255,0.15)' }}
+            domain={[-bound, bound]}
+            tickFormatter={(v) => (v > 0 ? `+${v}` : `${v}`)}
+            width={36}
+          />
+          <ReferenceLine y={0} stroke="rgba(255,255,255,0.25)" strokeDasharray="3 3" />
+          <Tooltip
+            contentStyle={{
+              background: 'rgba(0,0,0,0.9)',
+              border: '1px solid rgba(255,255,255,0.15)',
+              borderRadius: 4,
+              fontSize: 12,
+            }}
+            labelStyle={{ color: '#fff', fontWeight: 600 }}
+            formatter={(value, _name, item) => {
+              const pct = item?.payload?.pctile
+              const pctStr = pct != null ? ` (${Math.round(pct * 100)}p)` : ''
+              const sign = value > 0 ? '+' : ''
+              return [`${sign}${value.toFixed(2)}${pctStr}`, 'Total RAPM']
+            }}
+          />
+          <Line
+            type="monotone"
+            dataKey="total"
+            stroke="#e03a3e"
+            strokeWidth={2}
+            connectNulls={false}
+            dot={(props) => {
+              const { cx, cy, payload } = props
+              if (cx == null || cy == null) return null
+              const fill = colorForPctile(payload.pctile)
+              return (
+                <circle
+                  key={payload.season}
+                  cx={cx}
+                  cy={cy}
+                  r={5}
+                  fill={fill === 'transparent' ? '#555' : fill}
+                  stroke="#fff"
+                  strokeWidth={1}
+                />
+              )
+            }}
+            activeDot={{ r: 7, stroke: '#fff', strokeWidth: 2 }}
+          />
+        </LineChart>
+      </ResponsiveContainer>
+    </div>
   )
 }
 

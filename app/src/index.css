@@ -6329,3 +6329,42 @@ header {
 .rapm-history-table tbody tr:last-child td {
   border-bottom: none;
 }
+
+/* Career history 2-col layout: table on the left, line chart on the right.
+ * Stacks on narrow screens. (Nov 29) */
+.rapm-history-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(0, 1.4fr);
+  gap: 20px;
+  align-items: start;
+}
+.rapm-history-table-col {
+  min-width: 0;
+}
+.rapm-history-chart-col {
+  min-width: 0;
+}
+.rapm-chart-wrap {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 8px 8px;
+  /* Make the chart approximately match the height of the table for visual
+   * balance on most roster careers (2-14 rows). ResponsiveContainer sets
+   * its own 260px height; this just reserves comparable visual weight. */
+}
+.rapm-chart-empty {
+  padding: 24px 16px;
+  color: var(--text-dim);
+  font-size: 13px;
+  font-style: italic;
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  text-align: center;
+}
+@media (max-width: 720px) {
+  .rapm-history-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
