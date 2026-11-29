@@ -6251,22 +6251,37 @@ header {
 .rapm-table td.rapm-sub-label {
   position: sticky;
   left: 0;
-  z-index: 1;
-  background: var(--bg, #0b0b0b);
+  z-index: 2;
+  /* Solid opaque base so scrolling value cells never bleed through. */
+  background-color: #0b0b0b;
   box-shadow: 1px 0 0 0 var(--border);
 }
 .rapm-table th.rapm-col-name {
-  background: var(--bg-subtle, var(--bg, #0b0b0b));
-  z-index: 2;
+  background-color: #141414;
+  z-index: 3;
 }
+/* Hover + is-open row states: layer the semi-transparent overlay OVER a
+   solid base via linear-gradient so the cell still reads as highlighted
+   but stays fully opaque. */
 .rapm-row:hover .rapm-col-name {
-  background: var(--bg-hover, rgba(255,255,255,0.03));
+  background-image: linear-gradient(rgba(255,255,255,0.04), rgba(255,255,255,0.04));
 }
 .rapm-row.is-open .rapm-col-name,
-.rapm-row.is-open + .rapm-sub-row .rapm-sub-label,
 .rapm-row.is-open ~ .rapm-sub-row .rapm-sub-label {
-  background: var(--bg-hover, rgba(255,255,255,0.04));
+  background-image: linear-gradient(rgba(255,255,255,0.06), rgba(255,255,255,0.06));
 }
+/* Light mode: swap the opaque base. */
+@media (prefers-color-scheme: light) {
+  .rapm-table td.rapm-col-name,
+  .rapm-table td.rapm-sub-label { background-color: #ffffff; }
+  .rapm-table th.rapm-col-name { background-color: #f5f5f5; }
+}
+body.light-mode .rapm-table td.rapm-col-name,
+body.light-mode .rapm-table td.rapm-sub-label,
+[data-theme="light"] .rapm-table td.rapm-col-name,
+[data-theme="light"] .rapm-table td.rapm-sub-label { background-color: #ffffff; }
+body.light-mode .rapm-table th.rapm-col-name,
+[data-theme="light"] .rapm-table th.rapm-col-name { background-color: #f5f5f5; }
 
 /* Value cells: whole <td> contains a .rapm-cell with the pctile bg.
  * Center the cell within the td so it reads as a chip. */
