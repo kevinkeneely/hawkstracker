@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "players": [
     {
       "id": 1630552,
@@ -31,7 +31,7 @@
       "tov_pct": 0.11699999999999999,
       "reb_pct": 0.126,
       "pace": 103.01,
-      "per": 17.19,
+      "per": 17.15,
       "pct_fga_3pt": 0.267,
       "pct_pts_paint": 0.603,
       "pct_pts_fb": 0.277,
@@ -57,8 +57,8 @@
       "fg3a_total": 63,
       "ftm_total": 68,
       "fta_total": 83,
-      "contested_shots": 5.27,
-      "contested_2pt": 2.87,
+      "contested_shots": 5.33,
+      "contested_2pt": 2.93,
       "contested_3pt": 2.4,
       "deflections": 2.0,
       "charges_drawn": 0.0,
@@ -78,32 +78,32 @@
       "fta_rate": 0.3516949152542373,
       "qualified": true,
       "ppg_pctile": 0.9070247933884298,
-      "rpg_pctile": 0.9669421487603306,
+      "rpg_pctile": 0.96900826446281,
       "orpg_pctile": 0.8347107438016529,
       "drpg_pctile": 0.9855371900826446,
       "apg_pctile": 0.9648760330578512,
-      "spg_pctile": 0.8078512396694215,
-      "bpg_pctile": 0.743801652892562,
+      "spg_pctile": 0.8099173553719008,
+      "bpg_pctile": 0.7396694214876033,
       "tov_pctile": 0.96900826446281,
-      "fg_pct_pctile": 0.5082644628099173,
-      "fg3_pct_pctile": 0.25,
-      "ft_pct_pctile": 0.6466942148760331,
+      "fg_pct_pctile": 0.5041322314049587,
+      "fg3_pct_pctile": 0.24380165289256198,
+      "ft_pct_pctile": 0.6487603305785123,
       "ast_pct_pctile": 0.9132231404958677,
-      "tov_pct_pctile": 0.6260330578512396,
-      "efg_pct_pctile": 0.28512396694214875,
-      "ts_pct_pctile": 0.36983471074380164,
-      "reb_pct_pctile": 0.8119834710743802,
-      "fta_rate_pctile": 0.7420718816067653,
+      "tov_pct_pctile": 0.6342975206611571,
+      "efg_pct_pctile": 0.2830578512396694,
+      "ts_pct_pctile": 0.3739669421487603,
+      "reb_pct_pctile": 0.8161157024793388,
+      "fta_rate_pctile": 0.7463002114164905,
       "usg_pct_pctile": 0.890495867768595,
-      "off_rating_pctile": 0.3987603305785124,
-      "def_rating_pctile": 0.3409090909090909,
-      "net_rating_pctile": 0.5082644628099173,
+      "off_rating_pctile": 0.39669421487603307,
+      "def_rating_pctile": 0.3347107438016529,
+      "net_rating_pctile": 0.5165289256198347,
       "ppg_p36": 20.466472303207,
       "ppg_p36_pctile": 0.8305785123966942,
       "rpg_p36": 9.760932944606415,
-      "rpg_p36_pctile": 0.8119834710743802,
+      "rpg_p36_pctile": 0.8181818181818182,
       "orpg_p36": 1.784256559766764,
-      "orpg_p36_pctile": 0.5764462809917356,
+      "orpg_p36_pctile": 0.5785123966942148,
       "drpg_p36": 8.081632653061225,
       "drpg_p36_pctile": 0.9297520661157025,
       "apg_p36": 7.032069970845482,
@@ -111,9 +111,9 @@
       "spg_p36": 1.154518950437318,
       "spg_p36_pctile": 0.5392561983471075,
       "bpg_p36": 0.629737609329446,
-      "bpg_p36_pctile": 0.5578512396694215,
+      "bpg_p36_pctile": 0.5557851239669421,
       "tov_p36": 3.4635568513119535,
-      "tov_p36_pctile": 0.8946280991735537,
+      "tov_p36_pctile": 0.8966942148760331,
       "zones": {
         "at_rim": {
           "fga": 91,
@@ -158,20 +158,20 @@
       },
       "hustle": {
         "contested_shots": {
-          "value": 5.27,
-          "pctile": 0.8291
+          "value": 5.33,
+          "pctile": 0.8325
         },
         "contested_shots_2pt": {
-          "value": 2.87,
-          "pctile": 0.7764
+          "value": 2.93,
+          "pctile": 0.785
         },
         "contested_shots_3pt": {
           "value": 2.4,
-          "pctile": 0.902
+          "pctile": 0.9075
         },
         "deflections": {
           "value": 2.0,
-          "pctile": 0.7236
+          "pctile": 0.7275
         },
         "charges_drawn": {
           "value": 0.0,
@@ -179,27 +179,27 @@
         },
         "screen_assists": {
           "value": 0.6,
-          "pctile": 0.6859
+          "pctile": 0.6875
         },
         "screen_ast_pts": {
           "value": 1.4,
-          "pctile": 0.6859
+          "pctile": 0.7
         },
         "loose_balls_recovered": {
           "value": 0.47,
-          "pctile": 0.7437
+          "pctile": 0.7525
         },
         "box_outs": {
           "value": 0.93,
-          "pctile": 0.794
+          "pctile": 0.7925
         },
         "pct_box_outs_off": {
           "value": 0.143,
-          "pctile": 0.608
+          "pctile": 0.6125
         },
         "pct_box_outs_def": {
           "value": 0.857,
-          "pctile": 0.4397
+          "pctile": 0.47
         }
       },
       "stl_p75": 1.1207833709710882,
@@ -207,15 +207,15 @@
       "clutch": {
         "gp": {
           "value": 10,
-          "pctile": 0.9216
+          "pctile": 0.9225
         },
         "min": {
           "value": 3.2,
-          "pctile": 0.6392
+          "pctile": 0.6434
         },
         "pts": {
           "value": 2.0,
-          "pctile": 0.7451
+          "pctile": 0.7481
         },
         "oreb": {
           "value": 0.0,
@@ -223,39 +223,39 @@
         },
         "dreb": {
           "value": 0.6,
-          "pctile": 0.7922
+          "pctile": 0.7868
         },
         "reb": {
           "value": 0.6,
-          "pctile": 0.6275
+          "pctile": 0.6202
         },
         "ast": {
           "value": 0.5,
-          "pctile": 0.8431
+          "pctile": 0.845
         },
         "stl": {
           "value": 0.1,
-          "pctile": 0.6196
+          "pctile": 0.6202
         },
         "blk": {
           "value": 0.1,
-          "pctile": 0.7137
+          "pctile": 0.7132
         },
         "tov": {
           "value": 0.2,
-          "pctile": 0.6314
+          "pctile": 0.6473
         },
         "fgm": {
           "value": 0.6,
-          "pctile": 0.7176
+          "pctile": 0.7054
         },
         "fga": {
           "value": 1.5,
-          "pctile": 0.8078
+          "pctile": 0.8101
         },
         "fg_pct": {
           "value": 0.4,
-          "pctile": 0.5098
+          "pctile": 0.5039
         },
         "fg3m": {
           "value": 0.0,
@@ -263,7 +263,7 @@
         },
         "fg3a": {
           "value": 0.1,
-          "pctile": 0.2863
+          "pctile": 0.2829
         },
         "fg3_pct": {
           "value": 0.0,
@@ -271,15 +271,15 @@
         },
         "ftm": {
           "value": 0.8,
-          "pctile": 0.8157
+          "pctile": 0.8217
         },
         "fta": {
           "value": 1.0,
-          "pctile": 0.8353
+          "pctile": 0.8411
         },
         "ft_pct": {
           "value": 0.8,
-          "pctile": 0.6588
+          "pctile": 0.6628
         },
         "pf": {
           "value": 0.0,
@@ -287,31 +287,31 @@
         },
         "plus_minus": {
           "value": 1.9,
-          "pctile": 0.8118
+          "pctile": 0.814
         },
         "off_rating": {
           "value": 109.7,
-          "pctile": 0.5686
+          "pctile": 0.5814
         },
         "def_rating": {
           "value": 85.7,
-          "pctile": 0.1451
+          "pctile": 0.1512
         },
         "net_rating": {
           "value": 24.0,
-          "pctile": 0.7725
+          "pctile": 0.7752
         },
         "efg_pct": {
           "value": 0.4,
-          "pctile": 0.4667
+          "pctile": 0.4535
         },
         "ts_pct": {
           "value": 0.515,
-          "pctile": 0.5216
+          "pctile": 0.5155
         },
         "ast_pct": {
           "value": 0.263,
-          "pctile": 0.8314
+          "pctile": 0.8295
         },
         "oreb_pct": {
           "value": 0.0,
@@ -319,29 +319,29 @@
         },
         "dreb_pct": {
           "value": 0.15,
-          "pctile": 0.7059
+          "pctile": 0.7016
         },
         "reb_pct": {
           "value": 0.08,
-          "pctile": 0.502
+          "pctile": 0.4922
         },
         "tm_tov_pct": {
           "value": 7.7,
-          "pctile": 0.5804
+          "pctile": 0.5853
         },
         "usg_pct": {
           "value": 0.263,
-          "pctile": 0.8118
+          "pctile": 0.814
         },
         "pie": {
           "value": 0.222,
-          "pctile": 0.8902
+          "pctile": 0.8798
         }
       },
       "stl_pct": 0.015203317334867803,
       "blk_pct": 0.01666465402729139,
-      "stl_pct_pctile": 0.4548611111111111,
-      "blk_pct_pctile": 0.5416666666666666,
+      "stl_pct_pctile": 0.4570446735395189,
+      "blk_pct_pctile": 0.5429553264604811,
       "career": {
         "totals": {
           "pts": 3936,
@@ -739,62 +739,62 @@
             "ts_pct": 0.536,
             "efg_pct": 0.475,
             "pts_pctile": 0.9070247933884298,
-            "reb_pctile": 0.9669421487603306,
+            "reb_pctile": 0.96900826446281,
             "ast_pctile": 0.9648760330578512,
-            "stl_pctile": 0.8078512396694215,
-            "blk_pctile": 0.743801652892562,
+            "stl_pctile": 0.8099173553719008,
+            "blk_pctile": 0.7396694214876033,
             "tov_pctile": 0.96900826446281,
-            "fg_pct_pctile": 0.5082644628099173,
-            "fg3_pct_pctile": 0.25,
-            "ft_pct_pctile": 0.6466942148760331,
-            "ts_pct_pctile": 0.36983471074380164,
-            "efg_pct_pctile": 0.28512396694214875,
-            "reb_pct_pctile": 0.8119834710743802,
+            "fg_pct_pctile": 0.5041322314049587,
+            "fg3_pct_pctile": 0.24380165289256198,
+            "ft_pct_pctile": 0.6487603305785123,
+            "ts_pct_pctile": 0.3739669421487603,
+            "efg_pct_pctile": 0.2830578512396694,
+            "reb_pct_pctile": 0.8161157024793388,
             "ast_pct_pctile": 0.9132231404958677,
-            "stl_pct_pctile": 0.4548611111111111,
-            "blk_pct_pctile": 0.5416666666666666,
-            "tov_pct_pctile": 0.6260330578512396,
-            "fta_rate_pctile": 0.7420718816067653,
+            "stl_pct_pctile": 0.4570446735395189,
+            "blk_pct_pctile": 0.5429553264604811,
+            "tov_pct_pctile": 0.6342975206611571,
+            "fta_rate_pctile": 0.7463002114164905,
             "reb_pct": 0.126,
             "ast_pct": 0.305,
             "stl_pct": 0.015203317334867803,
             "blk_pct": 0.01666465402729139,
             "tov_pct": 0.11699999999999999,
             "fta_rate": 0.3516949152542373,
-            "contested_shots": 5.27,
-            "contested_shots_pctile": 0.8291,
-            "contested_shots_2pt": 2.87,
-            "contested_shots_2pt_pctile": 0.7764,
+            "contested_shots": 5.33,
+            "contested_shots_pctile": 0.8325,
+            "contested_shots_2pt": 2.93,
+            "contested_shots_2pt_pctile": 0.785,
             "contested_shots_3pt": 2.4,
-            "contested_shots_3pt_pctile": 0.902,
+            "contested_shots_3pt_pctile": 0.9075,
             "box_outs": 0.93,
-            "box_outs_pctile": 0.794,
+            "box_outs_pctile": 0.7925,
             "pct_box_outs_off": 0.143,
-            "pct_box_outs_off_pctile": 0.608,
+            "pct_box_outs_off_pctile": 0.6125,
             "pct_box_outs_def": 0.857,
-            "pct_box_outs_def_pctile": 0.4397,
+            "pct_box_outs_def_pctile": 0.47,
             "screen_assists": 0.6,
-            "screen_assists_pctile": 0.6859,
+            "screen_assists_pctile": 0.6875,
             "screen_ast_pts": 1.4,
-            "screen_ast_pts_pctile": 0.6859,
+            "screen_ast_pts_pctile": 0.7,
             "charges_drawn": 0.0,
             "charges_drawn_pctile": 0.0,
             "deflections": 2.0,
-            "deflections_pctile": 0.7236,
+            "deflections_pctile": 0.7275,
             "loose_balls_recovered": 0.47,
-            "loose_balls_recovered_pctile": 0.7437
+            "loose_balls_recovered_pctile": 0.7525
           }
         ]
       },
       "td3_total": 2,
       "pie": 0.141,
-      "per_pctile": 0.743,
-      "ffos": 43.68,
-      "ffos_pctile": 0.3191,
+      "per_pctile": 0.735,
+      "ffos": 43.44,
+      "ffos_pctile": 0.3006,
       "pis": 11.86,
-      "pis_pctile": 0.8632,
-      "twi_plus": 134.15,
-      "twi_plus_pctile": 0.8116,
+      "pis_pctile": 0.865,
+      "twi_plus": 133.83,
+      "twi_plus_pctile": 0.816,
       "defense_tracking": {
         "d_fgm": {
           "value": 6.0,
@@ -1026,82 +1026,6 @@
             "pctile": 0.1774
           }
         }
-      },
-      "rapm": {
-        "1yr": {
-          "off": -0.66,
-          "def": 0.31,
-          "total": -0.35,
-          "off_pctile": 0.247,
-          "def_pctile": 0.623,
-          "total_pctile": 0.394,
-          "poss": 1568
-        },
-        "3yr": {
-          "off": -0.47,
-          "def": 1.38,
-          "total": 0.91,
-          "off_pctile": 0.403,
-          "def_pctile": 0.818,
-          "total_pctile": 0.675,
-          "poss": 18321
-        }
-      },
-      "rapm_history": {
-        "2026-27": {
-          "off": -0.66,
-          "def": 0.31,
-          "total": -0.35,
-          "off_pctile": 0.247,
-          "def_pctile": 0.623,
-          "total_pctile": 0.394,
-          "poss": 1568
-        },
-        "2025-26": {
-          "off": -0.68,
-          "def": -0.19,
-          "total": -0.87,
-          "off_pctile": 0.343,
-          "def_pctile": 0.455,
-          "total_pctile": 0.352,
-          "poss": 11190
-        },
-        "2024-25": {
-          "off": -0.14,
-          "def": 2.39,
-          "total": 2.25,
-          "off_pctile": 0.479,
-          "def_pctile": 0.955,
-          "total_pctile": 0.848,
-          "poss": 5563
-        },
-        "2023-24": {
-          "off": -1.82,
-          "def": 1.63,
-          "total": -0.19,
-          "off_pctile": 0.092,
-          "def_pctile": 0.865,
-          "total_pctile": 0.461,
-          "poss": 7928
-        },
-        "2022-23": {
-          "off": -1.02,
-          "def": 0.9,
-          "total": -0.11,
-          "off_pctile": 0.263,
-          "def_pctile": 0.748,
-          "total_pctile": 0.483,
-          "poss": 4688
-        },
-        "2021-22": {
-          "off": -0.84,
-          "def": 0.5,
-          "total": -0.35,
-          "off_pctile": 0.305,
-          "def_pctile": 0.643,
-          "total_pctile": 0.412,
-          "poss": 557
-        }
       }
     },
     {
@@ -1133,7 +1057,7 @@
       "tov_pct": 0.081,
       "reb_pct": 0.112,
       "pace": 103.34,
-      "per": 17.44,
+      "per": 17.42,
       "pct_fga_3pt": 0.174,
       "pct_pts_paint": 0.817,
       "pct_pts_fb": 0.128,
@@ -1162,7 +1086,7 @@
       "contested_shots": 4.89,
       "contested_2pt": 2.94,
       "contested_3pt": 1.94,
-      "deflections": 6.28,
+      "deflections": 6.33,
       "charges_drawn": 0.0,
       "screen_assists": 2.28,
       "screen_ast_pts": 5.67,
@@ -1179,43 +1103,43 @@
       "pos": "G",
       "fta_rate": 0.17419354838709677,
       "qualified": true,
-      "ppg_pctile": 0.6157024793388429,
+      "ppg_pctile": 0.6136363636363636,
       "rpg_pctile": 0.9462809917355371,
-      "orpg_pctile": 0.9772727272727273,
+      "orpg_pctile": 0.9793388429752066,
       "drpg_pctile": 0.8615702479338843,
-      "apg_pctile": 0.9442148760330579,
+      "apg_pctile": 0.9421487603305785,
       "spg_pctile": 0.9958677685950413,
-      "bpg_pctile": 0.4669421487603306,
+      "bpg_pctile": 0.4607438016528926,
       "tov_pctile": 0.6198347107438017,
-      "fg_pct_pctile": 0.6260330578512396,
+      "fg_pct_pctile": 0.621900826446281,
       "fg3_pct_pctile": 0.18801652892561985,
-      "ft_pct_pctile": 0.19008264462809918,
-      "ast_pct_pctile": 0.8367768595041323,
-      "tov_pct_pctile": 0.27892561983471076,
-      "efg_pct_pctile": 0.3119834710743802,
-      "ts_pct_pctile": 0.22727272727272727,
-      "reb_pct_pctile": 0.7541322314049587,
-      "fta_rate_pctile": 0.34249471458773784,
+      "ft_pct_pctile": 0.18388429752066116,
+      "ast_pct_pctile": 0.8347107438016529,
+      "tov_pct_pctile": 0.2830578512396694,
+      "efg_pct_pctile": 0.31611570247933884,
+      "ts_pct_pctile": 0.22107438016528927,
+      "reb_pct_pctile": 0.762396694214876,
+      "fta_rate_pctile": 0.34460887949260044,
       "usg_pct_pctile": 0.2024793388429752,
-      "off_rating_pctile": 0.4690082644628099,
-      "def_rating_pctile": 0.1590909090909091,
+      "off_rating_pctile": 0.4628099173553719,
+      "def_rating_pctile": 0.15702479338842976,
       "net_rating_pctile": 0.7520661157024794,
       "ppg_p36": 10.269592476489027,
-      "ppg_p36_pctile": 0.21487603305785125,
+      "ppg_p36_pctile": 0.20867768595041322,
       "rpg_p36": 8.915360501567399,
-      "rpg_p36_pctile": 0.7727272727272727,
+      "rpg_p36_pctile": 0.78099173553719,
       "orpg_p36": 3.8369905956112853,
       "orpg_p36_pctile": 0.8615702479338843,
       "drpg_p36": 5.078369905956113,
-      "drpg_p36_pctile": 0.6239669421487604,
+      "drpg_p36_pctile": 0.621900826446281,
       "apg_p36": 6.545454545454545,
-      "apg_p36_pctile": 0.8884297520661157,
+      "apg_p36_pctile": 0.890495867768595,
       "spg_p36": 3.4984326018808782,
-      "spg_p36_pctile": 0.9834710743801653,
+      "spg_p36_pctile": 0.9855371900826446,
       "bpg_p36": 0.3385579937304075,
-      "bpg_p36_pctile": 0.36983471074380164,
+      "bpg_p36_pctile": 0.365702479338843,
       "tov_p36": 1.4670846394984327,
-      "tov_p36_pctile": 0.2892561983471074,
+      "tov_p36_pctile": 0.2871900826446281,
       "zones": {
         "at_rim": {
           "fga": 67,
@@ -1261,18 +1185,18 @@
       "hustle": {
         "contested_shots": {
           "value": 4.89,
-          "pctile": 0.7965
+          "pctile": 0.795
         },
         "contested_shots_2pt": {
           "value": 2.94,
-          "pctile": 0.7889
+          "pctile": 0.79
         },
         "contested_shots_3pt": {
           "value": 1.94,
-          "pctile": 0.7814
+          "pctile": 0.78
         },
         "deflections": {
-          "value": 6.28,
+          "value": 6.33,
           "pctile": 0.9975
         },
         "charges_drawn": {
@@ -1281,11 +1205,11 @@
         },
         "screen_assists": {
           "value": 2.28,
-          "pctile": 0.9372
+          "pctile": 0.9375
         },
         "screen_ast_pts": {
           "value": 5.67,
-          "pctile": 0.9447
+          "pctile": 0.9475
         },
         "loose_balls_recovered": {
           "value": 1.0,
@@ -1293,7 +1217,7 @@
         },
         "box_outs": {
           "value": 0.44,
-          "pctile": 0.5201
+          "pctile": 0.525
         },
         "pct_box_outs_off": {
           "value": 0.0,
@@ -1301,43 +1225,43 @@
         },
         "pct_box_outs_def": {
           "value": 1.0,
-          "pctile": 0.5427
+          "pctile": 0.565
         }
       },
       "stl_p75": 3.385361526882986,
-      "deflections_p75": 6.858087222201663,
+      "deflections_p75": 6.912689827473969,
       "clutch": {
         "gp": {
           "value": 12,
-          "pctile": 0.9804
+          "pctile": 0.9806
         },
         "min": {
           "value": 3.1,
-          "pctile": 0.5843
+          "pctile": 0.5814
         },
         "pts": {
           "value": 0.1,
-          "pctile": 0.2196
+          "pctile": 0.2171
         },
         "oreb": {
           "value": 0.3,
-          "pctile": 0.7216
+          "pctile": 0.7287
         },
         "dreb": {
           "value": 0.4,
-          "pctile": 0.5725
+          "pctile": 0.5698
         },
         "reb": {
           "value": 0.7,
-          "pctile": 0.6706
+          "pctile": 0.6667
         },
         "ast": {
           "value": 0.3,
-          "pctile": 0.6353
+          "pctile": 0.6473
         },
         "stl": {
           "value": 0.3,
-          "pctile": 0.9059
+          "pctile": 0.9109
         },
         "blk": {
           "value": 0.0,
@@ -1345,7 +1269,7 @@
         },
         "tov": {
           "value": 0.1,
-          "pctile": 0.4667
+          "pctile": 0.4729
         },
         "fgm": {
           "value": 0.0,
@@ -1353,7 +1277,7 @@
         },
         "fga": {
           "value": 0.1,
-          "pctile": 0.1059
+          "pctile": 0.1085
         },
         "fg_pct": {
           "value": 0.0,
@@ -1373,35 +1297,35 @@
         },
         "ftm": {
           "value": 0.1,
-          "pctile": 0.4275
+          "pctile": 0.4302
         },
         "fta": {
           "value": 0.2,
-          "pctile": 0.4314
+          "pctile": 0.4341
         },
         "ft_pct": {
           "value": 0.5,
-          "pctile": 0.4471
+          "pctile": 0.4496
         },
         "pf": {
           "value": 0.3,
-          "pctile": 0.4275
+          "pctile": 0.4225
         },
         "plus_minus": {
           "value": 1.4,
-          "pctile": 0.749
+          "pctile": 0.7519
         },
         "off_rating": {
           "value": 102.4,
-          "pctile": 0.4235
+          "pctile": 0.4225
         },
         "def_rating": {
           "value": 81.9,
-          "pctile": 0.1059
+          "pctile": 0.1047
         },
         "net_rating": {
           "value": 20.5,
-          "pctile": 0.7373
+          "pctile": 0.7403
         },
         "efg_pct": {
           "value": 0.0,
@@ -1409,41 +1333,41 @@
         },
         "ts_pct": {
           "value": 0.266,
-          "pctile": 0.2863
+          "pctile": 0.2907
         },
         "ast_pct": {
           "value": 0.148,
-          "pctile": 0.6824
+          "pctile": 0.6822
         },
         "oreb_pct": {
           "value": 0.068,
-          "pctile": 0.702
+          "pctile": 0.6977
         },
         "dreb_pct": {
           "value": 0.111,
-          "pctile": 0.5098
+          "pctile": 0.5155
         },
         "reb_pct": {
           "value": 0.09,
-          "pctile": 0.5725
+          "pctile": 0.5581
         },
         "tm_tov_pct": {
           "value": 14.3,
-          "pctile": 0.7255
+          "pctile": 0.7364
         },
         "usg_pct": {
           "value": 0.031,
-          "pctile": 0.0902
+          "pctile": 0.093
         },
         "pie": {
           "value": 0.09,
-          "pctile": 0.502
+          "pctile": 0.4922
         }
       },
       "stl_pct": 0.04606921436923605,
       "blk_pct": 0.008959210550722487,
-      "stl_pct_pctile": 0.9930555555555556,
-      "blk_pct_pctile": 0.2986111111111111,
+      "stl_pct_pctile": 0.993127147766323,
+      "blk_pct_pctile": 0.29553264604810997,
       "career": {
         "totals": {
           "pts": 2719,
@@ -1792,23 +1716,23 @@
             "ft_pct": 0.519,
             "ts_pct": 0.491,
             "efg_pct": 0.484,
-            "pts_pctile": 0.6157024793388429,
+            "pts_pctile": 0.6136363636363636,
             "reb_pctile": 0.9462809917355371,
-            "ast_pctile": 0.9442148760330579,
+            "ast_pctile": 0.9421487603305785,
             "stl_pctile": 0.9958677685950413,
-            "blk_pctile": 0.4669421487603306,
+            "blk_pctile": 0.4607438016528926,
             "tov_pctile": 0.6198347107438017,
-            "fg_pct_pctile": 0.6260330578512396,
+            "fg_pct_pctile": 0.621900826446281,
             "fg3_pct_pctile": 0.18801652892561985,
-            "ft_pct_pctile": 0.19008264462809918,
-            "ts_pct_pctile": 0.22727272727272727,
-            "efg_pct_pctile": 0.3119834710743802,
-            "reb_pct_pctile": 0.7541322314049587,
-            "ast_pct_pctile": 0.8367768595041323,
-            "stl_pct_pctile": 0.9930555555555556,
-            "blk_pct_pctile": 0.2986111111111111,
-            "tov_pct_pctile": 0.27892561983471076,
-            "fta_rate_pctile": 0.34249471458773784,
+            "ft_pct_pctile": 0.18388429752066116,
+            "ts_pct_pctile": 0.22107438016528927,
+            "efg_pct_pctile": 0.31611570247933884,
+            "reb_pct_pctile": 0.762396694214876,
+            "ast_pct_pctile": 0.8347107438016529,
+            "stl_pct_pctile": 0.993127147766323,
+            "blk_pct_pctile": 0.29553264604810997,
+            "tov_pct_pctile": 0.2830578512396694,
+            "fta_rate_pctile": 0.34460887949260044,
             "reb_pct": 0.112,
             "ast_pct": 0.245,
             "stl_pct": 0.04606921436923605,
@@ -1816,24 +1740,24 @@
             "tov_pct": 0.081,
             "fta_rate": 0.17419354838709677,
             "contested_shots": 4.89,
-            "contested_shots_pctile": 0.7965,
+            "contested_shots_pctile": 0.795,
             "contested_shots_2pt": 2.94,
-            "contested_shots_2pt_pctile": 0.7889,
+            "contested_shots_2pt_pctile": 0.79,
             "contested_shots_3pt": 1.94,
-            "contested_shots_3pt_pctile": 0.7814,
+            "contested_shots_3pt_pctile": 0.78,
             "box_outs": 0.44,
-            "box_outs_pctile": 0.5201,
+            "box_outs_pctile": 0.525,
             "pct_box_outs_off": 0.0,
             "pct_box_outs_off_pctile": 0.0,
             "pct_box_outs_def": 1.0,
-            "pct_box_outs_def_pctile": 0.5427,
+            "pct_box_outs_def_pctile": 0.565,
             "screen_assists": 2.28,
-            "screen_assists_pctile": 0.9372,
+            "screen_assists_pctile": 0.9375,
             "screen_ast_pts": 5.67,
-            "screen_ast_pts_pctile": 0.9447,
+            "screen_ast_pts_pctile": 0.9475,
             "charges_drawn": 0.0,
             "charges_drawn_pctile": 0.0,
-            "deflections": 6.28,
+            "deflections": 6.33,
             "deflections_pctile": 0.9975,
             "loose_balls_recovered": 1.0,
             "loose_balls_recovered_pctile": 0.995
@@ -1842,13 +1766,13 @@
       },
       "td3_total": 0,
       "pie": 0.12,
-      "per_pctile": 0.755,
-      "ffos": 62.68,
-      "ffos_pctile": 0.8055,
+      "per_pctile": 0.75,
+      "ffos": 62.76,
+      "ffos_pctile": 0.7975,
       "pis": 14.62,
-      "pis_pctile": 0.9605,
-      "twi_plus": 151.49,
-      "twi_plus_pctile": 0.8602,
+      "pis_pctile": 0.9601,
+      "twi_plus": 151.13,
+      "twi_plus_pctile": 0.8558,
       "defense_tracking": {
         "d_fgm": {
           "value": 5.06,
@@ -2080,73 +2004,6 @@
             "pctile": 0.0643
           }
         }
-      },
-      "rapm": {
-        "1yr": {
-          "off": -0.35,
-          "def": 2.54,
-          "total": 2.19,
-          "off_pctile": 0.37,
-          "def_pctile": 0.983,
-          "total_pctile": 0.918,
-          "poss": 1741
-        },
-        "3yr": {
-          "off": 2.54,
-          "def": 2.75,
-          "total": 5.29,
-          "off_pctile": 0.916,
-          "def_pctile": 0.957,
-          "total_pctile": 0.971,
-          "poss": 23585
-        }
-      },
-      "rapm_history": {
-        "2026-27": {
-          "off": -0.35,
-          "def": 2.54,
-          "total": 2.19,
-          "off_pctile": 0.37,
-          "def_pctile": 0.983,
-          "total_pctile": 0.918,
-          "poss": 1741
-        },
-        "2025-26": {
-          "off": 3.37,
-          "def": 2.67,
-          "total": 6.04,
-          "off_pctile": 0.962,
-          "def_pctile": 0.958,
-          "total_pctile": 0.99,
-          "poss": 10907
-        },
-        "2024-25": {
-          "off": -0.02,
-          "def": 0.59,
-          "total": 0.57,
-          "off_pctile": 0.508,
-          "def_pctile": 0.656,
-          "total_pctile": 0.621,
-          "poss": 10937
-        },
-        "2023-24": {
-          "off": 1.8,
-          "def": -0.45,
-          "total": 1.35,
-          "off_pctile": 0.856,
-          "def_pctile": 0.363,
-          "total_pctile": 0.74,
-          "poss": 5634
-        },
-        "2022-23": {
-          "off": -2.62,
-          "def": 1.17,
-          "total": -1.45,
-          "off_pctile": 0.03,
-          "def_pctile": 0.815,
-          "total_pctile": 0.265,
-          "poss": 4335
-        }
       }
     },
     {
@@ -2178,7 +2035,7 @@
       "tov_pct": 0.08199999999999999,
       "reb_pct": 0.052,
       "pace": 104.52,
-      "per": 15.94,
+      "per": 15.91,
       "pct_fga_3pt": 0.582,
       "pct_pts_paint": 0.288,
       "pct_pts_fb": 0.149,
@@ -2209,7 +2066,7 @@
       "contested_3pt": 0.56,
       "deflections": 2.44,
       "charges_drawn": 0.06,
-      "screen_assists": 0.33,
+      "screen_assists": 0.39,
       "screen_ast_pts": 0.72,
       "loose_balls": 0.89,
       "off_boxouts": 0.06,
@@ -2226,41 +2083,41 @@
       "qualified": true,
       "ppg_pctile": 0.9318181818181818,
       "rpg_pctile": 0.5888429752066116,
-      "orpg_pctile": 0.6942148760330579,
-      "drpg_pctile": 0.518595041322314,
-      "apg_pctile": 0.75,
+      "orpg_pctile": 0.6983471074380165,
+      "drpg_pctile": 0.512396694214876,
+      "apg_pctile": 0.7479338842975206,
       "spg_pctile": 0.9008264462809917,
-      "bpg_pctile": 0.4669421487603306,
+      "bpg_pctile": 0.4607438016528926,
       "tov_pctile": 0.8016528925619835,
-      "fg_pct_pctile": 0.3347107438016529,
-      "fg3_pct_pctile": 0.6053719008264463,
-      "ft_pct_pctile": 0.8119834710743802,
+      "fg_pct_pctile": 0.3243801652892562,
+      "fg3_pct_pctile": 0.6136363636363636,
+      "ft_pct_pctile": 0.8078512396694215,
       "ast_pct_pctile": 0.5619834710743802,
-      "tov_pct_pctile": 0.28512396694214875,
-      "efg_pct_pctile": 0.4194214876033058,
+      "tov_pct_pctile": 0.2892561983471074,
+      "efg_pct_pctile": 0.4132231404958678,
       "ts_pct_pctile": 0.47520661157024796,
       "reb_pct_pctile": 0.2066115702479339,
-      "fta_rate_pctile": 0.49471458773784355,
+      "fta_rate_pctile": 0.49682875264270615,
       "usg_pct_pctile": 0.9090909090909091,
-      "off_rating_pctile": 0.49586776859504134,
-      "def_rating_pctile": 0.27479338842975204,
-      "net_rating_pctile": 0.609504132231405,
+      "off_rating_pctile": 0.49173553719008267,
+      "def_rating_pctile": 0.2727272727272727,
+      "net_rating_pctile": 0.6157024793388429,
       "ppg_p36": 24.07570977917981,
       "ppg_p36_pctile": 0.9276859504132231,
       "rpg_p36": 4.0883280757097795,
-      "rpg_p36_pctile": 0.22520661157024793,
+      "rpg_p36_pctile": 0.23140495867768596,
       "orpg_p36": 1.362776025236593,
-      "orpg_p36_pctile": 0.44834710743801653,
+      "orpg_p36_pctile": 0.4524793388429752,
       "drpg_p36": 2.61198738170347,
       "drpg_p36_pctile": 0.1756198347107438,
       "apg_p36": 3.2933753943217665,
-      "apg_p36_pctile": 0.5454545454545454,
+      "apg_p36_pctile": 0.5516528925619835,
       "spg_p36": 1.4763406940063093,
-      "spg_p36_pctile": 0.7252066115702479,
+      "spg_p36_pctile": 0.7231404958677686,
       "bpg_p36": 0.34069400630914826,
-      "bpg_p36_pctile": 0.371900826446281,
+      "bpg_p36_pctile": 0.3677685950413223,
       "tov_p36": 2.1577287066246056,
-      "tov_p36_pctile": 0.5805785123966942,
+      "tov_p36_pctile": 0.5909090909090909,
       "zones": {
         "at_rim": {
           "fga": 77,
@@ -2306,47 +2163,47 @@
       "hustle": {
         "contested_shots": {
           "value": 2.0,
-          "pctile": 0.2387
+          "pctile": 0.235
         },
         "contested_shots_2pt": {
           "value": 1.44,
-          "pctile": 0.3995
+          "pctile": 0.4
         },
         "contested_shots_3pt": {
           "value": 0.56,
-          "pctile": 0.1256
+          "pctile": 0.1325
         },
         "deflections": {
           "value": 2.44,
-          "pctile": 0.8593
+          "pctile": 0.8575
         },
         "charges_drawn": {
           "value": 0.06,
-          "pctile": 0.7538
+          "pctile": 0.7625
         },
         "screen_assists": {
-          "value": 0.33,
-          "pctile": 0.4799
+          "value": 0.39,
+          "pctile": 0.525
         },
         "screen_ast_pts": {
           "value": 0.72,
-          "pctile": 0.4573
+          "pctile": 0.46
         },
         "loose_balls_recovered": {
           "value": 0.89,
-          "pctile": 0.9849
+          "pctile": 0.9875
         },
         "box_outs": {
           "value": 0.44,
-          "pctile": 0.5201
+          "pctile": 0.525
         },
         "pct_box_outs_off": {
           "value": 0.125,
-          "pctile": 0.5754
+          "pctile": 0.5825
         },
         "pct_box_outs_def": {
           "value": 0.875,
-          "pctile": 0.4648
+          "pctile": 0.495
         }
       },
       "stl_p75": 1.4124958802203496,
@@ -2354,27 +2211,27 @@
       "clutch": {
         "gp": {
           "value": 12,
-          "pctile": 0.9804
+          "pctile": 0.9806
         },
         "min": {
           "value": 3.1,
-          "pctile": 0.5843
+          "pctile": 0.5814
         },
         "pts": {
           "value": 2.9,
-          "pctile": 0.9059
+          "pctile": 0.907
         },
         "oreb": {
           "value": 0.2,
-          "pctile": 0.6118
+          "pctile": 0.6202
         },
         "dreb": {
           "value": 0.5,
-          "pctile": 0.6784
+          "pctile": 0.6938
         },
         "reb": {
           "value": 0.7,
-          "pctile": 0.6706
+          "pctile": 0.6667
         },
         "ast": {
           "value": 0.0,
@@ -2390,71 +2247,71 @@
         },
         "tov": {
           "value": 0.3,
-          "pctile": 0.7725
+          "pctile": 0.7946
         },
         "fgm": {
           "value": 0.8,
-          "pctile": 0.8392
+          "pctile": 0.8488
         },
         "fga": {
           "value": 2.4,
-          "pctile": 0.9294
+          "pctile": 0.9302
         },
         "fg_pct": {
           "value": 0.31,
-          "pctile": 0.4078
+          "pctile": 0.3953
         },
         "fg3m": {
           "value": 0.3,
-          "pctile": 0.7882
+          "pctile": 0.7868
         },
         "fg3a": {
           "value": 1.6,
-          "pctile": 0.9804
+          "pctile": 0.9845
         },
         "fg3_pct": {
           "value": 0.158,
-          "pctile": 0.6039
+          "pctile": 0.5969
         },
         "ftm": {
           "value": 1.2,
-          "pctile": 0.9451
+          "pctile": 0.9419
         },
         "fta": {
           "value": 1.2,
-          "pctile": 0.9098
+          "pctile": 0.907
         },
         "ft_pct": {
           "value": 1.0,
-          "pctile": 0.7137
+          "pctile": 0.7248
         },
         "pf": {
           "value": 0.4,
-          "pctile": 0.6235
+          "pctile": 0.6279
         },
         "plus_minus": {
           "value": 2.7,
-          "pctile": 0.898
+          "pctile": 0.8992
         },
         "off_rating": {
           "value": 110.2,
-          "pctile": 0.5804
+          "pctile": 0.593
         },
         "def_rating": {
           "value": 78.3,
-          "pctile": 0.0824
+          "pctile": 0.0814
         },
         "net_rating": {
           "value": 31.9,
-          "pctile": 0.8392
+          "pctile": 0.8372
         },
         "efg_pct": {
           "value": 0.362,
-          "pctile": 0.4392
+          "pctile": 0.4264
         },
         "ts_pct": {
           "value": 0.498,
-          "pctile": 0.4549
+          "pctile": 0.4419
         },
         "ast_pct": {
           "value": 0.0,
@@ -2462,33 +2319,33 @@
         },
         "oreb_pct": {
           "value": 0.044,
-          "pctile": 0.6078
+          "pctile": 0.6047
         },
         "dreb_pct": {
           "value": 0.13,
-          "pctile": 0.6196
+          "pctile": 0.6163
         },
         "reb_pct": {
           "value": 0.088,
-          "pctile": 0.5569
+          "pctile": 0.5426
         },
         "tm_tov_pct": {
           "value": 7.7,
-          "pctile": 0.5804
+          "pctile": 0.5853
         },
         "usg_pct": {
           "value": 0.382,
-          "pctile": 0.9569
+          "pctile": 0.9574
         },
         "pie": {
           "value": 0.137,
-          "pctile": 0.6588
+          "pctile": 0.655
         }
       },
       "stl_pct": 0.019441236591963153,
       "blk_pct": 0.009015735538424207,
-      "stl_pct_pctile": 0.7118055555555556,
-      "blk_pct_pctile": 0.3055555555555556,
+      "stl_pct_pctile": 0.711340206185567,
+      "blk_pct_pctile": 0.3024054982817869,
       "career": {
         "totals": {
           "pts": 5264,
@@ -3034,21 +2891,21 @@
             "efg_pct": 0.51,
             "pts_pctile": 0.9318181818181818,
             "reb_pctile": 0.5888429752066116,
-            "ast_pctile": 0.75,
+            "ast_pctile": 0.7479338842975206,
             "stl_pctile": 0.9008264462809917,
-            "blk_pctile": 0.4669421487603306,
+            "blk_pctile": 0.4607438016528926,
             "tov_pctile": 0.8016528925619835,
-            "fg_pct_pctile": 0.3347107438016529,
-            "fg3_pct_pctile": 0.6053719008264463,
-            "ft_pct_pctile": 0.8119834710743802,
+            "fg_pct_pctile": 0.3243801652892562,
+            "fg3_pct_pctile": 0.6136363636363636,
+            "ft_pct_pctile": 0.8078512396694215,
             "ts_pct_pctile": 0.47520661157024796,
-            "efg_pct_pctile": 0.4194214876033058,
+            "efg_pct_pctile": 0.4132231404958678,
             "reb_pct_pctile": 0.2066115702479339,
             "ast_pct_pctile": 0.5619834710743802,
-            "stl_pct_pctile": 0.7118055555555556,
-            "blk_pct_pctile": 0.3055555555555556,
-            "tov_pct_pctile": 0.28512396694214875,
-            "fta_rate_pctile": 0.49471458773784355,
+            "stl_pct_pctile": 0.711340206185567,
+            "blk_pct_pctile": 0.3024054982817869,
+            "tov_pct_pctile": 0.2892561983471074,
+            "fta_rate_pctile": 0.49682875264270615,
             "reb_pct": 0.052,
             "ast_pct": 0.139,
             "stl_pct": 0.019441236591963153,
@@ -3056,39 +2913,39 @@
             "tov_pct": 0.08199999999999999,
             "fta_rate": 0.2379421221864952,
             "contested_shots": 2.0,
-            "contested_shots_pctile": 0.2387,
+            "contested_shots_pctile": 0.235,
             "contested_shots_2pt": 1.44,
-            "contested_shots_2pt_pctile": 0.3995,
+            "contested_shots_2pt_pctile": 0.4,
             "contested_shots_3pt": 0.56,
-            "contested_shots_3pt_pctile": 0.1256,
+            "contested_shots_3pt_pctile": 0.1325,
             "box_outs": 0.44,
-            "box_outs_pctile": 0.5201,
+            "box_outs_pctile": 0.525,
             "pct_box_outs_off": 0.125,
-            "pct_box_outs_off_pctile": 0.5754,
+            "pct_box_outs_off_pctile": 0.5825,
             "pct_box_outs_def": 0.875,
-            "pct_box_outs_def_pctile": 0.4648,
-            "screen_assists": 0.33,
-            "screen_assists_pctile": 0.4799,
+            "pct_box_outs_def_pctile": 0.495,
+            "screen_assists": 0.39,
+            "screen_assists_pctile": 0.525,
             "screen_ast_pts": 0.72,
-            "screen_ast_pts_pctile": 0.4573,
+            "screen_ast_pts_pctile": 0.46,
             "charges_drawn": 0.06,
-            "charges_drawn_pctile": 0.7538,
+            "charges_drawn_pctile": 0.7625,
             "deflections": 2.44,
-            "deflections_pctile": 0.8593,
+            "deflections_pctile": 0.8575,
             "loose_balls_recovered": 0.89,
-            "loose_balls_recovered_pctile": 0.9849
+            "loose_balls_recovered_pctile": 0.9875
           }
         ]
       },
       "td3_total": 0,
       "pie": 0.1,
       "per_pctile": 0.665,
-      "ffos": 54.12,
-      "ffos_pctile": 0.6109,
+      "ffos": 53.59,
+      "ffos_pctile": 0.5951,
       "pis": 6.81,
-      "pis_pctile": 0.3526,
-      "twi_plus": 79.91,
-      "twi_plus_pctile": 0.3374,
+      "pis_pctile": 0.3558,
+      "twi_plus": 79.71,
+      "twi_plus_pctile": 0.3405,
       "defense_tracking": {
         "d_fgm": {
           "value": 4.44,
@@ -3320,100 +3177,6 @@
             "pctile": 0.7763
           }
         }
-      },
-      "rapm": {
-        "1yr": {
-          "off": 0.02,
-          "def": 0.55,
-          "total": 0.57,
-          "off_pctile": 0.534,
-          "def_pctile": 0.709,
-          "total_pctile": 0.634,
-          "poss": 1838
-        },
-        "3yr": {
-          "off": 1.85,
-          "def": 0.53,
-          "total": 2.38,
-          "off_pctile": 0.86,
-          "def_pctile": 0.622,
-          "total_pctile": 0.844,
-          "poss": 23000
-        }
-      },
-      "rapm_history": {
-        "2026-27": {
-          "off": 0.02,
-          "def": 0.55,
-          "total": 0.57,
-          "off_pctile": 0.534,
-          "def_pctile": 0.709,
-          "total_pctile": 0.634,
-          "poss": 1838
-        },
-        "2025-26": {
-          "off": 1.78,
-          "def": 0.54,
-          "total": 2.32,
-          "off_pctile": 0.869,
-          "def_pctile": 0.64,
-          "total_pctile": 0.832,
-          "poss": 11545
-        },
-        "2024-25": {
-          "off": 1.0,
-          "def": 1.03,
-          "total": 2.03,
-          "off_pctile": 0.751,
-          "def_pctile": 0.767,
-          "total_pctile": 0.819,
-          "poss": 9617
-        },
-        "2023-24": {
-          "off": 1.24,
-          "def": 1.41,
-          "total": 2.65,
-          "off_pctile": 0.792,
-          "def_pctile": 0.828,
-          "total_pctile": 0.865,
-          "poss": 9268
-        },
-        "2022-23": {
-          "off": -0.52,
-          "def": 0.7,
-          "total": 0.18,
-          "off_pctile": 0.374,
-          "def_pctile": 0.709,
-          "total_pctile": 0.541,
-          "poss": 4497
-        },
-        "2021-22": {
-          "off": -1.12,
-          "def": -0.25,
-          "total": -1.37,
-          "off_pctile": 0.241,
-          "def_pctile": 0.439,
-          "total_pctile": 0.252,
-          "poss": 5957
-        },
-        "2020-21": {
-          "off": -0.91,
-          "def": -0.41,
-          "total": -1.32,
-          "off_pctile": 0.281,
-          "def_pctile": 0.393,
-          "total_pctile": 0.27,
-          "poss": 4112
-        },
-        "2019-20": {
-          "off": 1.0,
-          "def": -2.49,
-          "total": -1.49,
-          "off_pctile": 0.736,
-          "def_pctile": 0.041,
-          "total_pctile": 0.216,
-          "poss": 2514
-        }
       }
     },
     {
@@ -3445,7 +3208,7 @@
       "tov_pct": 0.094,
       "reb_pct": 0.124,
       "pace": 103.47,
-      "per": 14.87,
+      "per": 14.84,
       "pct_fga_3pt": 0.498,
       "pct_pts_paint": 0.518,
       "pct_pts_fb": 0.1,
@@ -3471,12 +3234,12 @@
       "fg3a_total": 100,
       "ftm_total": 28,
       "fta_total": 41,
-      "contested_shots": 6.5,
-      "contested_2pt": 5.0,
+      "contested_shots": 6.56,
+      "contested_2pt": 5.06,
       "contested_3pt": 1.5,
       "deflections": 2.22,
       "charges_drawn": 0.0,
-      "screen_assists": 2.06,
+      "screen_assists": 2.17,
       "screen_ast_pts": 4.83,
       "loose_balls": 0.22,
       "off_boxouts": 0.28,
@@ -3491,43 +3254,43 @@
       "pos": "F-C",
       "fta_rate": 0.20398009950248755,
       "qualified": true,
-      "ppg_pctile": 0.7954545454545454,
-      "rpg_pctile": 0.9504132231404959,
+      "ppg_pctile": 0.7975206611570248,
+      "rpg_pctile": 0.9524793388429752,
       "orpg_pctile": 0.9111570247933884,
-      "drpg_pctile": 0.9462809917355371,
-      "apg_pctile": 0.6776859504132231,
-      "spg_pctile": 0.6942148760330579,
+      "drpg_pctile": 0.9442148760330579,
+      "apg_pctile": 0.6714876033057852,
+      "spg_pctile": 0.6962809917355371,
       "bpg_pctile": 0.8161157024793388,
-      "tov_pctile": 0.6900826446280992,
-      "fg_pct_pctile": 0.6652892561983471,
-      "fg3_pct_pctile": 0.44834710743801653,
-      "ft_pct_pctile": 0.3305785123966942,
-      "ast_pct_pctile": 0.3987603305785124,
-      "tov_pct_pctile": 0.39462809917355374,
-      "efg_pct_pctile": 0.6322314049586777,
+      "tov_pctile": 0.6942148760330579,
+      "fg_pct_pctile": 0.6570247933884298,
+      "fg3_pct_pctile": 0.45454545454545453,
+      "ft_pct_pctile": 0.3202479338842975,
+      "ast_pct_pctile": 0.4049586776859504,
+      "tov_pct_pctile": 0.39669421487603307,
+      "efg_pct_pctile": 0.6301652892561983,
       "ts_pct_pctile": 0.5495867768595041,
-      "reb_pct_pctile": 0.7975206611570248,
+      "reb_pct_pctile": 0.8016528925619835,
       "fta_rate_pctile": 0.42283298097251587,
       "usg_pct_pctile": 0.5247933884297521,
       "off_rating_pctile": 0.5991735537190083,
-      "def_rating_pctile": 0.30578512396694213,
-      "net_rating_pctile": 0.6652892561983471,
+      "def_rating_pctile": 0.2975206611570248,
+      "net_rating_pctile": 0.6714876033057852,
       "ppg_p36": 16.14193548387097,
-      "ppg_p36_pctile": 0.628099173553719,
+      "ppg_p36_pctile": 0.6301652892561983,
       "rpg_p36": 9.52258064516129,
-      "rpg_p36_pctile": 0.8016528925619835,
+      "rpg_p36_pctile": 0.8078512396694215,
       "orpg_p36": 2.670967741935484,
-      "orpg_p36_pctile": 0.743801652892562,
+      "orpg_p36_pctile": 0.7458677685950413,
       "drpg_p36": 6.851612903225806,
-      "drpg_p36_pctile": 0.8450413223140496,
+      "drpg_p36_pctile": 0.8429752066115702,
       "apg_p36": 2.670967741935484,
-      "apg_p36_pctile": 0.4214876033057851,
+      "apg_p36_pctile": 0.42355371900826444,
       "spg_p36": 1.0451612903225806,
       "spg_p36_pctile": 0.45867768595041325,
       "bpg_p36": 0.9290322580645162,
-      "bpg_p36_pctile": 0.7004132231404959,
+      "bpg_p36_pctile": 0.7024793388429752,
       "tov_p36": 1.7419354838709677,
-      "tov_p36_pctile": 0.4049586776859504,
+      "tov_p36_pctile": 0.40289256198347106,
       "zones": {
         "at_rim": {
           "fga": 62,
@@ -3572,48 +3335,48 @@
       },
       "hustle": {
         "contested_shots": {
-          "value": 6.5,
-          "pctile": 0.9221
+          "value": 6.56,
+          "pctile": 0.925
         },
         "contested_shots_2pt": {
-          "value": 5.0,
-          "pctile": 0.9397
+          "value": 5.06,
+          "pctile": 0.9425
         },
         "contested_shots_3pt": {
           "value": 1.5,
-          "pctile": 0.6156
+          "pctile": 0.605
         },
         "deflections": {
           "value": 2.22,
-          "pctile": 0.8065
+          "pctile": 0.81
         },
         "charges_drawn": {
           "value": 0.0,
           "pctile": 0.0
         },
         "screen_assists": {
-          "value": 2.06,
-          "pctile": 0.907
+          "value": 2.17,
+          "pctile": 0.92
         },
         "screen_ast_pts": {
           "value": 4.83,
-          "pctile": 0.907
+          "pctile": 0.91
         },
         "loose_balls_recovered": {
           "value": 0.22,
-          "pctile": 0.3543
+          "pctile": 0.3675
         },
         "box_outs": {
           "value": 1.67,
-          "pctile": 0.9372
+          "pctile": 0.94
         },
         "pct_box_outs_off": {
           "value": 0.167,
-          "pctile": 0.6332
+          "pctile": 0.635
         },
         "pct_box_outs_def": {
           "value": 0.833,
-          "pctile": 0.407
+          "pctile": 0.4375
         }
       },
       "stl_p75": 1.0101104574490969,
@@ -3621,141 +3384,141 @@
       "clutch": {
         "gp": {
           "value": 12,
-          "pctile": 0.9804
+          "pctile": 0.9806
         },
         "min": {
           "value": 3.1,
-          "pctile": 0.5843
+          "pctile": 0.5814
         },
         "pts": {
           "value": 1.3,
-          "pctile": 0.6
+          "pctile": 0.6085
         },
         "oreb": {
           "value": 0.3,
-          "pctile": 0.7216
+          "pctile": 0.7287
         },
         "dreb": {
           "value": 0.7,
-          "pctile": 0.8588
+          "pctile": 0.8527
         },
         "reb": {
           "value": 0.9,
-          "pctile": 0.851
+          "pctile": 0.8527
         },
         "ast": {
           "value": 0.2,
-          "pctile": 0.5137
+          "pctile": 0.531
         },
         "stl": {
           "value": 0.1,
-          "pctile": 0.6196
+          "pctile": 0.6202
         },
         "blk": {
           "value": 0.3,
-          "pctile": 0.9059
+          "pctile": 0.9031
         },
         "tov": {
           "value": 0.1,
-          "pctile": 0.4667
+          "pctile": 0.4729
         },
         "fgm": {
           "value": 0.4,
-          "pctile": 0.5765
+          "pctile": 0.5775
         },
         "fga": {
           "value": 0.8,
-          "pctile": 0.5216
+          "pctile": 0.5271
         },
         "fg_pct": {
           "value": 0.556,
-          "pctile": 0.7412
+          "pctile": 0.7442
         },
         "fg3m": {
           "value": 0.1,
-          "pctile": 0.5843
+          "pctile": 0.5775
         },
         "fg3a": {
           "value": 0.4,
-          "pctile": 0.5686
+          "pctile": 0.5698
         },
         "fg3_pct": {
           "value": 0.2,
-          "pctile": 0.6196
+          "pctile": 0.6124
         },
         "ftm": {
           "value": 0.4,
-          "pctile": 0.6392
+          "pctile": 0.6395
         },
         "fta": {
           "value": 0.6,
-          "pctile": 0.6667
+          "pctile": 0.6628
         },
         "ft_pct": {
           "value": 0.714,
-          "pctile": 0.5843
+          "pctile": 0.5891
         },
         "pf": {
           "value": 0.2,
-          "pctile": 0.2588
+          "pctile": 0.2636
         },
         "plus_minus": {
           "value": 2.2,
-          "pctile": 0.8667
+          "pctile": 0.8643
         },
         "off_rating": {
           "value": 110.2,
-          "pctile": 0.5804
+          "pctile": 0.593
         },
         "def_rating": {
           "value": 84.5,
-          "pctile": 0.1333
+          "pctile": 0.1318
         },
         "net_rating": {
           "value": 25.7,
-          "pctile": 0.7882
+          "pctile": 0.7907
         },
         "efg_pct": {
           "value": 0.611,
-          "pctile": 0.7059
+          "pctile": 0.7016
         },
         "ts_pct": {
           "value": 0.662,
-          "pctile": 0.6941
+          "pctile": 0.6977
         },
         "ast_pct": {
           "value": 0.087,
-          "pctile": 0.5216
+          "pctile": 0.5271
         },
         "oreb_pct": {
           "value": 0.067,
-          "pctile": 0.6902
+          "pctile": 0.6899
         },
         "dreb_pct": {
           "value": 0.174,
-          "pctile": 0.7843
+          "pctile": 0.7791
         },
         "reb_pct": {
           "value": 0.121,
-          "pctile": 0.7569
+          "pctile": 0.7558
         },
         "tm_tov_pct": {
           "value": 5.9,
-          "pctile": 0.5412
+          "pctile": 0.5465
         },
         "usg_pct": {
           "value": 0.147,
-          "pctile": 0.4706
+          "pctile": 0.469
         },
         "pie": {
           "value": 0.191,
-          "pctile": 0.8157
+          "pctile": 0.8062
         }
       },
       "stl_pct": 0.013763237716345132,
       "blk_pct": 0.024584844435961064,
-      "stl_pct_pctile": 0.34375,
-      "blk_pct_pctile": 0.6909722222222222,
+      "stl_pct_pctile": 0.3436426116838488,
+      "blk_pct_pctile": 0.6941580756013745,
       "career": {
         "totals": {
           "pts": 4334,
@@ -4234,22 +3997,22 @@
             "ft_pct": 0.683,
             "ts_pct": 0.573,
             "efg_pct": 0.555,
-            "pts_pctile": 0.7954545454545454,
-            "reb_pctile": 0.9504132231404959,
-            "ast_pctile": 0.6776859504132231,
-            "stl_pctile": 0.6942148760330579,
+            "pts_pctile": 0.7975206611570248,
+            "reb_pctile": 0.9524793388429752,
+            "ast_pctile": 0.6714876033057852,
+            "stl_pctile": 0.6962809917355371,
             "blk_pctile": 0.8161157024793388,
-            "tov_pctile": 0.6900826446280992,
-            "fg_pct_pctile": 0.6652892561983471,
-            "fg3_pct_pctile": 0.44834710743801653,
-            "ft_pct_pctile": 0.3305785123966942,
+            "tov_pctile": 0.6942148760330579,
+            "fg_pct_pctile": 0.6570247933884298,
+            "fg3_pct_pctile": 0.45454545454545453,
+            "ft_pct_pctile": 0.3202479338842975,
             "ts_pct_pctile": 0.5495867768595041,
-            "efg_pct_pctile": 0.6322314049586777,
-            "reb_pct_pctile": 0.7975206611570248,
-            "ast_pct_pctile": 0.3987603305785124,
-            "stl_pct_pctile": 0.34375,
-            "blk_pct_pctile": 0.6909722222222222,
-            "tov_pct_pctile": 0.39462809917355374,
+            "efg_pct_pctile": 0.6301652892561983,
+            "reb_pct_pctile": 0.8016528925619835,
+            "ast_pct_pctile": 0.4049586776859504,
+            "stl_pct_pctile": 0.3436426116838488,
+            "blk_pct_pctile": 0.6941580756013745,
+            "tov_pct_pctile": 0.39669421487603307,
             "fta_rate_pctile": 0.42283298097251587,
             "reb_pct": 0.124,
             "ast_pct": 0.105,
@@ -4257,40 +4020,40 @@
             "blk_pct": 0.024584844435961064,
             "tov_pct": 0.094,
             "fta_rate": 0.20398009950248755,
-            "contested_shots": 6.5,
-            "contested_shots_pctile": 0.9221,
-            "contested_shots_2pt": 5.0,
-            "contested_shots_2pt_pctile": 0.9397,
+            "contested_shots": 6.56,
+            "contested_shots_pctile": 0.925,
+            "contested_shots_2pt": 5.06,
+            "contested_shots_2pt_pctile": 0.9425,
             "contested_shots_3pt": 1.5,
-            "contested_shots_3pt_pctile": 0.6156,
+            "contested_shots_3pt_pctile": 0.605,
             "box_outs": 1.67,
-            "box_outs_pctile": 0.9372,
+            "box_outs_pctile": 0.94,
             "pct_box_outs_off": 0.167,
-            "pct_box_outs_off_pctile": 0.6332,
+            "pct_box_outs_off_pctile": 0.635,
             "pct_box_outs_def": 0.833,
-            "pct_box_outs_def_pctile": 0.407,
-            "screen_assists": 2.06,
-            "screen_assists_pctile": 0.907,
+            "pct_box_outs_def_pctile": 0.4375,
+            "screen_assists": 2.17,
+            "screen_assists_pctile": 0.92,
             "screen_ast_pts": 4.83,
-            "screen_ast_pts_pctile": 0.907,
+            "screen_ast_pts_pctile": 0.91,
             "charges_drawn": 0.0,
             "charges_drawn_pctile": 0.0,
             "deflections": 2.22,
-            "deflections_pctile": 0.8065,
+            "deflections_pctile": 0.81,
             "loose_balls_recovered": 0.22,
-            "loose_balls_recovered_pctile": 0.3543
+            "loose_balls_recovered_pctile": 0.3675
           }
         ]
       },
       "td3_total": 0,
       "pie": 0.104,
-      "per_pctile": 0.574,
-      "ffos": 62.66,
-      "ffos_pctile": 0.8024,
+      "per_pctile": 0.564,
+      "ffos": 62.1,
+      "ffos_pctile": 0.7883,
       "pis": 11.03,
-      "pis_pctile": 0.8146,
-      "twi_plus": 133.38,
-      "twi_plus_pctile": 0.7994,
+      "pis_pctile": 0.819,
+      "twi_plus": 133.06,
+      "twi_plus_pctile": 0.8067,
       "defense_tracking": {
         "d_fgm": {
           "value": 6.06,
@@ -4522,91 +4285,6 @@
             "pctile": 0.3419
           }
         }
-      },
-      "rapm": {
-        "1yr": {
-          "off": 0.55,
-          "def": 0.47,
-          "total": 1.02,
-          "off_pctile": 0.692,
-          "def_pctile": 0.678,
-          "total_pctile": 0.719,
-          "poss": 1741
-        },
-        "3yr": {
-          "off": 0.13,
-          "def": 0.62,
-          "total": 0.74,
-          "off_pctile": 0.548,
-          "def_pctile": 0.655,
-          "total_pctile": 0.639,
-          "poss": 20825
-        }
-      },
-      "rapm_history": {
-        "2026-27": {
-          "off": 0.55,
-          "def": 0.47,
-          "total": 1.02,
-          "off_pctile": 0.692,
-          "def_pctile": 0.678,
-          "total_pctile": 0.719,
-          "poss": 1741
-        },
-        "2025-26": {
-          "off": -1.01,
-          "def": 0.24,
-          "total": -0.77,
-          "off_pctile": 0.267,
-          "def_pctile": 0.554,
-          "total_pctile": 0.37,
-          "poss": 10257
-        },
-        "2024-25": {
-          "off": 0.85,
-          "def": 0.57,
-          "total": 1.42,
-          "off_pctile": 0.712,
-          "def_pctile": 0.646,
-          "total_pctile": 0.739,
-          "poss": 8827
-        },
-        "2023-24": {
-          "off": 1.92,
-          "def": -2.53,
-          "total": -0.61,
-          "off_pctile": 0.876,
-          "def_pctile": 0.054,
-          "total_pctile": 0.393,
-          "poss": 5885
-        },
-        "2022-23": {
-          "off": 1.18,
-          "def": 0.46,
-          "total": 1.64,
-          "off_pctile": 0.77,
-          "def_pctile": 0.643,
-          "total_pctile": 0.774,
-          "poss": 8323
-        },
-        "2021-22": {
-          "off": 0.71,
-          "def": 1.29,
-          "total": 2.01,
-          "off_pctile": 0.674,
-          "def_pctile": 0.819,
-          "total_pctile": 0.812,
-          "poss": 4598
-        },
-        "2020-21": {
-          "off": -0.77,
-          "def": -1.0,
-          "total": -1.78,
-          "off_pctile": 0.313,
-          "def_pctile": 0.222,
-          "total_pctile": 0.181,
-          "poss": 3129
-        }
       }
     },
     {
@@ -4638,7 +4316,7 @@
       "tov_pct": 0.098,
       "reb_pct": 0.055,
       "pace": 103.95,
-      "per": 14.68,
+      "per": 14.65,
       "pct_fga_3pt": 0.415,
       "pct_pts_paint": 0.365,
       "pct_pts_fb": 0.103,
@@ -4684,27 +4362,27 @@
       "pos": "G",
       "fta_rate": 0.19883040935672514,
       "qualified": true,
-      "ppg_pctile": 0.8140495867768595,
-      "rpg_pctile": 0.49793388429752067,
-      "orpg_pctile": 0.4194214876033058,
-      "drpg_pctile": 0.5433884297520661,
+      "ppg_pctile": 0.8099173553719008,
+      "rpg_pctile": 0.5,
+      "orpg_pctile": 0.4214876033057851,
+      "drpg_pctile": 0.5330578512396694,
       "apg_pctile": 0.8388429752066116,
-      "spg_pctile": 0.8078512396694215,
-      "bpg_pctile": 0.6735537190082644,
+      "spg_pctile": 0.8099173553719008,
+      "bpg_pctile": 0.6694214876033058,
       "tov_pctile": 0.8016528925619835,
-      "fg_pct_pctile": 0.44008264462809915,
-      "fg3_pct_pctile": 0.628099173553719,
-      "ft_pct_pctile": 0.8243801652892562,
-      "ast_pct_pctile": 0.7665289256198347,
-      "tov_pct_pctile": 0.4214876033057851,
-      "efg_pct_pctile": 0.40289256198347106,
-      "ts_pct_pctile": 0.42355371900826444,
+      "fg_pct_pctile": 0.44834710743801653,
+      "fg3_pct_pctile": 0.6363636363636364,
+      "ft_pct_pctile": 0.8181818181818182,
+      "ast_pct_pctile": 0.768595041322314,
+      "tov_pct_pctile": 0.42768595041322316,
+      "efg_pct_pctile": 0.39669421487603307,
+      "ts_pct_pctile": 0.4214876033057851,
       "reb_pct_pctile": 0.25206611570247933,
-      "fta_rate_pctile": 0.41226215644820297,
-      "usg_pct_pctile": 0.7995867768595041,
-      "off_rating_pctile": 0.6342975206611571,
-      "def_rating_pctile": 0.45661157024793386,
-      "net_rating_pctile": 0.5805785123966942,
+      "fta_rate_pctile": 0.41014799154334036,
+      "usg_pct_pctile": 0.8016528925619835,
+      "off_rating_pctile": 0.6322314049586777,
+      "def_rating_pctile": 0.44834710743801653,
+      "net_rating_pctile": 0.5909090909090909,
       "ppg_p36": 19.772727272727273,
       "ppg_p36_pctile": 0.7954545454545454,
       "rpg_p36": 4.2272727272727275,
@@ -4714,13 +4392,13 @@
       "drpg_p36": 3.2727272727272725,
       "drpg_p36_pctile": 0.30785123966942146,
       "apg_p36": 5.318181818181818,
-      "apg_p36_pctile": 0.8078512396694215,
+      "apg_p36_pctile": 0.8037190082644629,
       "spg_p36": 1.5000000000000002,
-      "spg_p36_pctile": 0.7479338842975206,
+      "spg_p36_pctile": 0.7458677685950413,
       "bpg_p36": 0.6818181818181819,
-      "bpg_p36_pctile": 0.5888429752066116,
+      "bpg_p36_pctile": 0.5847107438016529,
       "tov_p36": 2.590909090909091,
-      "tov_p36_pctile": 0.7231404958677686,
+      "tov_p36_pctile": 0.7210743801652892,
       "zones": {
         "at_rim": {
           "fga": 31,
@@ -4766,19 +4444,19 @@
       "hustle": {
         "contested_shots": {
           "value": 3.93,
-          "pctile": 0.6583
+          "pctile": 0.6575
         },
         "contested_shots_2pt": {
           "value": 1.5,
-          "pctile": 0.4171
+          "pctile": 0.415
         },
         "contested_shots_3pt": {
           "value": 2.43,
-          "pctile": 0.9095
+          "pctile": 0.915
         },
         "deflections": {
           "value": 1.64,
-          "pctile": 0.5653
+          "pctile": 0.5725
         },
         "charges_drawn": {
           "value": 0.0,
@@ -4786,19 +4464,19 @@
         },
         "screen_assists": {
           "value": 0.29,
-          "pctile": 0.4347
+          "pctile": 0.4325
         },
         "screen_ast_pts": {
           "value": 0.71,
-          "pctile": 0.4523
+          "pctile": 0.455
         },
         "loose_balls_recovered": {
           "value": 0.21,
-          "pctile": 0.3367
+          "pctile": 0.34
         },
         "box_outs": {
           "value": 0.43,
-          "pctile": 0.5126
+          "pctile": 0.5175
         },
         "pct_box_outs_off": {
           "value": 0.0,
@@ -4806,7 +4484,7 @@
         },
         "pct_box_outs_def": {
           "value": 1.0,
-          "pctile": 0.5427
+          "pctile": 0.565
         }
       },
       "stl_p75": 1.4430014430014433,
@@ -4814,15 +4492,15 @@
       "clutch": {
         "gp": {
           "value": 7,
-          "pctile": 0.5922
+          "pctile": 0.5504
         },
         "min": {
           "value": 3.1,
-          "pctile": 0.5843
+          "pctile": 0.5814
         },
         "pts": {
           "value": 2.4,
-          "pctile": 0.8353
+          "pctile": 0.8411
         },
         "oreb": {
           "value": 0.0,
@@ -4830,15 +4508,15 @@
         },
         "dreb": {
           "value": 0.7,
-          "pctile": 0.8588
+          "pctile": 0.8527
         },
         "reb": {
           "value": 0.7,
-          "pctile": 0.6706
+          "pctile": 0.6667
         },
         "ast": {
           "value": 0.3,
-          "pctile": 0.6353
+          "pctile": 0.6473
         },
         "stl": {
           "value": 0.0,
@@ -4846,7 +4524,7 @@
         },
         "blk": {
           "value": 0.1,
-          "pctile": 0.7137
+          "pctile": 0.7132
         },
         "tov": {
           "value": 0.0,
@@ -4854,71 +4532,71 @@
         },
         "fgm": {
           "value": 0.7,
-          "pctile": 0.7922
+          "pctile": 0.8023
         },
         "fga": {
           "value": 1.4,
-          "pctile": 0.7765
+          "pctile": 0.7791
         },
         "fg_pct": {
           "value": 0.5,
-          "pctile": 0.5882
+          "pctile": 0.5775
         },
         "fg3m": {
           "value": 0.3,
-          "pctile": 0.7882
+          "pctile": 0.7868
         },
         "fg3a": {
           "value": 0.6,
-          "pctile": 0.7176
+          "pctile": 0.7209
         },
         "fg3_pct": {
           "value": 0.5,
-          "pctile": 0.7451
+          "pctile": 0.7442
         },
         "ftm": {
           "value": 0.7,
-          "pctile": 0.7765
+          "pctile": 0.7868
         },
         "fta": {
           "value": 0.7,
-          "pctile": 0.7137
+          "pctile": 0.7093
         },
         "ft_pct": {
           "value": 1.0,
-          "pctile": 0.7137
+          "pctile": 0.7248
         },
         "pf": {
           "value": 0.3,
-          "pctile": 0.4275
+          "pctile": 0.4225
         },
         "plus_minus": {
           "value": -0.1,
-          "pctile": 0.5098
+          "pctile": 0.5116
         },
         "off_rating": {
           "value": 93.6,
-          "pctile": 0.2824
+          "pctile": 0.2791
         },
         "def_rating": {
           "value": 95.7,
-          "pctile": 0.298
+          "pctile": 0.2984
         },
         "net_rating": {
           "value": -2.1,
-          "pctile": 0.4627
+          "pctile": 0.4767
         },
         "efg_pct": {
           "value": 0.6,
-          "pctile": 0.6863
+          "pctile": 0.6822
         },
         "ts_pct": {
           "value": 0.697,
-          "pctile": 0.7333
+          "pctile": 0.7403
         },
         "ast_pct": {
           "value": 0.25,
-          "pctile": 0.7922
+          "pctile": 0.7984
         },
         "oreb_pct": {
           "value": 0.0,
@@ -4926,11 +4604,11 @@
         },
         "dreb_pct": {
           "value": 0.238,
-          "pctile": 0.8941
+          "pctile": 0.9031
         },
         "reb_pct": {
           "value": 0.102,
-          "pctile": 0.6667
+          "pctile": 0.6705
         },
         "tm_tov_pct": {
           "value": 0.0,
@@ -4938,17 +4616,17 @@
         },
         "usg_pct": {
           "value": 0.228,
-          "pctile": 0.7373
+          "pctile": 0.7442
         },
         "pie": {
           "value": 0.261,
-          "pctile": 0.9333
+          "pctile": 0.9264
         }
       },
       "stl_pct": 0.019752794870680514,
       "blk_pct": 0.01804285458131612,
-      "stl_pct_pctile": 0.7222222222222222,
-      "blk_pct_pctile": 0.5694444444444444,
+      "stl_pct_pctile": 0.7216494845360825,
+      "blk_pct_pctile": 0.5738831615120275,
       "career": {
         "totals": {
           "pts": 17041,
@@ -5823,23 +5501,23 @@
             "ft_pct": 0.882,
             "ts_pct": 0.546,
             "efg_pct": 0.506,
-            "pts_pctile": 0.8140495867768595,
-            "reb_pctile": 0.49793388429752067,
+            "pts_pctile": 0.8099173553719008,
+            "reb_pctile": 0.5,
             "ast_pctile": 0.8388429752066116,
-            "stl_pctile": 0.8078512396694215,
-            "blk_pctile": 0.6735537190082644,
+            "stl_pctile": 0.8099173553719008,
+            "blk_pctile": 0.6694214876033058,
             "tov_pctile": 0.8016528925619835,
-            "fg_pct_pctile": 0.44008264462809915,
-            "fg3_pct_pctile": 0.628099173553719,
-            "ft_pct_pctile": 0.8243801652892562,
-            "ts_pct_pctile": 0.42355371900826444,
-            "efg_pct_pctile": 0.40289256198347106,
+            "fg_pct_pctile": 0.44834710743801653,
+            "fg3_pct_pctile": 0.6363636363636364,
+            "ft_pct_pctile": 0.8181818181818182,
+            "ts_pct_pctile": 0.4214876033057851,
+            "efg_pct_pctile": 0.39669421487603307,
             "reb_pct_pctile": 0.25206611570247933,
-            "ast_pct_pctile": 0.7665289256198347,
-            "stl_pct_pctile": 0.7222222222222222,
-            "blk_pct_pctile": 0.5694444444444444,
-            "tov_pct_pctile": 0.4214876033057851,
-            "fta_rate_pctile": 0.41226215644820297,
+            "ast_pct_pctile": 0.768595041322314,
+            "stl_pct_pctile": 0.7216494845360825,
+            "blk_pct_pctile": 0.5738831615120275,
+            "tov_pct_pctile": 0.42768595041322316,
+            "fta_rate_pctile": 0.41014799154334036,
             "reb_pct": 0.055,
             "ast_pct": 0.21,
             "stl_pct": 0.019752794870680514,
@@ -5847,39 +5525,39 @@
             "tov_pct": 0.098,
             "fta_rate": 0.19883040935672514,
             "contested_shots": 3.93,
-            "contested_shots_pctile": 0.6583,
+            "contested_shots_pctile": 0.6575,
             "contested_shots_2pt": 1.5,
-            "contested_shots_2pt_pctile": 0.4171,
+            "contested_shots_2pt_pctile": 0.415,
             "contested_shots_3pt": 2.43,
-            "contested_shots_3pt_pctile": 0.9095,
+            "contested_shots_3pt_pctile": 0.915,
             "box_outs": 0.43,
-            "box_outs_pctile": 0.5126,
+            "box_outs_pctile": 0.5175,
             "pct_box_outs_off": 0.0,
             "pct_box_outs_off_pctile": 0.0,
             "pct_box_outs_def": 1.0,
-            "pct_box_outs_def_pctile": 0.5427,
+            "pct_box_outs_def_pctile": 0.565,
             "screen_assists": 0.29,
-            "screen_assists_pctile": 0.4347,
+            "screen_assists_pctile": 0.4325,
             "screen_ast_pts": 0.71,
-            "screen_ast_pts_pctile": 0.4523,
+            "screen_ast_pts_pctile": 0.455,
             "charges_drawn": 0.0,
             "charges_drawn_pctile": 0.0,
             "deflections": 1.64,
-            "deflections_pctile": 0.5653,
+            "deflections_pctile": 0.5725,
             "loose_balls_recovered": 0.21,
-            "loose_balls_recovered_pctile": 0.3367
+            "loose_balls_recovered_pctile": 0.34
           }
         ]
       },
       "td3_total": 0,
       "pie": 0.098,
-      "per_pctile": 0.559,
-      "ffos": 41.21,
-      "ffos_pctile": 0.2796,
+      "per_pctile": 0.546,
+      "ffos": 40.51,
+      "ffos_pctile": 0.2638,
       "pis": 5.81,
-      "pis_pctile": 0.2219,
-      "twi_plus": 66.95,
-      "twi_plus_pctile": 0.2158,
+      "pis_pctile": 0.2209,
+      "twi_plus": 66.79,
+      "twi_plus_pctile": 0.2117,
       "defense_tracking": {
         "d_fgm": {
           "value": 3.93,
@@ -6111,154 +5789,6 @@
             "pctile": 0.4756
           }
         }
-      },
-      "rapm": {
-        "1yr": {
-          "off": -0.34,
-          "def": -0.39,
-          "total": -0.73,
-          "off_pctile": 0.384,
-          "def_pctile": 0.315,
-          "total_pctile": 0.305,
-          "poss": 1500
-        },
-        "3yr": {
-          "off": 1.84,
-          "def": -1.23,
-          "total": 0.61,
-          "off_pctile": 0.858,
-          "def_pctile": 0.216,
-          "total_pctile": 0.63,
-          "poss": 19069
-        }
-      },
-      "rapm_history": {
-        "2026-27": {
-          "off": -0.34,
-          "def": -0.39,
-          "total": -0.73,
-          "off_pctile": 0.384,
-          "def_pctile": 0.315,
-          "total_pctile": 0.305,
-          "poss": 1500
-        },
-        "2025-26": {
-          "off": 1.36,
-          "def": 1.72,
-          "total": 3.08,
-          "off_pctile": 0.804,
-          "def_pctile": 0.869,
-          "total_pctile": 0.901,
-          "poss": 9987
-        },
-        "2024-25": {
-          "off": 2.52,
-          "def": -2.45,
-          "total": 0.07,
-          "off_pctile": 0.924,
-          "def_pctile": 0.049,
-          "total_pctile": 0.523,
-          "poss": 7582
-        },
-        "2023-24": {
-          "off": 0.6,
-          "def": -0.31,
-          "total": 0.3,
-          "off_pctile": 0.659,
-          "def_pctile": 0.401,
-          "total_pctile": 0.569,
-          "poss": 9611
-        },
-        "2022-23": {
-          "off": 2.4,
-          "def": -1.08,
-          "total": 1.32,
-          "off_pctile": 0.92,
-          "def_pctile": 0.204,
-          "total_pctile": 0.726,
-          "poss": 10888
-        },
-        "2021-22": {
-          "off": 1.99,
-          "def": -2.44,
-          "total": -0.45,
-          "off_pctile": 0.885,
-          "def_pctile": 0.025,
-          "total_pctile": 0.398,
-          "poss": 9894
-        },
-        "2020-21": {
-          "off": 2.54,
-          "def": -0.95,
-          "total": 1.59,
-          "off_pctile": 0.916,
-          "def_pctile": 0.233,
-          "total_pctile": 0.765,
-          "poss": 7490
-        },
-        "2019-20": {
-          "off": 2.42,
-          "def": -1.6,
-          "total": 0.82,
-          "off_pctile": 0.93,
-          "def_pctile": 0.126,
-          "total_pctile": 0.671,
-          "poss": 11677
-        },
-        "2018-19": {
-          "off": 2.44,
-          "def": -0.57,
-          "total": 1.87,
-          "off_pctile": 0.927,
-          "def_pctile": 0.343,
-          "total_pctile": 0.815,
-          "poss": 12304
-        },
-        "2017-18": {
-          "off": 1.0,
-          "def": -1.21,
-          "total": -0.21,
-          "off_pctile": 0.738,
-          "def_pctile": 0.208,
-          "total_pctile": 0.447,
-          "poss": 12432
-        },
-        "2016-17": {
-          "off": 2.28,
-          "def": -0.18,
-          "total": 2.1,
-          "off_pctile": 0.902,
-          "def_pctile": 0.445,
-          "total_pctile": 0.837,
-          "poss": 11720
-        },
-        "2015-16": {
-          "off": 1.91,
-          "def": 1.29,
-          "total": 3.2,
-          "off_pctile": 0.89,
-          "def_pctile": 0.821,
-          "total_pctile": 0.93,
-          "poss": 12886
-        },
-        "2014-15": {
-          "off": 0.54,
-          "def": 2.27,
-          "total": 2.81,
-          "off_pctile": 0.668,
-          "def_pctile": 0.92,
-          "total_pctile": 0.86,
-          "poss": 4499
-        },
-        "2013-14": {
-          "off": -0.69,
-          "def": -0.12,
-          "total": -0.81,
-          "off_pctile": 0.346,
-          "def_pctile": 0.481,
-          "total_pctile": 0.371,
-          "poss": 2003
-        }
       }
     },
     {
@@ -6290,7 +5820,7 @@
       "tov_pct": 0.08900000000000001,
       "reb_pct": 0.062,
       "pace": 104.53,
-      "per": 14.02,
+      "per": 13.99,
       "pct_fga_3pt": 0.591,
       "pct_pts_paint": 0.306,
       "pct_pts_fb": 0.125,
@@ -6316,9 +5846,9 @@
       "fg3a_total": 123,
       "ftm_total": 8,
       "fta_total": 13,
-      "contested_shots": 3.83,
+      "contested_shots": 3.78,
       "contested_2pt": 2.06,
-      "contested_3pt": 1.78,
+      "contested_3pt": 1.72,
       "deflections": 2.17,
       "charges_drawn": 0.0,
       "screen_assists": 0.28,
@@ -6337,42 +5867,42 @@
       "fta_rate": 0.0625,
       "qualified": true,
       "ppg_pctile": 0.7871900826446281,
-      "rpg_pctile": 0.5599173553719008,
-      "orpg_pctile": 0.3615702479338843,
-      "drpg_pctile": 0.6301652892561983,
-      "apg_pctile": 0.6776859504132231,
-      "spg_pctile": 0.762396694214876,
-      "bpg_pctile": 0.3367768595041322,
-      "tov_pctile": 0.6570247933884298,
-      "fg_pct_pctile": 0.5619834710743802,
-      "fg3_pct_pctile": 0.8099173553719008,
-      "ft_pct_pctile": 0.24380165289256198,
-      "ast_pct_pctile": 0.5268595041322314,
-      "tov_pct_pctile": 0.34297520661157027,
+      "rpg_pctile": 0.5537190082644629,
+      "orpg_pctile": 0.3574380165289256,
+      "drpg_pctile": 0.6260330578512396,
+      "apg_pctile": 0.6714876033057852,
+      "spg_pctile": 0.7644628099173554,
+      "bpg_pctile": 0.33264462809917356,
+      "tov_pctile": 0.6632231404958677,
+      "fg_pct_pctile": 0.5578512396694215,
+      "fg3_pct_pctile": 0.8140495867768595,
+      "ft_pct_pctile": 0.23760330578512398,
+      "ast_pct_pctile": 0.5330578512396694,
+      "tov_pct_pctile": 0.3450413223140496,
       "efg_pct_pctile": 0.7169421487603306,
-      "ts_pct_pctile": 0.5867768595041323,
+      "ts_pct_pctile": 0.5826446280991735,
       "reb_pct_pctile": 0.3181818181818182,
-      "fta_rate_pctile": 0.11416490486257928,
-      "usg_pct_pctile": 0.7086776859504132,
-      "off_rating_pctile": 0.6342975206611571,
-      "def_rating_pctile": 0.29132231404958675,
-      "net_rating_pctile": 0.6983471074380165,
+      "fta_rate_pctile": 0.10782241014799154,
+      "usg_pct_pctile": 0.7066115702479339,
+      "off_rating_pctile": 0.6322314049586777,
+      "def_rating_pctile": 0.28512396694214875,
+      "net_rating_pctile": 0.7004132231404959,
       "ppg_p36": 19.482352941176472,
-      "ppg_p36_pctile": 0.7892561983471075,
+      "ppg_p36_pctile": 0.7871900826446281,
       "rpg_p36": 4.8,
-      "rpg_p36_pctile": 0.3285123966942149,
+      "rpg_p36_pctile": 0.32644628099173556,
       "orpg_p36": 0.8470588235294116,
       "orpg_p36_pctile": 0.24793388429752067,
       "drpg_p36": 3.952941176470588,
-      "drpg_p36_pctile": 0.4380165289256198,
+      "drpg_p36_pctile": 0.44008264462809915,
       "apg_p36": 3.2470588235294118,
-      "apg_p36_pctile": 0.5351239669421488,
+      "apg_p36_pctile": 0.5392561983471075,
       "spg_p36": 1.411764705882353,
-      "spg_p36_pctile": 0.6921487603305785,
+      "spg_p36_pctile": 0.6900826446280992,
       "bpg_p36": 0.2823529411764706,
-      "bpg_p36_pctile": 0.32231404958677684,
+      "bpg_p36_pctile": 0.31611570247933884,
       "tov_p36": 1.976470588235294,
-      "tov_p36_pctile": 0.49793388429752067,
+      "tov_p36_pctile": 0.49586776859504134,
       "zones": {
         "at_rim": {
           "fga": 28,
@@ -6417,20 +5947,20 @@
       },
       "hustle": {
         "contested_shots": {
-          "value": 3.83,
-          "pctile": 0.6357
+          "value": 3.78,
+          "pctile": 0.6375
         },
         "contested_shots_2pt": {
           "value": 2.06,
-          "pctile": 0.5879
+          "pctile": 0.595
         },
         "contested_shots_3pt": {
-          "value": 1.78,
-          "pctile": 0.7236
+          "value": 1.72,
+          "pctile": 0.71
         },
         "deflections": {
           "value": 2.17,
-          "pctile": 0.7915
+          "pctile": 0.7975
         },
         "charges_drawn": {
           "value": 0.0,
@@ -6438,19 +5968,19 @@
         },
         "screen_assists": {
           "value": 0.28,
-          "pctile": 0.4221
+          "pctile": 0.425
         },
         "screen_ast_pts": {
           "value": 0.61,
-          "pctile": 0.4146
+          "pctile": 0.425
         },
         "loose_balls_recovered": {
           "value": 0.5,
-          "pctile": 0.7688
+          "pctile": 0.78
         },
         "box_outs": {
           "value": 0.22,
-          "pctile": 0.2462
+          "pctile": 0.2525
         },
         "pct_box_outs_off": {
           "value": 0.0,
@@ -6458,7 +5988,7 @@
         },
         "pct_box_outs_def": {
           "value": 1.0,
-          "pctile": 0.5427
+          "pctile": 0.565
         }
       },
       "stl_p75": 1.3505832831554128,
@@ -6466,11 +5996,11 @@
       "clutch": {
         "gp": {
           "value": 10,
-          "pctile": 0.9216
+          "pctile": 0.9225
         },
         "min": {
           "value": 0.6,
-          "pctile": 0.0314
+          "pctile": 0.031
         },
         "pts": {
           "value": 0.0,
@@ -6502,7 +6032,7 @@
         },
         "tov": {
           "value": 0.1,
-          "pctile": 0.4667
+          "pctile": 0.4729
         },
         "fgm": {
           "value": 0.0,
@@ -6542,23 +6072,23 @@
         },
         "pf": {
           "value": 0.1,
-          "pctile": 0.1882
+          "pctile": 0.186
         },
         "plus_minus": {
           "value": 1.5,
-          "pctile": 0.7686
+          "pctile": 0.7713
         },
         "off_rating": {
           "value": 121.7,
-          "pctile": 0.7725
+          "pctile": 0.7868
         },
         "def_rating": {
           "value": 81.3,
-          "pctile": 0.098
+          "pctile": 0.0969
         },
         "net_rating": {
           "value": 40.5,
-          "pctile": 0.898
+          "pctile": 0.8953
         },
         "efg_pct": {
           "value": 0.0,
@@ -6590,17 +6120,17 @@
         },
         "usg_pct": {
           "value": 0.042,
-          "pctile": 0.1137
+          "pctile": 0.1163
         },
         "pie": {
           "value": -0.085,
-          "pctile": 0.102
+          "pctile": 0.0891
         }
       },
       "stl_pct": 0.01859086576064048,
       "blk_pct": 0.007471864485439146,
-      "stl_pct_pctile": 0.6597222222222222,
-      "blk_pct_pctile": 0.22569444444444445,
+      "stl_pct_pctile": 0.6597938144329897,
+      "blk_pct_pctile": 0.22336769759450173,
       "career": {
         "totals": {
           "pts": 3210,
@@ -7015,62 +6545,62 @@
             "ts_pct": 0.58,
             "efg_pct": 0.577,
             "pts_pctile": 0.7871900826446281,
-            "reb_pctile": 0.5599173553719008,
-            "ast_pctile": 0.6776859504132231,
-            "stl_pctile": 0.762396694214876,
-            "blk_pctile": 0.3367768595041322,
-            "tov_pctile": 0.6570247933884298,
-            "fg_pct_pctile": 0.5619834710743802,
-            "fg3_pct_pctile": 0.8099173553719008,
-            "ft_pct_pctile": 0.24380165289256198,
-            "ts_pct_pctile": 0.5867768595041323,
+            "reb_pctile": 0.5537190082644629,
+            "ast_pctile": 0.6714876033057852,
+            "stl_pctile": 0.7644628099173554,
+            "blk_pctile": 0.33264462809917356,
+            "tov_pctile": 0.6632231404958677,
+            "fg_pct_pctile": 0.5578512396694215,
+            "fg3_pct_pctile": 0.8140495867768595,
+            "ft_pct_pctile": 0.23760330578512398,
+            "ts_pct_pctile": 0.5826446280991735,
             "efg_pct_pctile": 0.7169421487603306,
             "reb_pct_pctile": 0.3181818181818182,
-            "ast_pct_pctile": 0.5268595041322314,
-            "stl_pct_pctile": 0.6597222222222222,
-            "blk_pct_pctile": 0.22569444444444445,
-            "tov_pct_pctile": 0.34297520661157027,
-            "fta_rate_pctile": 0.11416490486257928,
+            "ast_pct_pctile": 0.5330578512396694,
+            "stl_pct_pctile": 0.6597938144329897,
+            "blk_pct_pctile": 0.22336769759450173,
+            "tov_pct_pctile": 0.3450413223140496,
+            "fta_rate_pctile": 0.10782241014799154,
             "reb_pct": 0.062,
             "ast_pct": 0.13,
             "stl_pct": 0.01859086576064048,
             "blk_pct": 0.007471864485439146,
             "tov_pct": 0.08900000000000001,
             "fta_rate": 0.0625,
-            "contested_shots": 3.83,
-            "contested_shots_pctile": 0.6357,
+            "contested_shots": 3.78,
+            "contested_shots_pctile": 0.6375,
             "contested_shots_2pt": 2.06,
-            "contested_shots_2pt_pctile": 0.5879,
-            "contested_shots_3pt": 1.78,
-            "contested_shots_3pt_pctile": 0.7236,
+            "contested_shots_2pt_pctile": 0.595,
+            "contested_shots_3pt": 1.72,
+            "contested_shots_3pt_pctile": 0.71,
             "box_outs": 0.22,
-            "box_outs_pctile": 0.2462,
+            "box_outs_pctile": 0.2525,
             "pct_box_outs_off": 0.0,
             "pct_box_outs_off_pctile": 0.0,
             "pct_box_outs_def": 1.0,
-            "pct_box_outs_def_pctile": 0.5427,
+            "pct_box_outs_def_pctile": 0.565,
             "screen_assists": 0.28,
-            "screen_assists_pctile": 0.4221,
+            "screen_assists_pctile": 0.425,
             "screen_ast_pts": 0.61,
-            "screen_ast_pts_pctile": 0.4146,
+            "screen_ast_pts_pctile": 0.425,
             "charges_drawn": 0.0,
             "charges_drawn_pctile": 0.0,
             "deflections": 2.17,
-            "deflections_pctile": 0.7915,
+            "deflections_pctile": 0.7975,
             "loose_balls_recovered": 0.5,
-            "loose_balls_recovered_pctile": 0.7688
+            "loose_balls_recovered_pctile": 0.78
           }
         ]
       },
       "td3_total": 0,
       "pie": 0.098,
-      "per_pctile": 0.502,
-      "ffos": 51.4,
-      "ffos_pctile": 0.5319,
+      "per_pctile": 0.491,
+      "ffos": 51.12,
+      "ffos_pctile": 0.5123,
       "pis": 5.92,
-      "pis_pctile": 0.234,
-      "twi_plus": 72.46,
-      "twi_plus_pctile": 0.2492,
+      "pis_pctile": 0.2362,
+      "twi_plus": 72.29,
+      "twi_plus_pctile": 0.2423,
       "defense_tracking": {
         "d_fgm": {
           "value": 4.22,
@@ -7302,82 +6832,6 @@
             "pctile": 0.8226
           }
         }
-      },
-      "rapm": {
-        "1yr": {
-          "off": -0.23,
-          "def": 0.03,
-          "total": -0.2,
-          "off_pctile": 0.425,
-          "def_pctile": 0.476,
-          "total_pctile": 0.442,
-          "poss": 1470
-        },
-        "3yr": {
-          "off": 1.66,
-          "def": -0.12,
-          "total": 1.53,
-          "off_pctile": 0.841,
-          "def_pctile": 0.48,
-          "total_pctile": 0.755,
-          "poss": 15951
-        }
-      },
-      "rapm_history": {
-        "2026-27": {
-          "off": -0.23,
-          "def": 0.03,
-          "total": -0.2,
-          "off_pctile": 0.425,
-          "def_pctile": 0.476,
-          "total_pctile": 0.442,
-          "poss": 1470
-        },
-        "2025-26": {
-          "off": -1.48,
-          "def": 0.77,
-          "total": -0.7,
-          "off_pctile": 0.17,
-          "def_pctile": 0.707,
-          "total_pctile": 0.39,
-          "poss": 5953
-        },
-        "2024-25": {
-          "off": 4.24,
-          "def": -0.65,
-          "total": 3.58,
-          "off_pctile": 0.988,
-          "def_pctile": 0.333,
-          "total_pctile": 0.94,
-          "poss": 8528
-        },
-        "2023-24": {
-          "off": 0.8,
-          "def": 1.24,
-          "total": 2.04,
-          "off_pctile": 0.7,
-          "def_pctile": 0.794,
-          "total_pctile": 0.818,
-          "poss": 5636
-        },
-        "2022-23": {
-          "off": 0.16,
-          "def": -0.62,
-          "total": -0.46,
-          "off_pctile": 0.55,
-          "def_pctile": 0.328,
-          "total_pctile": 0.42,
-          "poss": 5516
-        },
-        "2021-22": {
-          "off": -0.05,
-          "def": -1.35,
-          "total": -1.4,
-          "off_pctile": 0.472,
-          "def_pctile": 0.167,
-          "total_pctile": 0.247,
-          "poss": 4982
-        }
       }
     },
     {
@@ -7409,7 +6863,7 @@
       "tov_pct": 0.07200000000000001,
       "reb_pct": 0.058,
       "pace": 103.83,
-      "per": 10.23,
+      "per": 10.2,
       "pct_fga_3pt": 0.58,
       "pct_pts_paint": 0.301,
       "pct_pts_fb": 0.185,
@@ -7435,12 +6889,12 @@
       "fg3a_total": 87,
       "ftm_total": 30,
       "fta_total": 40,
-      "contested_shots": 3.67,
+      "contested_shots": 3.61,
       "contested_2pt": 1.06,
-      "contested_3pt": 2.61,
+      "contested_3pt": 2.56,
       "deflections": 1.83,
       "charges_drawn": 0.06,
-      "screen_assists": 0.61,
+      "screen_assists": 0.67,
       "screen_ast_pts": 1.44,
       "loose_balls": 0.39,
       "off_boxouts": 0.11,
@@ -7455,43 +6909,43 @@
       "pos": "G",
       "fta_rate": 0.26666666666666666,
       "qualified": true,
-      "ppg_pctile": 0.6322314049586777,
-      "rpg_pctile": 0.5227272727272727,
-      "orpg_pctile": 0.743801652892562,
-      "drpg_pctile": 0.43388429752066116,
-      "apg_pctile": 0.4669421487603306,
-      "spg_pctile": 0.859504132231405,
-      "bpg_pctile": 0.3367768595041322,
+      "ppg_pctile": 0.6301652892561983,
+      "rpg_pctile": 0.5247933884297521,
+      "orpg_pctile": 0.7458677685950413,
+      "drpg_pctile": 0.4318181818181818,
+      "apg_pctile": 0.46487603305785125,
+      "spg_pctile": 0.8636363636363636,
+      "bpg_pctile": 0.33264462809917356,
       "tov_pctile": 0.41735537190082644,
-      "fg_pct_pctile": 0.22520661157024793,
-      "fg3_pct_pctile": 0.5227272727272727,
+      "fg_pct_pctile": 0.21487603305785125,
+      "fg3_pct_pctile": 0.5268595041322314,
       "ft_pct_pctile": 0.4607438016528926,
-      "ast_pct_pctile": 0.22933884297520662,
-      "tov_pct_pctile": 0.21487603305785125,
+      "ast_pct_pctile": 0.23140495867768596,
+      "tov_pct_pctile": 0.2190082644628099,
       "efg_pct_pctile": 0.29338842975206614,
-      "ts_pct_pctile": 0.3037190082644628,
-      "reb_pct_pctile": 0.2830578512396694,
-      "fta_rate_pctile": 0.587737843551797,
-      "usg_pct_pctile": 0.4132231404958678,
+      "ts_pct_pctile": 0.29545454545454547,
+      "reb_pct_pctile": 0.27892561983471076,
+      "fta_rate_pctile": 0.5940803382663847,
+      "usg_pct_pctile": 0.41115702479338845,
       "off_rating_pctile": 0.5516528925619835,
-      "def_rating_pctile": 0.6198347107438017,
-      "net_rating_pctile": 0.44008264462809915,
+      "def_rating_pctile": 0.6136363636363636,
+      "net_rating_pctile": 0.44421487603305787,
       "ppg_p36": 13.823999999999998,
-      "ppg_p36_pctile": 0.4380165289256198,
+      "ppg_p36_pctile": 0.44421487603305787,
       "rpg_p36": 4.6080000000000005,
       "rpg_p36_pctile": 0.30785123966942146,
       "orpg_p36": 1.872,
-      "orpg_p36_pctile": 0.6053719008264463,
+      "orpg_p36_pctile": 0.6074380165289256,
       "drpg_p36": 2.7359999999999998,
-      "drpg_p36_pctile": 0.19834710743801653,
+      "drpg_p36_pctile": 0.1962809917355372,
       "apg_p36": 2.016,
-      "apg_p36_pctile": 0.26239669421487605,
+      "apg_p36_pctile": 0.2665289256198347,
       "spg_p36": 1.7279999999999998,
       "spg_p36_pctile": 0.8119834710743802,
       "bpg_p36": 0.28800000000000003,
-      "bpg_p36_pctile": 0.3285123966942149,
+      "bpg_p36_pctile": 0.32231404958677684,
       "tov_p36": 1.1520000000000001,
-      "tov_p36_pctile": 0.2066115702479339,
+      "tov_p36_pctile": 0.20454545454545456,
       "zones": {
         "at_rim": {
           "fga": 46,
@@ -7536,48 +6990,48 @@
       },
       "hustle": {
         "contested_shots": {
-          "value": 3.67,
-          "pctile": 0.6106
+          "value": 3.61,
+          "pctile": 0.5975
         },
         "contested_shots_2pt": {
           "value": 1.06,
-          "pctile": 0.2387
+          "pctile": 0.2425
         },
         "contested_shots_3pt": {
-          "value": 2.61,
-          "pctile": 0.9372
+          "value": 2.56,
+          "pctile": 0.935
         },
         "deflections": {
           "value": 1.83,
-          "pctile": 0.6834
+          "pctile": 0.685
         },
         "charges_drawn": {
           "value": 0.06,
-          "pctile": 0.7538
+          "pctile": 0.7625
         },
         "screen_assists": {
-          "value": 0.61,
-          "pctile": 0.6985
+          "value": 0.67,
+          "pctile": 0.7175
         },
         "screen_ast_pts": {
           "value": 1.44,
-          "pctile": 0.6985
+          "pctile": 0.71
         },
         "loose_balls_recovered": {
           "value": 0.39,
-          "pctile": 0.6533
+          "pctile": 0.66
         },
         "box_outs": {
           "value": 0.83,
-          "pctile": 0.7688
+          "pctile": 0.7725
         },
         "pct_box_outs_off": {
           "value": 0.133,
-          "pctile": 0.603
+          "pctile": 0.605
         },
         "pct_box_outs_def": {
           "value": 0.867,
-          "pctile": 0.4598
+          "pctile": 0.49
         }
       },
       "stl_p75": 1.6642588847154,
@@ -7585,15 +7039,15 @@
       "clutch": {
         "gp": {
           "value": 8,
-          "pctile": 0.7176
+          "pctile": 0.7209
         },
         "min": {
           "value": 1.7,
-          "pctile": 0.2
+          "pctile": 0.2016
         },
         "pts": {
           "value": 1.0,
-          "pctile": 0.5098
+          "pctile": 0.5
         },
         "oreb": {
           "value": 0.0,
@@ -7621,71 +7075,71 @@
         },
         "tov": {
           "value": 0.1,
-          "pctile": 0.4667
+          "pctile": 0.4729
         },
         "fgm": {
           "value": 0.4,
-          "pctile": 0.5765
+          "pctile": 0.5775
         },
         "fga": {
           "value": 0.8,
-          "pctile": 0.5216
+          "pctile": 0.5271
         },
         "fg_pct": {
           "value": 0.5,
-          "pctile": 0.5882
+          "pctile": 0.5775
         },
         "fg3m": {
           "value": 0.1,
-          "pctile": 0.5843
+          "pctile": 0.5775
         },
         "fg3a": {
           "value": 0.1,
-          "pctile": 0.2863
+          "pctile": 0.2829
         },
         "fg3_pct": {
           "value": 1.0,
-          "pctile": 0.9176
+          "pctile": 0.9147
         },
         "ftm": {
           "value": 0.1,
-          "pctile": 0.4275
+          "pctile": 0.4302
         },
         "fta": {
           "value": 0.1,
-          "pctile": 0.3961
+          "pctile": 0.3953
         },
         "ft_pct": {
           "value": 1.0,
-          "pctile": 0.7137
+          "pctile": 0.7248
         },
         "pf": {
           "value": 0.5,
-          "pctile": 0.702
+          "pctile": 0.7248
         },
         "plus_minus": {
           "value": 1.6,
-          "pctile": 0.7725
+          "pctile": 0.7752
         },
         "off_rating": {
           "value": 106.1,
-          "pctile": 0.4824
+          "pctile": 0.4961
         },
         "def_rating": {
           "value": 73.3,
-          "pctile": 0.0706
+          "pctile": 0.0698
         },
         "net_rating": {
           "value": 32.7,
-          "pctile": 0.851
+          "pctile": 0.8488
         },
         "efg_pct": {
           "value": 0.583,
-          "pctile": 0.6706
+          "pctile": 0.6667
         },
         "ts_pct": {
           "value": 0.621,
-          "pctile": 0.6431
+          "pctile": 0.6395
         },
         "ast_pct": {
           "value": 0.0,
@@ -7705,21 +7159,21 @@
         },
         "tm_tov_pct": {
           "value": 12.5,
-          "pctile": 0.6863
+          "pctile": 0.6938
         },
         "usg_pct": {
           "value": 0.195,
-          "pctile": 0.6392
+          "pctile": 0.6395
         },
         "pie": {
           "value": 0.0,
-          "pctile": 0.1804
+          "pctile": 0.1744
         }
       },
       "stl_pct": 0.022755219691023947,
       "blk_pct": 0.007621301775147929,
-      "stl_pct_pctile": 0.8298611111111112,
-      "blk_pct_pctile": 0.22916666666666666,
+      "stl_pct_pctile": 0.8316151202749141,
+      "blk_pct_pctile": 0.2268041237113402,
       "career": {
         "totals": {
           "pts": 5191,
@@ -8263,63 +7717,63 @@
             "ft_pct": 0.75,
             "ts_pct": 0.516,
             "efg_pct": 0.477,
-            "pts_pctile": 0.6322314049586777,
-            "reb_pctile": 0.5227272727272727,
-            "ast_pctile": 0.4669421487603306,
-            "stl_pctile": 0.859504132231405,
-            "blk_pctile": 0.3367768595041322,
+            "pts_pctile": 0.6301652892561983,
+            "reb_pctile": 0.5247933884297521,
+            "ast_pctile": 0.46487603305785125,
+            "stl_pctile": 0.8636363636363636,
+            "blk_pctile": 0.33264462809917356,
             "tov_pctile": 0.41735537190082644,
-            "fg_pct_pctile": 0.22520661157024793,
-            "fg3_pct_pctile": 0.5227272727272727,
+            "fg_pct_pctile": 0.21487603305785125,
+            "fg3_pct_pctile": 0.5268595041322314,
             "ft_pct_pctile": 0.4607438016528926,
-            "ts_pct_pctile": 0.3037190082644628,
+            "ts_pct_pctile": 0.29545454545454547,
             "efg_pct_pctile": 0.29338842975206614,
-            "reb_pct_pctile": 0.2830578512396694,
-            "ast_pct_pctile": 0.22933884297520662,
-            "stl_pct_pctile": 0.8298611111111112,
-            "blk_pct_pctile": 0.22916666666666666,
-            "tov_pct_pctile": 0.21487603305785125,
-            "fta_rate_pctile": 0.587737843551797,
+            "reb_pct_pctile": 0.27892561983471076,
+            "ast_pct_pctile": 0.23140495867768596,
+            "stl_pct_pctile": 0.8316151202749141,
+            "blk_pct_pctile": 0.2268041237113402,
+            "tov_pct_pctile": 0.2190082644628099,
+            "fta_rate_pctile": 0.5940803382663847,
             "reb_pct": 0.058,
             "ast_pct": 0.076,
             "stl_pct": 0.022755219691023947,
             "blk_pct": 0.007621301775147929,
             "tov_pct": 0.07200000000000001,
             "fta_rate": 0.26666666666666666,
-            "contested_shots": 3.67,
-            "contested_shots_pctile": 0.6106,
+            "contested_shots": 3.61,
+            "contested_shots_pctile": 0.5975,
             "contested_shots_2pt": 1.06,
-            "contested_shots_2pt_pctile": 0.2387,
-            "contested_shots_3pt": 2.61,
-            "contested_shots_3pt_pctile": 0.9372,
+            "contested_shots_2pt_pctile": 0.2425,
+            "contested_shots_3pt": 2.56,
+            "contested_shots_3pt_pctile": 0.935,
             "box_outs": 0.83,
-            "box_outs_pctile": 0.7688,
+            "box_outs_pctile": 0.7725,
             "pct_box_outs_off": 0.133,
-            "pct_box_outs_off_pctile": 0.603,
+            "pct_box_outs_off_pctile": 0.605,
             "pct_box_outs_def": 0.867,
-            "pct_box_outs_def_pctile": 0.4598,
-            "screen_assists": 0.61,
-            "screen_assists_pctile": 0.6985,
+            "pct_box_outs_def_pctile": 0.49,
+            "screen_assists": 0.67,
+            "screen_assists_pctile": 0.7175,
             "screen_ast_pts": 1.44,
-            "screen_ast_pts_pctile": 0.6985,
+            "screen_ast_pts_pctile": 0.71,
             "charges_drawn": 0.06,
-            "charges_drawn_pctile": 0.7538,
+            "charges_drawn_pctile": 0.7625,
             "deflections": 1.83,
-            "deflections_pctile": 0.6834,
+            "deflections_pctile": 0.685,
             "loose_balls_recovered": 0.39,
-            "loose_balls_recovered_pctile": 0.6533
+            "loose_balls_recovered_pctile": 0.66
           }
         ]
       },
       "td3_total": 0,
       "pie": 0.047,
-      "per_pctile": 0.169,
-      "ffos": 55.57,
-      "ffos_pctile": 0.6505,
+      "per_pctile": 0.155,
+      "ffos": 55.25,
+      "ffos_pctile": 0.6442,
       "pis": 7.51,
-      "pis_pctile": 0.4225,
-      "twi_plus": 81.78,
-      "twi_plus_pctile": 0.3556,
+      "pis_pctile": 0.4264,
+      "twi_plus": 81.58,
+      "twi_plus_pctile": 0.362,
       "defense_tracking": {
         "d_fgm": {
           "value": 4.33,
@@ -8551,100 +8005,6 @@
             "pctile": 0.4961
           }
         }
-      },
-      "rapm": {
-        "1yr": {
-          "off": -0.41,
-          "def": -2.17,
-          "total": -2.58,
-          "off_pctile": 0.349,
-          "def_pctile": 0.017,
-          "total_pctile": 0.034,
-          "poss": 1393
-        },
-        "3yr": {
-          "off": -0.58,
-          "def": -1.67,
-          "total": -2.25,
-          "off_pctile": 0.357,
-          "def_pctile": 0.14,
-          "total_pctile": 0.163,
-          "poss": 21366
-        }
-      },
-      "rapm_history": {
-        "2026-27": {
-          "off": -0.41,
-          "def": -2.17,
-          "total": -2.58,
-          "off_pctile": 0.349,
-          "def_pctile": 0.017,
-          "total_pctile": 0.034,
-          "poss": 1393
-        },
-        "2025-26": {
-          "off": -0.71,
-          "def": -1.73,
-          "total": -2.45,
-          "off_pctile": 0.337,
-          "def_pctile": 0.123,
-          "total_pctile": 0.119,
-          "poss": 8560
-        },
-        "2024-25": {
-          "off": 1.53,
-          "def": 0.3,
-          "total": 1.83,
-          "off_pctile": 0.825,
-          "def_pctile": 0.576,
-          "total_pctile": 0.802,
-          "poss": 11413
-        },
-        "2023-24": {
-          "off": 1.53,
-          "def": -0.77,
-          "total": 0.76,
-          "off_pctile": 0.83,
-          "def_pctile": 0.296,
-          "total_pctile": 0.657,
-          "poss": 10720
-        },
-        "2022-23": {
-          "off": 1.87,
-          "def": 0.69,
-          "total": 2.57,
-          "off_pctile": 0.876,
-          "def_pctile": 0.704,
-          "total_pctile": 0.88,
-          "poss": 9807
-        },
-        "2021-22": {
-          "off": -2.45,
-          "def": 1.01,
-          "total": -1.44,
-          "off_pctile": 0.052,
-          "def_pctile": 0.753,
-          "total_pctile": 0.237,
-          "poss": 6874
-        },
-        "2020-21": {
-          "off": 1.05,
-          "def": 1.58,
-          "total": 2.63,
-          "off_pctile": 0.756,
-          "def_pctile": 0.877,
-          "total_pctile": 0.877,
-          "poss": 6359
-        },
-        "2019-20": {
-          "off": 0.44,
-          "def": -0.02,
-          "total": 0.43,
-          "off_pctile": 0.619,
-          "def_pctile": 0.502,
-          "total_pctile": 0.59,
-          "poss": 4033
-        }
       }
     },
     {
@@ -8676,7 +8036,7 @@
       "tov_pct": 0.171,
       "reb_pct": 0.057,
       "pace": 105.52,
-      "per": 10.06,
+      "per": 10.03,
       "pct_fga_3pt": 0.287,
       "pct_pts_paint": 0.476,
       "pct_pts_fb": 0.19,
@@ -8705,7 +8065,7 @@
       "contested_shots": 2.08,
       "contested_2pt": 1.46,
       "contested_3pt": 0.62,
-      "deflections": 1.69,
+      "deflections": 1.77,
       "charges_drawn": 0.0,
       "screen_assists": 0.08,
       "screen_ast_pts": 0.23,
@@ -8722,43 +8082,43 @@
       "pos": "G",
       "fta_rate": 0.1724137931034483,
       "qualified": true,
-      "ppg_pctile": 0.5247933884297521,
-      "rpg_pctile": 0.4214876033057851,
-      "orpg_pctile": 0.4731404958677686,
-      "drpg_pctile": 0.43388429752066116,
+      "ppg_pctile": 0.5227272727272727,
+      "rpg_pctile": 0.42355371900826444,
+      "orpg_pctile": 0.4793388429752066,
+      "drpg_pctile": 0.4318181818181818,
       "apg_pctile": 0.859504132231405,
-      "spg_pctile": 0.5330578512396694,
-      "bpg_pctile": 0.4669421487603306,
-      "tov_pctile": 0.8512396694214877,
-      "fg_pct_pctile": 0.6859504132231405,
-      "fg3_pct_pctile": 0.7747933884297521,
-      "ft_pct_pctile": 0.4256198347107438,
-      "ast_pct_pctile": 0.8512396694214877,
-      "tov_pct_pctile": 0.9152892561983471,
-      "efg_pct_pctile": 0.5661157024793388,
-      "ts_pct_pctile": 0.49793388429752067,
-      "reb_pct_pctile": 0.2665289256198347,
-      "fta_rate_pctile": 0.3361522198731501,
-      "usg_pct_pctile": 0.40702479338842973,
-      "off_rating_pctile": 0.29132231404958675,
-      "def_rating_pctile": 0.42355371900826444,
+      "spg_pctile": 0.53099173553719,
+      "bpg_pctile": 0.4607438016528926,
+      "tov_pctile": 0.8533057851239669,
+      "fg_pct_pctile": 0.6776859504132231,
+      "fg3_pct_pctile": 0.7789256198347108,
+      "ft_pct_pctile": 0.42768595041322316,
+      "ast_pct_pctile": 0.8471074380165289,
+      "tov_pct_pctile": 0.9132231404958677,
+      "efg_pct_pctile": 0.5557851239669421,
+      "ts_pct_pctile": 0.5041322314049587,
+      "reb_pct_pctile": 0.2603305785123967,
+      "fta_rate_pctile": 0.33403805496828753,
+      "usg_pct_pctile": 0.40289256198347106,
+      "off_rating_pctile": 0.2892561983471074,
+      "def_rating_pctile": 0.41115702479338845,
       "net_rating_pctile": 0.39462809917355374,
       "ppg_p36": 12.217194570135746,
-      "ppg_p36_pctile": 0.3181818181818182,
+      "ppg_p36_pctile": 0.3140495867768595,
       "rpg_p36": 4.398190045248868,
-      "rpg_p36_pctile": 0.2892561983471074,
+      "rpg_p36_pctile": 0.2830578512396694,
       "orpg_p36": 1.3031674208144797,
-      "orpg_p36_pctile": 0.4256198347107438,
+      "orpg_p36_pctile": 0.43388429752066116,
       "drpg_p36": 3.0950226244343884,
       "drpg_p36_pctile": 0.27892561983471076,
       "apg_p36": 6.6787330316742075,
-      "apg_p36_pctile": 0.8987603305785123,
+      "apg_p36_pctile": 0.9008264462809917,
       "spg_p36": 1.1402714932126696,
-      "spg_p36_pctile": 0.5289256198347108,
+      "spg_p36_pctile": 0.5268595041322314,
       "bpg_p36": 0.4886877828054298,
-      "bpg_p36_pctile": 0.47107438016528924,
+      "bpg_p36_pctile": 0.47520661157024796,
       "tov_p36": 3.5837104072398187,
-      "tov_p36_pctile": 0.9090909090909091,
+      "tov_p36_pctile": 0.9070247933884298,
       "zones": {
         "at_rim": {
           "fga": 29,
@@ -8804,19 +8164,19 @@
       "hustle": {
         "contested_shots": {
           "value": 2.08,
-          "pctile": 0.2739
+          "pctile": 0.275
         },
         "contested_shots_2pt": {
           "value": 1.46,
-          "pctile": 0.4121
+          "pctile": 0.41
         },
         "contested_shots_3pt": {
           "value": 0.62,
-          "pctile": 0.1482
+          "pctile": 0.1425
         },
         "deflections": {
-          "value": 1.69,
-          "pctile": 0.5955
+          "value": 1.77,
+          "pctile": 0.655
         },
         "charges_drawn": {
           "value": 0.0,
@@ -8824,19 +8184,19 @@
         },
         "screen_assists": {
           "value": 0.08,
-          "pctile": 0.1407
+          "pctile": 0.1425
         },
         "screen_ast_pts": {
           "value": 0.23,
-          "pctile": 0.1709
+          "pctile": 0.175
         },
         "loose_balls_recovered": {
           "value": 0.15,
-          "pctile": 0.206
+          "pctile": 0.205
         },
         "box_outs": {
           "value": 0.23,
-          "pctile": 0.2714
+          "pctile": 0.2725
         },
         "pct_box_outs_off": {
           "value": 0.0,
@@ -8844,11 +8204,11 @@
         },
         "pct_box_outs_def": {
           "value": 1.0,
-          "pctile": 0.5427
+          "pctile": 0.565
         }
       },
       "stl_p75": 1.0806212028171622,
-      "deflections_p75": 2.6089283325157204,
+      "deflections_p75": 2.7324278985519674,
       "clutch": {
         "gp": {
           "value": 2,
@@ -8856,7 +8216,7 @@
         },
         "min": {
           "value": 2.1,
-          "pctile": 0.2902
+          "pctile": 0.2984
         },
         "pts": {
           "value": 0.0,
@@ -8936,15 +8296,15 @@
         },
         "off_rating": {
           "value": 153.8,
-          "pctile": 0.9725
+          "pctile": 0.9729
         },
         "def_rating": {
           "value": 80.0,
-          "pctile": 0.0902
+          "pctile": 0.0891
         },
         "net_rating": {
           "value": 73.8,
-          "pctile": 0.9882
+          "pctile": 0.9884
         },
         "efg_pct": {
           "value": 0.0,
@@ -8980,13 +8340,13 @@
         },
         "pie": {
           "value": 0.063,
-          "pctile": 0.4118
+          "pctile": 0.4109
         }
       },
       "stl_pct": 0.015015699268209618,
       "blk_pct": 0.012932073147875443,
-      "stl_pct_pctile": 0.4375,
-      "blk_pct_pctile": 0.4305555555555556,
+      "stl_pct_pctile": 0.4329896907216495,
+      "blk_pct_pctile": 0.43986254295532645,
       "career": {
         "totals": {
           "pts": 105,
@@ -9075,23 +8435,23 @@
             "ft_pct": 0.733,
             "ts_pct": 0.561,
             "efg_pct": 0.54,
-            "pts_pctile": 0.5247933884297521,
-            "reb_pctile": 0.4214876033057851,
+            "pts_pctile": 0.5227272727272727,
+            "reb_pctile": 0.42355371900826444,
             "ast_pctile": 0.859504132231405,
-            "stl_pctile": 0.5330578512396694,
-            "blk_pctile": 0.4669421487603306,
-            "tov_pctile": 0.8512396694214877,
-            "fg_pct_pctile": 0.6859504132231405,
-            "fg3_pct_pctile": 0.7747933884297521,
-            "ft_pct_pctile": 0.4256198347107438,
-            "ts_pct_pctile": 0.49793388429752067,
-            "efg_pct_pctile": 0.5661157024793388,
-            "reb_pct_pctile": 0.2665289256198347,
-            "ast_pct_pctile": 0.8512396694214877,
-            "stl_pct_pctile": 0.4375,
-            "blk_pct_pctile": 0.4305555555555556,
-            "tov_pct_pctile": 0.9152892561983471,
-            "fta_rate_pctile": 0.3361522198731501,
+            "stl_pctile": 0.53099173553719,
+            "blk_pctile": 0.4607438016528926,
+            "tov_pctile": 0.8533057851239669,
+            "fg_pct_pctile": 0.6776859504132231,
+            "fg3_pct_pctile": 0.7789256198347108,
+            "ft_pct_pctile": 0.42768595041322316,
+            "ts_pct_pctile": 0.5041322314049587,
+            "efg_pct_pctile": 0.5557851239669421,
+            "reb_pct_pctile": 0.2603305785123967,
+            "ast_pct_pctile": 0.8471074380165289,
+            "stl_pct_pctile": 0.4329896907216495,
+            "blk_pct_pctile": 0.43986254295532645,
+            "tov_pct_pctile": 0.9132231404958677,
+            "fta_rate_pctile": 0.33403805496828753,
             "reb_pct": 0.057,
             "ast_pct": 0.25,
             "stl_pct": 0.015015699268209618,
@@ -9099,39 +8459,39 @@
             "tov_pct": 0.171,
             "fta_rate": 0.1724137931034483,
             "contested_shots": 2.08,
-            "contested_shots_pctile": 0.2739,
+            "contested_shots_pctile": 0.275,
             "contested_shots_2pt": 1.46,
-            "contested_shots_2pt_pctile": 0.4121,
+            "contested_shots_2pt_pctile": 0.41,
             "contested_shots_3pt": 0.62,
-            "contested_shots_3pt_pctile": 0.1482,
+            "contested_shots_3pt_pctile": 0.1425,
             "box_outs": 0.23,
-            "box_outs_pctile": 0.2714,
+            "box_outs_pctile": 0.2725,
             "pct_box_outs_off": 0.0,
             "pct_box_outs_off_pctile": 0.0,
             "pct_box_outs_def": 1.0,
-            "pct_box_outs_def_pctile": 0.5427,
+            "pct_box_outs_def_pctile": 0.565,
             "screen_assists": 0.08,
-            "screen_assists_pctile": 0.1407,
+            "screen_assists_pctile": 0.1425,
             "screen_ast_pts": 0.23,
-            "screen_ast_pts_pctile": 0.1709,
+            "screen_ast_pts_pctile": 0.175,
             "charges_drawn": 0.0,
             "charges_drawn_pctile": 0.0,
-            "deflections": 1.69,
-            "deflections_pctile": 0.5955,
+            "deflections": 1.77,
+            "deflections_pctile": 0.655,
             "loose_balls_recovered": 0.15,
-            "loose_balls_recovered_pctile": 0.206
+            "loose_balls_recovered_pctile": 0.205
           }
         ]
       },
       "td3_total": 0,
       "pie": 0.069,
-      "per_pctile": 0.154,
-      "ffos": 37.22,
-      "ffos_pctile": 0.1945,
+      "per_pctile": 0.14,
+      "ffos": 37.53,
+      "ffos_pctile": 0.2086,
       "pis": 4.64,
-      "pis_pctile": 0.0912,
-      "twi_plus": 54.93,
-      "twi_plus_pctile": 0.1125,
+      "pis_pctile": 0.0828,
+      "twi_plus": 54.8,
+      "twi_plus_pctile": 0.1043,
       "defense_tracking": {
         "d_fgm": {
           "value": 2.93,
@@ -9363,37 +8723,6 @@
             "pctile": 0.7763
           }
         }
-      },
-      "rapm": {
-        "1yr": {
-          "off": -0.42,
-          "def": 0.1,
-          "total": -0.32,
-          "off_pctile": 0.346,
-          "def_pctile": 0.521,
-          "total_pctile": 0.401,
-          "poss": 1079
-        },
-        "3yr": {
-          "off": -0.58,
-          "def": 0.37,
-          "total": -0.21,
-          "off_pctile": 0.357,
-          "def_pctile": 0.576,
-          "total_pctile": 0.48,
-          "poss": 1079
-        }
-      },
-      "rapm_history": {
-        "2026-27": {
-          "off": -0.42,
-          "def": 0.1,
-          "total": -0.32,
-          "off_pctile": 0.346,
-          "def_pctile": 0.521,
-          "total_pctile": 0.401,
-          "poss": 1079
-        }
       }
     },
     {
@@ -9425,7 +8754,7 @@
       "tov_pct": 0.165,
       "reb_pct": 0.15,
       "pace": 107.63,
-      "per": 13.21,
+      "per": 13.18,
       "pct_fga_3pt": 0.458,
       "pct_pts_paint": 0.492,
       "pct_pts_fb": 0.115,
@@ -9466,39 +8795,39 @@
       "pos": "C",
       "fta_rate": 0.375,
       "qualified": false,
-      "ppg_pctile": 0.4834710743801653,
-      "rpg_pctile": 0.7644628099173554,
+      "ppg_pctile": 0.4855371900826446,
+      "rpg_pctile": 0.762396694214876,
       "orpg_pctile": 0.9111570247933884,
-      "drpg_pctile": 0.5929752066115702,
-      "apg_pctile": 0.5454545454545454,
-      "spg_pctile": 0.16735537190082644,
-      "bpg_pctile": 0.743801652892562,
+      "drpg_pctile": 0.5909090909090909,
+      "apg_pctile": 0.5351239669421488,
+      "spg_pctile": 0.16322314049586778,
+      "bpg_pctile": 0.7396694214876033,
       "tov_pctile": 0.7272727272727273,
-      "fg_pct_pctile": 0.5702479338842975,
-      "fg3_pct_pctile": 0.2665289256198347,
-      "ft_pct_pctile": 0.2892561983471074,
-      "ast_pct_pctile": 0.5909090909090909,
-      "tov_pct_pctile": 0.8987603305785123,
-      "efg_pct_pctile": 0.4194214876033058,
-      "ts_pct_pctile": 0.4214876033057851,
-      "reb_pct_pctile": 0.8842975206611571,
-      "fta_rate_pctile": 0.7758985200845666,
-      "usg_pct_pctile": 0.6466942148760331,
-      "off_rating_pctile": 0.23760330578512398,
-      "def_rating_pctile": 0.8181818181818182,
-      "net_rating_pctile": 0.1322314049586777,
+      "fg_pct_pctile": 0.5640495867768595,
+      "fg3_pct_pctile": 0.26239669421487605,
+      "ft_pct_pctile": 0.28512396694214875,
+      "ast_pct_pctile": 0.5929752066115702,
+      "tov_pct_pctile": 0.9008264462809917,
+      "efg_pct_pctile": 0.4132231404958678,
+      "ts_pct_pctile": 0.41735537190082644,
+      "reb_pct_pctile": 0.8863636363636364,
+      "fta_rate_pctile": 0.773784355179704,
+      "usg_pct_pctile": 0.6446280991735537,
+      "off_rating_pctile": 0.22727272727272727,
+      "def_rating_pctile": 0.8202479338842975,
+      "net_rating_pctile": 0.13016528925619836,
       "ppg_p36": 15.793548387096774,
       "ppg_p36_pctile": 0.5971074380165289,
       "rpg_p36": 11.380645161290323,
-      "rpg_p36_pctile": 0.890495867768595,
+      "rpg_p36_pctile": 0.8925619834710744,
       "orpg_p36": 5.341935483870968,
-      "orpg_p36_pctile": 0.9400826446280992,
+      "orpg_p36_pctile": 0.9442148760330579,
       "drpg_p36": 6.038709677419355,
-      "drpg_p36_pctile": 0.762396694214876,
+      "drpg_p36_pctile": 0.7644628099173554,
       "apg_p36": 3.9483870967741934,
-      "apg_p36_pctile": 0.6528925619834711,
+      "apg_p36_pctile": 0.6549586776859504,
       "spg_p36": 0.4645161290322581,
-      "spg_p36_pctile": 0.15702479338842976,
+      "spg_p36_pctile": 0.15289256198347106,
       "bpg_p36": 1.393548387096774,
       "bpg_p36_pctile": 0.8409090909090909,
       "tov_p36": 3.7161290322580647,
@@ -9548,19 +8877,19 @@
       "hustle": {
         "contested_shots": {
           "value": 5.25,
-          "pctile": 0.8266
+          "pctile": 0.8275
         },
         "contested_shots_2pt": {
           "value": 3.88,
-          "pctile": 0.8844
+          "pctile": 0.8825
         },
         "contested_shots_3pt": {
           "value": 1.38,
-          "pctile": 0.5578
+          "pctile": 0.5625
         },
         "deflections": {
           "value": 0.88,
-          "pctile": 0.2186
+          "pctile": 0.2175
         },
         "charges_drawn": {
           "value": 0.0,
@@ -9568,35 +8897,35 @@
         },
         "screen_assists": {
           "value": 1.5,
-          "pctile": 0.8467
+          "pctile": 0.8425
         },
         "screen_ast_pts": {
           "value": 3.5,
-          "pctile": 0.8492
+          "pctile": 0.855
         },
         "loose_balls_recovered": {
           "value": 0.13,
-          "pctile": 0.1683
+          "pctile": 0.1675
         },
         "box_outs": {
           "value": 1.88,
-          "pctile": 0.9598
+          "pctile": 0.9575
         },
         "pct_box_outs_off": {
           "value": 0.4,
-          "pctile": 0.8819
+          "pctile": 0.885
         },
         "pct_box_outs_def": {
           "value": 0.6,
-          "pctile": 0.1633
+          "pctile": 0.175
         }
       },
       "stl_p75": 0.43158610892154425,
       "deflections_p75": 1.8989788792547948,
       "stl_pct": 0.006116994540597836,
       "blk_pct": 0.036877266653941594,
-      "stl_pct_pctile": 0.041666666666666664,
-      "blk_pct_pctile": 0.8680555555555556,
+      "stl_pct_pctile": 0.041237113402061855,
+      "blk_pct_pctile": 0.872852233676976,
       "career": {
         "totals": {
           "pts": 1974,
@@ -9993,23 +9322,23 @@
             "ft_pct": 0.667,
             "ts_pct": 0.545,
             "efg_pct": 0.51,
-            "pts_pctile": 0.4834710743801653,
-            "reb_pctile": 0.7644628099173554,
-            "ast_pctile": 0.5454545454545454,
-            "stl_pctile": 0.16735537190082644,
-            "blk_pctile": 0.743801652892562,
+            "pts_pctile": 0.4855371900826446,
+            "reb_pctile": 0.762396694214876,
+            "ast_pctile": 0.5351239669421488,
+            "stl_pctile": 0.16322314049586778,
+            "blk_pctile": 0.7396694214876033,
             "tov_pctile": 0.7272727272727273,
-            "fg_pct_pctile": 0.5702479338842975,
-            "fg3_pct_pctile": 0.2665289256198347,
-            "ft_pct_pctile": 0.2892561983471074,
-            "ts_pct_pctile": 0.4214876033057851,
-            "efg_pct_pctile": 0.4194214876033058,
-            "reb_pct_pctile": 0.8842975206611571,
-            "ast_pct_pctile": 0.5909090909090909,
-            "stl_pct_pctile": 0.041666666666666664,
-            "blk_pct_pctile": 0.8680555555555556,
-            "tov_pct_pctile": 0.8987603305785123,
-            "fta_rate_pctile": 0.7758985200845666,
+            "fg_pct_pctile": 0.5640495867768595,
+            "fg3_pct_pctile": 0.26239669421487605,
+            "ft_pct_pctile": 0.28512396694214875,
+            "ts_pct_pctile": 0.41735537190082644,
+            "efg_pct_pctile": 0.4132231404958678,
+            "reb_pct_pctile": 0.8863636363636364,
+            "ast_pct_pctile": 0.5929752066115702,
+            "stl_pct_pctile": 0.041237113402061855,
+            "blk_pct_pctile": 0.872852233676976,
+            "tov_pct_pctile": 0.9008264462809917,
+            "fta_rate_pctile": 0.773784355179704,
             "reb_pct": 0.15,
             "ast_pct": 0.152,
             "stl_pct": 0.006116994540597836,
@@ -10017,39 +9346,39 @@
             "tov_pct": 0.165,
             "fta_rate": 0.375,
             "contested_shots": 5.25,
-            "contested_shots_pctile": 0.8266,
+            "contested_shots_pctile": 0.8275,
             "contested_shots_2pt": 3.88,
-            "contested_shots_2pt_pctile": 0.8844,
+            "contested_shots_2pt_pctile": 0.8825,
             "contested_shots_3pt": 1.38,
-            "contested_shots_3pt_pctile": 0.5578,
+            "contested_shots_3pt_pctile": 0.5625,
             "box_outs": 1.88,
-            "box_outs_pctile": 0.9598,
+            "box_outs_pctile": 0.9575,
             "pct_box_outs_off": 0.4,
-            "pct_box_outs_off_pctile": 0.8819,
+            "pct_box_outs_off_pctile": 0.885,
             "pct_box_outs_def": 0.6,
-            "pct_box_outs_def_pctile": 0.1633,
+            "pct_box_outs_def_pctile": 0.175,
             "screen_assists": 1.5,
-            "screen_assists_pctile": 0.8467,
+            "screen_assists_pctile": 0.8425,
             "screen_ast_pts": 3.5,
-            "screen_ast_pts_pctile": 0.8492,
+            "screen_ast_pts_pctile": 0.855,
             "charges_drawn": 0.0,
             "charges_drawn_pctile": 0.0,
             "deflections": 0.88,
-            "deflections_pctile": 0.2186,
+            "deflections_pctile": 0.2175,
             "loose_balls_recovered": 0.13,
-            "loose_balls_recovered_pctile": 0.1683
+            "loose_balls_recovered_pctile": 0.1675
           }
         ]
       },
       "td3_total": 0,
       "pie": 0.073,
-      "per_pctile": 0.414,
-      "ffos": 44.65,
-      "ffos_pctile": 0.3435,
+      "per_pctile": 0.402,
+      "ffos": 44.26,
+      "ffos_pctile": 0.3313,
       "pis": 11.37,
-      "pis_pctile": 0.8419,
-      "twi_plus": 130.77,
-      "twi_plus_pctile": 0.7842,
+      "pis_pctile": 0.8374,
+      "twi_plus": 130.46,
+      "twi_plus_pctile": 0.7853,
       "defense_tracking": {
         "d_fgm": {
           "value": 5.13,
@@ -10281,82 +9610,6 @@
             "pctile": 0.108
           }
         }
-      },
-      "rapm": {
-        "1yr": {
-          "off": -0.38,
-          "def": -0.62,
-          "total": -1.0,
-          "off_pctile": 0.36,
-          "def_pctile": 0.274,
-          "total_pctile": 0.257,
-          "poss": 587
-        },
-        "3yr": {
-          "off": 0.2,
-          "def": -2.47,
-          "total": -2.27,
-          "off_pctile": 0.572,
-          "def_pctile": 0.056,
-          "total_pctile": 0.156,
-          "poss": 8728
-        }
-      },
-      "rapm_history": {
-        "2026-27": {
-          "off": -0.38,
-          "def": -0.62,
-          "total": -1.0,
-          "off_pctile": 0.36,
-          "def_pctile": 0.274,
-          "total_pctile": 0.257,
-          "poss": 587
-        },
-        "2025-26": {
-          "off": 1.03,
-          "def": -2.49,
-          "total": -1.47,
-          "off_pctile": 0.758,
-          "def_pctile": 0.044,
-          "total_pctile": 0.257,
-          "poss": 6003
-        },
-        "2024-25": {
-          "off": -0.23,
-          "def": -0.48,
-          "total": -0.71,
-          "off_pctile": 0.447,
-          "def_pctile": 0.383,
-          "total_pctile": 0.366,
-          "poss": 2138
-        },
-        "2023-24": {
-          "off": 1.69,
-          "def": 1.66,
-          "total": 3.35,
-          "off_pctile": 0.85,
-          "def_pctile": 0.867,
-          "total_pctile": 0.914,
-          "poss": 3184
-        },
-        "2022-23": {
-          "off": 1.4,
-          "def": 2.36,
-          "total": 3.76,
-          "off_pctile": 0.809,
-          "def_pctile": 0.954,
-          "total_pctile": 0.946,
-          "poss": 4475
-        },
-        "2021-22": {
-          "off": -0.17,
-          "def": -0.18,
-          "total": -0.35,
-          "off_pctile": 0.449,
-          "def_pctile": 0.48,
-          "total_pctile": 0.412,
-          "poss": 2449
-        }
       }
     },
     {
@@ -10388,7 +9641,7 @@
       "tov_pct": 0.10099999999999999,
       "reb_pct": 0.099,
       "pace": 101.02,
-      "per": 12.98,
+      "per": 12.96,
       "pct_fga_3pt": 0.432,
       "pct_pts_paint": 0.528,
       "pct_pts_fb": 0.226,
@@ -10434,43 +9687,43 @@
       "pos": "F",
       "fta_rate": 0.18181818181818182,
       "qualified": true,
-      "ppg_pctile": 0.3305785123966942,
-      "rpg_pctile": 0.44421487603305787,
-      "orpg_pctile": 0.6942148760330579,
+      "ppg_pctile": 0.32644628099173556,
+      "rpg_pctile": 0.4462809917355372,
+      "orpg_pctile": 0.6983471074380165,
       "drpg_pctile": 0.36983471074380164,
-      "apg_pctile": 0.3925619834710744,
-      "spg_pctile": 0.22520661157024793,
-      "bpg_pctile": 0.4669421487603306,
-      "tov_pctile": 0.30785123966942146,
-      "fg_pct_pctile": 0.6611570247933884,
-      "fg3_pct_pctile": 0.6983471074380165,
-      "ft_pct_pctile": 0.1384297520661157,
-      "ast_pct_pctile": 0.512396694214876,
-      "tov_pct_pctile": 0.4524793388429752,
-      "efg_pct_pctile": 0.6446280991735537,
-      "ts_pct_pctile": 0.4793388429752066,
-      "reb_pct_pctile": 0.6611570247933884,
-      "fta_rate_pctile": 0.36152219873150104,
+      "apg_pctile": 0.390495867768595,
+      "spg_pctile": 0.2190082644628099,
+      "bpg_pctile": 0.4607438016528926,
+      "tov_pctile": 0.30578512396694213,
+      "fg_pct_pctile": 0.6508264462809917,
+      "fg3_pct_pctile": 0.6942148760330579,
+      "ft_pct_pctile": 0.13429752066115702,
+      "ast_pct_pctile": 0.5165289256198347,
+      "tov_pct_pctile": 0.45867768595041325,
+      "efg_pct_pctile": 0.640495867768595,
+      "ts_pct_pctile": 0.4772727272727273,
+      "reb_pct_pctile": 0.6590909090909091,
+      "fta_rate_pctile": 0.3594080338266385,
       "usg_pct_pctile": 0.3243801652892562,
-      "off_rating_pctile": 0.6342975206611571,
-      "def_rating_pctile": 0.09297520661157024,
-      "net_rating_pctile": 0.9152892561983471,
+      "off_rating_pctile": 0.6322314049586777,
+      "def_rating_pctile": 0.08884297520661157,
+      "net_rating_pctile": 0.9132231404958677,
       "ppg_p36": 12.672,
-      "ppg_p36_pctile": 0.359504132231405,
+      "ppg_p36_pctile": 0.3574380165289256,
       "rpg_p36": 8.064,
-      "rpg_p36_pctile": 0.7231404958677686,
+      "rpg_p36_pctile": 0.7210743801652892,
       "orpg_p36": 3.4559999999999995,
       "orpg_p36_pctile": 0.8326446280991735,
       "drpg_p36": 4.896,
-      "drpg_p36_pctile": 0.5991735537190083,
+      "drpg_p36_pctile": 0.5971074380165289,
       "apg_p36": 3.4559999999999995,
-      "apg_p36_pctile": 0.5723140495867769,
+      "apg_p36_pctile": 0.5764462809917356,
       "spg_p36": 0.8639999999999999,
-      "spg_p36_pctile": 0.3305785123966942,
+      "spg_p36_pctile": 0.32231404958677684,
       "bpg_p36": 0.8639999999999999,
       "bpg_p36_pctile": 0.6673553719008265,
       "tov_p36": 1.7279999999999998,
-      "tov_p36_pctile": 0.390495867768595,
+      "tov_p36_pctile": 0.3884297520661157,
       "zones": {
         "at_rim": {
           "fga": 23,
@@ -10516,19 +9769,19 @@
       "hustle": {
         "contested_shots": {
           "value": 4.42,
-          "pctile": 0.7462
+          "pctile": 0.7425
         },
         "contested_shots_2pt": {
           "value": 3.25,
-          "pctile": 0.8191
+          "pctile": 0.8175
         },
         "contested_shots_3pt": {
           "value": 1.17,
-          "pctile": 0.4472
+          "pctile": 0.4525
         },
         "deflections": {
           "value": 0.75,
-          "pctile": 0.1633
+          "pctile": 0.1675
         },
         "charges_drawn": {
           "value": 0.0,
@@ -10536,19 +9789,19 @@
         },
         "screen_assists": {
           "value": 1.83,
-          "pctile": 0.8869
+          "pctile": 0.8875
         },
         "screen_ast_pts": {
           "value": 4.42,
-          "pctile": 0.892
+          "pctile": 0.895
         },
         "loose_balls_recovered": {
           "value": 0.17,
-          "pctile": 0.2186
+          "pctile": 0.22
         },
         "box_outs": {
           "value": 1.0,
-          "pctile": 0.8116
+          "pctile": 0.8075
         },
         "pct_box_outs_off": {
           "value": 0.0,
@@ -10556,7 +9809,7 @@
         },
         "pct_box_outs_def": {
           "value": 1.0,
-          "pctile": 0.5427
+          "pctile": 0.565
         }
       },
       "stl_p75": 0.8552761829340725,
@@ -10644,7 +9897,7 @@
         },
         "plus_minus": {
           "value": -1.5,
-          "pctile": 0.2667
+          "pctile": 0.2636
         },
         "off_rating": {
           "value": 0.0,
@@ -10692,13 +9945,13 @@
         },
         "pie": {
           "value": 0.0,
-          "pctile": 0.1804
+          "pctile": 0.1744
         }
       },
       "stl_pct": 0.011377609845511973,
       "blk_pct": 0.022863905325443783,
-      "stl_pct_pctile": 0.1909722222222222,
-      "blk_pct_pctile": 0.65625,
+      "stl_pct_pctile": 0.19243986254295534,
+      "blk_pct_pctile": 0.6563573883161512,
       "career": {
         "totals": {
           "pts": 53,
@@ -10787,23 +10040,23 @@
             "ft_pct": 0.5,
             "ts_pct": 0.558,
             "efg_pct": 0.557,
-            "pts_pctile": 0.3305785123966942,
-            "reb_pctile": 0.44421487603305787,
-            "ast_pctile": 0.3925619834710744,
-            "stl_pctile": 0.22520661157024793,
-            "blk_pctile": 0.4669421487603306,
-            "tov_pctile": 0.30785123966942146,
-            "fg_pct_pctile": 0.6611570247933884,
-            "fg3_pct_pctile": 0.6983471074380165,
-            "ft_pct_pctile": 0.1384297520661157,
-            "ts_pct_pctile": 0.4793388429752066,
-            "efg_pct_pctile": 0.6446280991735537,
-            "reb_pct_pctile": 0.6611570247933884,
-            "ast_pct_pctile": 0.512396694214876,
-            "stl_pct_pctile": 0.1909722222222222,
-            "blk_pct_pctile": 0.65625,
-            "tov_pct_pctile": 0.4524793388429752,
-            "fta_rate_pctile": 0.36152219873150104,
+            "pts_pctile": 0.32644628099173556,
+            "reb_pctile": 0.4462809917355372,
+            "ast_pctile": 0.390495867768595,
+            "stl_pctile": 0.2190082644628099,
+            "blk_pctile": 0.4607438016528926,
+            "tov_pctile": 0.30578512396694213,
+            "fg_pct_pctile": 0.6508264462809917,
+            "fg3_pct_pctile": 0.6942148760330579,
+            "ft_pct_pctile": 0.13429752066115702,
+            "ts_pct_pctile": 0.4772727272727273,
+            "efg_pct_pctile": 0.640495867768595,
+            "reb_pct_pctile": 0.6590909090909091,
+            "ast_pct_pctile": 0.5165289256198347,
+            "stl_pct_pctile": 0.19243986254295534,
+            "blk_pct_pctile": 0.6563573883161512,
+            "tov_pct_pctile": 0.45867768595041325,
+            "fta_rate_pctile": 0.3594080338266385,
             "reb_pct": 0.099,
             "ast_pct": 0.128,
             "stl_pct": 0.011377609845511973,
@@ -10811,39 +10064,39 @@
             "tov_pct": 0.10099999999999999,
             "fta_rate": 0.18181818181818182,
             "contested_shots": 4.42,
-            "contested_shots_pctile": 0.7462,
+            "contested_shots_pctile": 0.7425,
             "contested_shots_2pt": 3.25,
-            "contested_shots_2pt_pctile": 0.8191,
+            "contested_shots_2pt_pctile": 0.8175,
             "contested_shots_3pt": 1.17,
-            "contested_shots_3pt_pctile": 0.4472,
+            "contested_shots_3pt_pctile": 0.4525,
             "box_outs": 1.0,
-            "box_outs_pctile": 0.8116,
+            "box_outs_pctile": 0.8075,
             "pct_box_outs_off": 0.0,
             "pct_box_outs_off_pctile": 0.0,
             "pct_box_outs_def": 1.0,
-            "pct_box_outs_def_pctile": 0.5427,
+            "pct_box_outs_def_pctile": 0.565,
             "screen_assists": 1.83,
-            "screen_assists_pctile": 0.8869,
+            "screen_assists_pctile": 0.8875,
             "screen_ast_pts": 4.42,
-            "screen_ast_pts_pctile": 0.892,
+            "screen_ast_pts_pctile": 0.895,
             "charges_drawn": 0.0,
             "charges_drawn_pctile": 0.0,
             "deflections": 0.75,
-            "deflections_pctile": 0.1633,
+            "deflections_pctile": 0.1675,
             "loose_balls_recovered": 0.17,
-            "loose_balls_recovered_pctile": 0.2186
+            "loose_balls_recovered_pctile": 0.22
           }
         ]
       },
       "td3_total": 0,
       "pie": 0.091,
-      "per_pctile": 0.39,
-      "ffos": 57.61,
-      "ffos_pctile": 0.693,
+      "per_pctile": 0.381,
+      "ffos": 56.92,
+      "ffos_pctile": 0.6748,
       "pis": 9.09,
-      "pis_pctile": 0.6535,
-      "twi_plus": 107.04,
-      "twi_plus_pctile": 0.6444,
+      "pis_pctile": 0.6595,
+      "twi_plus": 106.79,
+      "twi_plus_pctile": 0.6472,
       "defense_tracking": {
         "d_fgm": {
           "value": 3.09,
@@ -11075,37 +10328,6 @@
             "pctile": 0.5861
           }
         }
-      },
-      "rapm": {
-        "1yr": {
-          "off": -0.29,
-          "def": 0.26,
-          "total": -0.03,
-          "off_pctile": null,
-          "def_pctile": null,
-          "total_pctile": null,
-          "poss": 368
-        },
-        "3yr": {
-          "off": -0.76,
-          "def": 0.27,
-          "total": -0.48,
-          "off_pctile": null,
-          "def_pctile": null,
-          "total_pctile": null,
-          "poss": 368
-        }
-      },
-      "rapm_history": {
-        "2026-27": {
-          "off": -0.29,
-          "def": 0.26,
-          "total": -0.03,
-          "off_pctile": null,
-          "def_pctile": null,
-          "total_pctile": null,
-          "poss": 368
-        }
       }
     },
     {
@@ -11137,7 +10359,7 @@
       "tov_pct": 0.049,
       "reb_pct": 0.05,
       "pace": 99.65,
-      "per": 22.61,
+      "per": 22.58,
       "pct_fga_3pt": 0.688,
       "pct_pts_paint": 0.309,
       "pct_pts_fb": 0.186,
@@ -11183,43 +10405,43 @@
       "pos": "F",
       "fta_rate": 0.109375,
       "qualified": false,
-      "ppg_pctile": 0.5950413223140496,
-      "rpg_pctile": 0.21694214876033058,
-      "orpg_pctile": 0.2231404958677686,
-      "drpg_pctile": 0.20867768595041322,
-      "apg_pctile": 0.3305785123966942,
-      "spg_pctile": 0.22520661157024793,
-      "bpg_pctile": 0.3367768595041322,
-      "tov_pctile": 0.21074380165289255,
+      "ppg_pctile": 0.5929752066115702,
+      "rpg_pctile": 0.2066115702479339,
+      "orpg_pctile": 0.2190082644628099,
+      "drpg_pctile": 0.20041322314049587,
+      "apg_pctile": 0.33264462809917356,
+      "spg_pctile": 0.2190082644628099,
+      "bpg_pctile": 0.33264462809917356,
+      "tov_pctile": 0.2024793388429752,
       "fg_pct_pctile": 0.8388429752066116,
       "fg3_pct_pctile": 0.9070247933884298,
       "ft_pct_pctile": 0.890495867768595,
-      "ast_pct_pctile": 0.4855371900826446,
-      "tov_pct_pctile": 0.10950413223140495,
-      "efg_pct_pctile": 0.9628099173553719,
+      "ast_pct_pctile": 0.49173553719008267,
+      "tov_pct_pctile": 0.10743801652892562,
+      "efg_pct_pctile": 0.9607438016528925,
       "ts_pct_pctile": 0.9628099173553719,
-      "reb_pct_pctile": 0.1859504132231405,
-      "fta_rate_pctile": 0.18181818181818182,
-      "usg_pct_pctile": 0.7252066115702479,
-      "off_rating_pctile": 0.7128099173553719,
-      "def_rating_pctile": 0.10330578512396695,
-      "net_rating_pctile": 0.9090909090909091,
+      "reb_pct_pctile": 0.18181818181818182,
+      "fta_rate_pctile": 0.16913319238900634,
+      "usg_pct_pctile": 0.7231404958677686,
+      "off_rating_pctile": 0.7148760330578512,
+      "def_rating_pctile": 0.09917355371900827,
+      "net_rating_pctile": 0.9070247933884298,
       "ppg_p36": 25.756097560975608,
       "ppg_p36_pctile": 0.9586776859504132,
       "rpg_p36": 4.097560975609756,
-      "rpg_p36_pctile": 0.22727272727272727,
+      "rpg_p36_pctile": 0.2334710743801653,
       "orpg_p36": 1.170731707317073,
-      "orpg_p36_pctile": 0.3739669421487603,
+      "orpg_p36_pctile": 0.38016528925619836,
       "drpg_p36": 2.926829268292683,
-      "drpg_p36_pctile": 0.2334710743801653,
+      "drpg_p36_pctile": 0.23140495867768596,
       "apg_p36": 2.926829268292683,
-      "apg_p36_pctile": 0.4731404958677686,
+      "apg_p36_pctile": 0.4793388429752066,
       "spg_p36": 0.8780487804878048,
-      "spg_p36_pctile": 0.3347107438016529,
+      "spg_p36_pctile": 0.32644628099173556,
       "bpg_p36": 0.5853658536585366,
       "bpg_p36_pctile": 0.5330578512396694,
       "tov_p36": 1.170731707317073,
-      "tov_p36_pctile": 0.2128099173553719,
+      "tov_p36_pctile": 0.21074380165289255,
       "zones": {
         "at_rim": {
           "fga": 12,
@@ -11265,19 +10487,19 @@
       "hustle": {
         "contested_shots": {
           "value": 2.44,
-          "pctile": 0.3794
+          "pctile": 0.3825
         },
         "contested_shots_2pt": {
           "value": 1.56,
-          "pctile": 0.4472
+          "pctile": 0.445
         },
         "contested_shots_3pt": {
           "value": 0.89,
-          "pctile": 0.2588
+          "pctile": 0.27
         },
         "deflections": {
           "value": 0.44,
-          "pctile": 0.0729
+          "pctile": 0.0725
         },
         "charges_drawn": {
           "value": 0.0,
@@ -11285,19 +10507,19 @@
         },
         "screen_assists": {
           "value": 0.33,
-          "pctile": 0.4799
+          "pctile": 0.48
         },
         "screen_ast_pts": {
           "value": 0.78,
-          "pctile": 0.4799
+          "pctile": 0.4925
         },
         "loose_balls_recovered": {
           "value": 0.22,
-          "pctile": 0.3543
+          "pctile": 0.3675
         },
         "box_outs": {
           "value": 0.33,
-          "pctile": 0.407
+          "pctile": 0.4125
         },
         "pct_box_outs_off": {
           "value": 0.0,
@@ -11305,7 +10527,7 @@
         },
         "pct_box_outs_def": {
           "value": 1.0,
-          "pctile": 0.5427
+          "pctile": 0.565
         }
       },
       "stl_p75": 0.8811327450956395,
@@ -11393,7 +10615,7 @@
         },
         "plus_minus": {
           "value": 0.0,
-          "pctile": 0.5176
+          "pctile": 0.5194
         },
         "off_rating": {
           "value": 0.0,
@@ -11405,7 +10627,7 @@
         },
         "net_rating": {
           "value": 0.0,
-          "pctile": 0.4863
+          "pctile": 0.5078
         },
         "efg_pct": {
           "value": 0.0,
@@ -11441,13 +10663,13 @@
         },
         "pie": {
           "value": 0.0,
-          "pctile": 0.1804
+          "pctile": 0.1744
         }
       },
       "stl_pct": 0.011562611631617859,
       "blk_pct": 0.01549045076249579,
-      "stl_pct_pctile": 0.21180555555555555,
-      "blk_pct_pctile": 0.5138888888888888,
+      "stl_pct_pctile": 0.20618556701030927,
+      "blk_pct_pctile": 0.5154639175257731,
       "career": {
         "totals": {
           "pts": 3858,
@@ -11861,23 +11083,23 @@
             "ft_pct": 1.0,
             "ts_pct": 0.723,
             "efg_pct": 0.703,
-            "pts_pctile": 0.5950413223140496,
-            "reb_pctile": 0.21694214876033058,
-            "ast_pctile": 0.3305785123966942,
-            "stl_pctile": 0.22520661157024793,
-            "blk_pctile": 0.3367768595041322,
-            "tov_pctile": 0.21074380165289255,
+            "pts_pctile": 0.5929752066115702,
+            "reb_pctile": 0.2066115702479339,
+            "ast_pctile": 0.33264462809917356,
+            "stl_pctile": 0.2190082644628099,
+            "blk_pctile": 0.33264462809917356,
+            "tov_pctile": 0.2024793388429752,
             "fg_pct_pctile": 0.8388429752066116,
             "fg3_pct_pctile": 0.9070247933884298,
             "ft_pct_pctile": 0.890495867768595,
             "ts_pct_pctile": 0.9628099173553719,
-            "efg_pct_pctile": 0.9628099173553719,
-            "reb_pct_pctile": 0.1859504132231405,
-            "ast_pct_pctile": 0.4855371900826446,
-            "stl_pct_pctile": 0.21180555555555555,
-            "blk_pct_pctile": 0.5138888888888888,
-            "tov_pct_pctile": 0.10950413223140495,
-            "fta_rate_pctile": 0.18181818181818182,
+            "efg_pct_pctile": 0.9607438016528925,
+            "reb_pct_pctile": 0.18181818181818182,
+            "ast_pct_pctile": 0.49173553719008267,
+            "stl_pct_pctile": 0.20618556701030927,
+            "blk_pct_pctile": 0.5154639175257731,
+            "tov_pct_pctile": 0.10743801652892562,
+            "fta_rate_pctile": 0.16913319238900634,
             "reb_pct": 0.05,
             "ast_pct": 0.125,
             "stl_pct": 0.011562611631617859,
@@ -11885,38 +11107,38 @@
             "tov_pct": 0.049,
             "fta_rate": 0.109375,
             "contested_shots": 2.44,
-            "contested_shots_pctile": 0.3794,
+            "contested_shots_pctile": 0.3825,
             "contested_shots_2pt": 1.56,
-            "contested_shots_2pt_pctile": 0.4472,
+            "contested_shots_2pt_pctile": 0.445,
             "contested_shots_3pt": 0.89,
-            "contested_shots_3pt_pctile": 0.2588,
+            "contested_shots_3pt_pctile": 0.27,
             "box_outs": 0.33,
-            "box_outs_pctile": 0.407,
+            "box_outs_pctile": 0.4125,
             "pct_box_outs_off": 0.0,
             "pct_box_outs_off_pctile": 0.0,
             "pct_box_outs_def": 1.0,
-            "pct_box_outs_def_pctile": 0.5427,
+            "pct_box_outs_def_pctile": 0.565,
             "screen_assists": 0.33,
-            "screen_assists_pctile": 0.4799,
+            "screen_assists_pctile": 0.48,
             "screen_ast_pts": 0.78,
-            "screen_ast_pts_pctile": 0.4799,
+            "screen_ast_pts_pctile": 0.4925,
             "charges_drawn": 0.0,
             "charges_drawn_pctile": 0.0,
             "deflections": 0.44,
-            "deflections_pctile": 0.0729,
+            "deflections_pctile": 0.0725,
             "loose_balls_recovered": 0.22,
-            "loose_balls_recovered_pctile": 0.3543
+            "loose_balls_recovered_pctile": 0.3675
           }
         ]
       },
       "td3_total": 0,
       "pie": 0.167,
-      "per_pctile": 0.949,
-      "ffos": 59.68,
-      "ffos_pctile": 0.7295,
+      "per_pctile": 0.948,
+      "ffos": 59.86,
+      "ffos_pctile": 0.7393,
       "pis": 5.12,
-      "pis_pctile": 0.1368,
-      "twi_plus": 78.12,
+      "pis_pctile": 0.135,
+      "twi_plus": 77.93,
       "twi_plus_pctile": 0.3252,
       "defense_tracking": {
         "d_fgm": {
@@ -12149,82 +11371,6 @@
             "pctile": 0.928
           }
         }
-      },
-      "rapm": {
-        "1yr": {
-          "off": -0.1,
-          "def": 0.16,
-          "total": 0.06,
-          "off_pctile": null,
-          "def_pctile": null,
-          "total_pctile": null,
-          "poss": 290
-        },
-        "3yr": {
-          "off": -0.08,
-          "def": -1.13,
-          "total": -1.22,
-          "off_pctile": 0.504,
-          "def_pctile": 0.229,
-          "total_pctile": 0.322,
-          "poss": 11705
-        }
-      },
-      "rapm_history": {
-        "2026-27": {
-          "off": -0.1,
-          "def": 0.16,
-          "total": 0.06,
-          "off_pctile": null,
-          "def_pctile": null,
-          "total_pctile": null,
-          "poss": 290
-        },
-        "2025-26": {
-          "off": -1.58,
-          "def": -0.46,
-          "total": -2.04,
-          "off_pctile": 0.156,
-          "def_pctile": 0.394,
-          "total_pctile": 0.172,
-          "poss": 4685
-        },
-        "2024-25": {
-          "off": 1.51,
-          "def": -1.45,
-          "total": 0.05,
-          "off_pctile": 0.819,
-          "def_pctile": 0.158,
-          "total_pctile": 0.516,
-          "poss": 6730
-        },
-        "2023-24": {
-          "off": -0.79,
-          "def": -3.32,
-          "total": -4.12,
-          "off_pctile": 0.311,
-          "def_pctile": 0.011,
-          "total_pctile": 0.013,
-          "poss": 8768
-        },
-        "2022-23": {
-          "off": 0.01,
-          "def": -2.1,
-          "total": -2.1,
-          "off_pctile": 0.504,
-          "def_pctile": 0.059,
-          "total_pctile": 0.161,
-          "poss": 8588
-        },
-        "2021-22": {
-          "off": 3.29,
-          "def": -0.94,
-          "total": 2.35,
-          "off_pctile": 0.953,
-          "def_pctile": 0.26,
-          "total_pctile": 0.862,
-          "poss": 7256
-        }
       }
     },
     {
@@ -12256,7 +11402,7 @@
       "tov_pct": 0.154,
       "reb_pct": 0.108,
       "pace": 101.83,
-      "per": 9.89,
+      "per": 9.87,
       "pct_fga_3pt": 0.533,
       "pct_pts_paint": 0.556,
       "pct_pts_fb": 0.222,
@@ -12297,43 +11443,43 @@
       "pos": "F",
       "fta_rate": 0.26666666666666666,
       "qualified": false,
-      "ppg_pctile": 0.2706611570247934,
-      "rpg_pctile": 0.41115702479338845,
-      "orpg_pctile": 0.4731404958677686,
+      "ppg_pctile": 0.2665289256198347,
+      "rpg_pctile": 0.40702479338842973,
+      "orpg_pctile": 0.4793388429752066,
       "drpg_pctile": 0.39669421487603307,
-      "apg_pctile": 0.3305785123966942,
-      "spg_pctile": 0.16735537190082644,
-      "bpg_pctile": 0.3367768595041322,
+      "apg_pctile": 0.33264462809917356,
+      "spg_pctile": 0.16322314049586778,
+      "bpg_pctile": 0.33264462809917356,
       "tov_pctile": 0.41735537190082644,
-      "fg_pct_pctile": 0.6053719008264463,
-      "fg3_pct_pctile": 0.28512396694214875,
-      "ft_pct_pctile": 0.1384297520661157,
-      "ast_pct_pctile": 0.53099173553719,
-      "tov_pct_pctile": 0.8615702479338843,
-      "efg_pct_pctile": 0.5371900826446281,
+      "fg_pct_pctile": 0.6033057851239669,
+      "fg3_pct_pctile": 0.2830578512396694,
+      "ft_pct_pctile": 0.13429752066115702,
+      "ast_pct_pctile": 0.5351239669421488,
+      "tov_pct_pctile": 0.859504132231405,
+      "efg_pct_pctile": 0.5392561983471075,
       "ts_pct_pctile": 0.38016528925619836,
-      "reb_pct_pctile": 0.7396694214876033,
-      "fta_rate_pctile": 0.587737843551797,
-      "usg_pct_pctile": 0.4132231404958678,
-      "off_rating_pctile": 0.4896694214876033,
-      "def_rating_pctile": 0.0371900826446281,
+      "reb_pct_pctile": 0.7458677685950413,
+      "fta_rate_pctile": 0.5940803382663847,
+      "usg_pct_pctile": 0.41115702479338845,
+      "off_rating_pctile": 0.4834710743801653,
+      "def_rating_pctile": 0.03512396694214876,
       "net_rating_pctile": 0.9400826446280992,
       "ppg_p36": 11.781818181818181,
-      "ppg_p36_pctile": 0.29958677685950413,
+      "ppg_p36_pctile": 0.29545454545454547,
       "rpg_p36": 8.50909090909091,
-      "rpg_p36_pctile": 0.7541322314049587,
+      "rpg_p36_pctile": 0.7582644628099173,
       "orpg_p36": 2.618181818181818,
-      "orpg_p36_pctile": 0.7355371900826446,
+      "orpg_p36_pctile": 0.7396694214876033,
       "drpg_p36": 5.890909090909091,
-      "drpg_p36_pctile": 0.7396694214876033,
+      "drpg_p36_pctile": 0.737603305785124,
       "apg_p36": 3.272727272727273,
-      "apg_p36_pctile": 0.5413223140495868,
+      "apg_p36_pctile": 0.5475206611570248,
       "spg_p36": 0.6545454545454545,
-      "spg_p36_pctile": 0.2128099173553719,
+      "spg_p36_pctile": 0.20454545454545456,
       "bpg_p36": 0.6545454545454545,
-      "bpg_p36_pctile": 0.5661157024793388,
+      "bpg_p36_pctile": 0.5640495867768595,
       "tov_p36": 2.618181818181818,
-      "tov_p36_pctile": 0.7293388429752066,
+      "tov_p36_pctile": 0.7272727272727273,
       "zones": {
         "at_rim": {
           "fga": 6,
@@ -12379,19 +11525,19 @@
       "hustle": {
         "contested_shots": {
           "value": 2.5,
-          "pctile": 0.3869
+          "pctile": 0.3875
         },
         "contested_shots_2pt": {
           "value": 1.75,
-          "pctile": 0.5176
+          "pctile": 0.52
         },
         "contested_shots_3pt": {
           "value": 0.75,
-          "pctile": 0.201
+          "pctile": 0.1975
         },
         "deflections": {
           "value": 2.0,
-          "pctile": 0.7236
+          "pctile": 0.7275
         },
         "charges_drawn": {
           "value": 0.0,
@@ -12426,8 +11572,8 @@
       "deflections_p75": 6.427825341701411,
       "stl_pct": 0.008619401398115133,
       "blk_pct": 0.017321140398063477,
-      "stl_pct_pctile": 0.09027777777777778,
-      "blk_pct_pctile": 0.5590277777777778,
+      "stl_pct_pctile": 0.08934707903780069,
+      "blk_pct_pctile": 0.5601374570446735,
       "career": {
         "totals": {
           "pts": 245,
@@ -12570,23 +11716,23 @@
             "ft_pct": 0.5,
             "ts_pct": 0.537,
             "efg_pct": 0.533,
-            "pts_pctile": 0.2706611570247934,
-            "reb_pctile": 0.41115702479338845,
-            "ast_pctile": 0.3305785123966942,
-            "stl_pctile": 0.16735537190082644,
-            "blk_pctile": 0.3367768595041322,
+            "pts_pctile": 0.2665289256198347,
+            "reb_pctile": 0.40702479338842973,
+            "ast_pctile": 0.33264462809917356,
+            "stl_pctile": 0.16322314049586778,
+            "blk_pctile": 0.33264462809917356,
             "tov_pctile": 0.41735537190082644,
-            "fg_pct_pctile": 0.6053719008264463,
-            "fg3_pct_pctile": 0.28512396694214875,
-            "ft_pct_pctile": 0.1384297520661157,
+            "fg_pct_pctile": 0.6033057851239669,
+            "fg3_pct_pctile": 0.2830578512396694,
+            "ft_pct_pctile": 0.13429752066115702,
             "ts_pct_pctile": 0.38016528925619836,
-            "efg_pct_pctile": 0.5371900826446281,
-            "reb_pct_pctile": 0.7396694214876033,
-            "ast_pct_pctile": 0.53099173553719,
-            "stl_pct_pctile": 0.09027777777777778,
-            "blk_pct_pctile": 0.5590277777777778,
-            "tov_pct_pctile": 0.8615702479338843,
-            "fta_rate_pctile": 0.587737843551797,
+            "efg_pct_pctile": 0.5392561983471075,
+            "reb_pct_pctile": 0.7458677685950413,
+            "ast_pct_pctile": 0.5351239669421488,
+            "stl_pct_pctile": 0.08934707903780069,
+            "blk_pct_pctile": 0.5601374570446735,
+            "tov_pct_pctile": 0.859504132231405,
+            "fta_rate_pctile": 0.5940803382663847,
             "reb_pct": 0.108,
             "ast_pct": 0.132,
             "stl_pct": 0.008619401398115133,
@@ -12594,11 +11740,11 @@
             "tov_pct": 0.154,
             "fta_rate": 0.26666666666666666,
             "contested_shots": 2.5,
-            "contested_shots_pctile": 0.3869,
+            "contested_shots_pctile": 0.3875,
             "contested_shots_2pt": 1.75,
-            "contested_shots_2pt_pctile": 0.5176,
+            "contested_shots_2pt_pctile": 0.52,
             "contested_shots_3pt": 0.75,
-            "contested_shots_3pt_pctile": 0.201,
+            "contested_shots_3pt_pctile": 0.1975,
             "box_outs": 0.0,
             "box_outs_pctile": 0.0,
             "pct_box_outs_off": 0.0,
@@ -12612,7 +11758,7 @@
             "charges_drawn": 0.0,
             "charges_drawn_pctile": 0.0,
             "deflections": 2.0,
-            "deflections_pctile": 0.7236,
+            "deflections_pctile": 0.7275,
             "loose_balls_recovered": 0.0,
             "loose_balls_recovered_pctile": 0.0
           }
@@ -12620,9 +11766,9 @@
       },
       "td3_total": 0,
       "pie": 0.083,
-      "per_pctile": 0.151,
+      "per_pctile": 0.137,
       "pis": 8.92,
-      "twi_plus": 101.09,
+      "twi_plus": 100.84,
       "defense_tracking": {
         "d_fgm": {
           "value": 1.25,
@@ -12854,46 +12000,6 @@
             "pctile": 0.1902
           }
         }
-      },
-      "rapm": {
-        "1yr": {
-          "off": -0.06,
-          "def": 0.86,
-          "total": 0.8,
-          "off_pctile": null,
-          "def_pctile": null,
-          "total_pctile": null,
-          "poss": 227
-        },
-        "3yr": {
-          "off": 0.48,
-          "def": -0.19,
-          "total": 0.29,
-          "off_pctile": 0.625,
-          "def_pctile": 0.452,
-          "total_pctile": 0.572,
-          "poss": 2363
-        }
-      },
-      "rapm_history": {
-        "2026-27": {
-          "off": -0.06,
-          "def": 0.86,
-          "total": 0.8,
-          "off_pctile": null,
-          "def_pctile": null,
-          "total_pctile": null,
-          "poss": 227
-        },
-        "2025-26": {
-          "off": 0.69,
-          "def": -0.72,
-          "total": -0.02,
-          "off_pctile": 0.683,
-          "def_pctile": 0.325,
-          "total_pctile": 0.515,
-          "poss": 2136
-        }
       }
     },
     {
@@ -12925,7 +12031,7 @@
       "tov_pct": 0.083,
       "reb_pct": 0.114,
       "pace": 97.67,
-      "per": 20.31,
+      "per": 20.27,
       "pct_fga_3pt": 0.368,
       "pct_pts_paint": 0.286,
       "pct_pts_fb": 0.143,
@@ -12966,43 +12072,43 @@
       "pos": "G",
       "fta_rate": 0.2631578947368421,
       "qualified": false,
-      "ppg_pctile": 0.4049586776859504,
-      "rpg_pctile": 0.390495867768595,
-      "orpg_pctile": 0.2768595041322314,
-      "drpg_pctile": 0.45454545454545453,
+      "ppg_pctile": 0.40082644628099173,
+      "rpg_pctile": 0.38636363636363635,
+      "orpg_pctile": 0.27892561983471076,
+      "drpg_pctile": 0.4524793388429752,
       "apg_pctile": 0.7644628099173554,
-      "spg_pctile": 0.6053719008264463,
-      "bpg_pctile": 0.4669421487603306,
+      "spg_pctile": 0.6033057851239669,
+      "bpg_pctile": 0.4607438016528926,
       "tov_pctile": 0.41735537190082644,
-      "fg_pct_pctile": 0.19421487603305784,
+      "fg_pct_pctile": 0.19008264462809918,
       "fg3_pct_pctile": 0.3615702479338843,
       "ft_pct_pctile": 0.890495867768595,
-      "ast_pct_pctile": 0.993801652892562,
-      "tov_pct_pctile": 0.2975206611570248,
-      "efg_pct_pctile": 0.17148760330578514,
-      "ts_pct_pctile": 0.23553719008264462,
-      "reb_pct_pctile": 0.762396694214876,
-      "fta_rate_pctile": 0.5750528541226215,
+      "ast_pct_pctile": 0.9958677685950413,
+      "tov_pct_pctile": 0.29958677685950413,
+      "efg_pct_pctile": 0.1652892561983471,
+      "ts_pct_pctile": 0.22933884297520662,
+      "reb_pct_pctile": 0.7665289256198347,
+      "fta_rate_pctile": 0.5835095137420718,
       "usg_pct_pctile": 0.9214876033057852,
-      "off_rating_pctile": 0.6983471074380165,
-      "def_rating_pctile": 0.1797520661157025,
-      "net_rating_pctile": 0.8161157024793388,
+      "off_rating_pctile": 0.7024793388429752,
+      "def_rating_pctile": 0.17768595041322313,
+      "net_rating_pctile": 0.8099173553719008,
       "ppg_p36": 19.08,
-      "ppg_p36_pctile": 0.7644628099173554,
+      "ppg_p36_pctile": 0.768595041322314,
       "rpg_p36": 9.0,
-      "rpg_p36_pctile": 0.7747933884297521,
+      "rpg_p36_pctile": 0.7830578512396694,
       "orpg_p36": 1.8,
-      "orpg_p36_pctile": 0.5805785123966942,
+      "orpg_p36_pctile": 0.5826446280991735,
       "drpg_p36": 7.2,
-      "drpg_p36_pctile": 0.8739669421487604,
+      "drpg_p36_pctile": 0.8760330578512396,
       "apg_p36": 10.8,
-      "apg_p36_pctile": 0.9896694214876033,
+      "apg_p36_pctile": 0.9917355371900827,
       "spg_p36": 2.88,
-      "spg_p36_pctile": 0.9586776859504132,
+      "spg_p36_pctile": 0.9628099173553719,
       "bpg_p36": 1.0799999999999998,
-      "bpg_p36_pctile": 0.756198347107438,
+      "bpg_p36_pctile": 0.7582644628099173,
       "tov_p36": 2.88,
-      "tov_p36_pctile": 0.7892561983471075,
+      "tov_p36_pctile": 0.7871900826446281,
       "zones": {
         "at_rim": {
           "fga": 4,
@@ -13048,19 +12154,19 @@
       "hustle": {
         "contested_shots": {
           "value": 0.75,
-          "pctile": 0.0201
+          "pctile": 0.02
         },
         "contested_shots_2pt": {
           "value": 0.25,
-          "pctile": 0.0251
+          "pctile": 0.025
         },
         "contested_shots_3pt": {
           "value": 0.5,
-          "pctile": 0.098
+          "pctile": 0.0925
         },
         "deflections": {
           "value": 1.5,
-          "pctile": 0.4899
+          "pctile": 0.49
         },
         "charges_drawn": {
           "value": 0.0,
@@ -13080,7 +12186,7 @@
         },
         "box_outs": {
           "value": 0.25,
-          "pctile": 0.2839
+          "pctile": 0.29
         },
         "pct_box_outs_off": {
           "value": 0.0,
@@ -13088,15 +12194,15 @@
         },
         "pct_box_outs_def": {
           "value": 1.0,
-          "pctile": 0.5427
+          "pctile": 0.565
         }
       },
       "stl_p75": 2.9487048223610115,
       "deflections_p75": 5.528821541926896,
       "stl_pct": 0.03792536615170659,
       "blk_pct": 0.028579881656804734,
-      "stl_pct_pctile": 0.9930555555555556,
-      "blk_pct_pctile": 0.7673611111111112,
+      "stl_pct_pctile": 0.993127147766323,
+      "blk_pct_pctile": 0.7628865979381443,
       "career": {
         "totals": {
           "pts": 125,
@@ -13281,23 +12387,23 @@
             "ft_pct": 1.0,
             "ts_pct": 0.495,
             "efg_pct": 0.421,
-            "pts_pctile": 0.4049586776859504,
-            "reb_pctile": 0.390495867768595,
+            "pts_pctile": 0.40082644628099173,
+            "reb_pctile": 0.38636363636363635,
             "ast_pctile": 0.7644628099173554,
-            "stl_pctile": 0.6053719008264463,
-            "blk_pctile": 0.4669421487603306,
+            "stl_pctile": 0.6033057851239669,
+            "blk_pctile": 0.4607438016528926,
             "tov_pctile": 0.41735537190082644,
-            "fg_pct_pctile": 0.19421487603305784,
+            "fg_pct_pctile": 0.19008264462809918,
             "fg3_pct_pctile": 0.3615702479338843,
             "ft_pct_pctile": 0.890495867768595,
-            "ts_pct_pctile": 0.23553719008264462,
-            "efg_pct_pctile": 0.17148760330578514,
-            "reb_pct_pctile": 0.762396694214876,
-            "ast_pct_pctile": 0.993801652892562,
-            "stl_pct_pctile": 0.9930555555555556,
-            "blk_pct_pctile": 0.7673611111111112,
-            "tov_pct_pctile": 0.2975206611570248,
-            "fta_rate_pctile": 0.5750528541226215,
+            "ts_pct_pctile": 0.22933884297520662,
+            "efg_pct_pctile": 0.1652892561983471,
+            "reb_pct_pctile": 0.7665289256198347,
+            "ast_pct_pctile": 0.9958677685950413,
+            "stl_pct_pctile": 0.993127147766323,
+            "blk_pct_pctile": 0.7628865979381443,
+            "tov_pct_pctile": 0.29958677685950413,
+            "fta_rate_pctile": 0.5835095137420718,
             "reb_pct": 0.114,
             "ast_pct": 0.48,
             "stl_pct": 0.03792536615170659,
@@ -13305,17 +12411,17 @@
             "tov_pct": 0.083,
             "fta_rate": 0.2631578947368421,
             "contested_shots": 0.75,
-            "contested_shots_pctile": 0.0201,
+            "contested_shots_pctile": 0.02,
             "contested_shots_2pt": 0.25,
-            "contested_shots_2pt_pctile": 0.0251,
+            "contested_shots_2pt_pctile": 0.025,
             "contested_shots_3pt": 0.5,
-            "contested_shots_3pt_pctile": 0.098,
+            "contested_shots_3pt_pctile": 0.0925,
             "box_outs": 0.25,
-            "box_outs_pctile": 0.2839,
+            "box_outs_pctile": 0.29,
             "pct_box_outs_off": 0.0,
             "pct_box_outs_off_pctile": 0.0,
             "pct_box_outs_def": 1.0,
-            "pct_box_outs_def_pctile": 0.5427,
+            "pct_box_outs_def_pctile": 0.565,
             "screen_assists": 0.0,
             "screen_assists_pctile": 0.0,
             "screen_ast_pts": 0.0,
@@ -13323,7 +12429,7 @@
             "charges_drawn": 0.0,
             "charges_drawn_pctile": 0.0,
             "deflections": 1.5,
-            "deflections_pctile": 0.4899,
+            "deflections_pctile": 0.49,
             "loose_balls_recovered": 0.0,
             "loose_balls_recovered_pctile": 0.0
           }
@@ -13331,7 +12437,7 @@
       },
       "td3_total": 0,
       "pie": 0.168,
-      "per_pctile": 0.903,
+      "per_pctile": 0.899,
       "defense_tracking": {
         "d_fgm": {
           "value": 0.75,
@@ -13563,55 +12669,6 @@
             "pctile": 0.1131
           }
         }
-      },
-      "rapm": {
-        "1yr": {
-          "off": 0.02,
-          "def": 0.37,
-          "total": 0.39,
-          "off_pctile": null,
-          "def_pctile": null,
-          "total_pctile": null,
-          "poss": 71
-        },
-        "3yr": {
-          "off": -1.51,
-          "def": 1.49,
-          "total": -0.03,
-          "off_pctile": 0.188,
-          "def_pctile": 0.836,
-          "total_pctile": 0.515,
-          "poss": 1201
-        }
-      },
-      "rapm_history": {
-        "2026-27": {
-          "off": 0.02,
-          "def": 0.37,
-          "total": 0.39,
-          "off_pctile": null,
-          "def_pctile": null,
-          "total_pctile": null,
-          "poss": 71
-        },
-        "2025-26": {
-          "off": -2.29,
-          "def": 0.37,
-          "total": -1.92,
-          "off_pctile": 0.065,
-          "def_pctile": 0.588,
-          "total_pctile": 0.196,
-          "poss": 879
-        },
-        "2024-25": {
-          "off": 0.6,
-          "def": 1.1,
-          "total": 1.7,
-          "off_pctile": null,
-          "def_pctile": null,
-          "total_pctile": null,
-          "poss": 251
-        }
       }
     },
     {
@@ -13643,7 +12700,7 @@
       "tov_pct": 0.14300000000000002,
       "reb_pct": 0.089,
       "pace": 96.54,
-      "per": 4.23,
+      "per": 4.21,
       "pct_fga_3pt": 1.0,
       "pct_pts_paint": 0.0,
       "pct_pts_fb": 0.0,
@@ -13685,42 +12742,42 @@
       "fta_rate": 0.0,
       "qualified": false,
       "ppg_pctile": 0.0371900826446281,
-      "rpg_pctile": 0.08471074380165289,
+      "rpg_pctile": 0.08057851239669421,
       "orpg_pctile": 0.0,
-      "drpg_pctile": 0.16735537190082644,
-      "apg_pctile": 0.14049586776859505,
-      "spg_pctile": 0.16735537190082644,
+      "drpg_pctile": 0.16322314049586778,
+      "apg_pctile": 0.1384297520661157,
+      "spg_pctile": 0.16322314049586778,
       "bpg_pctile": 0.0,
-      "tov_pctile": 0.08057851239669421,
+      "tov_pctile": 0.07851239669421488,
       "fg_pct_pctile": 0.05991735537190083,
-      "fg3_pct_pctile": 0.28512396694214875,
+      "fg3_pct_pctile": 0.2830578512396694,
       "ft_pct_pctile": 0.0,
-      "ast_pct_pctile": 0.2975206611570248,
+      "ast_pct_pctile": 0.30165289256198347,
       "tov_pct_pctile": 0.8243801652892562,
-      "efg_pct_pctile": 0.10743801652892562,
-      "ts_pct_pctile": 0.08264462809917356,
-      "reb_pct_pctile": 0.5681818181818182,
+      "efg_pct_pctile": 0.1012396694214876,
+      "ts_pct_pctile": 0.07644628099173553,
+      "reb_pct_pctile": 0.5661157024793388,
       "fta_rate_pctile": 0.0,
-      "usg_pct_pctile": 0.08057851239669421,
+      "usg_pct_pctile": 0.07851239669421488,
       "off_rating_pctile": 0.9958677685950413,
       "def_rating_pctile": 0.01652892561983471,
       "net_rating_pctile": 0.9896694214876033,
       "ppg_p36": 5.142857142857142,
-      "ppg_p36_pctile": 0.047520661157024795,
+      "ppg_p36_pctile": 0.045454545454545456,
       "rpg_p36": 6.857142857142857,
-      "rpg_p36_pctile": 0.5971074380165289,
+      "rpg_p36_pctile": 0.6012396694214877,
       "orpg_p36": 0.0,
       "orpg_p36_pctile": 0.0,
       "drpg_p36": 6.857142857142857,
-      "drpg_p36_pctile": 0.8471074380165289,
+      "drpg_p36_pctile": 0.8450413223140496,
       "apg_p36": 3.4285714285714284,
-      "apg_p36_pctile": 0.5640495867768595,
+      "apg_p36_pctile": 0.5661157024793388,
       "spg_p36": 1.7142857142857142,
       "spg_p36_pctile": 0.8037190082644629,
       "bpg_p36": 0.0,
       "bpg_p36_pctile": 0.0,
       "tov_p36": 1.7142857142857142,
-      "tov_p36_pctile": 0.3760330578512397,
+      "tov_p36_pctile": 0.3739669421487603,
       "zones": {
         "at_rim": {
           "fga": 0,
@@ -13766,7 +12823,7 @@
       "hustle": {
         "contested_shots": {
           "value": 1.0,
-          "pctile": 0.0477
+          "pctile": 0.05
         },
         "contested_shots_2pt": {
           "value": 0.0,
@@ -13774,11 +12831,11 @@
         },
         "contested_shots_3pt": {
           "value": 1.0,
-          "pctile": 0.3141
+          "pctile": 0.3175
         },
         "deflections": {
           "value": 2.0,
-          "pctile": 0.7236
+          "pctile": 0.7275
         },
         "charges_drawn": {
           "value": 0.0,
@@ -13813,7 +12870,7 @@
       "deflections_p75": 17.757258279321672,
       "stl_pct": 0.022574622709349155,
       "blk_pct": 0.0,
-      "stl_pct_pctile": 0.8298611111111112,
+      "stl_pct_pctile": 0.8316151202749141,
       "blk_pct_pctile": 0.0,
       "career": {
         "totals": {
@@ -14537,19 +13594,19 @@
             "ts_pct": 0.375,
             "efg_pct": 0.375,
             "pts_pctile": 0.0371900826446281,
-            "reb_pctile": 0.08471074380165289,
-            "ast_pctile": 0.14049586776859505,
-            "stl_pctile": 0.16735537190082644,
+            "reb_pctile": 0.08057851239669421,
+            "ast_pctile": 0.1384297520661157,
+            "stl_pctile": 0.16322314049586778,
             "blk_pctile": 0.0,
-            "tov_pctile": 0.08057851239669421,
+            "tov_pctile": 0.07851239669421488,
             "fg_pct_pctile": 0.05991735537190083,
-            "fg3_pct_pctile": 0.28512396694214875,
+            "fg3_pct_pctile": 0.2830578512396694,
             "ft_pct_pctile": 0.0,
-            "ts_pct_pctile": 0.08264462809917356,
-            "efg_pct_pctile": 0.10743801652892562,
-            "reb_pct_pctile": 0.5681818181818182,
-            "ast_pct_pctile": 0.2975206611570248,
-            "stl_pct_pctile": 0.8298611111111112,
+            "ts_pct_pctile": 0.07644628099173553,
+            "efg_pct_pctile": 0.1012396694214876,
+            "reb_pct_pctile": 0.5661157024793388,
+            "ast_pct_pctile": 0.30165289256198347,
+            "stl_pct_pctile": 0.8316151202749141,
             "blk_pct_pctile": 0.0,
             "tov_pct_pctile": 0.8243801652892562,
             "fta_rate_pctile": 0.0,
@@ -14560,11 +13617,11 @@
             "tov_pct": 0.14300000000000002,
             "fta_rate": 0.0,
             "contested_shots": 1.0,
-            "contested_shots_pctile": 0.0477,
+            "contested_shots_pctile": 0.05,
             "contested_shots_2pt": 0.0,
             "contested_shots_2pt_pctile": 0.0,
             "contested_shots_3pt": 1.0,
-            "contested_shots_3pt_pctile": 0.3141,
+            "contested_shots_3pt_pctile": 0.3175,
             "box_outs": 0.0,
             "box_outs_pctile": 0.0,
             "pct_box_outs_off": 0.0,
@@ -14578,7 +13635,7 @@
             "charges_drawn": 0.0,
             "charges_drawn_pctile": 0.0,
             "deflections": 2.0,
-            "deflections_pctile": 0.7236,
+            "deflections_pctile": 0.7275,
             "loose_balls_recovered": 0.0,
             "loose_balls_recovered_pctile": 0.0
           }
@@ -14586,9 +13643,9 @@
       },
       "td3_total": 0,
       "pie": 0.048,
-      "per_pctile": 0.009,
+      "per_pctile": 0.006,
       "pis": 8.03,
-      "twi_plus": 63.55,
+      "twi_plus": 63.4,
       "defense_tracking": {
         "d_fgm": {
           "value": 0.8,
@@ -14820,193 +13877,32 @@
             "pctile": 0.4242
           }
         }
-      },
-      "rapm": {
-        "1yr": {
-          "off": 0.46,
-          "def": 0.44,
-          "total": 0.9,
-          "off_pctile": null,
-          "def_pctile": null,
-          "total_pctile": null,
-          "poss": 42
-        },
-        "3yr": {
-          "off": 1.53,
-          "def": 2.37,
-          "total": 3.89,
-          "off_pctile": 0.826,
-          "def_pctile": 0.934,
-          "total_pctile": 0.934,
-          "poss": 10585
-        }
-      },
-      "rapm_history": {
-        "2026-27": {
-          "off": 0.46,
-          "def": 0.44,
-          "total": 0.9,
-          "off_pctile": null,
-          "def_pctile": null,
-          "total_pctile": null,
-          "poss": 42
-        },
-        "2025-26": {
-          "off": -2.8,
-          "def": 0.66,
-          "total": -2.14,
-          "off_pctile": 0.022,
-          "def_pctile": 0.679,
-          "total_pctile": 0.156,
-          "poss": 2642
-        },
-        "2024-25": {
-          "off": 4.26,
-          "def": 2.17,
-          "total": 6.43,
-          "off_pctile": 0.99,
-          "def_pctile": 0.926,
-          "total_pctile": 0.992,
-          "poss": 7901
-        },
-        "2023-24": {
-          "off": 0.57,
-          "def": 0.68,
-          "total": 1.25,
-          "off_pctile": 0.655,
-          "def_pctile": 0.678,
-          "total_pctile": 0.727,
-          "poss": 7691
-        },
-        "2022-23": {
-          "off": -0.1,
-          "def": 0.81,
-          "total": 0.71,
-          "off_pctile": 0.47,
-          "def_pctile": 0.73,
-          "total_pctile": 0.63,
-          "poss": 8282
-        },
-        "2021-22": {
-          "off": 3.8,
-          "def": 0.21,
-          "total": 4.01,
-          "off_pctile": 0.979,
-          "def_pctile": 0.571,
-          "total_pctile": 0.961,
-          "poss": 12913
-        },
-        "2020-21": {
-          "off": 4.03,
-          "def": 0.72,
-          "total": 4.75,
-          "off_pctile": 0.983,
-          "def_pctile": 0.711,
-          "total_pctile": 0.974,
-          "poss": 8641
-        },
-        "2019-20": {
-          "off": 1.86,
-          "def": 1.48,
-          "total": 3.34,
-          "off_pctile": 0.86,
-          "def_pctile": 0.874,
-          "total_pctile": 0.948,
-          "poss": 9410
-        },
-        "2018-19": {
-          "off": -0.73,
-          "def": 0.27,
-          "total": -0.46,
-          "off_pctile": 0.303,
-          "def_pctile": 0.589,
-          "total_pctile": 0.422,
-          "poss": 8138
-        },
-        "2017-18": {
-          "off": -0.75,
-          "def": 1.23,
-          "total": 0.48,
-          "off_pctile": 0.311,
-          "def_pctile": 0.808,
-          "total_pctile": 0.579,
-          "poss": 1768
-        },
-        "2016-17": {
-          "off": -0.05,
-          "def": -0.05,
-          "total": -0.1,
-          "off_pctile": 0.55,
-          "def_pctile": 0.497,
-          "total_pctile": 0.487,
-          "poss": 6208
-        }
       }
     }
   ],
   "league_medians": {
-    "ppg": 7.05,
-    "rpg": 3.1,
+    "ppg": 7.0,
+    "rpg": 3.05,
     "orpg": 0.8,
     "drpg": 2.2,
     "apg": 1.5,
     "spg": 0.6,
     "bpg": 0.3,
     "tov": 0.9,
-    "fg_pct": 0.4425,
-    "fg3_pct": 0.322,
+    "fg_pct": 0.4435,
+    "fg3_pct": 0.3215,
     "ft_pct": 0.7535000000000001,
-    "ast_pct": 0.126,
+    "ast_pct": 0.125,
     "tov_pct": 0.105,
     "efg_pct": 0.524,
-    "ts_pct": 0.561,
+    "ts_pct": 0.56,
     "reb_pct": 0.079,
-    "fta_rate": 0.24137931034482757,
-    "usg_pct": 0.172,
+    "fta_rate": 0.23913043478260873,
+    "usg_pct": 0.17149999999999999,
     "off_rating": 109.95,
-    "def_rating": 111.1,
-    "net_rating": -0.8500000000000001,
-    "stl_pct": 0.015991495068770664,
-    "blk_pct": 0.015134812693867811
-  },
-  "rapm_meta": {
-    "source": "Jeremias Engelmann (@JerryEngelmann), Nov 2026 snapshot",
-    "method": "sklearn.linear_model.Ridge, alpha=2000, X=\u00b11 lineup matrix",
-    "qualifier": "500+ possessions in window for percentile rank",
-    "snapshot_end": "2026-11-15",
-    "windows": {
-      "1yr": {
-        "seasons": [
-          "2026-27"
-        ],
-        "n_players": 471,
-        "n_poss": 37463
-      },
-      "3yr": {
-        "seasons": [
-          "2024-25",
-          "2025-26",
-          "2026-27"
-        ],
-        "n_players": 745,
-        "n_poss": 549650
-      }
-    },
-    "history_seasons": [
-      "2026-27",
-      "2025-26",
-      "2024-25",
-      "2023-24",
-      "2022-23",
-      "2021-22",
-      "2020-21",
-      "2019-20",
-      "2018-19",
-      "2017-18",
-      "2016-17",
-      "2015-16",
-      "2014-15",
-      "2013-14"
-    ]
+    "def_rating": 111.45,
+    "net_rating": -0.9,
+    "stl_pct": 0.01590596583417685,
+    "blk_pct": 0.01515151515151515
   }
 }
