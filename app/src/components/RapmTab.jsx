@@ -59,6 +59,20 @@ export default function RapmTab({ players, singlePlayer = false }) {
         </p>
       </div>
 
+      <div className="pctile-legend">
+        <div className="pctile-legend-gradient">
+          <div className="pctile-legend-bar" aria-hidden="true"></div>
+          <div className="pctile-legend-labels">
+            <span className="pctile-legend-label">Worst</span>
+            <span className="pctile-legend-label">League avg</span>
+            <span className="pctile-legend-label">Best</span>
+          </div>
+        </div>
+        <div className="pctile-legend-note">
+          <span className="pctile-legend-num-highlight">Number</span> in parentheses is the player's league-wide percentile rank (0-100). Higher = better.
+        </div>
+      </div>
+
       <div className="rapm-table-wrap">
         <table className="rapm-table">
           <thead>
@@ -143,7 +157,7 @@ function rapmCell(value, pctile) {
     <div className="rapm-cell" style={{ background: bg }}>
       <span className="rapm-value">{label}</span>
       {pctile != null && (
-        <span className="rapm-pctile"> ({Math.round(pctile * 100)}p)</span>
+        <span className="rapm-pctile"> ({Math.round(pctile * 100)})</span>
       )}
     </div>
   )
