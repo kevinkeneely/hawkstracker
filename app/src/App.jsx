@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState, useRef } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import PlayerStatsPage from './pages/PlayerStatsPage'
 import TeamStatsPage from './pages/TeamStatsPage'
@@ -241,12 +241,10 @@ function App() {
         )}
         <nav className="tabs">
           <NavLink to="/players" className="tab">Player Stats</NavLink>
-          <NavLink to="/trends" className="tab">Trends</NavLink>
-          <NavLink to="/insights" className="tab">Insights</NavLink>
           <NavLink to="/lineups" className="tab">Lineups</NavLink>
-          <AdvancedTabLink />
-          <NavLink to="/leaders" className="tab">Leaders</NavLink>
+          <NavLink to="/insights" className="tab">Insights</NavLink>
           <NavLink to="/standings" className="tab">Standings</NavLink>
+          <MoreTab />
         </nav>
       </header>
       <section>
@@ -282,27 +280,6 @@ function App() {
 
 export default App
 
-/**
- * AdvancedTabLink — nav tab that routes to the Shooting page by default but
- * stays visually active on any of the 4 Advanced routes (shooting, defense,
- * playmaking, hustle). The in-page section nav on those pages handles
- * switching between them.
- */
-function AdvancedTabLink() {
-  const location = useLocation()
-  const advancedRoutes = ['/shooting', '/defense', '/playmaking', '/hustle']
-  const isActive = advancedRoutes.includes(location.pathname)
-  return (
-    <NavLink
-      to="/shooting"
-      className={`tab ${isActive ? 'active' : ''}`}
-      end={false}
-    >
-      Scatterplots
-    </NavLink>
-  )
-}
-
 function _AdvancedDropdown_OLD() {
   const navigate = useNavigate()
   const location = useLocation()
@@ -335,3 +312,80 @@ function _AdvancedDropdown_OLD() {
   )
 }
 
+/**
+ * MoreTab — click-to-open dropdown holding the less-frequently-used tabs
+ * (Trends, Scatterplots, Leaders). The button shows an active style
+ * whenever the current route lives inside the dropdown's children, so
+ * the user can tell which parent group they're in.
+ *
+ * Nov 29: top-level nav consolidated from 7 tabs to 5, with these three
+ * moved under this dropdown to reduce header clutter on narrow screens.
+ */
+function MoreTab() {
+  const location = useLocation()
+  const navigate = useNavigate()
+  const [open, setOpen] = useState(false)
+  const containerRef = useRef(null)
+
+  const items = [
+    { to: '/trends',   label: 'Trends',       match: (p) => p === '/trends' },
+    { to: '/shooting', label: 'Scatterplots', match: (p) => ['/shooting', '/defense', '/playmaking', '/hustle'].includes(p) },
+    { to: '/leaders',  label: 'Leaders',      match: (p) => p === '/leaders' },
+  ]
+  const isActive = items.some((it) => it.match(location.pathname))
+
+  // Close on outside click and on Escape. Register listeners only while open
+  // to keep the global listener count minimal.
+  useEffect(() => {
+    if (!open) return
+    function onDown(e) {
+      if (containerRef.current && !containerRef.current.contains(e.target)) {
+        setOpen(false)
+      }
+    }
+    function onKey(e) {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('mousedown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  function selectItem(to) {
+    setOpen(false)
+    navigate(to)
+  }
+
+  return (
+    <div className="more-tab-wrap" ref={containerRef}>
+      <button
+        type="button"
+        className={`tab more-tab-button ${isActive ? 'active' : ''}`}
+        onClick={() => setOpen((v) => !v)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+      >
+        More
+        <span className="more-tab-caret" aria-hidden="true">{open ? '▴' : '▾'}</span>
+      </button>
+      {open && (
+        <div className="more-tab-menu" role="menu">
+          {items.map((it) => (
+            <button
+              key={it.to}
+              type="button"
+              role="menuitem"
+              className={`more-tab-item ${it.match(location.pathname) ? 'active' : ''}`}
+              onClick={() => selectItem(it.to)}
+            >
+              {it.label}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}

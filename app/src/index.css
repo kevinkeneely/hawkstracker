@@ -6359,3 +6359,58 @@ header {
     gap: 16px;
   }
 }
+
+/* More tab dropdown (Nov 29) — holds Trends, Scatterplots, Leaders.
+ * Click to open, click outside or Escape to close. Shows active style
+ * when the current route lives inside the dropdown. */
+.more-tab-wrap {
+  position: relative;
+  display: inline-block;
+}
+.more-tab-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+}
+.more-tab-caret {
+  font-size: 10px;
+  opacity: 0.7;
+  margin-left: 2px;
+}
+.more-tab-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  min-width: 160px;
+  background: var(--bg, #141414);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  padding: 4px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.more-tab-item {
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.more-tab-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.more-tab-item.active {
+  color: #e03a3e;
+  font-weight: 600;
+}
