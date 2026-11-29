@@ -82,8 +82,27 @@ export default function TrendSparkline({
                r:3 since the sparkline is ~48px tall, not 420px like the
                point-diff chart — scaled down proportionally. recharts
                skips dots at null values automatically. */
-            dot={{ r: 2, fill: color, stroke: 'var(--bg)', strokeWidth: 1 }}
-            activeDot={{ r: 3, fill: color }}
+            /* Nov 29: in-window dots render bolder (bigger radius + thicker
+               outline) than out-of-window dots so the user can see at a
+               glance which games are feeding the "Last N" rolling average.
+               Out-of-window dots are kept but faded. Nulls still skip. */
+            dot={(props) => {
+              const { cx, cy, payload } = props
+              if (cx == null || cy == null) return null
+              const inWin = payload.inWindow
+              return (
+                <circle
+                  cx={cx}
+                  cy={cy}
+                  r={inWin ? 3 : 2}
+                  fill={color}
+                  fillOpacity={inWin ? 1 : 0.55}
+                  stroke="var(--bg)"
+                  strokeWidth={inWin ? 1.5 : 1}
+                />
+              )
+            }}
+            activeDot={{ r: 4, fill: color, stroke: 'var(--bg)', strokeWidth: 1.5 }}
             isAnimationActive={false}
             connectNulls
           />
