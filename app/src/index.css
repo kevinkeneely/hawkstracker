@@ -6311,3 +6311,21 @@ header {
 .rapm-history-table tr:hover {
   background: transparent;
 }
+
+/* Row + column dividers for both RAPM tables (Nov 28). */
+.rapm-table th,
+.rapm-table td {
+  border-right: 1px solid var(--border);
+}
+.rapm-table th:last-child,
+.rapm-table td:last-child {
+  border-right: none;
+}
+/* The main table already has row dividers via .rapm-row / .rapm-sub-row.
+ * The history table's plain <tr>s need their own border-bottom. */
+.rapm-history-table tbody td {
+  border-bottom: 1px solid var(--border);
+}
+.rapm-history-table tbody tr:last-child td {
+  border-bottom: none;
+}
