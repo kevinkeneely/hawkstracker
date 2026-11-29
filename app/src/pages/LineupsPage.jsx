@@ -70,7 +70,7 @@ const ONOFF_COLS = [
   { key: 'net_swing',      label: 'Swing',   align: 'right',  format: (v) => fmtSigned(v) },
 ]
 
-const DEFAULT_ONOFF_MIN = 50   // filter out noise from tiny-sample players
+const DEFAULT_ONOFF_MIN = 100  // filter out noise from tiny-sample players
 
 function OnOffView({ data }) {
   const [minMin, setMinMin] = useState(DEFAULT_ONOFF_MIN)
@@ -101,7 +101,7 @@ function OnOffView({ data }) {
           is meaningfully better with them playing.
         </p>
         <FilterBar
-          options={[0, 20, 50, 100, 200]}
+          options={[0, 100, 200, 300]}
           value={minMin}
           onChange={setMinMin}
           label="Minimum minutes on court:"
