@@ -142,6 +142,18 @@ run_step transform_hawks_defense_tracking    python3 -m pipeline.transform_hawks
 run_step transform_hawks_playmaking_tracking python3 -m pipeline.transform_hawks_playmaking_tracking
 run_step transform_hawks_shooting_tracking   python3 -m pipeline.transform_hawks_shooting_tracking
 
+# RAPM merge — attach Hawks-only Jerry Engelmann RAPM subsets to each
+# player in hawksData. MUST run AFTER every hawksData-writing step above,
+# because transform.py (and the enrichment transforms) overwrite the
+# player objects wholesale; if this ran earlier, the next enrichment
+# would strip the rapm / rapm_history fields back off.
+#
+# Silently skips attachment for a player / season when the per-season
+# engelmann_rapm-{window}-{season}.json isn't on disk yet, so this is
+# safe to leave in the daily chain even before compute_rapm.py has been
+# run for a new season.
+run_step merge_rapm_into_hawksdata    python3 -m pipeline.merge_rapm_into_hawksdata
+
 run_step fetch_schedule               python3 -m pipeline.fetch_schedule
 run_step fetch_upcoming               python3 -m pipeline.fetch_upcoming
 run_step transform_schedule           python3 -m pipeline.transform_schedule
