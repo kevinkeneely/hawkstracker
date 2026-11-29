@@ -5031,67 +5031,46 @@ header {
   max-width: 100%;
 }
 
-/* Top-row pairing on desktop: ELO (70%) + Matchup Preview (30%) side-by-side.
-   Below 900px (tablets, phones) they stack full-width in their natural order.
-   align-items: start so Matchup doesn't stretch to the taller ELO section's
-   height — each card keeps its natural height. */
-.insights-top-row {
+/* Nov 29: unified Insights main grid (replacing the old top-row /
+   bottom-row pair). On desktop:
+     - Regression Candidates (table) spans the full height of the left col
+     - Matchup Preview sits in the top-right
+     - Form Watch sits in the bottom-right, directly below Matchup
+   Below 900px, all three stack full-width in source order (Regression →
+   Matchup → Form Watch) via the default flex direction. */
+.insights-main-grid {
   display: flex;
   flex-direction: column;
   gap: 24px;
   min-width: 0;
 }
-
-@media (min-width: 900px) {
-  .insights-top-row {
-    display: grid;
-    grid-template-columns: 70fr 30fr;
-    align-items: start;
-    gap: 24px;
-  }
-  /* Ensure nested cards shrink properly inside the grid cells — recharts'
-     ResponsiveContainer needs min-width: 0 on an ancestor to compute width
-     correctly when the grid cell is narrower than the chart's intrinsic
-     content. */
-  .insights-top-row > * {
-    min-width: 0;
-  }
-}
-
-/* Nov 19: bottom row on Insights — Regression table (left) + Form Watch
-   (right) side-by-side at 50/50 on desktop (≥900px), stacking to full-
-   width columns below that breakpoint. Matches the existing top-row
-   pattern on the same page. Form Watch's own margin-top is zeroed inside
-   this grid because the grid gap already handles vertical spacing. */
-.insights-bottom-row {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  min-width: 0;
-}
-
-.insights-bottom-row > * {
+.insights-main-grid > * {
   min-width: 0;
   max-width: 100%;
 }
-
-/* Form Watch defines its own section margin-top so it has breathing room
-   when it's a standalone block. Inside the insights-bottom-row grid, the
-   grid gap handles that spacing instead — zero the margin so Form Watch
-   lines up flush with the top of its column. */
-.insights-bottom-row .form-watch-section {
+.insights-main-grid .form-watch-section {
   margin-top: 0;
 }
 
 @media (min-width: 900px) {
-  .insights-bottom-row {
+  .insights-main-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
     align-items: start;
     gap: 24px;
   }
-  .insights-bottom-row > * {
-    min-width: 0;
+  .insights-regression-col {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  .insights-matchup-col {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .insights-formwatch-col {
+    grid-column: 2;
+    grid-row: 2;
   }
 }
 

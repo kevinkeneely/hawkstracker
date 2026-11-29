@@ -10,58 +10,55 @@ import MilestonesToWatch from '../components/MilestonesToWatch'
  *
  * Current layout (see claude/advanced-metrics-plan.md for history):
  *
- *   Top row (≥900px, 70/30):
- *     - Regression Candidates scatter — Hawks players actual vs expected eFG%
- *     - Matchup Preview               — next game head-to-head
+ *   Main grid (≥900px):
+ *     Left column, full height:
+ *       - Regression Candidates (table) — ranked Hawks + League tabs
+ *     Right column, stacked:
+ *       - Matchup Preview  — next game head-to-head (top)
+ *       - Form Watch       — who's hot / cold vs season (bottom)
  *
- *   Second row (≥900px, 50/50):
- *     - Regression Candidates table   — ranked Hawks + League tabs (left)
- *     - Form Watch                    — who's hot / cold vs season (right)
- *     Both stack to full-width columns below 900px for phones / narrow
- *     tablets, in source order (Regression first, Form Watch second).
+ *     Below 900px (tablets, phones): all three stack full-width in source
+ *     order (Regression → Matchup → Form Watch).
  *
- *   Third row (full width):
+ *   Below the grid (full width):
  *     - Pace Projections — "on pace for X" cards per counting stat.
+ *     - Milestones to Watch — career round numbers and personal bests on
+ *       pace to be reached this season.
  *
- * Nov 19: moved Form Watch here from the Player Stats tab.
- * Nov 20: added Pace Projections as a third row.
- * Nov 20: added Milestones to Watch as a fourth row (career round numbers
- *         and personal bests on pace to be reached this season).
+ * History:
+ *   Nov 19: moved Form Watch here from the Player Stats tab.
+ *   Nov 20: added Pace Projections as a third row.
+ *   Nov 20: added Milestones to Watch as a fourth row.
+ *   Nov 29: removed the Regression Candidates scatter plot (top row).
+ *           Matchup Preview moved into the right column of the main grid,
+ *           directly above Form Watch. Regression table now spans the
+ *           full height of the left column. One grid instead of two rows.
  *
- * Note: ELO (Rolling Power Rating) now lives on the home page next to
+ * Note: ELO (Rolling Power Rating) lives on the home page next to
  * the point-differential chart, since both answer "how is the team
  * doing right now" at a glance.
- *
- * Two <RegressionCandidates /> instances share the same inputs; each
- * memoizes its own derivation, so the double-compute cost is small
- * (~500 player rows, no network).
  */
 export default function InsightsPage({ playerData, leagueLeaderboards, gameLogs }) {
   const hasRegression = playerData && leagueLeaderboards
 
   return (
     <div className="insights-page">
-      <div className="insights-top-row">
-        {hasRegression ? (
-          <RegressionCandidates
-            hawksPlayers={playerData.players}
-            leaguePlayers={leagueLeaderboards.players}
-            view="scatter"
-          />
-        ) : (
-          <div />
-        )}
-        <MatchupPreview />
-      </div>
-      <div className="insights-bottom-row">
-        {hasRegression && (
-          <RegressionCandidates
-            hawksPlayers={playerData.players}
-            leaguePlayers={leagueLeaderboards.players}
-            view="table"
-          />
-        )}
-        <FormWatchRow gameLogs={gameLogs} />
+      <div className="insights-main-grid">
+        <div className="insights-regression-col">
+          {hasRegression && (
+            <RegressionCandidates
+              hawksPlayers={playerData.players}
+              leaguePlayers={leagueLeaderboards.players}
+              view="table"
+            />
+          )}
+        </div>
+        <div className="insights-matchup-col">
+          <MatchupPreview />
+        </div>
+        <div className="insights-formwatch-col">
+          <FormWatchRow gameLogs={gameLogs} />
+        </div>
       </div>
       <PaceProjections />
       <MilestonesToWatch />
