@@ -5051,6 +5051,15 @@ header {
 .insights-main-grid .form-watch-section {
   margin-top: 0;
 }
+/* Zero the regression table's own top spacing when it's in the insights
+   grid, so its top aligns with the Form Watch card's top in the right
+   column. The margin/padding/border were sized for the old below-the-
+   scatter layout. */
+.insights-regression-col .rc-section {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
 
 @media (min-width: 900px) {
   .insights-main-grid {
