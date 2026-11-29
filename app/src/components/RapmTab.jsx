@@ -84,7 +84,6 @@ export default function RapmTab({ players, singlePlayer = false }) {
               <th className="rapm-col-name">Player</th>
               <th className="rapm-col-val">1-Year RAPM</th>
               <th className="rapm-col-val">3-Year RAPM</th>
-              <th className="rapm-col-poss">Poss (1yr / 3yr)</th>
             </tr>
           </thead>
           <tbody>
@@ -103,9 +102,6 @@ export default function RapmTab({ players, singlePlayer = false }) {
                     </td>
                     <td>{rapmCell(r1?.total, r1?.total_pctile)}</td>
                     <td>{rapmCell(r3?.total, r3?.total_pctile)}</td>
-                    <td className="rapm-col-poss">
-                      {possPair(r1?.poss, r3?.poss)}
-                    </td>
                   </tr>
                   {isOpen && (
                     <>
@@ -113,19 +109,16 @@ export default function RapmTab({ players, singlePlayer = false }) {
                         <td className="rapm-sub-label">Off</td>
                         <td>{rapmCell(r1?.off, r1?.off_pctile)}</td>
                         <td>{rapmCell(r3?.off, r3?.off_pctile)}</td>
-                        <td></td>
                       </tr>
                       <tr className="rapm-sub-row">
                         <td className="rapm-sub-label">Def</td>
                         <td>{rapmCell(r1?.def, r1?.def_pctile)}</td>
                         <td>{rapmCell(r3?.def, r3?.def_pctile)}</td>
-                        <td></td>
                       </tr>
                       <tr className="rapm-sub-row rapm-sub-row-last">
                         <td className="rapm-sub-label">Tot</td>
                         <td>{rapmCell(r1?.total, r1?.total_pctile)}</td>
                         <td>{rapmCell(r3?.total, r3?.total_pctile)}</td>
-                        <td></td>
                       </tr>
                     </>
                   )}
@@ -166,11 +159,6 @@ function rapmCell(value, pctile) {
   )
 }
 
-function possPair(p1, p3) {
-  const fmt = (v) => (v == null ? '—' : v.toLocaleString())
-  return <span className="rapm-poss">{fmt(p1)} / {fmt(p3)}</span>
-}
-
 
 // Per-season history list shown on single-player views (above the 1yr/3yr
 // table). Just totals — simpler to scan at a glance — with the same
@@ -187,7 +175,6 @@ function CareerHistory({ history }) {
             <tr>
               <th className="rapm-col-name">Season</th>
               <th className="rapm-col-val">Total RAPM</th>
-              <th className="rapm-col-poss">Possessions</th>
             </tr>
           </thead>
           <tbody>
@@ -197,9 +184,6 @@ function CareerHistory({ history }) {
                 <tr key={season}>
                   <td className="rapm-col-name">{season}</td>
                   <td>{rapmCell(rec?.total, rec?.total_pctile)}</td>
-                  <td className="rapm-col-poss">
-                    {rec?.poss != null ? rec.poss.toLocaleString() : '—'}
-                  </td>
                 </tr>
               )
             })}
