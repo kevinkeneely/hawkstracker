@@ -5090,6 +5090,12 @@ header {
   }
 }
 
+/* Home page: kill the default .mp-section top margin so its card top
+   aligns with the ELO card's top in row 1. */
+.home-matchup .mp-section {
+  margin-top: 0;
+}
+
 /* KPI tile modifier: 2 columns × 4 rows (used on the home page next to
    the point-differential chart). Default .header-stats is 4 × 2. */
 .header-stats--two-col {
