@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useState, useRef } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { createPortal } from 'react-dom'
 import PlayerStatsPage from './pages/PlayerStatsPage'
 import StandingsPage from './pages/StandingsPage'
 import PlayerProfilePage from './pages/PlayerProfilePage'
@@ -338,9 +339,12 @@ function MoreTab() {
   useEffect(() => {
     if (!open) return
     function onDown(e) {
-      if (containerRef.current && !containerRef.current.contains(e.target)) {
-        setOpen(false)
-      }
+      if (!containerRef.current) return
+      if (containerRef.current.contains(e.target)) return
+      // The portaled menu lives outside containerRef — treat clicks inside
+      // it as "inside" too so menu-item taps don't immediately close it.
+      if (e.target.closest && e.target.closest('.more-tab-menu')) return
+      setOpen(false)
     }
     function onKey(e) {
       if (e.key === 'Escape') setOpen(false)
@@ -384,11 +388,11 @@ function MoreTab() {
         More
         <span className="more-tab-caret" aria-hidden="true">{open ? '▴' : '▾'}</span>
       </button>
-      {open && menuPos && (
+      {open && menuPos && createPortal(
         <div
           className="more-tab-menu"
           role="menu"
-          style={{ position: 'fixed', top: `${menuPos.top}px`, right: `${menuPos.right}px` }}
+          style={{ position: 'fixed', top: `${menuPos.top}px`, right: `${menuPos.right}px`, zIndex: 9999 }}
         >
           {items.map((it) => (
             <button
@@ -401,7 +405,8 @@ function MoreTab() {
               {it.label}
             </button>
           ))}
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   )
