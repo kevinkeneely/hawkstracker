@@ -345,10 +345,10 @@ function MoreTab() {
     function onKey(e) {
       if (e.key === 'Escape') setOpen(false)
     }
-    document.addEventListener('mousedown', onDown)
+    document.addEventListener('pointerdown', onDown)
     document.addEventListener('keydown', onKey)
     return () => {
-      document.removeEventListener('mousedown', onDown)
+      document.removeEventListener('pointerdown', onDown)
       document.removeEventListener('keydown', onKey)
     }
   }, [open])
@@ -363,7 +363,7 @@ function MoreTab() {
       <button
         type="button"
         className={`tab more-tab-button ${isActive ? 'active' : ''}`}
-        onClick={() => setOpen((v) => !v)}
+        onClick={(e) => { e.stopPropagation(); setOpen((v) => !v) }}
         aria-haspopup="menu"
         aria-expanded={open}
       >
