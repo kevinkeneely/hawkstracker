@@ -6244,9 +6244,11 @@ header {
 }
 .rapm-value { font-weight: 600; }
 .rapm-pctile {
-  font-weight: 400;
-  opacity: 0.88;
+  color: #FFC72C;
+  font-weight: 700;
   font-size: 12px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  font-variant-numeric: tabular-nums;
 }
 .rapm-missing {
   color: var(--text-dim);
