@@ -358,9 +358,23 @@ function MoreTab() {
     navigate(to)
   }
 
+  // Button position in viewport coordinates, measured on open so the menu
+  // can be rendered with position: fixed. This lets the menu escape the
+  // horizontally-scrolling .tabs container on mobile (which was clipping it
+  // via overflow-x: auto — the menu rendered but was invisible off-canvas).
+  const buttonRef = useRef(null)
+  const [menuPos, setMenuPos] = useState(null)
+  useEffect(() => {
+    if (!open || !buttonRef.current) { setMenuPos(null); return }
+    const r = buttonRef.current.getBoundingClientRect()
+    // Anchor the menu's right edge to the button's right edge, just below it.
+    setMenuPos({ top: Math.round(r.bottom + 4), right: Math.round(window.innerWidth - r.right) })
+  }, [open])
+
   return (
     <div className="more-tab-wrap" ref={containerRef}>
       <button
+        ref={buttonRef}
         type="button"
         className={`tab more-tab-button ${isActive ? 'active' : ''}`}
         onPointerDown={(e) => { e.stopPropagation(); setOpen((v) => !v) }}
@@ -370,8 +384,12 @@ function MoreTab() {
         More
         <span className="more-tab-caret" aria-hidden="true">{open ? '▴' : '▾'}</span>
       </button>
-      {open && (
-        <div className="more-tab-menu" role="menu">
+      {open && menuPos && (
+        <div
+          className="more-tab-menu"
+          role="menu"
+          style={{ position: 'fixed', top: `${menuPos.top}px`, right: `${menuPos.right}px` }}
+        >
           {items.map((it) => (
             <button
               key={it.to}
