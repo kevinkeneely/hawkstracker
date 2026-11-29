@@ -6300,10 +6300,22 @@ header {
   color: var(--text);
   margin: 0 0 10px;
 }
+.rapm-history-table {
+  width: auto;            /* shrink to content, don't stretch to 100% */
+  min-width: 0;
+}
 .rapm-history-table .rapm-col-name {
   font-variant-numeric: tabular-nums;
   font-weight: 500;
   white-space: nowrap;
+  padding-right: 24px;    /* breathing room before the value column */
+}
+/* Value cells (second column) — center the colored box under the header.
+ * The .rapm-row / .rapm-sub-row :nth-child rule doesn't match here, so
+ * we need our own. */
+.rapm-history-table tbody td:nth-child(2) {
+  text-align: center;
+  padding: 4px 10px;
 }
 .rapm-history-table tr {
   cursor: default;
