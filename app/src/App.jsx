@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useState, useRef } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import PlayerStatsPage from './pages/PlayerStatsPage'
-import TeamStatsPage from './pages/TeamStatsPage'
 import StandingsPage from './pages/StandingsPage'
 import PlayerProfilePage from './pages/PlayerProfilePage'
 import TeamHomePage from './pages/TeamHomePage'
@@ -196,7 +195,7 @@ function App() {
 
   const hawks = teamData?.teams.find((t) => t.id === HAWKS_TEAM_ID)
   // Team Stats needs `hawks`, but every other tab works without it, so we
-  // keep hawks optional and let TeamStatsPage render its own empty state.
+  // keep hawks optional and let HomePage render its own empty state.
   const loaded = season && playerData && teamData && standingsData
 
   return (
@@ -240,6 +239,7 @@ function App() {
           <p className="last-updated">Updated {formatUpdatedAt(leaderboards.generated_at)}</p>
         )}
         <nav className="tabs">
+          <NavLink to="/" end className="tab">Team Stats</NavLink>
           <NavLink to="/players" className="tab">Player Stats</NavLink>
           <NavLink to="/lineups" className="tab">Lineups</NavLink>
           <NavLink to="/insights" className="tab">Insights</NavLink>
@@ -254,7 +254,6 @@ function App() {
           <Routes>
             <Route path="/" element={<HomePage hawks={hawks} teamData={teamData} season={season} />} />
             <Route path="/players" element={<PlayerStatsPage playerData={playerData} />} />
-            <Route path="/team" element={<TeamStatsPage hawks={hawks} teamData={teamData} />} />
             <Route path="/insights" element={<InsightsPage playerData={playerData} leagueLeaderboards={leaderboards} gameLogs={gameLogs} />} />
             <Route path="/standings" element={<StandingsPage standingsData={standingsData} season={season} />} />
             <Route path="/leaders" element={<LeadersPage leaderboards={leaderboards} playerData={playerData} />} />
