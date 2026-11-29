@@ -1,4 +1,3 @@
-import MatchupPreview from '../components/MatchupPreview'
 import RegressionCandidates from '../components/RegressionCandidates'
 import FormWatchRow from '../components/FormWatchRow'
 import PaceProjections from '../components/PaceProjections'
@@ -13,12 +12,11 @@ import MilestonesToWatch from '../components/MilestonesToWatch'
  *   Main grid (≥900px):
  *     Left column, full height:
  *       - Regression Candidates (table) — ranked Hawks + League tabs
- *     Right column, stacked:
- *       - Matchup Preview  — next game head-to-head (top)
- *       - Form Watch       — who's hot / cold vs season (bottom)
+ *     Right column, top-aligned:
+ *       - Form Watch — who's hot / cold vs season
  *
- *     Below 900px (tablets, phones): all three stack full-width in source
- *     order (Regression → Matchup → Form Watch).
+ *   Below 900px: both stack full-width in source order (Regression → Form
+ *   Watch).
  *
  *   Below the grid (full width):
  *     - Pace Projections — "on pace for X" cards per counting stat.
@@ -29,14 +27,11 @@ import MilestonesToWatch from '../components/MilestonesToWatch'
  *   Nov 19: moved Form Watch here from the Player Stats tab.
  *   Nov 20: added Pace Projections as a third row.
  *   Nov 20: added Milestones to Watch as a fourth row.
- *   Nov 29: removed the Regression Candidates scatter plot (top row).
+ *   Nov 29 AM: removed the Regression Candidates scatter plot (top row).
  *           Matchup Preview moved into the right column of the main grid,
- *           directly above Form Watch. Regression table now spans the
- *           full height of the left column. One grid instead of two rows.
- *
- * Note: ELO (Rolling Power Rating) lives on the home page next to
- * the point-differential chart, since both answer "how is the team
- * doing right now" at a glance.
+ *           directly above Form Watch.
+ *   Nov 29 PM: Matchup Preview moved back to the home page; Insights
+ *           right column is now Form Watch alone, top-aligned.
  */
 export default function InsightsPage({ playerData, leagueLeaderboards, gameLogs }) {
   const hasRegression = playerData && leagueLeaderboards
@@ -52,9 +47,6 @@ export default function InsightsPage({ playerData, leagueLeaderboards, gameLogs 
               view="table"
             />
           )}
-        </div>
-        <div className="insights-matchup-col">
-          <MatchupPreview />
         </div>
         <div className="insights-formwatch-col">
           <FormWatchRow gameLogs={gameLogs} />

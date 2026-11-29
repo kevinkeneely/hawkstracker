@@ -5056,22 +5056,44 @@ header {
   .insights-main-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto;
     align-items: start;
     gap: 24px;
   }
   .insights-regression-col {
     grid-column: 1;
-    grid-row: 1 / span 2;
-  }
-  .insights-matchup-col {
-    grid-column: 2;
-    grid-row: 1;
   }
   .insights-formwatch-col {
     grid-column: 2;
-    grid-row: 2;
   }
+}
+
+/* ---------- Home page: row 2 (KPI tiles + point-differential chart) ---------- */
+/* On desktop the 2×4 KPI grid sits next to the chart and the two line up
+   at the top. Below 900px, chart stacks under the tiles. */
+.home-kpi-chart-row {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 0 0 1rem;
+  min-width: 0;
+}
+.home-kpi-chart-row > * {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (min-width: 900px) {
+  .home-kpi-chart-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 24px;
+  }
+}
+
+/* KPI tile modifier: 2 columns × 4 rows (used on the home page next to
+   the point-differential chart). Default .header-stats is 4 × 2. */
+.header-stats--two-col {
+  grid-template-columns: repeat(2, 1fr) !important;
 }
 
 

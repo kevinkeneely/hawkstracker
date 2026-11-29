@@ -1,4 +1,4 @@
-export default function HeaderStats({ team }) {
+export default function HeaderStats({ team, twoColumn = false }) {
   const tiles = [
     { label: 'Record',  value: `${team.w}-${team.l}`,      rank: team.w_pct_rank },
     { label: 'Net Rtg', value: fmtSigned(team.net_rating), rank: team.net_rating_rank },
@@ -11,7 +11,7 @@ export default function HeaderStats({ team }) {
   ]
 
   return (
-    <div className="header-stats">
+    <div className={"header-stats" + (twoColumn ? " header-stats--two-col" : "")}>
       {tiles.map((t) => (
         <div className="stat-tile" key={t.label}>
           <div className="label">{t.label}</div>
