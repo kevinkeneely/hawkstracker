@@ -6468,16 +6468,26 @@ header {
   top: calc(100% + 4px);
   right: 0;
   min-width: 160px;
-  background: var(--bg, #141414);
-  border: 1px solid var(--border);
+  /* Explicit opaque backgrounds so the menu is never see-through regardless
+     of how --bg resolves in the current theme. Separate values per color
+     scheme via the :root dark/light setup elsewhere in the sheet. */
+  background: #141414;
+  color: #fff;
+  border: 1px solid var(--border, #333);
   border-radius: 6px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
   padding: 4px;
-  z-index: 50;
+  z-index: 1000;  /* was 50 — win against any stacking context nearby */
   display: flex;
   flex-direction: column;
   gap: 1px;
 }
+/* Light-mode variant: opaque white instead of near-black. */
+@media (prefers-color-scheme: light) {
+  .more-tab-menu { background: #ffffff; color: #111; }
+}
+body.light-mode .more-tab-menu,
+[data-theme="light"] .more-tab-menu { background: #ffffff; color: #111; }
 .more-tab-item {
   background: transparent;
   border: none;
