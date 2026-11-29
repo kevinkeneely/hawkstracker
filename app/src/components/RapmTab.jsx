@@ -95,7 +95,6 @@ export default function RapmTab({ players, singlePlayer = false }) {
                     onClick={() => toggle(player.id)}
                   >
                     <td className="rapm-col-name">
-                      <span className="rapm-chevron">{isOpen ? '▾' : '▸'}</span>
                       {player.name}
                     </td>
                     <td>{rapmCell(r1?.total, r1?.total_pctile)}</td>
