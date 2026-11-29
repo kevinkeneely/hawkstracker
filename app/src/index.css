@@ -3605,8 +3605,8 @@ header {
 .player-stats td:nth-child(1) {
   position: sticky;
   left: 0;
-  z-index: 2;
-  background: var(--bg);
+  z-index: 4;
+  background-color: #16171d;  /* explicit opaque, matches --bg dark */
   width: 36px;
   min-width: 36px;
   max-width: 36px;
@@ -3616,9 +3616,14 @@ header {
 .player-stats td:nth-child(2) {
   position: sticky;
   left: 36px;
-  z-index: 2;
-  background: var(--bg);
+  z-index: 4;
+  background-color: #16171d;  /* explicit opaque, matches --bg dark */
   box-sizing: border-box;
+  /* Shadow mask on the right edge masks the red .adv-section-divider
+     (and any colored pctile cell) from peeking through the hairline
+     seam between the sticky Player column and the first scrolling
+     column. */
+  box-shadow: 2px 0 0 0 #16171d;
   /* Nov 21: dropped the max-width:180px cap + overflow/text-overflow
      ellipsis that was clipping "Nickeil Alexander-Walker" and other
      long names to "Nickeil Alexander-..." on desktop. Letting the
@@ -3628,19 +3633,34 @@ header {
      case with 11px font + min-width:180px — unchanged. */
   white-space: nowrap;
 }
-/* Even rows: layer the (semi-transparent) alt-row color over a solid
-   var(--bg) so the sticky cell stays opaque AND keeps the zebra stripe.
-   Setting background to var(--row-alt) alone would let scrolled content
-   bleed through because --row-alt has alpha < 1. */
+/* Even rows: layer the (semi-transparent) alt-row color on top of the
+   solid base via background-image so the sticky cell stays opaque AND
+   keeps the zebra stripe. Setting background-color to var(--row-alt)
+   alone would let scrolled content bleed through because --row-alt
+   has alpha < 1. */
 .player-stats tbody tr:nth-child(even) td:nth-child(1),
 .player-stats tbody tr:nth-child(even) td:nth-child(2) {
-  background: linear-gradient(var(--row-alt), var(--row-alt)), var(--bg);
+  background-image: linear-gradient(var(--row-alt), var(--row-alt));
 }
 /* Header row: the sticky cells also need higher z-index so they stay
    above other sticky content (e.g. percentile-colored cells on scroll). */
 .player-stats thead th:nth-child(1),
 .player-stats thead th:nth-child(2) {
-  z-index: 3;
+  z-index: 5;
+  background-color: var(--code-bg);
+}
+
+/* Light-mode: swap the opaque base for white so the sticky cells still
+   cover the red divider scrolling behind. */
+:root[data-theme="light"] .player-stats th:nth-child(1),
+:root[data-theme="light"] .player-stats td:nth-child(1),
+:root[data-theme="light"] .player-stats th:nth-child(2),
+:root[data-theme="light"] .player-stats td:nth-child(2) {
+  background-color: #ffffff;
+}
+:root[data-theme="light"] .player-stats th:nth-child(2),
+:root[data-theme="light"] .player-stats td:nth-child(2) {
+  box-shadow: 2px 0 0 0 #ffffff;
 }
 
 /* Mobile: shrink the Player column's font size so full names fit without
