@@ -184,12 +184,25 @@ run_step transform_onoff              python3 -m pipeline.transform_onoff
 # of player-id-by-name) so the lookup is against today's roster.
 run_step fetch_injury_report          python3 -m pipeline.fetch_injury_report
 
-# Replays the player-projection model across every completed Hawks game
-# this season and writes projection_backtest-<season>.json with per-stat
-# mean absolute errors. Runs in Node, imports the frontend's projection
-# lib directly so the MAE is for THE model the user sees. See the script
-# for scope + methodology.
-run_step backtest_projections         node pipeline/backtest_player_projections.mjs
+# Phase 7 (Nov 29): league-wide player-projection backtest + baselines.
+# Replays the current projection model AND three naive baselines (season-to-
+# date avg, last-10 avg, prior-season avg) against every completed NBA
+# player-game this season. Writes projection_backtest-<season>.json with
+# per-stat MAE per model per minutes bucket, so improvements in future
+# Phases 8-9 can be measured against a real reference rather than the
+# old Hawks-only 165-player-game sample.
+#
+# Three-step chain:
+#   1. Fetch league-wide player game logs (single LeagueGameLog call,
+#      player mode, returns ~6-25K player-game rows per season)
+#   2. Slim raw rows into data/backtest/ (gitignored; backtest-only)
+#   3. Score models league-wide and write the public backtest JSON
+#
+# The old Hawks-only backtest_player_projections.mjs is superseded by
+# the league-wide script and no longer run from the cron.
+run_step fetch_league_player_game_logs    python3 -m pipeline.fetch_league_player_game_logs
+run_step transform_league_player_game_logs python3 -m pipeline.transform_league_player_game_logs
+run_step backtest_league_projections      node pipeline/backtest_league_player_projections.mjs
 
 # ---- Commit whatever changed ----------------------------------------------
 echo ""

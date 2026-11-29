@@ -1,31 +1,407 @@
 {
   "season": "2026-27",
-  "generated_at": "2026-11-29T17:55:52.894Z",
-  "n_games": 18,
-  "n_player_games": 165,
-  "n_excluded_dnp": 0,
-  "n_excluded_no_prior_games": 25,
+  "generated_at": "2026-11-29T20:51:52.147Z",
+  "n_games": 286,
+  "n_player_games": 5872,
+  "n_excluded_dnp": 17,
+  "n_excluded_no_prior_games": 484,
   "mae": {
-    "min": 4.22,
-    "pts": 5.14,
-    "reb": 1.81,
-    "ast": 1.83,
-    "fg3m": 1.06,
-    "stl": 0.87,
-    "blk": 0.5,
-    "tov": 0.99
+    "min": 4.79,
+    "pts": 4.61,
+    "reb": 1.91,
+    "ast": 1.36,
+    "fg3m": 0.91,
+    "stl": 0.73,
+    "blk": 0.51,
+    "tov": 0.95
   },
   "sample_count_per_stat": {
-    "min": 165,
-    "pts": 165,
-    "reb": 165,
-    "ast": 165,
-    "fg3m": 165,
-    "stl": 165,
-    "blk": 165,
-    "tov": 165
+    "min": 5872,
+    "pts": 5872,
+    "reb": 5872,
+    "ast": 5872,
+    "fg3m": 5872,
+    "stl": 5872,
+    "blk": 5872,
+    "tov": 5872
+  },
+  "per_model": {
+    "current": {
+      "all": {
+        "mae": {
+          "min": 4.79,
+          "pts": 4.61,
+          "reb": 1.91,
+          "ast": 1.36,
+          "fg3m": 0.91,
+          "stl": 0.73,
+          "blk": 0.51,
+          "tov": 0.95
+        },
+        "n": {
+          "min": 5872,
+          "pts": 5872,
+          "reb": 5872,
+          "ast": 5872,
+          "fg3m": 5872,
+          "stl": 5872,
+          "blk": 5872,
+          "tov": 5872
+        }
+      },
+      "fringe": {
+        "mae": {
+          "min": 5.32,
+          "pts": 3.11,
+          "reb": 1.54,
+          "ast": 0.88,
+          "fg3m": 0.54,
+          "stl": 0.46,
+          "blk": 0.32,
+          "tov": 0.64
+        },
+        "n": {
+          "min": 1500,
+          "pts": 1500,
+          "reb": 1500,
+          "ast": 1500,
+          "fg3m": 1500,
+          "stl": 1500,
+          "blk": 1500,
+          "tov": 1500
+        }
+      },
+      "rotation": {
+        "mae": {
+          "min": 5.03,
+          "pts": 4.65,
+          "reb": 1.97,
+          "ast": 1.34,
+          "fg3m": 0.95,
+          "stl": 0.76,
+          "blk": 0.53,
+          "tov": 0.93
+        },
+        "n": {
+          "min": 2674,
+          "pts": 2674,
+          "reb": 2674,
+          "ast": 2674,
+          "fg3m": 2674,
+          "stl": 2674,
+          "blk": 2674,
+          "tov": 2674
+        }
+      },
+      "starter": {
+        "mae": {
+          "min": 3.96,
+          "pts": 5.86,
+          "reb": 2.16,
+          "ast": 1.79,
+          "fg3m": 1.19,
+          "stl": 0.91,
+          "blk": 0.65,
+          "tov": 1.26
+        },
+        "n": {
+          "min": 1698,
+          "pts": 1698,
+          "reb": 1698,
+          "ast": 1698,
+          "fg3m": 1698,
+          "stl": 1698,
+          "blk": 1698,
+          "tov": 1698
+        }
+      }
+    },
+    "b1_std": {
+      "all": {
+        "mae": {
+          "min": 4.83,
+          "pts": 4.62,
+          "reb": 1.92,
+          "ast": 1.36,
+          "fg3m": 0.91,
+          "stl": 0.72,
+          "blk": 0.51,
+          "tov": 0.96
+        },
+        "n": {
+          "min": 5867,
+          "pts": 5867,
+          "reb": 5867,
+          "ast": 5867,
+          "fg3m": 5867,
+          "stl": 5867,
+          "blk": 5867,
+          "tov": 5867
+        }
+      },
+      "fringe": {
+        "mae": {
+          "min": 5.34,
+          "pts": 3.13,
+          "reb": 1.54,
+          "ast": 0.88,
+          "fg3m": 0.54,
+          "stl": 0.46,
+          "blk": 0.32,
+          "tov": 0.65
+        },
+        "n": {
+          "min": 1495,
+          "pts": 1495,
+          "reb": 1495,
+          "ast": 1495,
+          "fg3m": 1495,
+          "stl": 1495,
+          "blk": 1495,
+          "tov": 1495
+        }
+      },
+      "rotation": {
+        "mae": {
+          "min": 5.07,
+          "pts": 4.65,
+          "reb": 1.97,
+          "ast": 1.35,
+          "fg3m": 0.94,
+          "stl": 0.76,
+          "blk": 0.53,
+          "tov": 0.93
+        },
+        "n": {
+          "min": 2674,
+          "pts": 2674,
+          "reb": 2674,
+          "ast": 2674,
+          "fg3m": 2674,
+          "stl": 2674,
+          "blk": 2674,
+          "tov": 2674
+        }
+      },
+      "starter": {
+        "mae": {
+          "min": 3.99,
+          "pts": 5.87,
+          "reb": 2.17,
+          "ast": 1.8,
+          "fg3m": 1.19,
+          "stl": 0.91,
+          "blk": 0.65,
+          "tov": 1.28
+        },
+        "n": {
+          "min": 1698,
+          "pts": 1698,
+          "reb": 1698,
+          "ast": 1698,
+          "fg3m": 1698,
+          "stl": 1698,
+          "blk": 1698,
+          "tov": 1698
+        }
+      }
+    },
+    "b2_l10": {
+      "all": {
+        "mae": {
+          "min": 4.78,
+          "pts": 4.63,
+          "reb": 1.92,
+          "ast": 1.36,
+          "fg3m": 0.92,
+          "stl": 0.72,
+          "blk": 0.51,
+          "tov": 0.96
+        },
+        "n": {
+          "min": 5867,
+          "pts": 5867,
+          "reb": 5867,
+          "ast": 5867,
+          "fg3m": 5867,
+          "stl": 5867,
+          "blk": 5867,
+          "tov": 5867
+        }
+      },
+      "fringe": {
+        "mae": {
+          "min": 5.32,
+          "pts": 3.13,
+          "reb": 1.54,
+          "ast": 0.88,
+          "fg3m": 0.54,
+          "stl": 0.46,
+          "blk": 0.32,
+          "tov": 0.64
+        },
+        "n": {
+          "min": 1495,
+          "pts": 1495,
+          "reb": 1495,
+          "ast": 1495,
+          "fg3m": 1495,
+          "stl": 1495,
+          "blk": 1495,
+          "tov": 1495
+        }
+      },
+      "rotation": {
+        "mae": {
+          "min": 5.02,
+          "pts": 4.68,
+          "reb": 1.98,
+          "ast": 1.35,
+          "fg3m": 0.95,
+          "stl": 0.76,
+          "blk": 0.53,
+          "tov": 0.94
+        },
+        "n": {
+          "min": 2674,
+          "pts": 2674,
+          "reb": 2674,
+          "ast": 2674,
+          "fg3m": 2674,
+          "stl": 2674,
+          "blk": 2674,
+          "tov": 2674
+        }
+      },
+      "starter": {
+        "mae": {
+          "min": 3.94,
+          "pts": 5.9,
+          "reb": 2.17,
+          "ast": 1.81,
+          "fg3m": 1.2,
+          "stl": 0.91,
+          "blk": 0.65,
+          "tov": 1.28
+        },
+        "n": {
+          "min": 1698,
+          "pts": 1698,
+          "reb": 1698,
+          "ast": 1698,
+          "fg3m": 1698,
+          "stl": 1698,
+          "blk": 1698,
+          "tov": 1698
+        }
+      }
+    },
+    "b3_prior": {
+      "all": {
+        "mae": {
+          "min": 6.13,
+          "pts": 5.12,
+          "reb": 2.06,
+          "ast": 1.45,
+          "fg3m": 0.95,
+          "stl": 0.73,
+          "blk": 0.53,
+          "tov": 0.96
+        },
+        "n": {
+          "min": 5224,
+          "pts": 5224,
+          "reb": 5224,
+          "ast": 5224,
+          "fg3m": 5224,
+          "stl": 5224,
+          "blk": 5224,
+          "tov": 5224
+        }
+      },
+      "fringe": {
+        "mae": {
+          "min": 8.04,
+          "pts": 4.33,
+          "reb": 2.07,
+          "ast": 1.15,
+          "fg3m": 0.68,
+          "stl": 0.58,
+          "blk": 0.38,
+          "tov": 0.72
+        },
+        "n": {
+          "min": 1236,
+          "pts": 1236,
+          "reb": 1236,
+          "ast": 1236,
+          "fg3m": 1236,
+          "stl": 1236,
+          "blk": 1236,
+          "tov": 1236
+        }
+      },
+      "rotation": {
+        "mae": {
+          "min": 6.16,
+          "pts": 5.09,
+          "reb": 2.01,
+          "ast": 1.4,
+          "fg3m": 0.96,
+          "stl": 0.73,
+          "blk": 0.54,
+          "tov": 0.93
+        },
+        "n": {
+          "min": 2426,
+          "pts": 2426,
+          "reb": 2426,
+          "ast": 2426,
+          "fg3m": 2426,
+          "stl": 2426,
+          "blk": 2426,
+          "tov": 2426
+        }
+      },
+      "starter": {
+        "mae": {
+          "min": 4.58,
+          "pts": 5.79,
+          "reb": 2.14,
+          "ast": 1.77,
+          "fg3m": 1.14,
+          "stl": 0.86,
+          "blk": 0.61,
+          "tov": 1.19
+        },
+        "n": {
+          "min": 1562,
+          "pts": 1562,
+          "reb": 1562,
+          "ast": 1562,
+          "fg3m": 1562,
+          "stl": 1562,
+          "blk": 1562,
+          "tov": 1562
+        }
+      }
+    }
+  },
+  "models": {
+    "current": "Current model (Phases 1, 2, 4) — league-wide",
+    "b1_std": "Baseline 1: season-to-date per-game average",
+    "b2_l10": "Baseline 2: last-10 per-game average",
+    "b3_prior": "Baseline 3: prior-season per-game average (players with 2025-26 games only)"
+  },
+  "buckets": {
+    "fringe": "projected MIN < 15",
+    "rotation": "projected MIN 15-27",
+    "starter": "projected MIN >= 28"
   },
   "notes": [
-    "15 of 18 games used current league_team_stats (no point-in-time snapshot available; snapshotting started 2026-11-19)"
+    "452 games used current league_team_stats (no point-in-time snapshot available; snapshotting started 2026-11-19)",
+    "17 player-games excluded (DNP / 0 MIN actual)",
+    "484 player-games excluded (no prior games — rookies / mid-season signings on game 1)",
+    "Phase 3 (teammate-out usage redistribution) skipped league-wide — no injury history for non-Hawks teams. Current-model scores measure Phases 1, 2, 4."
   ]
 }
