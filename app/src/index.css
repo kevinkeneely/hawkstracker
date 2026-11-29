@@ -6241,6 +6241,33 @@ header {
   white-space: nowrap;
 }
 
+/* Sticky first column — keeps the player name (and sub-row Off/Def/Tot
+   labels) pinned when the table scrolls horizontally on narrow screens.
+   Each sticky cell needs an opaque background or the scrolling value
+   cells bleed through; the hover + is-open states also override so the
+   sticky cell tracks the row's current background. */
+.rapm-table th.rapm-col-name,
+.rapm-table td.rapm-col-name,
+.rapm-table td.rapm-sub-label {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--bg, #0b0b0b);
+  box-shadow: 1px 0 0 0 var(--border);
+}
+.rapm-table th.rapm-col-name {
+  background: var(--bg-subtle, var(--bg, #0b0b0b));
+  z-index: 2;
+}
+.rapm-row:hover .rapm-col-name {
+  background: var(--bg-hover, rgba(255,255,255,0.03));
+}
+.rapm-row.is-open .rapm-col-name,
+.rapm-row.is-open + .rapm-sub-row .rapm-sub-label,
+.rapm-row.is-open ~ .rapm-sub-row .rapm-sub-label {
+  background: var(--bg-hover, rgba(255,255,255,0.04));
+}
+
 /* Value cells: whole <td> contains a .rapm-cell with the pctile bg.
  * Center the cell within the td so it reads as a chip. */
 .rapm-row td:nth-child(2),
