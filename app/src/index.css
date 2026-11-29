@@ -5090,6 +5090,11 @@ header {
   min-width: 0;
   max-width: 100%;
 }
+/* Mobile stacking (below 900px): show the point-differential chart
+   above the KPI tile grid. On desktop the grid rules below take over
+   and both reset to source order (boxes left, chart right). */
+.home-kpi-chart-row .home-point-diff { order: 0; }
+.home-kpi-chart-row .home-kpi        { order: 1; }
 @media (min-width: 900px) {
   .home-kpi-chart-row {
     display: grid;
@@ -5097,6 +5102,10 @@ header {
     align-items: start;
     gap: 24px;
   }
+  /* Desktop: reset order so grid places by DOM order — boxes on the
+     left, point-differential chart on the right. */
+  .home-kpi-chart-row .home-point-diff,
+  .home-kpi-chart-row .home-kpi { order: 0; }
 }
 
 /* Home page: kill the default .mp-section top margin so its card top
