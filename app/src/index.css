@@ -228,11 +228,6 @@ code {
   font-variant-numeric: tabular-nums;
 }
 
-/* Alternating row background (Hawks red at low opacity) for scan-ability. */
-.player-stats tbody tr:nth-child(even) {
-  background: var(--row-alt);
-}
-
 /* Percentile-colored cells (PPG, RPG, APG, SPG, BPG, FG%, 3P%, FT%) */
 
 .player-stats td.pctile-cell {
@@ -3632,15 +3627,6 @@ header {
      stat columns start. Mobile (@media 640px) already handles this
      case with 11px font + min-width:180px — unchanged. */
   white-space: nowrap;
-}
-/* Even rows: layer the (semi-transparent) alt-row color on top of the
-   solid base via background-image so the sticky cell stays opaque AND
-   keeps the zebra stripe. Setting background-color to var(--row-alt)
-   alone would let scrolled content bleed through because --row-alt
-   has alpha < 1. */
-.player-stats tbody tr:nth-child(even) td:nth-child(1),
-.player-stats tbody tr:nth-child(even) td:nth-child(2) {
-  background-image: linear-gradient(var(--row-alt), var(--row-alt));
 }
 /* Header row: the sticky cells also need higher z-index so they stay
    above other sticky content (e.g. percentile-colored cells on scroll). */
