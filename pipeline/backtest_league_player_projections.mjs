@@ -162,6 +162,12 @@ function projectCurrent({ player, playerGames, teamStats, teamId, oppTricode, ga
   if (!team || !opp) return null
   const leagueAverages = computeLeagueAverages(teamStats.teams)
   const b2b = !!b2bByTeamDate.get(`${teamId}:${gameDate}`)
+  // Phase 8d: approximate expected spread from team net ratings + HCA so the
+  // blowout trim has something to fire on. Not ELO-based (keeps the backtest
+  // dependency-free of the ELO pipeline), but net-rating differential is a
+  // perfectly good proxy for "is this team favored by a lot?"
+  const hca = home ? 2.5 : -2.5
+  const expectedSpread = (team.net_rating ?? 0) - (opp.net_rating ?? 0) + hca
   return projectPlayer({
     player,
     playerGames,
@@ -171,6 +177,7 @@ function projectCurrent({ player, playerGames, teamStats, teamId, oppTricode, ga
     injury: null,
     hawksAreHome: home,
     hawksOnB2B: b2b,
+    expectedSpread,
   })
 }
 

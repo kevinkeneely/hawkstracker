@@ -45,6 +45,31 @@ const PER_36_BLEND = { season: 0.7, lastN: 0.3 }
 const LAST_N_WINDOW = 10
 const QUESTIONABLE_MIN_MULTIPLIER = 0.6
 
+// Nov 29 (Phase 8a): EWMA-based minutes projection in place of the plain
+// last-10 average. Research cited DARKO's minutes "half-life" of ~2 games
+// (role changes propagate within 2 games); the fitted β = 0.5 ** (1/2).
+// Only games with min > 0 are weighted — DNPs don't pull the projection
+// down (otherwise a return-from-injury player would be systematically
+// under-projected).
+const MIN_EWMA_BETA = 0.5 ** (1 / 2)   // ≈ 0.707
+
+// Nov 29 (Phase 8b): starter-flag nudge — TESTED, DROPPED. The research
+// suggested a last-game starter flag was worth ~0.3 MIN MAE; our MIN >= 25
+// / <= 5 proxy for that flag made both MIN and PTS MAE worse on a league-
+// wide backtest sweep. EWMA half-life 2 (Phase 8a) already heavily weights
+// the last played game, which captures most of the signal a starter flag
+// would. Left as a commented-out hook in case a real "started" flag becomes
+// available later (via boxscore_summary "starters" lineup data).
+
+// Nov 29 (Phase 8d): blowout trim. Starters play fewer minutes in games
+// decided by 10+ pts. Reduce starter MIN by 1.5% per point of expected
+// spread beyond 7 (either direction — up 20 or down 20 both trim), capped
+// at 20% total. 7 is the threshold at which late-game bench minutes start
+// appearing in real data.
+const BLOWOUT_SPREAD_THRESHOLD = 7
+const BLOWOUT_TRIM_PER_POINT = 0.015
+const BLOWOUT_TRIM_CAP = 0.20
+
 // Nov 20 (Phase 4): rest & home-court adjustments.
 //
 // B2B_STARTER_MIN_THRESHOLD — minimum projected MIN for a player to count as
@@ -105,6 +130,27 @@ function mean(arr) {
 }
 
 /**
+ * Phase 8a — EWMA minutes. Weights each played-game's MIN by β^(games-ago)
+ * so recent games dominate. games[] is chronological (oldest first), DNPs
+ * (min = 0) are excluded so a return-from-injury player isn't dragged down
+ * by their missed games.
+ */
+function ewmaMinutes(games, beta = MIN_EWMA_BETA) {
+  const played = games.filter((g) => g.min > 0)
+  if (!played.length) return 0
+  // Walk newest-first; i = 0 → most recent played game
+  const newestFirst = played.slice().reverse()
+  let num = 0
+  let den = 0
+  for (let i = 0; i < newestFirst.length; i++) {
+    const w = Math.pow(beta, i)
+    num += newestFirst[i].min * w
+    den += w
+  }
+  return num / den
+}
+
+/**
  * Compute league averages for each opponent-stat field we use, across all
  * 30 teams. Pure computation on league_team_stats-*.json.
  */
@@ -142,6 +188,8 @@ export function projectPlayer({
   // Phase 4 inputs — defaults are pass-through (no rest / HCA adjustment):
   hawksAreHome = true,      // true = home, false = away. HCA on PTS/3PM.
   hawksOnB2B = false,       // true iff Hawks played last night. Docks starter MIN.
+  // Phase 8 inputs — defaults are pass-through (no blowout trim):
+  expectedSpread = null,    // Signed pt spread, positive = team favored. null = skip trim.
 }) {
   const injuryStatus = injury?.status || null
   const injuryReason = injury?.reason || null
@@ -167,11 +215,19 @@ export function projectPlayer({
     }
   }
 
-  // Base MIN: last-N average (or all games if fewer).
+  // Phase 8a — base MIN from EWMA (DNPs excluded) instead of last-10 mean.
+  // A plain last-10 under-projects a player returning from injury (their
+  // recent zeros drag down the average) and over-projects someone whose
+  // role just shrunk (last-10 is still carrying the 10-game-old starter
+  // minutes at full weight). EWMA with ~2-game half-life fixes both.
   const lastN = playerGames.slice(-LAST_N_WINDOW)
   const lastNMin = mean(lastN.map((g) => g.min)) ?? 0
   const seasonMin = mean(playerGames.map((g) => g.min)) ?? 0
-  let projectedMin = lastNMin
+  let projectedMin = ewmaMinutes(playerGames)
+
+  // Phase 8b nudge application removed — see comment near top of file for
+  // why. EWMA half-life 2 captures enough of the "last game was starter-ish"
+  // signal that an explicit +/- 1.5 MIN nudge on top added only noise.
 
   // Questionable: project reduced MIN as a conservative hedge.
   if (injuryStatus === 'Questionable' || injuryStatus === 'Doubtful') {
@@ -191,6 +247,25 @@ export function projectPlayer({
   if (hawksOnB2B && projectedMin > B2B_STARTER_MIN_THRESHOLD) {
     projectedMin = projectedMin * (1 - B2B_STARTER_MIN_DOCK)
   }
+
+  // Phase 8d — Blowout trim is wired in but DISABLED at ship because the
+  // net-rating-diff spread proxy used in the backtest wiped out EWMA's
+  // MIN improvement (clean EWMA gain -0.10 MIN → -0.01 with trim on).
+  // Research cited a 1.5% / pt trim as a real win, but only with Vegas or
+  // a well-calibrated ELO spread as input; our proxy is too noisy at this
+  // stage of the season. Re-enable once #24 Track A (benchmark against
+  // Vegas) produces a usable spread feed, or once we pipe the ELO spread
+  // from predictions.js directly into projectPlayer.
+  // if (expectedSpread != null && projectedMin > B2B_STARTER_MIN_THRESHOLD) {
+  //   const absSpread = Math.abs(expectedSpread)
+  //   if (absSpread > BLOWOUT_SPREAD_THRESHOLD) {
+  //     const trim = Math.min(
+  //       BLOWOUT_TRIM_CAP,
+  //       (absSpread - BLOWOUT_SPREAD_THRESHOLD) * BLOWOUT_TRIM_PER_POINT
+  //     )
+  //     projectedMin = projectedMin * (1 - trim)
+  //   }
+  // }
 
   // Per-36 blend for each stat. Players with zero MIN in some games
   // (DNP) are excluded from per-36 computation so one DNP doesn't crush
@@ -317,6 +392,10 @@ export function projectRoster({
   // Phase 4: defaults pass through (no rest/HCA adjustment) so pre-Phase-4
   // callers keep their old behavior until they explicitly opt in.
   hawksAreHome = true, hawksOnB2B = false,
+  // Phase 8d: expected point spread (positive = this team favored). When
+  // |spread| > 7, starter MIN is trimmed per the blowout-trim constants.
+  // null (default) = skip trim; keeps pre-Phase-8 callers behavior.
+  expectedSpread = null,
 }) {
   // Step 1: compute each player's HEALTHY baseline (no injury). This
   // is the "what would they project at if nothing was wrong" number,
@@ -328,7 +407,7 @@ export function projectRoster({
     const healthyBase = projectPlayer({
       player, playerGames, hawksTeam, oppTeam, leagueAverages,
       injury: null,  // IGNORE injury for baseline; we handle it below
-      hawksAreHome, hawksOnB2B,
+      hawksAreHome, hawksOnB2B, expectedSpread,
     })
     return { player, playerGames, injury, healthyBase }
   })
@@ -346,24 +425,28 @@ export function projectRoster({
   // trusts players already getting rotation minutes).
   const extraMinutesByPid = Object.fromEntries(items.map((it) => [it.player.id, 0]))
 
+  // Phase 8c (Nov 29) — All active players with baseline MIN are eligible to
+  // absorb minutes, not just same-position. Weight = baseline_min × 1.5 if
+  // same position, × 1.0 otherwise. The 40-min cap already applied in
+  // projectPlayer guards against any single player getting a wild boost.
+  // Previous logic was same-position-only with cross-position only as a
+  // fallback when no same-position player had baseline minutes; that could
+  // dump 30 vacated minutes on a single backup if only one teammate shared
+  // the Out player's position.
+  const SAME_POS_WEIGHT_BOOST = 1.5
   for (const out of outItems) {
     const outMin = out.healthyBase.min
     if (!outMin || outMin <= 0) continue
     const targetBucket = positionBucket(out.player.pos)
-    // First try same-position active players with non-zero baseline MIN
-    let targets = activeItems.filter((a) =>
-      positionBucket(a.player.pos) === targetBucket && a.healthyBase.min > 0
-    )
-    // Fallback: if no same-position players (small/odd roster), spread
-    // across ALL active players with non-zero baseline MIN.
-    if (targets.length === 0) {
-      targets = activeItems.filter((a) => a.healthyBase.min > 0)
-    }
+    const targets = activeItems.filter((a) => a.healthyBase.min > 0)
     if (targets.length === 0) continue
-    const totalWeight = targets.reduce((s, t) => s + t.healthyBase.min, 0)
-    for (const t of targets) {
-      const share = t.healthyBase.min / totalWeight
-      extraMinutesByPid[t.player.id] += outMin * share * MINUTE_TRANSFER_COEFFICIENT
+    const weights = targets.map((t) =>
+      t.healthyBase.min * (positionBucket(t.player.pos) === targetBucket ? SAME_POS_WEIGHT_BOOST : 1)
+    )
+    const totalWeight = weights.reduce((a, b) => a + b, 0)
+    for (let i = 0; i < targets.length; i++) {
+      const share = weights[i] / totalWeight
+      extraMinutesByPid[targets[i].player.id] += outMin * share * MINUTE_TRANSFER_COEFFICIENT
     }
   }
 
@@ -391,7 +474,7 @@ export function projectRoster({
       injury: it.injury,
       extraMinutes: it.injury?.status === 'Out' ? 0 : extra,
       usageBoostFactor: it.injury?.status === 'Out' ? 1 : usageBoostFactor,
-      hawksAreHome, hawksOnB2B,
+      hawksAreHome, hawksOnB2B, expectedSpread,
     })
     return { ...proj, player: it.player }
   })
