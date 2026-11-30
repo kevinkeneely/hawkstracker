@@ -190,6 +190,16 @@ MIN_PLAYED_THRESHOLD = 150
 # Counting stats that convert meaningfully to Per 36. Percentages don't change.
 PER_36_STATS = ["ppg", "rpg", "orpg", "drpg", "apg", "spg", "bpg", "tov"]
 
+# Fields where LOWER is better. Used by compute_percentiles() to flip the
+# pctile comparison for these stats — a player with a lower value than most
+# of the league should land at a HIGH pctile, not a low one. Without this,
+# e.g. Kispert's career-low 6.3% TOV% was rendering as 17th pctile instead
+# of ~83rd (bug opened as #34). Historical pctiles in transform_player_career.py
+# already handle this correctly via ADV_PCTILE_SPEC — this constant mirrors
+# that behavior for current-season pctiles. Add new lower-is-better fields
+# to this set when they land in PCTILE_STATS / PCTILE_STATS_ADV / PER_36_STATS.
+PCTILE_INVERT = {"tov", "tov_pct", "def_rating"}
+
 def load_raw(endpoint_name, season=SEASON, as_of=None):
     """Load a raw JSON file for one endpoint. Returns the parsed dict.
 
@@ -287,14 +297,19 @@ def compute_percentiles(hawks_players):
         player["qualified"] = (mpg * gp) >= MIN_PLAYED_THRESHOLD
 
         # Per-game percentiles for every PCTILE_STATS and PCTILE_STATS_ADV field.
+        # Inversion for lower-is-better stats (see PCTILE_INVERT above) — without
+        # this branch, tov_pct and def_rating render backwards (#34).
         for hawks_field in list(PCTILE_STATS) + list(PCTILE_STATS_ADV):
             value = player.get(hawks_field)
             values = league_values_pg[hawks_field]
             if value is None or not values:
                 player[f"{hawks_field}_pctile"] = None
                 continue
-            below = sum(1 for v in values if v < value)
-            player[f"{hawks_field}_pctile"] = below / len(values)
+            if hawks_field in PCTILE_INVERT:
+                rank = sum(1 for v in values if v > value)   # share ABOVE
+            else:
+                rank = sum(1 for v in values if v < value)   # share BELOW
+            player[f"{hawks_field}_pctile"] = rank / len(values)
 
         # Per-36 values + percentiles for counting stats.
         for hawks_field in PER_36_STATS:
@@ -309,8 +324,14 @@ def compute_percentiles(hawks_players):
             if not values_p36:
                 player[f"{hawks_field}_p36_pctile"] = None
                 continue
-            below = sum(1 for v in values_p36 if v < value_p36)
-            player[f"{hawks_field}_p36_pctile"] = below / len(values_p36)
+            # Inversion for lower-is-better stats — currently just "tov"
+            # within PER_36_STATS, but checked consistently so new additions
+            # inherit the right behavior.
+            if hawks_field in PCTILE_INVERT:
+                rank = sum(1 for v in values_p36 if v > value_p36)
+            else:
+                rank = sum(1 for v in values_p36 if v < value_p36)
+            player[f"{hawks_field}_p36_pctile"] = rank / len(values_p36)
 
     # League medians per field — used by the Charts tab crosshair so dashed
     # lines read as the league midpoint (stable even with 1 Hawks game played)
