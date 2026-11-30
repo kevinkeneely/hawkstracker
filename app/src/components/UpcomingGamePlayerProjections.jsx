@@ -196,12 +196,35 @@ export default function UpcomingGamePlayerProjections({
           </span>
         )}
       </div>
-      {roster?.missingKeyPlayers?.length > 0 && (
-        <p className="ugpp-missing-warning">
-          ⚠ Projections adjusted for missing teammates:{' '}
-          {roster.missingKeyPlayers.map((p) => p.name).join(', ')}
-        </p>
-      )}
+      {roster?.missingKeyPlayers && (() => {
+        // Q5: split the missing-teammates banner by reason. "G League" /
+        // "Two-Way" are roster assignments, not injuries — surfacing them
+        // under a different label is more honest about who's unavailable
+        // vs. who's injured. Hidden lines when the bucket is empty, so a
+        // typical game shows just the Out line.
+        const isGLeague = (reason) => {
+          if (!reason) return false
+          const r = reason.toLowerCase()
+          return r.includes('g league') || r.includes('g-league')
+              || r.includes('two-way') || r.includes('two way')
+        }
+        const outPlayers = roster.missingKeyPlayers.filter((p) => !isGLeague(p.reason))
+        const glPlayers  = roster.missingKeyPlayers.filter((p) =>  isGLeague(p.reason))
+        return (
+          <>
+            {outPlayers.length > 0 && (
+              <p className="ugpp-missing-warning">
+                ⚠ Out: {outPlayers.map((p) => p.name).join(', ')}
+              </p>
+            )}
+            {glPlayers.length > 0 && (
+              <p className="ugpp-missing-warning">
+                ⚠ Assigned to G League: {glPlayers.map((p) => p.name).join(', ')}
+              </p>
+            )}
+          </>
+        )
+      })()}
       {backtest && backtest.n_player_games > 0 && (
         <p className="ugpp-mae">
           Yellow <span className="ugpp-mae-swatch">+X.X / -X.X</span> beneath each
@@ -275,6 +298,10 @@ export default function UpcomingGamePlayerProjections({
           </tfoot>
         </table>
       </div>
+      <p className="ugpp-note">
+        Rosters and injuries refresh daily from NBA.com; a same-day waiver,
+        trade, or last-minute injury won't appear until tomorrow's refresh.
+      </p>
       <p className="ugpp-note">
         Blends 70% season + 30% last-10 per-36 rates, projected minutes from
         last-10 average, pace &amp; opponent-defense adjusted. Out players
