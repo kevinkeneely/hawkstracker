@@ -33,14 +33,15 @@ const nested = (block, key, label, format, invert) => ({
 // between them (uses CompareBarsGrouped — same renderer the Advanced tab
 // uses for its 4 groups). Team ratings surface at the top because a visitor
 // scanning five players wants the "who's the better overall player on the
-// floor" answer before the per-stat breakdowns. DRtg stays inverted so
-// lower = better = redder bar.
+// floor" answer before the per-stat breakdowns. DRtg, TOV, and TOV%
+// no longer need frontend inversion — after #34 Phase 1 their pctiles are
+// stored already-inverted upstream (low DRtg = high stored pctile).
 // (GP + MPG removed Nov 24 — no league pctile, nothing to color-code.)
 const TRADITIONAL_GROUPS = [
   [
     flat('net_rating',  'NetRtg', 'num1'),
     flat('off_rating',  'ORtg',   'num1'),
-    flat('def_rating',  'DRtg',   'num1', true),
+    flat('def_rating',  'DRtg',   'num1'),
   ],
   [
     flat('ppg',         'PPG',    'num1'),
@@ -48,7 +49,7 @@ const TRADITIONAL_GROUPS = [
     flat('apg',         'APG',    'num1'),
     flat('spg',         'SPG',    'num1'),
     flat('bpg',         'BPG',    'num1'),
-    flat('tov',         'TOV',    'num1', true),
+    flat('tov',         'TOV',    'num1'),
     flat('fg_pct',      'FG%',    'pct'),
     flat('fg3_pct',     '3P%',    'pct'),
     flat('ft_pct',      'FT%',    'pct'),
@@ -72,7 +73,7 @@ const ADVANCED_GROUPS = [
     flat('ast_pct',  'AST%', 'pct'),
     flat('stl_pct',  'STL%', 'pct'),
     flat('blk_pct',  'BLK%', 'pct'),
-    flat('tov_pct',  'TOV%', 'pct', true),
+    flat('tov_pct',  'TOV%', 'pct'),
     flat('efg_pct',  'eFG%', 'pct'),
     flat('ts_pct',   'TS%',  'pct'),
     flat('fta_rate', 'FTr',  'num3'),

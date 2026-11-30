@@ -50,7 +50,7 @@ const ADVANCED_SECTIONS = [
       { key: 'blk_pct',  label: 'BLK%', format: (v) => (v == null ? '—' : (v * 100).toFixed(1) + '%'),
         extract: (p) => p.blk_pct,  pctile: (p) => p.blk_pct_pctile },
       { key: 'tov_pct',  label: 'TOV%', format: (v) => (v == null ? '—' : (v * 100).toFixed(1) + '%'),
-        extract: (p) => p.tov_pct,  pctile: (p) => p.tov_pct_pctile, invert: true },
+        extract: (p) => p.tov_pct,  pctile: (p) => p.tov_pct_pctile },
       { key: 'efg_pct',  label: 'eFG%', format: (v) => (v == null ? '—' : (v * 100).toFixed(1) + '%'),
         extract: (p) => p.efg_pct,  pctile: (p) => p.efg_pct_pctile },
       { key: 'ts_pct',   label: 'TS%',  format: (v) => (v == null ? '—' : (v * 100).toFixed(1) + '%'),
