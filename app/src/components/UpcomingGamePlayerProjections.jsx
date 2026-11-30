@@ -127,6 +127,15 @@ export default function UpcomingGamePlayerProjections({ oppTricode, gameDate, ha
           {roster.missingKeyPlayers.map((p) => p.name).join(', ')}
         </p>
       )}
+      {backtest && backtest.n_player_games > 0 && (
+        <p className="ugpp-mae">
+          Yellow <span className="ugpp-mae-swatch">+X.X / -X.X</span> beneath each
+          projection shows our 80% prediction interval for that stat and that
+          player's role (fringe / rotation / starter) — the typical range actual
+          results land in, measured across {backtest.n_games} games
+          ({backtest.n_player_games} player-games) in our league-wide backtest.
+        </p>
+      )}
       <div className="ugpp-table-wrap">
         <table className="ugpp-table">
           <thead>
@@ -196,15 +205,6 @@ export default function UpcomingGamePlayerProjections({ oppTricode, gameDate, ha
         last-10 average, pace &amp; opponent-defense adjusted. Out players
         show as DNP. Early-season samples are noisy.
       </p>
-      {backtest && backtest.n_player_games > 0 && (
-        <p className="ugpp-mae">
-          Yellow <span className="ugpp-mae-swatch">+X.X / -X.X</span> beneath each
-          projection shows our 80% prediction interval for that stat and that
-          player's role (fringe / rotation / starter) — the typical range actual
-          results land in, measured across {backtest.n_games} games
-          ({backtest.n_player_games} player-games) in our league-wide backtest.
-        </p>
-      )}
     </section>
   )
 }
