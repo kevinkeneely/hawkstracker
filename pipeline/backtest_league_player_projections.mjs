@@ -218,7 +218,10 @@ function bucketFor(projMin) {
 
 function record(model, bucket, stat, projVal, actualVal) {
   if (projVal == null || actualVal == null) return
-  const err = Math.abs(projVal - actualVal)
+  // Signed residual: positive = actual exceeded projection; negative = projection
+  // was too high. MAE still derived as mean(|e|), but keeping the sign lets us
+  // compute asymmetric p10 / p90 quantile bands (#25 v2 Nov 30).
+  const err = actualVal - projVal
   errors[model][bucket][stat].push(err)
   errors[model]['all'][stat].push(err)
 }
@@ -277,24 +280,39 @@ for (const [teamId, tg] of rowsByTeam) {
 }
 
 // ─── Aggregate ────────────────────────────────────────────────────────
-function maeTable(errs) {
+// Standard "nearest-rank" quantile: returns the kth-percentile value of a
+// sorted array. Returns null on empty. Used for p10 / p90 residual bands.
+function quantile(sortedAsc, pct) {
+  if (!sortedAsc.length) return null
+  const idx = Math.min(sortedAsc.length - 1, Math.max(0, Math.round((pct / 100) * (sortedAsc.length - 1))))
+  return sortedAsc[idx]
+}
+
+function statTable(errs) {
   const mae = {}
+  const p10 = {}
+  const p90 = {}
   const n   = {}
   for (const s of STATS) {
     const vals = errs[s]
-    mae[s] = vals.length ? Number((vals.reduce((a, v) => a + v, 0) / vals.length).toFixed(2)) : null
-    n[s]   = vals.length
+    n[s] = vals.length
+    if (!vals.length) { mae[s] = null; p10[s] = null; p90[s] = null; continue }
+    // MAE = mean of |signed residual|
+    mae[s] = Number((vals.reduce((a, v) => a + Math.abs(v), 0) / vals.length).toFixed(2))
+    const sorted = [...vals].sort((a, b) => a - b)
+    p10[s] = Number(quantile(sorted, 10).toFixed(2))
+    p90[s] = Number(quantile(sorted, 90).toFixed(2))
   }
-  return { mae, n }
+  return { mae, p10, p90, n }
 }
 
 const per_model = {}
 for (const m of MODELS) {
   per_model[m] = {
-    all:      maeTable(errors[m].all),
-    fringe:   maeTable(errors[m].fringe),
-    rotation: maeTable(errors[m].rotation),
-    starter:  maeTable(errors[m].starter),
+    all:      statTable(errors[m].all),
+    fringe:   statTable(errors[m].fringe),
+    rotation: statTable(errors[m].rotation),
+    starter:  statTable(errors[m].starter),
   }
 }
 

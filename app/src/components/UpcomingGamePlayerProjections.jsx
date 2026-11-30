@@ -163,14 +163,14 @@ export default function UpcomingGamePlayerProjections({ oppTricode, gameDate, ha
                   </td>
                 ) : (
                   <>
-                    <Cell value={r.min}  mae={backtest?.mae?.min}  />
-                    <Cell value={r.pts}  mae={backtest?.mae?.pts}  />
-                    <Cell value={r.reb}  mae={backtest?.mae?.reb}  />
-                    <Cell value={r.ast}  mae={backtest?.mae?.ast}  />
-                    <Cell value={r.fg3m} mae={backtest?.mae?.fg3m} />
-                    <Cell value={r.stl}  mae={backtest?.mae?.stl}  />
-                    <Cell value={r.blk}  mae={backtest?.mae?.blk}  />
-                    <Cell value={r.tov}  mae={backtest?.mae?.tov}  />
+                    <Cell value={r.min}  stat="min"  bucket={bucketForMin(r.min)} backtest={backtest} />
+                    <Cell value={r.pts}  stat="pts"  bucket={bucketForMin(r.min)} backtest={backtest} />
+                    <Cell value={r.reb}  stat="reb"  bucket={bucketForMin(r.min)} backtest={backtest} />
+                    <Cell value={r.ast}  stat="ast"  bucket={bucketForMin(r.min)} backtest={backtest} />
+                    <Cell value={r.fg3m} stat="fg3m" bucket={bucketForMin(r.min)} backtest={backtest} />
+                    <Cell value={r.stl}  stat="stl"  bucket={bucketForMin(r.min)} backtest={backtest} />
+                    <Cell value={r.blk}  stat="blk"  bucket={bucketForMin(r.min)} backtest={backtest} />
+                    <Cell value={r.tov}  stat="tov"  bucket={bucketForMin(r.min)} backtest={backtest} />
                   </>
                 )}
               </tr>
@@ -198,10 +198,11 @@ export default function UpcomingGamePlayerProjections({ oppTricode, gameDate, ha
       </p>
       {backtest && backtest.n_player_games > 0 && (
         <p className="ugpp-mae">
-          Yellow <span className="ugpp-mae-swatch">±X.X</span> beneath each projection
-          is this stat's mean absolute error — how far off the model is typically,
-          measured across {backtest.n_games} games ({backtest.n_player_games} player-games)
-          in our league-wide backtest.
+          Yellow <span className="ugpp-mae-swatch">+X.X / -X.X</span> beneath each
+          projection shows our 80% prediction interval for that stat and that
+          player's role (fringe / rotation / starter) — the typical range actual
+          results land in, measured across {backtest.n_games} games
+          ({backtest.n_player_games} player-games) in our league-wide backtest.
         </p>
       )}
     </section>
@@ -222,19 +223,44 @@ function sumFmt(rows, key) {
   return total.toFixed(1)
 }
 
-// Per-cell projection + uncertainty band. The value renders as the primary
-// line; the ±MAE from the backtest renders as a muted secondary line below.
-// Band is suppressed when the projection is 0 (avoids "0 ± 0.5 BLK" absurdity)
-// or when the backtest hasn't loaded yet. #25 v1 (Silver lesson 8).
-function Cell({ value, mae }) {
-  const showBand = mae != null && value != null && value > 0
+// Projection minute-bucket (matches the Phase 7 backtest harness scheme).
+// Used to look up the right bucket-specific p10 / p90 residual band for each
+// projection. Fringe / rotation / starter projections have very different
+// uncertainty profiles — starters miss by ~3× what fringe players miss.
+function bucketForMin(projMin) {
+  if (projMin == null) return 'all'
+  if (projMin < 15) return 'fringe'
+  if (projMin < 28) return 'rotation'
+  return 'starter'
+}
+
+// Per-cell projection + uncertainty band. Primary line = projection; muted
+// yellow sub-line = asymmetric +p90 / -p10 residual band from the Phase 7
+// league-wide backtest, bucketed by projected MIN so starters get wider bands
+// than fringe players. Falls back to symmetric ±MAE when p10/p90 aren't in
+// the backtest file (backward compat with pre-#25-v2 JSON). Band suppressed
+// when projection is 0 (no "0 ± 0.5 BLK" absurdity) or when backtest hasn't
+// loaded. #25 v2 (Silver lesson 8, empirical quantile bands).
+function Cell({ value, stat, bucket, backtest }) {
+  const show = value != null && value > 0 && backtest
+  // Prefer bucket-specific; fall back to 'all' bucket; then to top-level mae.
+  const bucketData = backtest?.per_model?.current?.[bucket] || backtest?.per_model?.current?.all
+  const p10 = bucketData?.p10?.[stat]
+  const p90 = bucketData?.p90?.[stat]
+  const mae = bucketData?.mae?.[stat] ?? backtest?.mae?.[stat]
+  const hasQuantiles = p10 != null && p90 != null
+  const hasBand = show && (hasQuantiles || mae != null)
   return (
     <td>
       <div className="ugpp-cell-value">{fmt(value)}</div>
-      {showBand && (
-        <div className="ugpp-cell-band" aria-label={`uncertainty ± ${mae.toFixed(1)}`}>
-          ±{mae.toFixed(1)}
-        </div>
+      {hasBand && (
+        hasQuantiles
+          ? <div className="ugpp-cell-band" aria-label={`uncertainty +${p90.toFixed(1)} / ${p10.toFixed(1)}`}>
+              +{p90.toFixed(1)} / {p10.toFixed(1)}
+            </div>
+          : <div className="ugpp-cell-band" aria-label={`uncertainty ± ${mae.toFixed(1)}`}>
+              ±{mae.toFixed(1)}
+            </div>
       )}
     </td>
   )
