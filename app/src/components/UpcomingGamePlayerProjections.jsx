@@ -34,6 +34,9 @@ export default function UpcomingGamePlayerProjections({ oppTricode, gameDate, ha
   // Phase 4 — league team games, keyed by team_id → array of games.
   // Used to detect whether Hawks or opp played the day before this game.
   const [leagueGames, setLeagueGames] = useState(null)
+  // Phase 9 — per-player per-36 priors for padded rate projection.
+  // Shape: { league: {per-stat}, players: { <pid>: {per-stat} } }.
+  const [priors,      setPriors]      = useState(null)
 
   useEffect(() => {
     let cancelled = false
@@ -44,8 +47,9 @@ export default function UpcomingGamePlayerProjections({ oppTricode, gameDate, ha
       fetch(`/injuries-${season}.json`).then((r) => (r.ok ? r.json() : null)),
       fetch(`/projection_backtest-${season}.json`).then((r) => (r.ok ? r.json() : null)),
       fetch(`/league_team_games-${season}.json`).then((r) => (r.ok ? r.json() : null)),
+      fetch(`/player_priors-${season}.json`).then((r) => (r.ok ? r.json() : null)),
     ])
-      .then(([h, g, t, i, b, lg]) => {
+      .then(([h, g, t, i, b, lg, pr]) => {
         if (cancelled) return
         setHawksData(h)
         setGameLogs(g)
@@ -53,6 +57,7 @@ export default function UpcomingGamePlayerProjections({ oppTricode, gameDate, ha
         setInjuries(i?.players || {})
         setBacktest(b)
         setLeagueGames(lg?.games_by_team || null)
+        setPriors(pr)
       })
       .catch(() => {}) // Optional block — never break the page
     return () => { cancelled = true }
@@ -80,6 +85,13 @@ export default function UpcomingGamePlayerProjections({ oppTricode, gameDate, ha
       ? isOnB2B(leagueGames[HAWKS_TEAM_ID], gameDate)
       : false
 
+    // Phase 9 priors resolver: per-player prior → league fallback → null
+    // (lib falls back to pre-Phase-9 70/30 blend). priors file may not have
+    // shipped yet at the start of a new season → graceful null.
+    const playerPriorsFor = priors
+      ? (pid) => priors.players?.[String(pid)] || priors.league
+      : null
+
     const { projections, missingKeyPlayers, redistributionApplied } = projectRoster({
       players: hawksData.players,
       gamesByPid,
@@ -89,6 +101,7 @@ export default function UpcomingGamePlayerProjections({ oppTricode, gameDate, ha
       injuries,
       hawksAreHome,
       hawksOnB2B,
+      playerPriorsFor,
     })
 
     // Sort: non-DNP rotation first by projected MIN desc, DNP rows last.
