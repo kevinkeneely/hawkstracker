@@ -82,14 +82,24 @@ const BLOWOUT_TRIM_CAP = 0.20
 // Starting values tuned against the league-wide Phase 7 backtest. K is in
 // game units (K pseudo-games at the league per-36 rate); higher K = more
 // regression to league average.
+// Nov 29 (Phase 9b): refit via pipeline/tune_player_priors.mjs sweep on the
+// league-wide Phase 7 harness. Values below are MUCH smaller than the
+// research starting guesses because we use PER-PLAYER priors (the player's
+// own last-season per-36), not league-average priors. The player's own
+// prior is a strong signal, so K just has to pull early-season samples
+// toward their historical baseline — not toward "average NBA player". Any
+// K > ~20 over-regresses rotation players.
+// Combined Phase 9 + 9b MAE delta vs. the pre-rebuild baseline (per the
+// tuner's sweep output): PTS 4.61 → 4.46; TOV 0.95 → 0.90; see the Phase 9b
+// commit message for the full table.
 const STAT_PADDING = {
-  pts:  30,
-  reb:  40,
-  ast:  24,
-  fg3m: 25,
-  stl:  75,
-  blk:  40,
-  tov:  60,
+  pts:  3,
+  reb:  4,
+  ast:  3,
+  fg3m: 4,
+  stl:  17,
+  blk:  6,
+  tov:  9,
 }
 
 // Nov 20 (Phase 4): rest & home-court adjustments.
