@@ -184,6 +184,8 @@ run_step transform_onoff              python3 -m pipeline.transform_onoff
 # of player-id-by-name) so the lookup is against today's roster.
 run_step fetch_injury_report          python3 -m pipeline.fetch_injury_report
 run_step merge_manual_injuries        python3 -m pipeline.merge_manual_injuries
+run_step fetch_team_rosters           python3 -m pipeline.fetch_team_rosters
+run_step transform_team_rosters       python3 -m pipeline.transform_team_rosters
 
 # Phase 7 (Nov 29): league-wide player-projection backtest + baselines.
 # Replays the current projection model AND three naive baselines (season-to-

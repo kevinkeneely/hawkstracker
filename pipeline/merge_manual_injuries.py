@@ -9,10 +9,15 @@ confidently shows them with full projected stats. Manual overrides fill that
 gap.
 
 Merge rules:
-  - Official NBA report wins on conflict. If the report lists player X as
-    Available (or any status at all), the manual entry for X is ignored.
-    This means manual entries auto-expire the moment the NBA posts fresher
-    info — no bookkeeping needed.
+  - Official NBA report wins on conflict, scoped per-team. If the report
+    lists team X's roster at all (team_id appears in `by_team`), ALL manual
+    entries for team X are ignored — the NBA's filing is considered the
+    authoritative word for that team for that day. This means manual entries
+    auto-expire the moment the NBA posts fresher info for their team.
+    Manual entries for teams NOT in today's report are kept and merged in.
+  - Each manual entry carries a `team_id` field (#32 Session 1 schema);
+    merged output writes to both `players` (flat map) and `by_team` (per-team
+    index), matching fetch_injury_report.py's dual-shape output.
   - Manual entries with an `until` date (YYYY-MM-DD) are dropped when
     today's date > until. Provides a safety net against stale entries
     Kevin forgets to clean up.
@@ -99,20 +104,39 @@ def run():
 
     payload = json.loads(OFFICIAL_PATH.read_text())
     players = payload.get('players', {}) or {}
+    by_team = payload.get('by_team', {}) or {}
+
+    # Per-team conflict scope: if a team already appears in the official
+    # report's by_team index, the NBA has filed for that team today and we
+    # defer to their filing entirely. Manual entries for OTHER teams are
+    # merged in. Skipping per-team rather than per-player avoids the edge
+    # case where our manual entry contradicts an official "Available" that
+    # the NBA posted an hour ago.
+    teams_in_official = set(by_team.keys())
 
     added = []
     skipped_conflict = []
     for pid, entry in manual.items():
-        if pid in players:
-            # Official report wins on conflict — manual entry ignored.
-            skipped_conflict.append(entry.get('name', pid))
+        team_id = entry.get('team_id')
+        if not team_id:
+            print(f'[merge-manual-injuries] WARNING: manual entry {pid} missing '
+                  f'team_id — skipping', file=sys.stderr)
             continue
-        players[pid] = _strip_manual_fields(entry)
+        team_id_str = str(team_id)
+        if team_id_str in teams_in_official:
+            skipped_conflict.append(f"{entry.get('name', pid)} "
+                                    f"(team {team_id_str} already in official)")
+            continue
+        stripped = _strip_manual_fields(entry)
+        # Write both shapes: flat players (with team_id) and nested by_team.
+        players[pid] = {'team_id': team_id, **stripped}
+        by_team.setdefault(team_id_str, {})[pid] = stripped
         added.append(entry.get('name', pid))
 
     payload['players'] = players
+    payload['by_team'] = by_team
     # Mark the file so downstream consumers know it's a merge, not a pure
-    # NBA snapshot. Non-breaking additional field.
+    # NBA snapshot. Non-breaking additional fields.
     payload['manual_overrides_applied'] = added
     payload['merged_at'] = datetime.datetime.now().astimezone().isoformat(timespec='seconds')
 
@@ -124,7 +148,7 @@ def run():
 
     print(f'[merge-manual-injuries] added {len(added)} manual overrides: {", ".join(added)}')
     if skipped_conflict:
-        print(f'[merge-manual-injuries] official report already listed, skipping manual: '
+        print(f'[merge-manual-injuries] skipping (team already in official report): '
               f'{", ".join(skipped_conflict)}')
 
 

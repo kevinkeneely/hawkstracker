@@ -54,7 +54,7 @@ export default function UpcomingGamePlayerProjections({ oppTricode, gameDate, ha
         setHawksData(h)
         setGameLogs(g)
         setTeamStats(t)
-        setInjuries(i?.players || {})
+        setInjuries(i?.by_team?.[String(HAWKS_TEAM_ID)] || i?.players || {})
         setBacktest(b)
         setLeagueGames(lg?.games_by_team || null)
         setPriors(pr)

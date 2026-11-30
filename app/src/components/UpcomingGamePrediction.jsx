@@ -55,7 +55,7 @@ export default function UpcomingGamePrediction({ oppTricode, hawksAreHome, gameD
         setStats(s || null)
         setHawksData(h)
         setGameLogs(gl)
-        setInjuries(inj?.players || {})
+        setInjuries(inj?.by_team?.[String(HAWKS_TEAM_ID)] || inj?.players || {})
         setPriors(pr)
       })
       .catch((e) => { if (!cancelled) setError(e.message) })

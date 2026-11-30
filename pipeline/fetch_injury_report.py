@@ -204,33 +204,73 @@ def normalize_reason(raw):
     return s
 
 
-def match_players(player_rows, hawks_by_normalized):
-    """Return {player_id: {status, reason}} for Hawks players found in
-    the parsed rows. Rows whose team isn't Atlanta are ignored; rows
-    whose player name doesn't match a Hawks roster entry are logged."""
-    out = {}
-    unmatched = []
+def match_players(player_rows, player_pid_lookup, team_name_to_id):
+    """Match parsed PDF rows league-wide (#32 Session 1 — Nov 30, 2026).
+
+    Returns a tuple (players, by_team) where:
+      players  — flat {str(pid): {team_id, status, reason}} map across ALL teams
+      by_team  — {str(team_id): {str(pid): {status, reason}}} per-team index
+
+    Both shapes are emitted so existing consumers of the flat `players` map
+    keep working (they just see all teams now and can filter if desired),
+    while opp-side consumers get the clean per-team lookup.
+
+    player_pid_lookup: {lowercased full_name: pid} — currently covers Hawks
+      from hawksData; non-Hawks players without a pid lookup are still kept
+      (keyed by their PDF name as a fallback) so opp-side injury status
+      doesn't disappear just because we haven't matched them to an NBA
+      player_id yet. Session 2's team-rosters fetch will supply league-wide
+      pid lookups so the fallback becomes a rare edge case.
+    team_name_to_id: {whitespace-stripped team name lowercased: team_id} —
+      built from league_team_stats-<SEASON>.json."""
+    players = {}
+    by_team = {}
+    unmatched_players = []
+    unmatched_teams = set()
+
     for r in player_rows:
-        if 'AtlantaHawks' not in r['team']:
+        team_key = (r['team'] or '').strip().lower()
+        team_id = team_name_to_id.get(team_key)
+        if not team_id:
+            unmatched_teams.add(r['team'])
             continue
+
         full_name = normalize_player_name(r['player'])
-        key = full_name.lower()
-        pid = hawks_by_normalized.get(key)
+        name_key = full_name.lower()
+        pid = player_pid_lookup.get(name_key)
+        # Fallback pid: the PDF name itself (prefixed so it can't collide with
+        # real NBA player_ids, which are ~6-7 digit integers). Non-Hawks players
+        # won't have a pid lookup yet; the opp code will dedupe against the
+        # name once team_rosters.json ships in a later step.
+        pid_key = str(pid) if pid else f'name:{name_key}'
         if not pid:
-            unmatched.append(full_name)
-            continue
-        out[str(pid)] = {
+            unmatched_players.append(full_name)
+
+        entry_flat = {
+            'team_id': team_id,
             'status': r['status'] or 'Unknown',
             'reason': normalize_reason(r['reason']),
         }
-    if unmatched:
-        # These are deep-bench / two-way / IL players who haven't logged
-        # game minutes and so aren't in hawksData. They have no player
-        # profile page in the dashboard, so there's nowhere to surface
-        # their injury status anyway. Log as info, not warning.
-        print(f'  [info] {len(unmatched)} ATL names in PDF not in hawksData '
-              f'(deep bench / IL, no profile page): {unmatched}')
-    return out
+        entry_nested = {
+            'status': r['status'] or 'Unknown',
+            'reason': normalize_reason(r['reason']),
+        }
+
+        players[pid_key] = entry_flat
+        by_team.setdefault(str(team_id), {})[pid_key] = entry_nested
+
+    if unmatched_teams:
+        print(f'  [warn] {len(unmatched_teams)} team names in PDF not matched '
+              f'to a league team_id (check team_name_to_id build): '
+              f'{sorted(unmatched_teams)}')
+    if unmatched_players:
+        # Deep-bench / two-way / IL / non-Hawks players not in our pid lookup.
+        # Still kept in the output under a name: key so the status is visible;
+        # they'll gain a real pid once team_rosters.json lands in a follow-up.
+        print(f'  [info] {len(unmatched_players)} player names in PDF had no '
+              f'pid lookup (kept under name: key): first 10 = '
+              f'{unmatched_players[:10]}')
+    return players, by_team
 
 
 def parse_report_time_from_url(url):
@@ -260,6 +300,7 @@ def run():
             'report_time': None,
             'report_url': None,
             'players': {},
+            'by_team': {},
         }
         OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
         OUT_PATH.write_text(json.dumps(payload, indent=2))
@@ -270,17 +311,37 @@ def run():
     print(f'[injuries] parsed {len(player_rows)} player rows across all teams')
 
     hawks_data = json.loads(HAWKS_DATA_PATH.read_text())
-    hawks_by_normalized = {p['name'].lower(): p['id'] for p in hawks_data['players']}
+    # #32 Session 1: player pid lookup covers Hawks today; league-wide
+    # coverage arrives once team_rosters.json ships in a follow-up step.
+    # Until then, non-Hawks players get a name: fallback key (see match_players).
+    player_pid_lookup = {p['name'].lower(): p['id'] for p in hawks_data['players']}
 
-    hawks_injuries = match_players(player_rows, hawks_by_normalized)
-    print(f'[injuries] matched {len(hawks_injuries)} Hawks players')
+    # Build team_name_to_id from league_team_stats-<SEASON>.json. PDF team
+    # names are "AtlantaHawks" (no space); league_team_stats has "Atlanta
+    # Hawks" (space). Strip whitespace + lowercase to bridge both sides.
+    league_stats_path = Path(f'app/public/league_team_stats-{SEASON}.json')
+    team_name_to_id = {}
+    if league_stats_path.exists():
+        league_stats = json.loads(league_stats_path.read_text())
+        for t in league_stats.get('teams', []):
+            key = (t.get('name') or '').replace(' ', '').lower()
+            if key:
+                team_name_to_id[key] = t['id']
+    else:
+        print(f'  [warn] {league_stats_path} missing — team_id lookup empty, '
+              f'injuries will fail to key by team', file=sys.stderr)
+
+    players, by_team = match_players(player_rows, player_pid_lookup, team_name_to_id)
+    print(f'[injuries] matched {len(players)} player rows across '
+          f'{len(by_team)} teams')
 
     payload = {
         'season': SEASON,
         'generated_at': datetime.datetime.now().astimezone().isoformat(timespec='seconds'),
         'report_time': parse_report_time_from_url(url),
         'report_url': url,
-        'players': hawks_injuries,
+        'players': players,
+        'by_team': by_team,
     }
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(json.dumps(payload, indent=2))
