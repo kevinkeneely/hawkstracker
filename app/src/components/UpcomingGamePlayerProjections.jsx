@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { projectRoster, computeLeagueAverages } from '../lib/playerProjections'
 import { isOnB2B } from '../lib/schedule'
+import { colorFor } from '../lib/teamColors'
 
 const CURRENT_SEASON = '2026-27'
 const HAWKS_TEAM_ID = 1610612737
@@ -174,9 +175,27 @@ export default function UpcomingGamePlayerProjections({
 
   if (!rows) return null
 
+  // Team identity for the header (name, tricode, W-L). `teamStats` already
+  // loaded by this point — we found `team` inside the roster useMemo above
+  // but need its fields in the render tree too.
+  const teamForHeader = teamStats?.teams?.find((t) => t.id === teamId)
+
   return (
-    <section className="ugpp-section" aria-label="Player projections">
-      <h3 className="ugpp-title">Player projections</h3>
+    <section
+      className="ugpp-section"
+      aria-label="Player projections"
+      style={{ borderLeftColor: colorFor(teamId), borderLeftWidth: '6px' }}
+    >
+      <div className="ugpp-header-row">
+        <h3 className="ugpp-title">
+          {teamForHeader ? `${teamForHeader.name} (${teamForHeader.tricode})` : 'Player projections'}
+        </h3>
+        {teamForHeader && (
+          <span className="ugpp-record-pill">
+            {teamForHeader.w}-{teamForHeader.l}
+          </span>
+        )}
+      </div>
       {roster?.missingKeyPlayers?.length > 0 && (
         <p className="ugpp-missing-warning">
           ⚠ Projections adjusted for missing teammates:{' '}
