@@ -88,13 +88,25 @@ def load_rows(pattern: str) -> list[dict]:
     return [dict(zip(headers, row)) for row in rs["rowSet"]]
 
 
-def compute_percentile(value, pool: list) -> float | None:
-    """Fraction of pool strictly below value. Returns None if either is missing."""
+# Fields where LOWER is better in the clutch context. Mirrors the same
+# convention transform.py uses for the full-game pctiles (#34). Clutch tab
+# was removed from the frontend in #27 so this isn't user-visible today,
+# but keeps the pctile direction correct for a future Clutch restoration.
+PCTILE_INVERT = {"tov", "pf", "def_rating", "tm_tov_pct"}
+
+
+def compute_percentile(value, pool: list, invert: bool = False) -> float | None:
+    """Fraction of pool strictly below value (or above, if invert=True).
+    Returns None if either is missing. Inversion is for lower-is-better
+    stats — see PCTILE_INVERT above."""
     valid = [v for v in pool if v is not None]
     if not valid or value is None:
         return None
-    below = sum(1 for v in valid if v < value)
-    return round(below / len(valid), 4)
+    if invert:
+        rank = sum(1 for v in valid if v > value)   # share ABOVE = this player ranks high
+    else:
+        rank = sum(1 for v in valid if v < value)   # share BELOW
+    return round(rank / len(valid), 4)
 
 
 def run():
@@ -147,11 +159,11 @@ def run():
         clutch = {}
         for nba_key, our_key in BASE_FIELDS.items():
             value = base_row.get(nba_key) if base_row else None
-            pctile = compute_percentile(value, pool_by_stat[nba_key])
+            pctile = compute_percentile(value, pool_by_stat[nba_key], invert=(our_key in PCTILE_INVERT))
             clutch[our_key] = {"value": value, "pctile": pctile}
         for nba_key, our_key in ADV_FIELDS.items():
             value = adv_row.get(nba_key) if adv_row else None
-            pctile = compute_percentile(value, pool_by_stat[nba_key])
+            pctile = compute_percentile(value, pool_by_stat[nba_key], invert=(our_key in PCTILE_INVERT))
             clutch[our_key] = {"value": value, "pctile": pctile}
         player["clutch"] = clutch
         updated += 1
