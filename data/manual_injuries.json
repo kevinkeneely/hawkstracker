@@ -1,0 +1,25 @@
+{
+  "_doc": "Manual injury overrides. This fills the gap when a player is known to be Out but the official NBA injury report hasn't filed yet (or when a player's next game is >24h away, so the NBA doesn't require a filing). Merged into app/public/injuries-<SEASON>.json by pipeline/merge_manual_injuries.py after each fetch_injury_report run. Official NBA report wins on conflict (if the NBA later lists a player as Available, the manual entry is ignored). Entries with an 'until' date (YYYY-MM-DD) are auto-dropped after that date. Edit this file directly when a reporter-sourced injury hasn't yet shown up in the official feed.",
+  "season": "2026-27",
+  "updated_at": "2026-11-30",
+  "players": {
+    "203468": {
+      "name": "CJ McCollum",
+      "status": "Out",
+      "reason": "Calf — out at least 4 weeks (announced Nov 17)",
+      "until": "2026-12-20"
+    },
+    "1642854": {
+      "name": "Asa Newell",
+      "status": "Out",
+      "reason": "Left great toe plantar plate tear — surgery Nov 17, re-eval in ~4 months",
+      "until": "2027-03-17"
+    },
+    "1629111": {
+      "name": "Jock Landale",
+      "status": "Out",
+      "reason": "Hip (announced Nov 28)",
+      "until": "2026-12-15"
+    }
+  }
+}

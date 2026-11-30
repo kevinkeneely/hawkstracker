@@ -163,19 +163,32 @@ export default function UpcomingGamePlayerProjections({ oppTricode, gameDate, ha
                   </td>
                 ) : (
                   <>
-                    <td>{fmt(r.min)}</td>
-                    <td>{fmt(r.pts)}</td>
-                    <td>{fmt(r.reb)}</td>
-                    <td>{fmt(r.ast)}</td>
-                    <td>{fmt(r.fg3m)}</td>
-                    <td>{fmt(r.stl)}</td>
-                    <td>{fmt(r.blk)}</td>
-                    <td>{fmt(r.tov)}</td>
+                    <Cell value={r.min}  mae={backtest?.mae?.min}  />
+                    <Cell value={r.pts}  mae={backtest?.mae?.pts}  />
+                    <Cell value={r.reb}  mae={backtest?.mae?.reb}  />
+                    <Cell value={r.ast}  mae={backtest?.mae?.ast}  />
+                    <Cell value={r.fg3m} mae={backtest?.mae?.fg3m} />
+                    <Cell value={r.stl}  mae={backtest?.mae?.stl}  />
+                    <Cell value={r.blk}  mae={backtest?.mae?.blk}  />
+                    <Cell value={r.tov}  mae={backtest?.mae?.tov}  />
                   </>
                 )}
               </tr>
             ))}
           </tbody>
+          <tfoot>
+            <tr className="ugpp-totals-row">
+              <td className="ugpp-col-player">Projected Totals</td>
+              <td>{sumFmt(rows, 'min')}</td>
+              <td>{sumFmt(rows, 'pts')}</td>
+              <td>{sumFmt(rows, 'reb')}</td>
+              <td>{sumFmt(rows, 'ast')}</td>
+              <td>{sumFmt(rows, 'fg3m')}</td>
+              <td>{sumFmt(rows, 'stl')}</td>
+              <td>{sumFmt(rows, 'blk')}</td>
+              <td>{sumFmt(rows, 'tov')}</td>
+            </tr>
+          </tfoot>
         </table>
       </div>
       <p className="ugpp-note">
@@ -185,9 +198,10 @@ export default function UpcomingGamePlayerProjections({ oppTricode, gameDate, ha
       </p>
       {backtest && backtest.n_player_games > 0 && (
         <p className="ugpp-mae">
-          Model accuracy over {backtest.n_games} games
-          ({backtest.n_player_games} player-games):
-          MAE {formatMae(backtest.mae)}.
+          Yellow <span className="ugpp-mae-swatch">±X.X</span> beneath each projection
+          is this stat's mean absolute error — how far off the model is typically,
+          measured across {backtest.n_games} games ({backtest.n_player_games} player-games)
+          in our league-wide backtest.
         </p>
       )}
     </section>
@@ -199,16 +213,32 @@ function fmt(v) {
   return v.toFixed(1)
 }
 
-// MAE line: wrap the 8-stat line in the same visual order as the table
-// columns. "±X.X PTS" etc. Nulls drop out so a sparse stat doesn't
-// render "±null".
-const MAE_ORDER = [
-  ['pts', 'PTS'], ['reb', 'REB'], ['ast', 'AST'], ['fg3m', '3PM'],
-  ['stl', 'STL'], ['blk', 'BLK'], ['tov', 'TOV'], ['min', 'MIN'],
-]
-function formatMae(mae) {
-  return MAE_ORDER
-    .filter(([k]) => mae[k] != null)
-    .map(([k, label]) => `±${mae[k].toFixed(1)} ${label}`)
-    .join(', ')
+// Sum one stat across playing rows (DNP rows contribute 0 — they're not playing).
+// Used by the <tfoot> "Projected Totals" row. MIN sum should hover near 240
+// for a healthy 5-out roster — a nice built-in sanity check of Phase 8's
+// 240-min reallocation logic.
+function sumFmt(rows, key) {
+  const total = rows.reduce((acc, r) => acc + (r.dnp ? 0 : (r[key] ?? 0)), 0)
+  return total.toFixed(1)
 }
+
+// Per-cell projection + uncertainty band. The value renders as the primary
+// line; the ±MAE from the backtest renders as a muted secondary line below.
+// Band is suppressed when the projection is 0 (avoids "0 ± 0.5 BLK" absurdity)
+// or when the backtest hasn't loaded yet. #25 v1 (Silver lesson 8).
+function Cell({ value, mae }) {
+  const showBand = mae != null && value != null && value > 0
+  return (
+    <td>
+      <div className="ugpp-cell-value">{fmt(value)}</div>
+      {showBand && (
+        <div className="ugpp-cell-band" aria-label={`uncertainty ± ${mae.toFixed(1)}`}>
+          ±{mae.toFixed(1)}
+        </div>
+      )}
+    </td>
+  )
+}
+
+// (formatMae + MAE_ORDER removed — per-cell bands now carry the ±MAE)
+

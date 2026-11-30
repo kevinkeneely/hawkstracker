@@ -5524,6 +5524,34 @@ header {
   text-align: right;
 }
 
+/* Projected-value cell: primary number on top, muted ±MAE band below.
+   Shipped as #25 v1 — honest uncertainty from the Phase 7 backtest. */
+.ugpp-cell-value {
+  line-height: 1.2;
+}
+.ugpp-cell-band {
+  font-size: 0.72em;
+  color: #FFC72C;  /* Site's yellow accent — matches pctile badges elsewhere */
+  line-height: 1.1;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Inline yellow swatch used in the legend line beneath the projections table. */
+.ugpp-mae-swatch {
+  color: #FFC72C;
+  font-variant-numeric: tabular-nums;
+}
+
+/* <tfoot> Projected Totals row: bold, slight tint, top border to separate
+   from the per-player rows above. The sticky player column's own tint still
+   applies on top of this so column + row look coherent. */
+.ugpp-totals-row td {
+  font-weight: 600;
+  background: var(--bg);
+  border-top: 2px solid var(--border);
+}
+
 /* Column dividers on all but the last column */
 .ugpp-table th:not(:last-child),
 .ugpp-table td:not(:last-child) {

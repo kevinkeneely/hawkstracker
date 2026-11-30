@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { uniqueGames, runSeason, carryOver, ratingHistoryByDate } from '../lib/elo'
 import { predictGame } from '../lib/predictions'
+import { projectRoster, computeLeagueAverages } from '../lib/playerProjections'
 import { isOnB2B } from '../lib/schedule'
 
 const CURRENT_SEASON = '2026-27'
@@ -26,6 +27,15 @@ export default function UpcomingGamePrediction({ oppTricode, hawksAreHome, gameD
   const [games26, setGames26] = useState(null)
   const [stats,   setStats]   = useState(null)
   const [error,   setError]   = useState(null)
+  // Nov 30 (Option A): also fetch the inputs projectRoster needs so the
+  // team card's Hawks score can be the roster-sum (injury-aware) number
+  // rather than the team-level ORtg × DRtg × pace number (which doesn't
+  // know about out players). Browser caches these — the sibling
+  // UpcomingGamePlayerProjections just fetched them a moment ago.
+  const [hawksData, setHawksData] = useState(null)
+  const [gameLogs,  setGameLogs]  = useState(null)
+  const [injuries,  setInjuries]  = useState({})
+  const [priors,    setPriors]    = useState(null)
 
   useEffect(() => {
     let cancelled = false
@@ -33,12 +43,20 @@ export default function UpcomingGamePrediction({ oppTricode, hawksAreHome, gameD
       fetch(`/league_team_games-${PRIOR_SEASON}.json`).then((r) => (r.ok ? r.json() : null)),
       fetch(`/league_team_games-${CURRENT_SEASON}.json`).then((r) => (r.ok ? r.json() : null)),
       fetch(`/league_team_stats-${CURRENT_SEASON}.json`).then((r) => (r.ok ? r.json() : null)),
+      fetch(`/hawksData-${CURRENT_SEASON}.json`).then((r) => (r.ok ? r.json() : null)),
+      fetch(`/game_logs-${CURRENT_SEASON}.json`).then((r) => (r.ok ? r.json() : null)),
+      fetch(`/injuries-${CURRENT_SEASON}.json`).then((r) => (r.ok ? r.json() : null)),
+      fetch(`/player_priors-${CURRENT_SEASON}.json`).then((r) => (r.ok ? r.json() : null)),
     ])
-      .then(([g25, g26, s]) => {
+      .then(([g25, g26, s, h, gl, inj, pr]) => {
         if (cancelled) return
         setGames25(g25?.games_by_team || null)
         setGames26(g26?.games_by_team || null)
         setStats(s || null)
+        setHawksData(h)
+        setGameLogs(gl)
+        setInjuries(inj?.players || {})
+        setPriors(pr)
       })
       .catch((e) => { if (!cancelled) setError(e.message) })
     return () => { cancelled = true }
@@ -66,7 +84,7 @@ export default function UpcomingGamePrediction({ oppTricode, hawksAreHome, gameD
     const hawksOnB2B = gameDate ? isOnB2B(games26[HAWKS_TEAM_ID], gameDate) : false
     const oppOnB2B   = gameDate ? isOnB2B(games26[oppTeam.id],   gameDate) : false
 
-    return predictGame({
+    const basePrediction = predictGame({
       hawksElo,
       oppElo,
       hawksStats,
@@ -75,7 +93,61 @@ export default function UpcomingGamePrediction({ oppTricode, hawksAreHome, gameD
       hawksOnB2B,
       oppOnB2B,
     })
-  }, [games25, games26, stats, oppTricode, hawksAreHome, gameDate])
+
+    // Nov 30 (Option A): override Hawks score with sum of per-player
+    // projections when we have everything needed to compute it. Keeps the
+    // team card internally consistent with the Player Projections table
+    // below — critical for the injury-aware case where team-level ORtg
+    // doesn't know about out players but projectRoster does.
+    // Opponent score stays on the team-level path since we don't project
+    // opponent players.
+    if (!hawksData || !gameLogs) return basePrediction
+    const leagueAverages = computeLeagueAverages(stats.teams)
+    const gamesByPid = Object.fromEntries(
+      (gameLogs.players || []).map((p) => [p.id, p.games])
+    )
+    const playerPriorsFor = priors
+      ? (pid) => priors.players?.[String(pid)] || priors.league
+      : null
+    const { projections } = projectRoster({
+      players: hawksData.players,
+      gamesByPid,
+      hawksTeam: hawksStats,
+      oppTeam,
+      leagueAverages,
+      injuries,
+      hawksAreHome,
+      hawksOnB2B,
+      playerPriorsFor,
+    })
+    const rosterHawksPts = projections.reduce(
+      (s, p) => s + (p.dnp ? 0 : (p.pts || 0)),
+      0,
+    )
+    if (!rosterHawksPts) return basePrediction
+    const hawksPts = Math.round(rosterHawksPts)
+    const oppPts = basePrediction.oppPts
+    const spread = oppPts - hawksPts  // Hawks POV: negative = Hawks favored
+
+    // Nov 30: blend ELO-based win-prob with a spread-derived win-prob so the
+    // win-prob tile stays internally consistent with the projected score.
+    // Pure ELO ignored the score override above; a -7 spread paired with
+    // 39% win-prob read as a contradiction. Score-based prob uses Normal
+    // CDF with σ ≈ 12 (empirical NBA game-to-game margin std dev). 50/50
+    // blend keeps the long-run ELO signal but lets the injury-aware score
+    // move the number.
+    const spreadWinProb = normCdf(-spread / 12)
+    const winProb = 0.5 * basePrediction.winProb + 0.5 * spreadWinProb
+
+    return {
+      ...basePrediction,
+      hawksPts,
+      spread,
+      total: hawksPts + oppPts,
+      winProb,
+    }
+  }, [games25, games26, stats, oppTricode, hawksAreHome, gameDate,
+      hawksData, gameLogs, injuries, priors])
 
   // Silent on error / missing data — prediction block is optional context,
   // never a reason the whole upcoming-game page breaks.
@@ -118,4 +190,14 @@ export default function UpcomingGamePrediction({ oppTricode, hawksAreHome, gameD
       </p>
     </section>
   )
+}
+
+// Normal CDF via the Abramowitz & Stegun 7.1.26 approximation for erf.
+// Used to convert a projected point spread into a win probability so the
+// win-prob tile stays consistent with the injury-aware projected score.
+function normCdf(z) {
+  const t = 1 / (1 + 0.2316419 * Math.abs(z))
+  const d = 0.3989423 * Math.exp(-z * z / 2)
+  const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))))
+  return z > 0 ? 1 - p : p
 }

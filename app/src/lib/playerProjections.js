@@ -544,15 +544,44 @@ export function projectRoster({
     return { ...proj, player: it.player }
   })
 
-  // Step 6: missing key players — Out players whose healthy baseline
-  // MIN crossed the rotation threshold. Drives the UI warning.
-  const missingKeyPlayers = outItems
-    .filter((it) => (it.healthyBase.min || 0) >= KEY_PLAYER_MIN_THRESHOLD)
-    .map((it) => ({
-      name: it.player.name,
-      status: it.injury?.status || 'Out',
-      reason: it.injury?.reason || null,
-    }))
+  // Step 6: missing players — list every Out player regardless of baseline
+  // minutes so the warning banner shows the full picture (users should see
+  // Jock Landale listed even if he's a 14-min bench piece — his absence
+  // still shifts the projection). KEY_PLAYER_MIN_THRESHOLD is retained as
+  // a constant in case we later want a separate "key player" distinction
+  // (e.g. different styling for stars).
+  const missingKeyPlayers = outItems.map((it) => ({
+    name: it.player.name,
+    status: it.injury?.status || 'Out',
+    reason: it.injury?.reason || null,
+  }))
+
+  // Step 7 (Phase 8e — Nov 30 fix): team-minutes budget normalization.
+  // Per-player EWMA MIN forecasts are independent, so there's nothing to stop
+  // their sum from exceeding the team's actual 240-min budget (5 players ×
+  // 48-min game). When it does, every per-player counting stat is proportionally
+  // inflated because stats are per-36 × (MIN / 36). Hard-normalize active-player
+  // MIN so the sum equals 240; scale the counting stats (pts/reb/ast/fg3m/stl/
+  // blk/tov) by the same factor to preserve each player's per-minute rate.
+  // DNP players (min=0) are untouched. Pure Option A — always scale, regardless
+  // of whether sum is over or under 240 — because sub-240 sums after Step 3's
+  // reallocation would indicate the model thinks the active roster won't play
+  // the full game, which is almost never true for an NBA game.
+  const TEAM_MINUTES_BUDGET = 240
+  const activeMinSum = projections.reduce(
+    (s, p) => s + (p.dnp ? 0 : (p.min || 0)),
+    0,
+  )
+  if (activeMinSum > 0) {
+    const scale = TEAM_MINUTES_BUDGET / activeMinSum
+    const COUNTING_STATS = ['min', 'pts', 'reb', 'ast', 'fg3m', 'stl', 'blk', 'tov']
+    for (const p of projections) {
+      if (p.dnp) continue
+      for (const k of COUNTING_STATS) {
+        if (p[k] != null) p[k] = p[k] * scale
+      }
+    }
+  }
 
   return {
     projections,
