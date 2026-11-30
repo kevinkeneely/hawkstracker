@@ -112,12 +112,12 @@ export default function UpcomingGamePrediction({ oppTricode, hawksAreHome, gameD
     const { projections } = projectRoster({
       players: hawksData.players,
       gamesByPid,
-      hawksTeam: hawksStats,
+      team: hawksStats,
       oppTeam,
       leagueAverages,
       injuries,
-      hawksAreHome,
-      hawksOnB2B,
+      teamIsHome: hawksAreHome,
+      teamOnB2B: hawksOnB2B,
       playerPriorsFor,
     })
     const rosterHawksPts = projections.reduce(

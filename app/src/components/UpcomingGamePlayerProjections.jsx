@@ -95,12 +95,12 @@ export default function UpcomingGamePlayerProjections({ oppTricode, gameDate, ha
     const { projections, missingKeyPlayers, redistributionApplied } = projectRoster({
       players: hawksData.players,
       gamesByPid,
-      hawksTeam,
+      team: hawksTeam,
       oppTeam,
       leagueAverages,
       injuries,
-      hawksAreHome,
-      hawksOnB2B,
+      teamIsHome: hawksAreHome,
+      teamOnB2B: hawksOnB2B,
       playerPriorsFor,
     })
 

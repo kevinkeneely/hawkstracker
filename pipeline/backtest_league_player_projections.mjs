@@ -184,12 +184,12 @@ function projectCurrent({ player, playerGames, teamStats, teamId, oppTricode, ga
   return projectPlayer({
     player,
     playerGames,
-    hawksTeam: team,   // naming: lib is Hawks-centric; works as "this team"
+    team,                     // #32 Session 2: lib is now team-generic
     oppTeam: opp,
     leagueAverages,
     injury: null,
-    hawksAreHome: home,
-    hawksOnB2B: b2b,
+    teamIsHome: home,
+    teamOnB2B: b2b,
     expectedSpread,
     playerPriors: priorsFor(player.id),
   })
@@ -199,7 +199,7 @@ function projectCurrent({ player, playerGames, teamStats, teamId, oppTricode, ga
 const MODELS = ['current', 'b1_std', 'b2_l10', 'b3_prior']
 const BUCKETS = ['fringe', 'rotation', 'starter', 'all']
 
-// errors[model][bucket][stat] = [|proj-actual| values]
+// errors[model][bucket][stat] = [signed residual (actual - proj) values]
 const errors = {}
 for (const m of MODELS) {
   errors[m] = {}
@@ -209,6 +209,15 @@ for (const m of MODELS) {
   }
 }
 
+// Session 2 (#32 Nov 30): per-team accumulator for the Hawks-vs-rest parity
+// gate. errorsByTeam[model][team_id][stat] = [signed residual] — populated by
+// record() in parallel with the bucket accumulator. Only the 'current' model
+// needs per-team tracking for the gate, but we build for all models for
+// symmetry (cheap — array pushes).
+const HAWKS_TEAM_ID = '1610612737'
+const errorsByTeam = {}
+for (const m of MODELS) errorsByTeam[m] = {}
+
 function bucketFor(projMin) {
   if (projMin == null) return null
   if (projMin < 15) return 'fringe'
@@ -216,7 +225,7 @@ function bucketFor(projMin) {
   return 'starter'
 }
 
-function record(model, bucket, stat, projVal, actualVal) {
+function record(model, bucket, stat, projVal, actualVal, teamId) {
   if (projVal == null || actualVal == null) return
   // Signed residual: positive = actual exceeded projection; negative = projection
   // was too high. MAE still derived as mean(|e|), but keeping the sign lets us
@@ -224,6 +233,13 @@ function record(model, bucket, stat, projVal, actualVal) {
   const err = actualVal - projVal
   errors[model][bucket][stat].push(err)
   errors[model]['all'][stat].push(err)
+  // Session 2: also record per-team for the Hawks-vs-rest parity check (#32 Step C).
+  const tid = String(teamId)
+  if (!errorsByTeam[model][tid]) {
+    errorsByTeam[model][tid] = {}
+    for (const s of STATS) errorsByTeam[model][tid][s] = []
+  }
+  errorsByTeam[model][tid][stat].push(err)
 }
 
 // ─── Walk ─────────────────────────────────────────────────────────────
@@ -270,10 +286,10 @@ for (const [teamId, tg] of rowsByTeam) {
       const b = bucketFor(cur?.min) || 'rotation'
 
       for (const s of STATS) {
-        record('current',  b, s, cur?.[s],  actual[s])
-        record('b1_std',   b, s, b1?.[s],   actual[s])
-        record('b2_l10',   b, s, b2?.[s],   actual[s])
-        record('b3_prior', b, s, b3?.[s],   actual[s])
+        record('current',  b, s, cur?.[s],  actual[s], teamId)
+        record('b1_std',   b, s, b1?.[s],   actual[s], teamId)
+        record('b2_l10',   b, s, b2?.[s],   actual[s], teamId)
+        record('b3_prior', b, s, b3?.[s],   actual[s], teamId)
       }
     }
   }
@@ -316,6 +332,67 @@ for (const m of MODELS) {
   }
 }
 
+// Session 2 (#32 Step C): per-team MAE for the Hawks-vs-rest parity gate.
+// For each model + team_id, compute MAE (mean of |residual|) + sample count
+// per stat. Then compute per-stat Hawks vs rest-of-league mean-MAE comparison.
+function _meanAbs(arr) {
+  if (!arr.length) return null
+  return Number((arr.reduce((a, v) => a + Math.abs(v), 0) / arr.length).toFixed(3))
+}
+function _teamMaeTable(statArrays) {
+  const t = { mae: {}, n: {} }
+  for (const s of STATS) {
+    t.mae[s] = _meanAbs(statArrays[s])
+    t.n[s]   = statArrays[s].length
+  }
+  return t
+}
+
+const per_team_mae = {}
+for (const m of MODELS) {
+  per_team_mae[m] = {}
+  for (const [tid, statArrays] of Object.entries(errorsByTeam[m])) {
+    per_team_mae[m][tid] = _teamMaeTable(statArrays)
+  }
+}
+
+// Hawks-vs-rest comparison for the current model. For each stat:
+//   hawks_mae         = MAE on Hawks player-games
+//   rest_mae          = mean of (per-team MAE) across the other 29 teams
+//   delta_pct         = (rest_mae - hawks_mae) / hawks_mae * 100
+//   parity_gate_pass  = |delta_pct| <= 15 (i.e. within 15%)
+const hawks_data = per_team_mae.current[HAWKS_TEAM_ID]
+const other_team_maes = Object.entries(per_team_mae.current)
+  .filter(([tid]) => tid !== HAWKS_TEAM_ID)
+  .map(([, data]) => data.mae)
+
+const hawks_vs_rest = { per_stat: {}, gate_pass: true, gate_failed_stats: [] }
+for (const s of STATS) {
+  const hawks_mae = hawks_data?.mae?.[s] ?? null
+  const otherVals = other_team_maes.map((m) => m[s]).filter((v) => v != null)
+  const rest_mae = otherVals.length
+    ? Number((otherVals.reduce((a, v) => a + v, 0) / otherVals.length).toFixed(3))
+    : null
+  let delta_pct = null
+  let within_15pct = null
+  if (hawks_mae != null && rest_mae != null && hawks_mae > 0) {
+    delta_pct = Number(((rest_mae - hawks_mae) / hawks_mae * 100).toFixed(1))
+    within_15pct = Math.abs(delta_pct) <= 15
+    if (!within_15pct) {
+      hawks_vs_rest.gate_pass = false
+      hawks_vs_rest.gate_failed_stats.push(s)
+    }
+  }
+  hawks_vs_rest.per_stat[s] = {
+    hawks_mae,
+    rest_mae,
+    delta_pct,
+    within_15pct,
+    hawks_n: hawks_data?.n?.[s] ?? 0,
+    rest_n_teams: otherVals.length,
+  }
+}
+
 // Backward-compat: top-level `mae` and `sample_count_per_stat` mirror the
 // current-model, all-buckets numbers so existing frontend code still works.
 const compat = per_model.current.all
@@ -351,6 +428,9 @@ const out = {
   sample_count_per_stat: compat.n,
   // New in Phase 7
   per_model,
+  // New in #32 Session 2 (Nov 30): per-team split + Hawks-vs-rest gate
+  per_team_mae,
+  hawks_vs_rest,
   models: {
     current:  'Current model (Phases 1, 2, 4) — league-wide',
     b1_std:   'Baseline 1: season-to-date per-game average',
@@ -375,4 +455,26 @@ console.log(`[backtest] model comparison (PTS MAE):`)
 for (const m of MODELS) {
   const v = per_model[m].all.mae.pts
   console.log(`  ${m.padEnd(10)}  ${v != null ? v.toFixed(2) : '—'}  (n=${per_model[m].all.n.pts})`)
+}
+
+console.log('')
+console.log('[backtest] === #32 Session 2 Hawks-vs-rest parity gate ===')
+console.log(`  Model: current. Hawks (n=${hawks_data?.n?.pts ?? 0}) vs ${hawks_vs_rest.per_stat.pts?.rest_n_teams ?? 0} other teams.`)
+for (const s of STATS) {
+  const d = hawks_vs_rest.per_stat[s]
+  if (d.hawks_mae == null || d.rest_mae == null) {
+    console.log(`  ${s.padEnd(4)}  (insufficient data)`)
+    continue
+  }
+  const dirMark = d.within_15pct ? 'OK ' : '!! '
+  const sign = d.delta_pct > 0 ? '+' : ''
+  console.log(`  ${s.padEnd(4)}  Hawks MAE ${d.hawks_mae.toFixed(2)}  |  Rest MAE ${d.rest_mae.toFixed(2)}  |  Δ ${sign}${d.delta_pct.toFixed(1)}%  ${dirMark}`)
+}
+console.log('')
+if (hawks_vs_rest.gate_pass) {
+  console.log('[backtest] ✅ GATE PASS — opp-side projections within 15% of Hawks on all stats')
+  console.log('[backtest] Session 2 complete, ready for Session 3 (opp UI)')
+} else {
+  console.log('[backtest] ⚠ GATE FAIL — stats outside 15% parity: ' + hawks_vs_rest.gate_failed_stats.join(', '))
+  console.log('[backtest] Investigate before Session 3; check per_team_mae in the output JSON')
 }

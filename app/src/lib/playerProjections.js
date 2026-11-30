@@ -205,7 +205,7 @@ export function computeLeagueAverages(teams) {
  * @param {object} args
  * @param {object} args.player         Player record from hawksData
  * @param {Array}  args.playerGames    Games for this player from game_logs
- * @param {object} args.hawksTeam      Hawks team entry from league_team_stats
+ * @param {object} args.team           Subject team entry from league_team_stats (the team whose players we are projecting)
  * @param {object} args.oppTeam        Opponent team entry (same shape)
  * @param {object} args.leagueAverages From computeLeagueAverages()
  * @param {object|null} args.injury    { status, reason } or null
@@ -213,13 +213,13 @@ export function computeLeagueAverages(teams) {
  *                     dnp, dnpReason, injuryStatus, injuryReason }
  */
 export function projectPlayer({
-  player, playerGames, hawksTeam, oppTeam, leagueAverages, injury,
+  player, playerGames, team, oppTeam, leagueAverages, injury,
   // Phase 3 inputs — defaults are pass-through (no redistribution):
   extraMinutes = 0,         // Minutes absorbed from Out teammates
   usageBoostFactor = 1,     // Multiplier on PTS/3PM/AST/TOV per-36 rates
   // Phase 4 inputs — defaults are pass-through (no rest / HCA adjustment):
-  hawksAreHome = true,      // true = home, false = away. HCA on PTS/3PM.
-  hawksOnB2B = false,       // true iff Hawks played last night. Docks starter MIN.
+  teamIsHome = true,      // true = home, false = away. HCA on PTS/3PM.
+  teamOnB2B = false,       // true iff subject team played last night. Docks starter MIN.
   // Phase 8 inputs — defaults are pass-through (no blowout trim):
   expectedSpread = null,    // Signed pt spread, positive = team favored. null = skip trim.
   // Phase 9 inputs — defaults are pass-through (no padding, old 70/30 blend):
@@ -280,7 +280,7 @@ export function projectPlayer({
   // B2Bs to spare the stars. Threshold check uses projected MIN AFTER
   // Phase 3 redistribution, so a bench player who absorbed a star's
   // minutes is correctly treated as a starter for that game.
-  if (hawksOnB2B && projectedMin > B2B_STARTER_MIN_THRESHOLD) {
+  if (teamOnB2B && projectedMin > B2B_STARTER_MIN_THRESHOLD) {
     projectedMin = projectedMin * (1 - B2B_STARTER_MIN_DOCK)
   }
 
@@ -339,8 +339,8 @@ export function projectPlayer({
   }
 
   // Pace adjustment: faster game = more possessions = more volume.
-  const projectedPace = (hawksTeam.pace + oppTeam.pace) / 2
-  const paceAdj = projectedPace / hawksTeam.pace
+  const projectedPace = (team.pace + oppTeam.pace) / 2
+  const paceAdj = projectedPace / team.pace
 
   // Compute each stat's projection
   const stats = ['pts', 'reb', 'ast', 'fg3m', 'stl', 'blk', 'tov']
@@ -370,7 +370,7 @@ export function projectPlayer({
 
   // Phase 4 — Home-court adjustment on scoring stats. Mirrors the team-
   // level ±1.5-pt HCA in predictions.js at the player scale.
-  const hcaMult = hawksAreHome ? 1 + HCA_SCORING_MULTIPLIER : 1 - HCA_SCORING_MULTIPLIER
+  const hcaMult = teamIsHome ? 1 + HCA_SCORING_MULTIPLIER : 1 - HCA_SCORING_MULTIPLIER
   projection.pts  = projection.pts  * hcaMult
   projection.fg3m = projection.fg3m * hcaMult
 
@@ -427,7 +427,7 @@ function positionBucket(pos) {
  * @param {object} args
  * @param {Array}  args.players         Hawks players (hawksData.players)
  * @param {object} args.gamesByPid      { player_id: game array } from game_logs
- * @param {object} args.hawksTeam       Hawks entry in league_team_stats
+ * @param {object} args.team            Subject team entry in league_team_stats (the team whose players we are projecting)
  * @param {object} args.oppTeam         Opponent entry (same shape)
  * @param {object} args.leagueAverages  From computeLeagueAverages()
  * @param {object} args.injuries        { player_id (string): {status, reason} }
@@ -444,10 +444,10 @@ function positionBucket(pos) {
  * }
  */
 export function projectRoster({
-  players, gamesByPid, hawksTeam, oppTeam, leagueAverages, injuries,
+  players, gamesByPid, team, oppTeam, leagueAverages, injuries,
   // Phase 4: defaults pass through (no rest/HCA adjustment) so pre-Phase-4
   // callers keep their old behavior until they explicitly opt in.
-  hawksAreHome = true, hawksOnB2B = false,
+  teamIsHome = true, teamOnB2B = false,
   // Phase 8d: expected point spread (positive = this team favored). When
   // |spread| > 7, starter MIN is trimmed per the blowout-trim constants.
   // null (default) = skip trim; keeps pre-Phase-8 callers behavior.
@@ -468,9 +468,9 @@ export function projectRoster({
     const playerGames = gamesByPid[player.id] || []
     const injury = injuries[String(player.id)] || null
     const healthyBase = projectPlayer({
-      player, playerGames, hawksTeam, oppTeam, leagueAverages,
+      player, playerGames, team, oppTeam, leagueAverages,
       injury: null,  // IGNORE injury for baseline; we handle it below
-      hawksAreHome, hawksOnB2B, expectedSpread,
+      teamIsHome, teamOnB2B, expectedSpread,
       playerPriors: playerPriorsFor ? playerPriorsFor(player.id) : null,
     })
     return { player, playerGames, injury, healthyBase }
@@ -534,11 +534,11 @@ export function projectRoster({
     const proj = projectPlayer({
       player: it.player,
       playerGames: it.playerGames,
-      hawksTeam, oppTeam, leagueAverages,
+      team, oppTeam, leagueAverages,
       injury: it.injury,
       extraMinutes: it.injury?.status === 'Out' ? 0 : extra,
       usageBoostFactor: it.injury?.status === 'Out' ? 1 : usageBoostFactor,
-      hawksAreHome, hawksOnB2B, expectedSpread,
+      teamIsHome, teamOnB2B, expectedSpread,
       playerPriors: playerPriorsFor ? playerPriorsFor(it.player.id) : null,
     })
     return { ...proj, player: it.player }
