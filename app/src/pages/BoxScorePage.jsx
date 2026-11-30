@@ -8,6 +8,7 @@ import {
 } from '../data/boxScoreGlossary'
 import UpcomingGamePrediction from '../components/UpcomingGamePrediction'
 import UpcomingGamePlayerProjections from '../components/UpcomingGamePlayerProjections'
+import { HAWKS_TEAM_ID, TRICODE_TO_TEAM_ID } from '../lib/teamIds'
 
 // Context: Set<number> of Hawks player ids. Any PlayerRow inside this
 // provider can read it with useContext(HawksIdsContext) to decide whether
@@ -215,10 +216,19 @@ export default function BoxScorePage({ season, playerData }) {
           gameDate={game.date}
         />
         <UpcomingGamePlayerProjections
+          teamId={HAWKS_TEAM_ID}
           oppTricode={game.opp_tricode}
           gameDate={game.date}
           teamIsHome={game.home_away === 'home'}
         />
+        {TRICODE_TO_TEAM_ID[game.opp_tricode] && (
+          <UpcomingGamePlayerProjections
+            teamId={TRICODE_TO_TEAM_ID[game.opp_tricode]}
+            oppTricode="ATL"
+            gameDate={game.date}
+            teamIsHome={game.home_away === 'away'}
+          />
+        )}
       </div>
     )
   }
