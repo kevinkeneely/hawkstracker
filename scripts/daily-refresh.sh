@@ -202,6 +202,12 @@ run_step fetch_injury_report          python3 -m pipeline.fetch_injury_report
 # the league-wide script and no longer run from the cron.
 run_step fetch_league_player_game_logs    python3 -m pipeline.fetch_league_player_game_logs
 run_step transform_league_player_game_logs python3 -m pipeline.transform_league_player_game_logs
+# Phase 9 (Nov 29): per-player per-36 priors from the prior-season game log
+# (padding targets used by the live projection + the backtest). Small file
+# (~75KB for ~500 players × 7 stats). Idempotent — reads the prior-season
+# log, writes app/public/player_priors-<SEASON>.json. Safe to re-run daily
+# even though the inputs barely change.
+run_step transform_player_priors          python3 -m pipeline.transform_player_priors
 run_step backtest_league_projections      node pipeline/backtest_league_player_projections.mjs
 
 # ---- Commit whatever changed ----------------------------------------------

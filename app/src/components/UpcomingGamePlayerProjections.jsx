@@ -99,7 +99,7 @@ export default function UpcomingGamePlayerProjections({ oppTricode, gameDate, ha
     })
 
     return { rows: sorted, missingKeyPlayers, redistributionApplied }
-  }, [hawksData, gameLogs, teamStats, injuries, oppTricode, leagueGames, gameDate, hawksAreHome])
+  }, [hawksData, gameLogs, teamStats, injuries, oppTricode, leagueGames, gameDate, hawksAreHome, priors])
 
   const rows = roster?.rows
 

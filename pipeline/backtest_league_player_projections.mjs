@@ -98,6 +98,19 @@ for (const r of log26.rows) {
   tg.get(r.game_id).rows.push(r)
 }
 
+// Phase 9: per-player per-36 priors loaded from the public file written by
+// pipeline/transform_player_priors.py. Same source of truth as the frontend
+// so backtest MAE reflects the exact priors the live site uses.
+const priorsFile = JSON.parse(readFileSync(
+  join(ROOT, `app/public/player_priors-${SEASON}.json`), 'utf8'))
+const leaguePrior = priorsFile.league
+const playerPriorMap = new Map(
+  Object.entries(priorsFile.players).map(([pid, p]) => [Number(pid), p])
+)
+function priorsFor(pid) { return playerPriorMap.get(pid) || leaguePrior }
+console.log(`[backtest] loaded ${playerPriorMap.size} per-player priors from ${priorsFile.prior_season}`)
+console.log(`[backtest] league fallback per-36:`, leaguePrior)
+
 // Prior-season per-game averages (for baseline b3). Just one average per
 // player across all 2025-26 games they played in.
 const priorSeasonAvg = new Map()  // player_id → {stat: avg}
@@ -178,6 +191,7 @@ function projectCurrent({ player, playerGames, teamStats, teamId, oppTricode, ga
     hawksAreHome: home,
     hawksOnB2B: b2b,
     expectedSpread,
+    playerPriors: priorsFor(player.id),
   })
 }
 

@@ -70,6 +70,28 @@ const BLOWOUT_SPREAD_THRESHOLD = 7
 const BLOWOUT_TRIM_PER_POINT = 0.015
 const BLOWOUT_TRIM_CAP = 0.20
 
+// Nov 29 (Phase 9): per-stat padding constants, in units of "36-min games".
+// Replace the fixed 70% season + 30% last-10 blend with Bayesian-style
+// padding toward a league-average per-36 prior: a stat with K pseudo-games
+// of league-average play baked in regresses toward the prior early in the
+// season, and lets the player's own data speak as they accumulate more
+// minutes. Per-stat K reflects DARKO's finding that different stats
+// stabilize at wildly different rates (minutes ~2 game half-life, 3P% ~1.5
+// season) — a single blend ratio can't be right for everything.
+//
+// Starting values tuned against the league-wide Phase 7 backtest. K is in
+// game units (K pseudo-games at the league per-36 rate); higher K = more
+// regression to league average.
+const STAT_PADDING = {
+  pts:  30,
+  reb:  40,
+  ast:  24,
+  fg3m: 25,
+  stl:  75,
+  blk:  40,
+  tov:  60,
+}
+
 // Nov 20 (Phase 4): rest & home-court adjustments.
 //
 // B2B_STARTER_MIN_THRESHOLD — minimum projected MIN for a player to count as
@@ -190,6 +212,10 @@ export function projectPlayer({
   hawksOnB2B = false,       // true iff Hawks played last night. Docks starter MIN.
   // Phase 8 inputs — defaults are pass-through (no blowout trim):
   expectedSpread = null,    // Signed pt spread, positive = team favored. null = skip trim.
+  // Phase 9 inputs — defaults are pass-through (no padding, old 70/30 blend):
+  playerPriors = null,      // { pts, reb, ast, fg3m, stl, blk, tov } per-36
+                            // league averages. When provided, switches per-36
+                            // computation from 70/30 blend to padded Bayesian.
 }) {
   const injuryStatus = injury?.status || null
   const injuryReason = injury?.reason || null
@@ -267,11 +293,31 @@ export function projectPlayer({
   //   }
   // }
 
-  // Per-36 blend for each stat. Players with zero MIN in some games
-  // (DNP) are excluded from per-36 computation so one DNP doesn't crush
-  // their rate.
+  // Per-36 rate computation. Players with zero MIN in some games (DNP) are
+  // excluded so one DNP doesn't crush the rate.
+  //
+  // Phase 9: when playerPriors is provided, use Bayesian padding toward
+  // the league per-36 average — padded = (events + K × prior × opps) /
+  // (opps + K), where opps = totalMin/36 and K is the per-stat constant in
+  // STAT_PADDING. Supersedes the "arbitrary endpoint" problem of last-10
+  // (game 11 counts zero, game 10 counts fully) and lets each stat regress
+  // toward its own natural stabilization rate.
+  //
+  // When playerPriors is null, fall back to the original 70% season + 30%
+  // last-10 blend so pre-Phase-9 callers keep their old behavior.
   function per36(stat) {
     const seasonGames = playerGames.filter((g) => g.min > 0)
+
+    if (playerPriors && playerPriors[stat] != null) {
+      const totalStat = seasonGames.reduce((a, g) => a + (g[stat] || 0), 0)
+      const totalMin  = seasonGames.reduce((a, g) => a + (g.min || 0), 0)
+      const opportunities = totalMin / 36
+      const K = STAT_PADDING[stat] ?? 30
+      const prior = playerPriors[stat]
+      return (totalStat + K * prior) / (opportunities + K)
+    }
+
+    // Legacy blend (Phase 1 behavior, kept for backward compat)
     const lastNGames  = lastN.filter((g) => g.min > 0)
     const seasonRate = seasonGames.length
       ? (mean(seasonGames.map((g) => g[stat])) / mean(seasonGames.map((g) => g.min))) * 36
@@ -396,6 +442,13 @@ export function projectRoster({
   // |spread| > 7, starter MIN is trimmed per the blowout-trim constants.
   // null (default) = skip trim; keeps pre-Phase-8 callers behavior.
   expectedSpread = null,
+  // Phase 9: per-player prior resolver — a function (playerId) => priorsObj
+  // returning the {pts, reb, ast, fg3m, stl, blk, tov} per-36 prior for a
+  // given player. Different players need different priors (a star's prior
+  // ≠ a bench player's), so the resolver pattern keeps projectPlayer's
+  // signature flat while handling the lookup. null (default) = fall back
+  // to the pre-Phase-9 70/30 blend.
+  playerPriorsFor = null,
 }) {
   // Step 1: compute each player's HEALTHY baseline (no injury). This
   // is the "what would they project at if nothing was wrong" number,
@@ -408,6 +461,7 @@ export function projectRoster({
       player, playerGames, hawksTeam, oppTeam, leagueAverages,
       injury: null,  // IGNORE injury for baseline; we handle it below
       hawksAreHome, hawksOnB2B, expectedSpread,
+      playerPriors: playerPriorsFor ? playerPriorsFor(player.id) : null,
     })
     return { player, playerGames, injury, healthyBase }
   })
@@ -475,6 +529,7 @@ export function projectRoster({
       extraMinutes: it.injury?.status === 'Out' ? 0 : extra,
       usageBoostFactor: it.injury?.status === 'Out' ? 1 : usageBoostFactor,
       hawksAreHome, hawksOnB2B, expectedSpread,
+      playerPriors: playerPriorsFor ? playerPriorsFor(it.player.id) : null,
     })
     return { ...proj, player: it.player }
   })
