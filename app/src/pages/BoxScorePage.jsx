@@ -217,7 +217,7 @@ export default function BoxScorePage({ season, playerData }) {
         <UpcomingGamePlayerProjections
           oppTricode={game.opp_tricode}
           gameDate={game.date}
-          hawksAreHome={game.home_away === 'home'}
+          teamIsHome={game.home_away === 'home'}
         />
       </div>
     )

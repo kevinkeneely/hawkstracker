@@ -6,83 +6,138 @@ const CURRENT_SEASON = '2026-27'
 const HAWKS_TEAM_ID = 1610612737
 
 /**
- * Per-Hawks-player projection table for an upcoming game. Renders below
- * the team prediction block (UpcomingGamePrediction).
+ * Per-player projection table for an upcoming game. Generic over which team
+ * is being projected — Hawks by default, opponent when `teamId` is passed.
  *
- * 8 stats: MIN / PTS / REB / AST / 3PM / STL / BLK / TOV.
- * - Single-number decimals (e.g. 31.3 MIN, 21.6 PTS).
- * - Sticky Player column, header row + player column visually tinted.
- * - Players flagged Out in the NBA injury report show with "DNP" + 🏥.
- * - Rows sorted by projected MIN descending (rotation on top, bench at
- *   bottom, DNPs last).
+ * Renders below the team prediction block (UpcomingGamePrediction) for the
+ * Hawks side; also rendered a second time on BoxScorePage with teamId set
+ * to the opponent's id, for the opp side (Session 3 of #32).
  *
- * See lib/playerProjections.js for projection math and the plan doc
- * (claude/advanced-metrics-plan.md "Upcoming Game Prediction" section) for
- * the roadmap. As of Nov 20 this ships Phases 1 + 2 + 3 + 4 + 5:
- *   Phase 1 — baseline per-36 blend + pace adjustment
- *   Phase 2 — per-stat opponent-defense adjustments
- *   Phase 3 — teammate-out usage redistribution
- *   Phase 4 — rest/B2B dock on starters + HCA on scoring  (new)
- *   Phase 5 — backtest + MAE line below the table
+ * 8 stats: MIN / PTS / REB / AST / 3PM / STL / BLK / TOV. Each cell shows the
+ * projection plus an asymmetric +p90 / -p10 uncertainty band bucketed by
+ * projected MIN. See lib/playerProjections.js for projection math.
+ *
+ * Phases live inside the projection math (NOT this component): 1 (baseline
+ * blend + pace), 2 (per-stat opp-defense), 3 (teammate-out usage
+ * redistribution), 4 (rest/B2B/HCA), 5 (backtest harness), 7 (league-wide
+ * harness), 8 (EWMA minutes), 8e (240-min team budget normalization), 9
+ * (per-stat padding with per-player priors), 9b (K-value tuning).
+ *
+ * Data sources differ between Hawks and opp paths:
+ *   Hawks (teamId === HAWKS_TEAM_ID):
+ *     - roster:    /hawksData-<SEASON>.json  →  .players
+ *     - game logs: /game_logs-<SEASON>.json  →  .players[].games
+ *   Opp (teamId !== HAWKS_TEAM_ID):
+ *     - roster:    /team_rosters-<SEASON>.json  →  .teams[teamId].players
+ *     - game logs: /team_game_logs/<teamId>-<SEASON>.json  →  .players[].games
+ *
+ * Both paths feed projectRoster with the same normalized shape, so the
+ * projection math doesn't know which team it's projecting.
  */
-export default function UpcomingGamePlayerProjections({ oppTricode, gameDate, hawksAreHome = true, season = CURRENT_SEASON }) {
-  const [hawksData,   setHawksData]   = useState(null)
-  const [gameLogs,    setGameLogs]    = useState(null)
-  const [teamStats,   setTeamStats]   = useState(null)
-  const [injuries,    setInjuries]    = useState({})
-  const [backtest,    setBacktest]    = useState(null)
-  // Phase 4 — league team games, keyed by team_id → array of games.
-  // Used to detect whether Hawks or opp played the day before this game.
-  const [leagueGames, setLeagueGames] = useState(null)
-  // Phase 9 — per-player per-36 priors for padded rate projection.
-  // Shape: { league: {per-stat}, players: { <pid>: {per-stat} } }.
-  const [priors,      setPriors]      = useState(null)
+export default function UpcomingGamePlayerProjections({
+  teamId = HAWKS_TEAM_ID,
+  oppTricode,
+  gameDate,
+  teamIsHome = true,
+  season = CURRENT_SEASON,
+}) {
+  const isHawks = teamId === HAWKS_TEAM_ID
+
+  // Roster-source state — populated differently per path, but both end up
+  // producing { players: [...], gamesByPid: {...} } downstream.
+  const [hawksData,     setHawksData]     = useState(null)   // Hawks path
+  const [gameLogs,      setGameLogs]      = useState(null)   // Hawks path
+  const [teamRosters,   setTeamRosters]   = useState(null)   // Opp path
+  const [teamGameLogs,  setTeamGameLogs]  = useState(null)   // Opp path
+
+  // Shared state — identical shape/source for both paths.
+  const [teamStats,     setTeamStats]     = useState(null)
+  const [injuries,      setInjuries]      = useState({})
+  const [backtest,      setBacktest]      = useState(null)
+  const [leagueGames,   setLeagueGames]   = useState(null)
+  const [priors,        setPriors]        = useState(null)
 
   useEffect(() => {
     let cancelled = false
-    Promise.all([
-      fetch(`/hawksData-${season}.json`).then((r) => (r.ok ? r.json() : null)),
-      fetch(`/game_logs-${season}.json`).then((r) => (r.ok ? r.json() : null)),
+
+    // Shared fetches — identical for Hawks and opp paths.
+    const sharedFetches = [
       fetch(`/league_team_stats-${season}.json`).then((r) => (r.ok ? r.json() : null)),
       fetch(`/injuries-${season}.json`).then((r) => (r.ok ? r.json() : null)),
       fetch(`/projection_backtest-${season}.json`).then((r) => (r.ok ? r.json() : null)),
       fetch(`/league_team_games-${season}.json`).then((r) => (r.ok ? r.json() : null)),
       fetch(`/player_priors-${season}.json`).then((r) => (r.ok ? r.json() : null)),
-    ])
-      .then(([h, g, t, i, b, lg, pr]) => {
+    ]
+
+    // Roster + game-log fetches branch by path. Hawks keeps the existing
+    // hawksData + game_logs sources (richer per-game fields incl. advanced
+    // stats); opp uses the per-team split files shipped by Option Z.
+    const rosterFetches = isHawks
+      ? [
+          fetch(`/hawksData-${season}.json`).then((r) => (r.ok ? r.json() : null)),
+          fetch(`/game_logs-${season}.json`).then((r) => (r.ok ? r.json() : null)),
+        ]
+      : [
+          fetch(`/team_rosters-${season}.json`).then((r) => (r.ok ? r.json() : null)),
+          fetch(`/team_game_logs/${teamId}-${season}.json`).then((r) => (r.ok ? r.json() : null)),
+        ]
+
+    Promise.all([...sharedFetches, ...rosterFetches])
+      .then(([t, i, b, lg, pr, rosterSrc, logsSrc]) => {
         if (cancelled) return
-        setHawksData(h)
-        setGameLogs(g)
         setTeamStats(t)
-        setInjuries(i?.by_team?.[String(HAWKS_TEAM_ID)] || i?.players || {})
+        setInjuries(i?.by_team?.[String(teamId)] || (isHawks ? (i?.players || {}) : {}))
         setBacktest(b)
         setLeagueGames(lg?.games_by_team || null)
         setPriors(pr)
+        if (isHawks) {
+          setHawksData(rosterSrc)
+          setGameLogs(logsSrc)
+        } else {
+          setTeamRosters(rosterSrc)
+          setTeamGameLogs(logsSrc)
+        }
       })
       .catch(() => {}) // Optional block — never break the page
     return () => { cancelled = true }
-  }, [season])
+  }, [season, teamId, isHawks])
 
-  // Roster projection (Phase 1+2+3). projectRoster returns both the
-  // per-player projections AND Phase-3 context (which key players are
-  // Out, whether any redistribution was applied) so the warning
-  // subline can render.
+  // Normalize roster into projectRoster's expected shape regardless of source.
+  // Hawks players carry {id, name, pos, ...}; team_rosters carries
+  // {player_id, name, position, number}. Projection math reads .id/.name/.pos
+  // only (see lib/playerProjections.js).
   const roster = useMemo(() => {
-    if (!hawksData || !gameLogs || !teamStats) return null
-    const hawksTeam = teamStats.teams.find((t) => t.id === HAWKS_TEAM_ID)
-    const oppTeam   = teamStats.teams.find((t) => t.tricode === oppTricode)
-    if (!hawksTeam || !oppTeam) return null
-    const leagueAverages = computeLeagueAverages(teamStats.teams)
-    const gamesByPid = Object.fromEntries(
-      (gameLogs.players || []).map((p) => [p.id, p.games])
-    )
+    if (!teamStats) return null
 
-    // Phase 4 — detect back-to-back for both teams from league_team_games.
-    // Falls back to false if league_team_games hasn't loaded yet or
-    // gameDate wasn't passed in — projectRoster defaults keep the old
-    // behavior in that case.
-    const hawksOnB2B = (leagueGames && gameDate)
-      ? isOnB2B(leagueGames[HAWKS_TEAM_ID], gameDate)
+    let players, gamesByPid
+    if (isHawks) {
+      if (!hawksData || !gameLogs) return null
+      players = hawksData.players
+      gamesByPid = Object.fromEntries(
+        (gameLogs.players || []).map((p) => [p.id, p.games])
+      )
+    } else {
+      if (!teamRosters || !teamGameLogs) return null
+      const teamRoster = teamRosters.teams?.[String(teamId)]
+      if (!teamRoster) return null
+      players = (teamRoster.players || []).map((p) => ({
+        id: p.player_id,
+        name: p.name,
+        pos: p.position,
+      }))
+      gamesByPid = Object.fromEntries(
+        (teamGameLogs.players || []).map((p) => [p.id, p.games])
+      )
+    }
+
+    const team    = teamStats.teams.find((t) => t.id === teamId)
+    const oppTeam = teamStats.teams.find((t) => t.tricode === oppTricode)
+    if (!team || !oppTeam) return null
+    const leagueAverages = computeLeagueAverages(teamStats.teams)
+
+    // Phase 4 — back-to-back detection from league_team_games.
+    const teamOnB2B = (leagueGames && gameDate)
+      ? isOnB2B(leagueGames[teamId], gameDate)
       : false
 
     // Phase 9 priors resolver: per-player prior → league fallback → null
@@ -93,14 +148,14 @@ export default function UpcomingGamePlayerProjections({ oppTricode, gameDate, ha
       : null
 
     const { projections, missingKeyPlayers, redistributionApplied } = projectRoster({
-      players: hawksData.players,
+      players,
       gamesByPid,
-      team: hawksTeam,
+      team,
       oppTeam,
       leagueAverages,
       injuries,
-      teamIsHome: hawksAreHome,
-      teamOnB2B: hawksOnB2B,
+      teamIsHome,
+      teamOnB2B,
       playerPriorsFor,
     })
 
@@ -112,7 +167,8 @@ export default function UpcomingGamePlayerProjections({ oppTricode, gameDate, ha
     })
 
     return { rows: sorted, missingKeyPlayers, redistributionApplied }
-  }, [hawksData, gameLogs, teamStats, injuries, oppTricode, leagueGames, gameDate, hawksAreHome, priors])
+  }, [isHawks, teamId, hawksData, gameLogs, teamRosters, teamGameLogs,
+      teamStats, injuries, oppTricode, leagueGames, gameDate, teamIsHome, priors])
 
   const rows = roster?.rows
 
@@ -216,8 +272,8 @@ function fmt(v) {
 
 // Sum one stat across playing rows (DNP rows contribute 0 — they're not playing).
 // Used by the <tfoot> "Projected Totals" row. MIN sum should hover near 240
-// for a healthy 5-out roster — a nice built-in sanity check of Phase 8's
-// 240-min reallocation logic.
+// for a healthy 5-out roster — a nice built-in sanity check of Phase 8e's
+// 240-min team budget normalization.
 function sumFmt(rows, key) {
   const total = rows.reduce((acc, r) => acc + (r.dnp ? 0 : (r[key] ?? 0)), 0)
   return total.toFixed(1)
@@ -265,6 +321,3 @@ function Cell({ value, stat, bucket, backtest }) {
     </td>
   )
 }
-
-// (formatMae + MAE_ORDER removed — per-cell bands now carry the ±MAE)
-
