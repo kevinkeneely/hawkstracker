@@ -500,7 +500,7 @@ code {
 }
 
 .ts-pair-header span:last-child {
-  color: var(--mae-accent);
+  color: #1D4ED8;                  /* Cobalt — paired to Hawks red #C8102E above */
 }
 
 /* Two columns side by side within each paired section */
@@ -521,7 +521,7 @@ code {
 }
 
 .ts-col-opp {
-  border-color: var(--mae-accent);
+  border-color: #1D4ED8;           /* Cobalt — paired to Hawks red border above */
 }
 
 /* Simple label | plot | value row (same shape inside Hawks and Opp columns) */
