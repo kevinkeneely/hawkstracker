@@ -21,7 +21,10 @@
                                     Yellow pops on every heatmap color. Dark mode also yellow.
                                     Used by .ugpp-mae-swatch, .ugpp-cell-band, percentile
                                     numbers under stat values, etc. */
-  --name-col-bg: #8a857d;        /* Medium Stone — Player column bg site-wide (light mode).
+  --name-col-bg: #cfc7bb;        /* Subtle beige tint, one shade off page --bg (#D6CFC4).
+                                    Barely-there column anchor — all 5 player columns site-wide
+                                    sit on this. Was briefly Medium Stone #8a857d; dropped as
+                                    too heavy when applied consistently across all tables.
                                     Dark mode: subtle --code-bg tint (unchanged). */
   --trend-window: #b8763d;       /* Warm brown chart subcoloring — unchanged */
   --social-bg: rgba(200, 193, 181, 0.5);  /* Beige-tinted (was cream rgba) */
