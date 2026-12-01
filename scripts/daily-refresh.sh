@@ -157,6 +157,7 @@ run_step merge_rapm_into_hawksdata    python3 -m pipeline.merge_rapm_into_hawksd
 run_step fetch_schedule               python3 -m pipeline.fetch_schedule
 run_step fetch_upcoming               python3 -m pipeline.fetch_upcoming
 run_step transform_schedule           python3 -m pipeline.transform_schedule
+run_step transform_league_schedule    python3 -m pipeline.transform_league_schedule
 run_step fetch_boxscores              python3 -m pipeline.fetch_boxscores
 run_step fetch_boxscore_hustle        python3 -m pipeline.fetch_boxscore_hustle
 run_step fetch_boxscore_defensive     python3 -m pipeline.fetch_boxscore_defensive

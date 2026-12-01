@@ -3,6 +3,7 @@ import HeaderStats from '../components/HeaderStats'
 import TeamStats from '../components/TeamStats'
 import PointDifferentialChart from '../components/PointDifferentialChart'
 import RollingPowerRating from '../components/RollingPowerRating'
+import MatchupPreview from '../components/MatchupPreview'
 
 /**
  * TeamHomePage — identical layout to the Hawks `/` home page, but for any
@@ -61,6 +62,7 @@ export default function TeamHomePage({ teamData, standingsData, season }) {
         <h2 className="team-home-name">{standingsRow.name}</h2>
       </div>
 
+      {/* Row 1: ELO + Matchup Preview — mirrors the Hawks HomePage layout. */}
       <div
         className="home-grid"
         style={{
@@ -75,14 +77,20 @@ export default function TeamHomePage({ teamData, standingsData, season }) {
         <section className="home-elo" style={{ minWidth: 0, maxWidth: '100%', overflowX: 'hidden' }}>
           <RollingPowerRating teamId={team.id} teamName={standingsRow.name} />
         </section>
+        <section className="home-matchup" style={{ minWidth: 0, maxWidth: '100%', overflowX: 'hidden' }}>
+          <MatchupPreview teamId={team.id} />
+        </section>
+      </div>
+
+      {/* Row 2: KPI tiles (2×4) + Cumulative point differential. */}
+      <div className="home-kpi-chart-row">
+        <section className="home-kpi" style={{ minWidth: 0, maxWidth: '100%', overflowX: 'hidden' }}>
+          <HeaderStats team={team} twoColumn />
+        </section>
         <section className="home-point-diff" style={{ minWidth: 0, maxWidth: '100%', overflowX: 'hidden' }}>
           <PointDifferentialChart season={season} teamId={team.id} />
         </section>
       </div>
-
-      <section className="home-kpi" style={{ minWidth: 0, maxWidth: '100%', overflowX: 'hidden' }}>
-        <HeaderStats team={team} />
-      </section>
 
       <section className="home-team-stats-full">
         <TeamStats team={team} allTeams={teamData.teams} />

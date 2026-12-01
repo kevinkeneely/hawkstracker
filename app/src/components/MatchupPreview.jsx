@@ -1,28 +1,35 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { HAWKS_TEAM_ID, TEAM_ID_TO_TRICODE } from '../lib/teamIds'
 
 /**
- * Matchup Preview — renders a head-to-head card for the Hawks' next game.
+ * Matchup Preview — renders a head-to-head card for a team's next game.
  *
- * "Next game" = the first entry in the schedule whose status isn't Final.
+ * Generalized Dec 1 2026 (was Hawks-only; now accepts any `teamId`).
+ * Default remains HAWKS_TEAM_ID so the existing HomePage call is unchanged.
+ * TeamHomePage passes each team's own id to render that team's upcoming matchup.
+ *
+ * "Next game" = the first entry in the team's schedule whose status isn't Final.
  * Shows the full preview for that game every day until tip-off (per the
  * build-plan decision), so stats update as the opponent plays other games.
  *
  * Data (all current-season — 2026-27):
- *   /schedule-<SEASON>.json         — Hawks schedule, used to find next game
- *   /league_team_stats-<SEASON>.json — 30-team Advanced + FTr snapshot
- *   /league_team_games-<SEASON>.json — per-team game log for recent form
+ *   Hawks (teamId === HAWKS_TEAM_ID):
+ *     /schedule-<SEASON>.json         — Hawks schedule (existing file)
+ *   Other teams:
+ *     /league_schedule-<SEASON>.json  — per-team schedule, keyed by team_id
+ *                                       (built by pipeline.transform_league_schedule)
+ *   Shared:
+ *     /league_team_stats-<SEASON>.json — 30-team Advanced + FTr snapshot
+ *     /league_team_games-<SEASON>.json — per-team game log for recent form
  *
- * Caller (HomePage) decides whether to render this at all based on the
- * active season dropdown: current season only. Archived views hide it.
+ * Caller decides whether to render this at all based on the active season
+ * dropdown: current season only. Archived views hide it.
  */
 
 const SEASON = '2026-27'
 const RECENT = 5
 
-// Tricode -> NBA team ID (needed because league_team_games is keyed by id,
-// but schedule gives us opp_tricode). Built once from league_team_stats on
-// mount so we don't hard-code a 30-entry map.
 function buildTricodeIndex(teams) {
   const idByTri = {}
   const teamByTri = {}
@@ -44,26 +51,19 @@ function recentForm(games, n = RECENT) {
 const fmtPct = (v) => (v == null ? '—' : `${(v * 100).toFixed(1)}%`)
 const fmtNum = (v, d = 1) => (v == null ? '—' : v.toFixed(d))
 
-// Which of the two values is "better" for coloring.
-//   LOWER_IS_BETTER: lower value wins (def rtg = fewer points allowed, tov%
-//     = fewer giveaways)
-//   NEUTRAL: neither direction is categorically good or bad (Pace is just a
-//     style choice — fast isn't better than slow). Shown without color.
-//   everything else: higher wins.
 const LOWER_IS_BETTER = new Set(['def_rating', 'tov_pct'])
 const NEUTRAL = new Set(['pace'])
 
-function compareCell(hawksVal, oppVal, key) {
-  if (hawksVal == null || oppVal == null) return 'mp-neutral'
+function compareCell(teamVal, oppVal, key) {
+  if (teamVal == null || oppVal == null) return 'mp-neutral'
   if (NEUTRAL.has(key)) return 'mp-neutral'
-  if (hawksVal === oppVal) return 'mp-neutral'
-  const hawksBetter = LOWER_IS_BETTER.has(key)
-    ? hawksVal < oppVal
-    : hawksVal > oppVal
-  return hawksBetter ? 'mp-hawks-better' : 'mp-opp-better'
+  if (teamVal === oppVal) return 'mp-neutral'
+  const teamBetter = LOWER_IS_BETTER.has(key)
+    ? teamVal < oppVal
+    : teamVal > oppVal
+  return teamBetter ? 'mp-hawks-better' : 'mp-opp-better'  // CSS classes kept for back-compat styling
 }
 
-// Stat row config — order matches Kevin's requested set.
 const STAT_ROWS = [
   { key: 'pace',       label: 'Pace',    format: (v) => fmtNum(v, 1) },
   { key: 'off_rating', label: 'Off Rtg', format: (v) => fmtNum(v, 1) },
@@ -75,56 +75,71 @@ const STAT_ROWS = [
   { key: 'fta_rate',   label: 'FTr',     format: (v) => fmtNum(v, 3) },
 ]
 
-export default function MatchupPreview() {
-  const [sched, setSched] = useState(null)
-  const [stats, setStats] = useState(null)
+export default function MatchupPreview({ teamId = HAWKS_TEAM_ID }) {
+  const isHawks = teamId === HAWKS_TEAM_ID
+  const teamTricode = TEAM_ID_TO_TRICODE[teamId] || 'ATL'
+
+  const [sched, setSched]           = useState(null)   // Hawks schedule file (Hawks path only)
+  const [leagueSched, setLeagueSched] = useState(null) // Per-team league schedule file (non-Hawks path)
+  const [stats, setStats]           = useState(null)
   const [gamesByTeam, setGamesByTeam] = useState(null)
-  const [error, setError] = useState(null)
+  const [error, setError]           = useState(null)
 
   useEffect(() => {
     let cancelled = false
+    const scheduleFetch = isHawks
+      ? fetch(`/schedule-${SEASON}.json`).then((r) => (r.ok ? r.json() : null))
+      : Promise.resolve(null)
+    const leagueSchedFetch = isHawks
+      ? Promise.resolve(null)
+      : fetch(`/league_schedule-${SEASON}.json`).then((r) => (r.ok ? r.json() : null))
+
     Promise.all([
-      fetch(`/schedule-${SEASON}.json`).then((r) => (r.ok ? r.json() : null)),
+      scheduleFetch,
+      leagueSchedFetch,
       fetch(`/league_team_stats-${SEASON}.json`).then((r) => (r.ok ? r.json() : null)),
       fetch(`/league_team_games-${SEASON}.json`).then((r) => (r.ok ? r.json() : null)),
     ])
-      .then(([s, st, gt]) => {
+      .then(([s, ls, st, gt]) => {
         if (cancelled) return
         setSched(s)
+        setLeagueSched(ls)
         setStats(st)
         setGamesByTeam(gt?.games_by_team || null)
       })
       .catch((e) => { if (!cancelled) setError(e.message) })
     return () => { cancelled = true }
-  }, [])
+  }, [isHawks])
+
+  // Pull this team's game list from the right source.
+  const teamGames = useMemo(() => {
+    if (isHawks) return sched?.games || null
+    const entry = leagueSched?.schedules_by_team?.[String(teamId)]
+    return entry?.games || null
+  }, [isHawks, sched, leagueSched, teamId])
 
   const nextGame = useMemo(() => {
-    const games = sched?.games || []
+    if (!teamGames) return null
     // status_code: 1 = upcoming, 2 = live, 3 = Final. First non-Final is next.
-    return games.find((g) => g.status_code !== 3) || null
-  }, [sched])
+    return teamGames.find((g) => g.status_code !== 3) || null
+  }, [teamGames])
 
-  if (error || !sched || !stats || !gamesByTeam) {
-    // Silent — matchup preview is nice-to-have, don't break the page
-    return null
-  }
-  if (!nextGame) {
-    // Season over or schedule not yet published
-    return null
-  }
+  if (error || !stats || !gamesByTeam) return null
+  if (!teamGames) return null
+  if (!nextGame) return null
 
   const { idByTri, teamByTri } = buildTricodeIndex(stats.teams)
-  const hawksStats = teamByTri['ATL']
-  const oppStats = teamByTri[nextGame.opp_tricode]
-  if (!hawksStats || !oppStats) return null
+  const teamStats = teamByTri[teamTricode]
+  const oppStats  = teamByTri[nextGame.opp_tricode]
+  if (!teamStats || !oppStats) return null
 
-  const hawksId = idByTri['ATL']
-  const oppId = idByTri[nextGame.opp_tricode]
-  const hawksForm = recentForm(gamesByTeam[String(hawksId)])
-  const oppForm = recentForm(gamesByTeam[String(oppId)])
+  const teamIdResolved = idByTri[teamTricode]
+  const oppId          = idByTri[nextGame.opp_tricode]
+  const teamForm = recentForm(gamesByTeam[String(teamIdResolved)])
+  const oppForm  = recentForm(gamesByTeam[String(oppId)])
 
-  // Pretty-print the game date. The ISO date in the schedule is in ET
-  // (NBA's local). Parse manually to avoid timezone drift on the client.
+  // Pretty-print the game date. The ISO date is in ET (NBA's local). Parse
+  // manually to avoid timezone drift on the client.
   const [y, m, d] = nextGame.date.split('-').map(Number)
   const dateObj = new Date(y, m - 1, d)
   const dateLabel = dateObj.toLocaleDateString(undefined, {
@@ -132,13 +147,17 @@ export default function MatchupPreview() {
   })
   const vsAt = nextGame.home_away === 'home' ? 'vs' : '@'
 
+  // Team-name header: Hawks keeps "Hawks" for the branded feel; other teams
+  // use their tricode since we don't necessarily have a short name handy.
+  const teamHeaderName = isHawks ? 'Hawks' : teamTricode
+
   return (
     <Link to={`/games/${nextGame.game_id}`} className="mp-section mp-link">
       <header className="mp-head">
         <div className="mp-head-left">
           <span className="mp-eyebrow">Next Game</span>
           <h2 className="mp-title">
-            Hawks {vsAt} {nextGame.opp_name || nextGame.opp_tricode}
+            {teamHeaderName} {vsAt} {nextGame.opp_name || nextGame.opp_tricode}
           </h2>
           <span className="mp-when">{dateLabel} · {nextGame.status || 'TBD'}</span>
         </div>
@@ -149,14 +168,14 @@ export default function MatchupPreview() {
         <table className="mp-table">
           <thead>
             <tr>
-              <th className="mp-col-team" style={{ textAlign: 'right' }}>ATL</th>
+              <th className="mp-col-team" style={{ textAlign: 'right' }}>{teamTricode}</th>
               <th className="mp-col-stat">Stat</th>
               <th className="mp-col-team" style={{ textAlign: 'left' }}>{nextGame.opp_tricode}</th>
             </tr>
           </thead>
           <tbody>
             {STAT_ROWS.map((row) => {
-              const h = hawksStats[row.key]
+              const h = teamStats[row.key]
               const o = oppStats[row.key]
               const cls = compareCell(h, o, row.key)
               return (
@@ -179,7 +198,7 @@ export default function MatchupPreview() {
 
       {/* Recent form — last 5 games each */}
       <div className="mp-form-row">
-        <RecentFormBlock label="ATL last 5" form={hawksForm} />
+        <RecentFormBlock label={`${teamTricode} last 5`} form={teamForm} />
         <RecentFormBlock label={`${nextGame.opp_tricode} last 5`} form={oppForm} />
       </div>
     </Link>

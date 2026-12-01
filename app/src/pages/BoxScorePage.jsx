@@ -201,7 +201,7 @@ export default function BoxScorePage({ season, playerData }) {
         <header className="boxscore-header">
           <div className="boxscore-date">{formatGameDate(game.date)}</div>
           <h1>
-            <Link to="/" className="boxscore-team-name" title="Open ATL team page">ATL</Link>{' '}
+            <Link to="/teams/ATL" className="boxscore-team-name" title="Open ATL team page">ATL</Link>{' '}
             <span className="boxscore-vs">{vsAt}</span>{' '}
             <Link to={`/teams/${game.opp_tricode}`} className="boxscore-team-name" title={`Open ${game.opp_tricode} team page`}>{game.opp_tricode}</Link>
           </h1>
@@ -310,7 +310,7 @@ export default function BoxScorePage({ season, playerData }) {
               <span key={t}>
                 {i > 0 && <span className="boxscore-vs"> vs </span>}
                 <Link
-                  to={t === 'ATL' ? '/' : `/teams/${t}`}
+                  to={`/teams/${t}`}
                   className={`boxscore-team-name${faded}`}
                   title={`Open ${t} team page`}
                 >
