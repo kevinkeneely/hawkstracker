@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 
 // ─── Section config ─────────────────────────────────────────
 // Three top-level sections (Offense, Defense, Hustle) chosen by the
@@ -331,7 +332,14 @@ function Leaderboard({ stat, players, leaderboards, mode = 'per-game' }) {
           {topPlayers.map((row, i) => (
             <tr key={row.p.id}>
               <td className="col-rank">{i + 1}</td>
-              <td className="col-player">{row.p.name}</td>
+              <td className="col-player">
+                {/* Dec 1: wrapped in Link — non-Hawks profiles now exist
+                    (#35 Phase 5) so every player on every leaderboard
+                    links to their profile. */}
+                {row.p.id != null
+                  ? <Link to={`/players/${row.p.id}`} className="leader-player-link">{row.p.name}</Link>
+                  : row.p.name}
+              </td>
               <td className="col-team">{row.p.team || 'ATL'}</td>
               <td className="col-pct">{formatValue(row.value, source, stat)}</td>
             </tr>
