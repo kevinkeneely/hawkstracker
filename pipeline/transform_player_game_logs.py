@@ -32,6 +32,8 @@ minus GS which LeagueGameLog doesn't return):
   oreb, dreb, reb, ast, stl, blk, tov, pf, pts,
   ts_pct, efg_pct, plus_minus
 
+Games are sorted date ASC (oldest first, Game 1 at top) — matches bbref.
+
 Each file also includes:
   totals  — season sums (counting stats) + ratio stats computed from season totals
   averages — per-game averages (counting stats) + ratio stats from season totals
@@ -199,13 +201,14 @@ def transform_season(season: str):
     written = 0
 
     for pid, bundle in by_player.items():
-        # Sort games DESC by date (newest first) — differs from bbref's ASC default;
-        # a season-view game log reads better "what did they do lately" than "Game 1 at top"
-        games = sorted(bundle["games"], key=lambda r: (r["date"], r["game_id"]), reverse=True)
+        # Sort games ASC by date (oldest first, Game 1 at top) — matches bbref's
+        # default and Kevin's call Dec 1 after seeing both. "What did they do
+        # lately" scrolls to the bottom of the table.
+        games = sorted(bundle["games"], key=lambda r: (r["date"], r["game_id"]))
 
         # Latest team (for the profile header). After a trade mid-season this is
         # the team the player is on NOW, not their season-average team.
-        latest = games[0] if games else None
+        latest = games[-1] if games else None
 
         totals = _compute_totals(games)
         averages = _compute_averages(totals, len(games))
