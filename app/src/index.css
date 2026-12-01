@@ -6693,3 +6693,29 @@ body.light-mode .more-tab-menu,
   }
 }
 
+/* ─── Dec 1: Rank (#) column styling for RAPM + Lineups ──────────────
+   Added after Kevin requested # column on these tables (matches Player
+   Stats + Insights). Uses --code-bg background like .rc-rank for the
+   light "rank chip" look next to the darker player/lineup column. */
+.rapm-col-rank,
+.lineups-col-rank {
+  width: 36px;
+  min-width: 36px;
+  text-align: right;
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 12px;
+  background: var(--code-bg);
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+.rapm-table th.rapm-col-rank {
+  font-family: inherit;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.lineups-table th.lineups-col-rank {
+  font-family: inherit;
+}
+

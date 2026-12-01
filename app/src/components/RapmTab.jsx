@@ -85,13 +85,14 @@ export default function RapmTab({ players, singlePlayer = false }) {
         <table className="rapm-table">
           <thead>
             <tr>
+              {!singlePlayer && <th className="rapm-col-rank">#</th>}
               <th className="rapm-col-name">Player</th>
               <th className="rapm-col-val">1-Year RAPM</th>
               <th className="rapm-col-val">3-Year RAPM</th>
             </tr>
           </thead>
           <tbody>
-            {sorted.map((player) => {
+            {sorted.map((player, i) => {
               const r1 = player.rapm?.['1yr']
               const r3 = player.rapm?.['3yr']
               const isOpen = expanded.has(player.id)
@@ -101,6 +102,7 @@ export default function RapmTab({ players, singlePlayer = false }) {
                     className={`rapm-row ${isOpen ? 'is-open' : ''}`}
                     onClick={() => toggle(player.id)}
                   >
+                    {!singlePlayer && <td className="rapm-col-rank">{i + 1}</td>}
                     <td className="rapm-col-name">
                       {player.name}
                     </td>
@@ -110,16 +112,19 @@ export default function RapmTab({ players, singlePlayer = false }) {
                   {isOpen && (
                     <>
                       <tr className="rapm-sub-row">
+                        {!singlePlayer && <td className="rapm-col-rank" aria-hidden="true"></td>}
                         <td className="rapm-sub-label">Off</td>
                         <td>{rapmCell(r1?.off, r1?.off_pctile)}</td>
                         <td>{rapmCell(r3?.off, r3?.off_pctile)}</td>
                       </tr>
                       <tr className="rapm-sub-row">
+                        {!singlePlayer && <td className="rapm-col-rank" aria-hidden="true"></td>}
                         <td className="rapm-sub-label">Def</td>
                         <td>{rapmCell(r1?.def, r1?.def_pctile)}</td>
                         <td>{rapmCell(r3?.def, r3?.def_pctile)}</td>
                       </tr>
                       <tr className="rapm-sub-row rapm-sub-row-last">
+                        {!singlePlayer && <td className="rapm-col-rank" aria-hidden="true"></td>}
                         <td className="rapm-sub-label">Tot</td>
                         <td>{rapmCell(r1?.total, r1?.total_pctile)}</td>
                         <td>{rapmCell(r3?.total, r3?.total_pctile)}</td>

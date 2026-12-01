@@ -236,6 +236,7 @@ function SortableTable({ cols, rows, sortKey, sortDir, onSort, rowKey, cellClass
       <table className="lineups-table">
         <thead>
           <tr>
+            <th className="lineups-th lineups-col-rank">#</th>
             {cols.map((c) => (
               <th
                 key={c.key}
@@ -255,13 +256,14 @@ function SortableTable({ cols, rows, sortKey, sortDir, onSort, rowKey, cellClass
         <tbody>
           {rows.length === 0 ? (
             <tr>
-              <td colSpan={cols.length} className="lineups-empty-row">
+              <td colSpan={cols.length + 1} className="lineups-empty-row">
                 Nothing meets the current filter.
               </td>
             </tr>
           ) : (
-            rows.map((row) => (
+            rows.map((row, i) => (
               <tr key={rowKey(row)}>
+                <td className="lineups-td lineups-col-rank">{i + 1}</td>
                 {cols.map((c) => (
                   <td
                     key={c.key}
