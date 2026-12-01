@@ -6015,6 +6015,36 @@ header {
   border-top: 2px solid var(--text);
 }
 
+/* Reset the Player-Stats sticky rules for Game Logs. Those were designed
+   for Player Stats where col 1 is the 36px # column and col 2 is the
+   sticky Player name — on Game Logs col 1 is Date and col 2 is Opp, so
+   the 36px cap clips the date ("2026-11-29" → "Da") and the sticky Opp
+   overlays what remains. Game Logs has no sticky column on desktop;
+   Phase 4 will add a proper sticky Date for mobile with its own width. */
+.game-logs-table th:nth-child(1),
+.game-logs-table td:nth-child(1),
+.game-logs-table th:nth-child(2),
+.game-logs-table td:nth-child(2) {
+  position: static;
+  left: auto;
+  z-index: auto;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  box-shadow: none;
+  background-color: transparent;
+}
+/* First three columns (Date / Opp / Result) are text, not numbers —
+   left-align matches the rest of the site's table conventions. */
+.game-logs-table th:nth-child(1),
+.game-logs-table th:nth-child(2),
+.game-logs-table th:nth-child(3),
+.game-logs-table td:nth-child(1),
+.game-logs-table td:nth-child(2),
+.game-logs-table td:nth-child(3) {
+  text-align: left;
+}
+
 /* ---- Advanced scatter plot: Save PNG button + actions wrapper ------
    Nov 23: added a title-actions wrapper to the right side of the chart
    title row. Holds the existing ATL toggle + the new Save PNG button
