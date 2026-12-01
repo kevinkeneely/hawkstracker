@@ -5619,12 +5619,16 @@ header {
   line-height: 1.2;
 }
 .ugpp-cell-band {
-  font-size: 0.72em;
-  /* Dec 1: was yellow var(--mae-accent). Yellow on the beige player-column tint
-     was unreadable — swapped for the Hot & Cold green (var(--rank-good-text))
-     which reads clearly on both page bg and the tinted Player column. */
+  /* Dec 1 AM: bumped size + weight so the prediction-interval band reads nearly
+     as bold as the completed-game +/- numbers on the Box Score. Still visually
+     secondary to the main projection value above it, but legible at a glance. */
+  font-size: 0.85em;
+  font-weight: 600;
+  /* Green var(--rank-good-text) — readable on both page bg and the tinted Player
+     column, same treatment as Hot & Cold deltas. (Was yellow var(--mae-accent)
+     until Dec 1; swapped for contrast.) */
   color: var(--rank-good-text);
-  line-height: 1.1;
+  line-height: 1.15;
   margin-top: 2px;
   font-variant-numeric: tabular-nums;
 }
