@@ -312,7 +312,7 @@ function Leaderboard({ stat, players, leaderboards, mode = 'per-game' }) {
   }, [players, source, stat.key, stat.attempts, floor, mode])
 
   const subLabel = floorLabel(source, stat, floor)
-  const colSpan = volHeader ? 5 : 4
+  const colSpan = 4  // #, Player, Team, Value (volume column removed Dec 1)
 
   return (
     <section className="leader-card">
@@ -325,7 +325,6 @@ function Leaderboard({ stat, players, leaderboards, mode = 'per-game' }) {
             <th className="col-player">Player</th>
             <th className="col-team">Team</th>
             <th className="col-pct">{vHeader}</th>
-            {volHeader && <th className="col-vol">{volHeader}</th>}
           </tr>
         </thead>
         <tbody>
@@ -335,9 +334,6 @@ function Leaderboard({ stat, players, leaderboards, mode = 'per-game' }) {
               <td className="col-player">{row.p.name}</td>
               <td className="col-team">{row.p.team || 'ATL'}</td>
               <td className="col-pct">{formatValue(row.value, source, stat)}</td>
-              {volHeader && (
-                <td className="col-vol">{getVolumeCell(row.p, source, stat)}</td>
-              )}
             </tr>
           ))}
           {topPlayers.length === 0 && (
