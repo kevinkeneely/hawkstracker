@@ -6406,6 +6406,21 @@ body.light-mode .rapm-table td.rapm-sub-label,
 body.light-mode .rapm-table th.rapm-col-name,
 [data-theme="light"] .rapm-table th.rapm-col-name { background-color: var(--name-col-bg); color: var(--text-h); }
 
+/* Dec 1: Dark-mode player-name color. The base sticky rules above set only bg +
+   position, letting text color inherit — which came out light-grey/white, not cobalt.
+   Explicit dark-mode selectors force var(--player-name) so RAPM matches all other
+   player-name columns site-wide. Header cells stay --text-h (they're column labels). */
+:root[data-theme="dark"] .rapm-table td.rapm-col-name,
+:root[data-theme="dark"] .rapm-table td.rapm-sub-label {
+  color: var(--player-name);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .rapm-table td.rapm-col-name,
+  :root:not([data-theme="light"]) .rapm-table td.rapm-sub-label {
+    color: var(--player-name);
+  }
+}
+
 /* Value cells: whole <td> contains a .rapm-cell with the pctile bg.
  * Center the cell within the td so it reads as a chip. */
 .rapm-row td:nth-child(2),
