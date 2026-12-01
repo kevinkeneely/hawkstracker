@@ -6631,21 +6631,23 @@ body.light-mode .more-tab-menu,
    Scoped per-table so other surfaces don't inherit it. */
 :root[data-theme="dark"] .player-stats,
 :root[data-theme="dark"] .lineups-table,
+:root[data-theme="dark"] .rapm-table,
 :root[data-theme="dark"] .rc-table,
 :root[data-theme="dark"] .boxscore-table,
 :root[data-theme="dark"] .leader-table,
 :root[data-theme="dark"] .ugpp-table,
-:root[data-theme="dark"] .trends-table {
+:root[data-theme="dark"] .trends-players-scroll {
   background: var(--code-bg);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .player-stats,
   :root:not([data-theme="light"]) .lineups-table,
+  :root:not([data-theme="light"]) .rapm-table,
   :root:not([data-theme="light"]) .rc-table,
   :root:not([data-theme="light"]) .boxscore-table,
   :root:not([data-theme="light"]) .leader-table,
   :root:not([data-theme="light"]) .ugpp-table,
-  :root:not([data-theme="light"]) .trends-table {
+  :root:not([data-theme="light"]) .trends-players-scroll {
     background: var(--code-bg);
   }
 }
