@@ -3689,6 +3689,27 @@ header {
   box-shadow: 2px 0 0 0 var(--name-col-bg);  /* Seam mask matches column */
 }
 
+/* Dec 1: Dark-mode companion override. The base .player-stats td:nth-child(2) rule
+   (near line 215) sets `background: linear-gradient(5% white overlay), var(--bg)` —
+   the gradient layer bled THROUGH the sticky cells' solid #16171d bg, making the
+   Player column appear a shade lighter than the page bg. Using `background` shorthand
+   here clears the inherited gradient image and restores a pure --name-col-bg solid
+   (which in dark mode = var(--bg) per the --name-col-bg flip). */
+:root[data-theme="dark"] .player-stats th:nth-child(1),
+:root[data-theme="dark"] .player-stats td:nth-child(1),
+:root[data-theme="dark"] .player-stats th:nth-child(2),
+:root[data-theme="dark"] .player-stats td:nth-child(2) {
+  background: var(--name-col-bg);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .player-stats th:nth-child(1),
+  :root:not([data-theme="light"]) .player-stats td:nth-child(1),
+  :root:not([data-theme="light"]) .player-stats th:nth-child(2),
+  :root:not([data-theme="light"]) .player-stats td:nth-child(2) {
+    background: var(--name-col-bg);
+  }
+}
+
 /* Mobile: shrink the Player column's font size so full names fit without
    pushing the column wide enough to hide stat columns. Nowrap keeps each
    name on a single line (otherwise long names like "Nickeil Alexander-
