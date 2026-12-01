@@ -3385,7 +3385,7 @@ header {
 }
 .leader-player-link:hover,
 .leader-player-link:focus-visible {
-  color: var(--mae-accent);
+  color: #C8102E;              /* Hawks torch red — matches .player-link:hover. Dec 1: was yellow var(--mae-accent). */
   text-decoration: underline;
 }
 
@@ -3400,7 +3400,7 @@ header {
 }
 .boxscore-player-link:hover,
 .boxscore-player-link:focus-visible {
-  color: var(--mae-accent);
+  color: #C8102E;              /* Hawks torch red — matches .player-link:hover. Dec 1: was yellow var(--mae-accent). */
   text-decoration: underline;
 }
 
@@ -3491,7 +3491,7 @@ header {
 }
 .team-row-link:hover,
 .team-row-link:focus-visible {
-  color: var(--mae-accent);
+  color: #C8102E;              /* Hawks torch red — matches .player-link:hover. Dec 1: was yellow var(--mae-accent). */
   text-decoration: underline;
 }
 
@@ -3510,7 +3510,7 @@ header {
   width: fit-content;
 }
 .team-home-back:hover {
-  color: var(--mae-accent);
+  color: #C8102E;              /* Hawks torch red — matches .player-link:hover. Dec 1: was yellow var(--mae-accent). */
   text-decoration: underline;
 }
 .team-home-name {
