@@ -3745,13 +3745,13 @@ header {
   .player-stats th:nth-child(2),
   .player-stats td:nth-child(2) {
     left: 28px;
-    /* Match Lineups' name column on mobile: 11px font + 180px min-width
-       so full names like "Nickeil Alexander-Walker" render on a single
-       line instead of truncating. Stat columns unchanged. Trade-off:
-       table scrolls a bit further to the right before every stat column
-       is reachable — user preferred readable names over one extra stat
-       column per scroll step. */
-    font-size: 11px;
+    /* Dec 1 AM: bumped from 11px to 13px + font-weight 500 to match the
+       Lineups table's name column on mobile — names were reading as small
+       print next to those. 180px min-width unchanged so full names like
+       "Nickeil Alexander-Walker" still fit on one line. Trade-off: table
+       scrolls further right before stat columns reach, but readability wins. */
+    font-size: 13px;
+    font-weight: 500;
     white-space: nowrap;
     min-width: 180px;
   }
