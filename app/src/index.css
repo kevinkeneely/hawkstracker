@@ -1,21 +1,26 @@
+@import url('https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap');
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
+  /* === Light-mode palette — Nov 30 2026 PM, reference: General Sans / Stone Beige /
+     Cobalt Blue palette (Kevin picked Option C — full neutral match + cobalt accent). ===
+     Previous purple-gray-on-white palette preserved in git history (pre-18a… commit).
+     Dark-mode block below unchanged. */
+  --text: #1a1a1a;              /* Charcoal body text */
+  --text-h: #000000;             /* True-black headings for max contrast on beige */
   /* --text-dim: secondary / muted labels (KPI headers, chart axes, sub-copy).
-     Needs to be dim enough to read as muted but clearly readable against
-     the page background. Earlier CSS used var(--text-dim) in dozens of
-     places but never actually defined it, so it was resolving to inherited
-     color — mostly OK but occasionally rendering too faint, especially on
-     SVG axis ticks. */
-  --text-dim: #8a8395;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --trend-window: #b8763d;
-  --social-bg: rgba(244, 243, 236, 0.5);
+     Warm medium gray so it reads as muted but legible against the beige bg. */
+  --text-dim: #6b655c;
+  --bg: #d6cfc4;                 /* Stone Beige base */
+  --border: #b8b1a5;             /* Warm gray-beige border */
+  --code-bg: #c8c1b5;            /* Deeper beige for raised cards / code blocks */
+  --accent: #1d4ed8;             /* Cobalt Blue — replaces old purple #aa3bff */
+  --accent-bg: rgba(29, 78, 216, 0.1);
+  --accent-border: rgba(29, 78, 216, 0.5);
+  --mae-accent: #1d4ed8;         /* Cobalt — replaces var(--mae-accent) (yellow) in light mode.
+                                    Dark mode keeps yellow (defined in dark block below).
+                                    Used by .ugpp-mae-swatch, .ugpp-cell-band, etc. */
+  --trend-window: #b8763d;       /* Warm brown chart subcoloring — unchanged */
+  --social-bg: rgba(200, 193, 181, 0.5);  /* Beige-tinted (was cream rgba) */
   --row-alt: rgba(224, 58, 62, 0.05);
   --rank-good-text: #16a34a;
   --rank-good-bg: rgba(22, 163, 74, 0.1);
@@ -24,8 +29,8 @@
   --shadow:
     rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --sans: 'General Sans', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: 'General Sans', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
   font: 18px/145% var(--sans);
@@ -54,6 +59,7 @@
     --accent: #c084fc;
     --accent-bg: rgba(192, 132, 252, 0.15);
     --accent-border: rgba(192, 132, 252, 0.5);
+    --mae-accent: var(--mae-accent);                         /* Keep yellow in dark mode — reads well on dark bg */
     --trend-window: #d4a574;
     --social-bg: rgba(47, 48, 58, 0.5);
     --row-alt: rgba(224, 58, 62, 0.12);
@@ -76,6 +82,7 @@
   --accent: #c084fc;
   --accent-bg: rgba(192, 132, 252, 0.15);
   --accent-border: rgba(192, 132, 252, 0.5);
+  --mae-accent: var(--mae-accent);                         /* Keep yellow in dark mode — reads well on dark bg */
   --trend-window: #d4a574;
   --social-bg: rgba(47, 48, 58, 0.5);
   --row-alt: rgba(224, 58, 62, 0.12);
@@ -252,13 +259,13 @@ code {
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.02em;
-  color: #FFC72C;
+  color: var(--mae-accent);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
 :root[data-theme="light"] .player-stats .pctile-cell-badge {
-  color: #FFC72C;
+  color: var(--mae-accent);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 }
 
@@ -314,7 +321,7 @@ code {
   line-height: 1.4;
 }
 .pctile-legend-num-highlight {
-  color: #FFC72C;
+  color: var(--mae-accent);
   font-weight: 700;
 }
 
@@ -483,7 +490,7 @@ code {
 }
 
 .ts-pair-header span:last-child {
-  color: #FFC72C;
+  color: var(--mae-accent);
 }
 
 /* Two columns side by side within each paired section */
@@ -504,7 +511,7 @@ code {
 }
 
 .ts-col-opp {
-  border-color: #FFC72C;
+  border-color: var(--mae-accent);
 }
 
 /* Simple label | plot | value row (same shape inside Hawks and Opp columns) */
@@ -2022,7 +2029,7 @@ header {
   color: #fff;
 }
 .boxscore-team.is-opponent h2 {
-  background: #FFC72C;
+  background: var(--mae-accent);
   color: #1a1a1a;
 }
 
@@ -3342,7 +3349,7 @@ header {
 }
 .leader-player-link:hover,
 .leader-player-link:focus-visible {
-  color: #FFC72C;
+  color: var(--mae-accent);
   text-decoration: underline;
 }
 
@@ -3357,7 +3364,7 @@ header {
 }
 .boxscore-player-link:hover,
 .boxscore-player-link:focus-visible {
-  color: #FFC72C;
+  color: var(--mae-accent);
   text-decoration: underline;
 }
 
@@ -3406,7 +3413,7 @@ header {
 }
 .boxscore-glossary-term {
   font-weight: 700;
-  color: #FFC72C;
+  color: var(--mae-accent);
   font-size: 13px;
   margin: 0;
 }
@@ -3447,7 +3454,7 @@ header {
 }
 .team-row-link:hover,
 .team-row-link:focus-visible {
-  color: #FFC72C;
+  color: var(--mae-accent);
   text-decoration: underline;
 }
 
@@ -3466,7 +3473,7 @@ header {
   width: fit-content;
 }
 .team-home-back:hover {
-  color: #FFC72C;
+  color: var(--mae-accent);
   text-decoration: underline;
 }
 .team-home-name {
@@ -5551,7 +5558,7 @@ header {
 }
 .ugpp-cell-band {
   font-size: 0.72em;
-  color: #FFC72C;  /* Site's yellow accent — matches pctile badges elsewhere */
+  color: var(--mae-accent);  /* Site's yellow accent — matches pctile badges elsewhere */
   line-height: 1.1;
   margin-top: 2px;
   font-variant-numeric: tabular-nums;
@@ -5559,7 +5566,7 @@ header {
 
 /* Inline yellow swatch used in the legend line beneath the projections table. */
 .ugpp-mae-swatch {
-  color: #FFC72C;
+  color: var(--mae-accent);
   font-variant-numeric: tabular-nums;
 }
 
@@ -6159,7 +6166,7 @@ header {
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.02em;
-  color: #FFC72C;
+  color: var(--mae-accent);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
   font-variant-numeric: tabular-nums;
   margin-top: 1px;
@@ -6358,7 +6365,7 @@ body.light-mode .rapm-table th.rapm-col-name,
 }
 .rapm-value { font-weight: 600; }
 .rapm-pctile {
-  color: #FFC72C;
+  color: var(--mae-accent);
   font-weight: 700;
   font-size: 12px;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
