@@ -26,6 +26,9 @@
                                     sit on this. Was briefly Medium Stone #8a857d; dropped as
                                     too heavy when applied consistently across all tables.
                                     Dark mode: subtle --code-bg tint (unchanged). */
+  --player-name: #1d4ed8;        /* Cobalt — same hex in both modes. Kept independent from
+                                    --accent so dark-mode --accent (purple) can serve other UI
+                                    while player names stay cobalt in both themes. */
   --trend-window: #b8763d;       /* Warm brown chart subcoloring — unchanged */
   --social-bg: rgba(200, 193, 181, 0.5);  /* Beige-tinted (was cream rgba) */
   --row-alt: rgba(224, 58, 62, 0.05);
@@ -67,7 +70,11 @@
     --accent-bg: rgba(192, 132, 252, 0.15);
     --accent-border: rgba(192, 132, 252, 0.5);
     --mae-accent: #FFC72C;                        /* Yellow — reads well on dark bg */
-    --name-col-bg: var(--code-bg);                /* Dark mode: subtle tint (unchanged) */
+    /* Dec 1: swapped from var(--code-bg) to var(--bg). Dark mode now inverts the layout —
+       player column is the DARKER stripe (page bg), table surround is the lighter --code-bg
+       (set per-table below). Purple→cobalt names pop against the darker column. */
+    --name-col-bg: var(--bg);
+    --player-name: #1d4ed8;                       /* Cobalt — same as light mode */
     --trend-window: #d4a574;
     --social-bg: rgba(47, 48, 58, 0.5);
     --row-alt: rgba(224, 58, 62, 0.12);
@@ -91,7 +98,9 @@
   --accent-bg: rgba(192, 132, 252, 0.15);
   --accent-border: rgba(192, 132, 252, 0.5);
   --mae-accent: #FFC72C;                        /* Yellow — reads well on dark bg */
-  --name-col-bg: var(--code-bg);                /* Dark mode: subtle tint (unchanged) */
+  /* Dec 1: swapped — player column is darker stripe (page bg), table surround is lighter --code-bg. */
+  --name-col-bg: var(--bg);
+  --player-name: #1d4ed8;                       /* Cobalt — same as light mode */
   --trend-window: #d4a574;
   --social-bg: rgba(47, 48, 58, 0.5);
   --row-alt: rgba(224, 58, 62, 0.12);
@@ -1097,7 +1106,7 @@ code {
    Cobalt (via --accent) in light mode ties names to the overall accent system.
    Hawks red on hover is intentional — red stays reserved for interactive feedback. */
 .player-link {
-  color: var(--accent);
+  color: var(--player-name);
   text-decoration: none;
 }
 .player-link:hover {
@@ -1296,7 +1305,7 @@ code {
 }
 .leader-table .col-player {
   text-align: left;
-  color: var(--accent);                      /* Cobalt — matches player-name treatment site-wide */
+  color: var(--player-name);                 /* Cobalt — matches player-name treatment site-wide */
   background: var(--name-col-bg);            /* Medium Stone column tint */
 }
 .leader-table .col-team {
@@ -2120,7 +2129,7 @@ header {
 .boxscore-table .col-player {
   text-align: left;
   font-weight: 500;
-  color: var(--accent);                      /* Cobalt — matches player-name treatment site-wide */
+  color: var(--player-name);                 /* Cobalt — matches player-name treatment site-wide */
   background: var(--name-col-bg);            /* Medium Stone in light, --code-bg-equivalent in dark */
   border-right: 2px solid var(--border);
   /* Stick the player column to the left edge of the scroll container so
@@ -4004,7 +4013,7 @@ header {
 .trends-player-name {
   font-size: 13px;
   font-weight: 600;
-  color: var(--accent);                /* Cobalt — matches .player-link treatment */
+  color: var(--player-name);           /* Cobalt — matches .player-link treatment */
   background: var(--name-col-bg);      /* Medium Stone in light, subtle tint in dark */
   /* Small horizontal padding so the background pill doesn't read as
      flush-left against the cell edge. */
@@ -4346,22 +4355,22 @@ header {
   text-align: left;
   font-family: inherit;
   /* Nov 30 PM: swapped hardcoded #000 + var(--code-bg) for shared player-column vars.
-     --accent = Cobalt in light / purple-tint in dark. --name-col-bg = subtle beige in
-     light, --code-bg in dark. Matches all other player-name columns site-wide. */
-  color: var(--accent);
+     Dec 1: color moved to --player-name (independent cobalt for both modes). */
+  color: var(--player-name);
   font-weight: 500;
   background: var(--name-col-bg);
 }
 .lineups-td-right  { text-align: right; }
 .lineups-td-center { text-align: center; }
 
+/* Dec 1: was #fff in dark. Now cobalt var(--player-name) — matches site-wide pattern. */
 :root[data-theme="dark"] .lineups-td-left,
 .lineups-td-left:where(:root[data-theme="dark"] *) {
-  color: #fff;
+  color: var(--player-name);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .lineups-td-left {
-    color: #fff;
+    color: var(--player-name);
   }
 }
 
@@ -4807,7 +4816,7 @@ header {
    so the cobalt color here wins over the base .rc-table td { color: var(--text-h) } rule. */
 .rc-table td.rc-name {
   background: var(--name-col-bg);            /* Subtle beige in light, --code-bg in dark */
-  color: var(--accent);                      /* Cobalt — matches player-name treatment site-wide */
+  color: var(--player-name);                 /* Cobalt — matches player-name treatment site-wide */
   font-weight: 500;
   /* Nov 19: sticky player name column (sits immediately right of the
      sticky rank column at left:36px, which is .rc-rank's width).
@@ -4818,13 +4827,14 @@ header {
   z-index: 1;
 }
 
+/* Dec 1: was #fff in dark. Now cobalt var(--player-name). */
 :root[data-theme="dark"] .rc-name,
 .rc-name:where(:root[data-theme="dark"] *) {
-  color: #fff;
+  color: var(--player-name);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .rc-name {
-    color: #fff;
+    color: var(--player-name);
   }
 }
 
@@ -5631,7 +5641,7 @@ header {
   background: var(--name-col-bg);            /* Medium Stone in light, --code-bg in dark */
   z-index: 1;
   font-weight: 500;
-  color: var(--accent);                      /* Cobalt — matches player-name treatment site-wide */
+  color: var(--player-name);                 /* Cobalt — matches player-name treatment site-wide */
 }
 .ugpp-table thead th.ugpp-col-player {
   z-index: 2;
@@ -6365,13 +6375,13 @@ header {
 /* Light mode: swap the opaque base. */
 @media (prefers-color-scheme: light) {
   .rapm-table td.rapm-col-name,
-  .rapm-table td.rapm-sub-label { background-color: var(--name-col-bg); color: var(--accent); }
+  .rapm-table td.rapm-sub-label { background-color: var(--name-col-bg); color: var(--player-name); }
   .rapm-table th.rapm-col-name { background-color: var(--name-col-bg); color: var(--text-h); }
 }
 body.light-mode .rapm-table td.rapm-col-name,
 body.light-mode .rapm-table td.rapm-sub-label,
 [data-theme="light"] .rapm-table td.rapm-col-name,
-[data-theme="light"] .rapm-table td.rapm-sub-label { background-color: var(--name-col-bg); color: var(--accent); }
+[data-theme="light"] .rapm-table td.rapm-sub-label { background-color: var(--name-col-bg); color: var(--player-name); }
 body.light-mode .rapm-table th.rapm-col-name,
 [data-theme="light"] .rapm-table th.rapm-col-name { background-color: var(--name-col-bg); color: var(--text-h); }
 
@@ -6613,3 +6623,30 @@ body.light-mode .more-tab-menu,
   color: #e03a3e;
   font-weight: 600;
 }
+
+/* ─── Dec 1: Dark-mode table surround ─────────────────────────────────
+   Swap pattern — dark mode flips the player-column arrangement so the
+   column is the DARKER stripe (var(--bg)) and the table around it is
+   LIGHTER (var(--code-bg)). Light mode unchanged.
+   Scoped per-table so other surfaces don't inherit it. */
+:root[data-theme="dark"] .player-stats,
+:root[data-theme="dark"] .lineups-table,
+:root[data-theme="dark"] .rc-table,
+:root[data-theme="dark"] .boxscore-table,
+:root[data-theme="dark"] .leader-table,
+:root[data-theme="dark"] .ugpp-table,
+:root[data-theme="dark"] .trends-table {
+  background: var(--code-bg);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .player-stats,
+  :root:not([data-theme="light"]) .lineups-table,
+  :root:not([data-theme="light"]) .rc-table,
+  :root:not([data-theme="light"]) .boxscore-table,
+  :root:not([data-theme="light"]) .leader-table,
+  :root:not([data-theme="light"]) .ugpp-table,
+  :root:not([data-theme="light"]) .trends-table {
+    background: var(--code-bg);
+  }
+}
+
