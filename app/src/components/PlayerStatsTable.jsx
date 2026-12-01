@@ -398,7 +398,7 @@ export default function PlayerStatsTable({ players }) {
                   <PctileCell value={fmt(p[`apg${suf}`])} pctile={p[`apg${suf}_pctile`]} faded={faded} showPctile={showPctile} />
                   <PctileCell value={fmt(p[`spg${suf}`])} pctile={p[`spg${suf}_pctile`]} faded={faded} showPctile={showPctile} />
                   <PctileCell value={fmt(p[`bpg${suf}`])} pctile={p[`bpg${suf}_pctile`]} faded={faded} showPctile={showPctile} />
-                  <PctileCell value={fmt(p[`tov${suf}`])} pctile={p[`tov${suf}_pctile`]} faded={faded} invert showPctile={showPctile} />
+                  <PctileCell value={fmt(p[`tov${suf}`])} pctile={p[`tov${suf}_pctile`]} faded={faded} showPctile={showPctile} />
                   <PctileCell value={pct(p.fg_pct)}  pctile={p.fg_pct_pctile}  faded={faded} showPctile={showPctile} />
                   <PctileCell value={pct(p.fg3_pct)} pctile={p.fg3_pct_pctile} faded={faded} showPctile={showPctile} />
                   <PctileCell value={pct(p.ft_pct)}  pctile={p.ft_pct_pctile}  faded={faded} showPctile={showPctile} />
