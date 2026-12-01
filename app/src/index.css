@@ -6003,6 +6003,18 @@ header {
   font-weight: 600;
 }
 
+/* ---- Game Logs tab (#35 Phase 3, Dec 1) ---------------------------
+   Totals + Averages summary rows in the <tfoot> of the player profile's
+   Game Logs table. Both rows bold with a strong top border on the FIRST
+   summary row to separate them visually from the per-game rows above.
+   Kevin's request was "bold AND top border, we'll see and adjust." */
+.game-logs-table tfoot tr.game-logs-summary {
+  font-weight: 700;
+}
+.game-logs-table tfoot tr.game-logs-summary:first-child td {
+  border-top: 2px solid var(--text);
+}
+
 /* ---- Advanced scatter plot: Save PNG button + actions wrapper ------
    Nov 23: added a title-actions wrapper to the right side of the chart
    title row. Holds the existing ATL toggle + the new Save PNG button

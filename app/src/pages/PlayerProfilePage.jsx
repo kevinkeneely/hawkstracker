@@ -751,19 +751,155 @@ function CompareSelector({ currentPlayerId, playerData }) {
  * player without leaving the profile. Reuses PlayerTrendRow/PLAYER_STATS
  * from the main Trends page so the two views can't drift.
  */
-// Phase 2 shell (#35 Dec 1). Phase 3 will swap the placeholder body for a
-// real game-log table reading per-player data from
-// app/public/player_game_logs/<player_id>-<season>.json.
+// Game Logs tab — per-game box-score style table for the player this season.
+// Data source: /player_game_logs/<player_id>-<season>.json (one per NBA player,
+// written by pipeline/transform_player_game_logs.py — matches bbref's player
+// game log layout minus GS, which NBA's LeagueGameLog endpoint doesn't return).
+//
+// Styling mirrors Player Stats > Per Game: .table-wrap + .player-stats classes
+// so cell padding/font/zebra striping are consistent site-wide. Two summary
+// rows at the bottom (Totals + Averages) use .game-logs-summary / top border
+// + bold to separate them from the per-game rows.
 function GameLogsTab({ player, season }) {
+  const [state, setState] = useState({ status: 'loading', data: null, error: null })
+
+  useEffect(() => {
+    let cancelled = false
+    const url = `${import.meta.env.BASE_URL}player_game_logs/${player.id}-${season}.json`
+    fetch(url)
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`)
+        return r.json()
+      })
+      .then((data) => { if (!cancelled) setState({ status: 'ok', data, error: null }) })
+      .catch((err) => { if (!cancelled) setState({ status: 'err', data: null, error: err.message }) })
+    return () => { cancelled = true }
+  }, [player.id, season])
+
+  if (state.status === 'loading') {
+    return <section className="profile-stats"><h2>Game Logs</h2><p>Loading…</p></section>
+  }
+  if (state.status === 'err' || !state.data) {
+    return (
+      <section className="profile-stats">
+        <h2>Game Logs</h2>
+        <p style={{ color: 'var(--text-dim)', fontSize: 13 }}>
+          No game logs available for {player.name} yet.
+        </p>
+      </section>
+    )
+  }
+
+  const { games, totals, averages } = state.data
+  if (!games || games.length === 0) {
+    return (
+      <section className="profile-stats">
+        <h2>Game Logs</h2>
+        <p style={{ color: 'var(--text-dim)', fontSize: 13 }}>
+          No games played yet this season.
+        </p>
+      </section>
+    )
+  }
+
   return (
     <section className="profile-stats">
       <h2>Game Logs</h2>
-      <p style={{ color: 'var(--text-dim)', fontSize: 13, marginTop: 8 }}>
-        Per-game stats for {player.name} this season — coming next (Phase 3).
-      </p>
+      <div className="table-wrap">
+        <table className="player-stats game-logs-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Opp</th>
+              <th>Result</th>
+              <th>MIN</th>
+              <th>FG</th><th>FGA</th><th>FG%</th>
+              <th>3P</th><th>3PA</th><th>3P%</th>
+              <th>FT</th><th>FTA</th><th>FT%</th>
+              <th>ORB</th><th>DRB</th><th>TRB</th>
+              <th>AST</th><th>STL</th><th>BLK</th><th>TOV</th><th>PF</th><th>PTS</th>
+              <th>TS%</th><th>eFG%</th>
+              <th>+/-</th>
+            </tr>
+          </thead>
+          <tbody>
+            {games.map((g) => (
+              <GameLogRow key={g.game_id} g={g} />
+            ))}
+          </tbody>
+          <tfoot>
+            <SummaryRow label="Totals"   r={totals}   kind="totals"   />
+            <SummaryRow label="Averages" r={averages} kind="averages" />
+          </tfoot>
+        </table>
+      </div>
     </section>
   )
 }
+
+// One per-game row. Date → box score; Opp → team page. "@" prefix for away.
+function GameLogRow({ g }) {
+  const oppDisplay = g.home ? g.opp_tricode : `@${g.opp_tricode}`
+  const resultStr =
+    g.team_pts != null && g.opp_pts != null
+      ? `${g.wl} ${g.team_pts}-${g.opp_pts}`
+      : g.wl || ''
+  return (
+    <tr>
+      <td><Link to={`/games/${g.game_id}`} className="player-link">{g.date}</Link></td>
+      <td><Link to={`/teams/${g.opp_tricode}`} className="player-link">{oppDisplay}</Link></td>
+      <td>{resultStr}</td>
+      <td>{gl_int(g.min)}</td>
+      <td>{gl_int(g.fgm)}</td><td>{gl_int(g.fga)}</td><td>{gl_pct(g.fg_pct)}</td>
+      <td>{gl_int(g.fg3m)}</td><td>{gl_int(g.fg3a)}</td><td>{gl_pct(g.fg3_pct)}</td>
+      <td>{gl_int(g.ftm)}</td><td>{gl_int(g.fta)}</td><td>{gl_pct(g.ft_pct)}</td>
+      <td>{gl_int(g.oreb)}</td><td>{gl_int(g.dreb)}</td><td>{gl_int(g.reb)}</td>
+      <td>{gl_int(g.ast)}</td><td>{gl_int(g.stl)}</td><td>{gl_int(g.blk)}</td>
+      <td>{gl_int(g.tov)}</td><td>{gl_int(g.pf)}</td><td>{gl_int(g.pts)}</td>
+      <td>{gl_pct(g.ts_pct)}</td><td>{gl_pct(g.efg_pct)}</td>
+      <td>{gl_signed(g.plus_minus)}</td>
+    </tr>
+  )
+}
+
+// Totals / Averages row. kind='totals' renders counting stats as integers
+// (season sums); kind='averages' uses 1-decimal per-game values. Percentages
+// in BOTH kinds come from season totals (ratio-of-ratios safe), so the two
+// rows read the same pct values for FG%/3P%/FT%/TS%/eFG%.
+function SummaryRow({ label, r, kind }) {
+  if (!r) return null
+  const fmtCount = kind === 'averages' ? gl_dec : gl_int
+  return (
+    <tr className="game-logs-summary">
+      <td colSpan={3} style={{ fontWeight: 700 }}>
+        {label}{kind === 'totals' ? ` (${r.games} GP)` : ''}
+      </td>
+      <td>{fmtCount(r.min)}</td>
+      <td>{fmtCount(r.fgm)}</td><td>{fmtCount(r.fga)}</td><td>{gl_pct(r.fg_pct)}</td>
+      <td>{fmtCount(r.fg3m)}</td><td>{fmtCount(r.fg3a)}</td><td>{gl_pct(r.fg3_pct)}</td>
+      <td>{fmtCount(r.ftm)}</td><td>{fmtCount(r.fta)}</td><td>{gl_pct(r.ft_pct)}</td>
+      <td>{fmtCount(r.oreb)}</td><td>{fmtCount(r.dreb)}</td><td>{fmtCount(r.reb)}</td>
+      <td>{fmtCount(r.ast)}</td><td>{fmtCount(r.stl)}</td><td>{fmtCount(r.blk)}</td>
+      <td>{fmtCount(r.tov)}</td><td>{fmtCount(r.pf)}</td><td>{fmtCount(r.pts)}</td>
+      <td>{gl_pct(r.ts_pct)}</td><td>{gl_pct(r.efg_pct)}</td>
+      <td>{gl_signed(r.plus_minus)}</td>
+    </tr>
+  )
+}
+
+// Local formatters — Kevin's call is BLANK for null percentages (not dash,
+// not .000). Counting stats as integers; averages with 1 decimal; +/- signed.
+// Intentionally not reusing fmt/pct/num from PlayerStatsTable because those
+// render '—' for null and this table wants blanks.
+function gl_int(v)    { return v == null ? '' : Math.round(v).toLocaleString() }
+function gl_dec(v)    { return v == null ? '' : v.toFixed(1) }
+function gl_pct(v)    { return v == null ? '' : (v * 100).toFixed(1) + '%' }
+function gl_signed(v) {
+  if (v == null) return ''
+  const n = Math.round(v)
+  return (n > 0 ? '+' : '') + n
+}
+
 
 function TrendTab({ player, gameLogs, onoff }) {
   const [windowSize, setWindowSize] = useState(DEFAULT_WINDOW)
