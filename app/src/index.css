@@ -3244,7 +3244,11 @@ header {
   font-size: 14px;
   font-weight: 500;
   color: var(--text);
-  background: var(--card, #1a1a1a);
+  /* Dec 1: was var(--card, #1a1a1a) — but --card is never defined anywhere in the CSS,
+     so it ALWAYS fell back to #1a1a1a (near-black). In light mode this made the inactive
+     pills render as black with charcoal text — unreadable. var(--code-bg) is defined for
+     both modes: beige in light, dark-gray in dark. Charcoal text reads clearly on either. */
+  background: var(--code-bg);
   border: 1px solid var(--border);
   border-radius: 6px;
   cursor: pointer;
@@ -3310,7 +3314,9 @@ header {
   font-size: 13px;
   font-weight: 500;
   color: var(--text);
-  background: var(--card, #1a1a1a);
+  /* Dec 1: same fix as .tracking-toggle-btn — --card is never defined, so the fallback
+     #1a1a1a left these pills unreadable in light mode. var(--code-bg) works in both modes. */
+  background: var(--code-bg);
   border: 1px solid var(--border);
   border-radius: 6px;
   cursor: pointer;
