@@ -107,15 +107,20 @@ export default function PlayerProfilePage({ playerData, season, leagueBaseline, 
             content: <ShotChartTab player={player} season={season} leagueBaseline={leagueBaseline} />,
           },
           {
+            key: 'game-logs',
+            label: 'Game Logs',
+            // Phase 2 shell (#35 Dec 1) — Phase 3 fills in the per-player
+            // game-log table reading from app/public/player_game_logs/.
+            content: <GameLogsTab player={player} season={season} />,
+          },
+          {
             key: 'tracking',
             label: 'Tracking',
             content: <TrackingTab player={player} />,
           },
-          {
-            key: 'trend',
-            label: 'Trends',
-            content: <TrendTab player={player} gameLogs={gameLogs} onoff={onoff} />,
-          },
+          // Trends tab removed Dec 1 (#35 Phase 2) — kept TrendTab function
+          // definition below as signpost for possible future restore, matching
+          // the Clutch-removal pattern (#27).
           {
             key: 'rapm',
             label: 'RAPM',
@@ -746,6 +751,20 @@ function CompareSelector({ currentPlayerId, playerData }) {
  * player without leaving the profile. Reuses PlayerTrendRow/PLAYER_STATS
  * from the main Trends page so the two views can't drift.
  */
+// Phase 2 shell (#35 Dec 1). Phase 3 will swap the placeholder body for a
+// real game-log table reading per-player data from
+// app/public/player_game_logs/<player_id>-<season>.json.
+function GameLogsTab({ player, season }) {
+  return (
+    <section className="profile-stats">
+      <h2>Game Logs</h2>
+      <p style={{ color: 'var(--text-dim)', fontSize: 13, marginTop: 8 }}>
+        Per-game stats for {player.name} this season — coming next (Phase 3).
+      </p>
+    </section>
+  )
+}
+
 function TrendTab({ player, gameLogs, onoff }) {
   const [windowSize, setWindowSize] = useState(DEFAULT_WINDOW)
   const onoffEntry = onoff?.players?.find?.((p) => p.player_id === player.id)
