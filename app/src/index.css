@@ -70,10 +70,11 @@
     --accent-bg: rgba(192, 132, 252, 0.15);
     --accent-border: rgba(192, 132, 252, 0.5);
     --mae-accent: #FFC72C;                        /* Yellow — reads well on dark bg */
-    /* Dec 1: swapped from var(--code-bg) to var(--bg). Dark mode now inverts the layout —
-       player column is the DARKER stripe (page bg), table surround is the lighter --code-bg
-       (set per-table below). Purple→cobalt names pop against the darker column. */
-    --name-col-bg: var(--bg);
+    /* Dec 1: swapped from var(--code-bg) to a near-black #0b0b0b. Dark mode inverts
+       the layout — player column is the DARKEST stripe (matches the hardcoded RAPM table
+       column color user wanted site-wide), table surround is lighter --code-bg (set per-
+       table below). Cobalt names pop against the darker column. */
+    --name-col-bg: #0b0b0b;
     --player-name: #1d4ed8;                       /* Cobalt — same as light mode */
     --trend-window: #d4a574;
     --social-bg: rgba(47, 48, 58, 0.5);
@@ -98,8 +99,8 @@
   --accent-bg: rgba(192, 132, 252, 0.15);
   --accent-border: rgba(192, 132, 252, 0.5);
   --mae-accent: #FFC72C;                        /* Yellow — reads well on dark bg */
-  /* Dec 1: swapped — player column is darker stripe (page bg), table surround is lighter --code-bg. */
-  --name-col-bg: var(--bg);
+  /* Dec 1: #0b0b0b — near-black player-column stripe, matches RAPM table's hardcoded color. */
+  --name-col-bg: #0b0b0b;
   --player-name: #1d4ed8;                       /* Cobalt — same as light mode */
   --trend-window: #d4a574;
   --social-bg: rgba(47, 48, 58, 0.5);
