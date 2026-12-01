@@ -3449,7 +3449,8 @@ header {
 }
 .boxscore-glossary-term {
   font-weight: 700;
-  color: var(--mae-accent);
+  color: var(--player-name);         /* Cobalt — matches player-name treatment site-wide
+                                        (was var(--mae-accent) yellow in both modes). */
   font-size: 13px;
   margin: 0;
 }
