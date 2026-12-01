@@ -439,10 +439,22 @@ function MakesMissesLegend() {
   )
 }
 
-export default function ShotChart({ playerId, season, leagueBaseline, zones }) {
+// Optional props for controlled mode (Dec 1, #Shot-Chart-Compare):
+//   view         — if provided, parent controls which view is showing
+//   onViewChange — if provided, clicking a toggle button calls this instead
+//                  of setState (so the parent can sync view across multiple
+//                  charts in a comparison grid)
+//   hideToggle   — if true, suppress the internal 4-button toggle entirely
+//                  (parent renders its own, usually above the grid)
+// All three props are optional — single-player usage is unchanged.
+export default function ShotChart({ playerId, season, leagueBaseline, zones,
+                                     view: viewProp, onViewChange, hideToggle }) {
   const [shots, setShots] = useState(null)
   const [error, setError] = useState(null)
-  const [view, setView] = useState('makes') // 'makes' | 'heatmap' | 'hex' | 'density'
+  const [viewInternal, setViewInternal] = useState('makes') // 'makes' | 'heatmap' | 'hex' | 'density'
+  // Prefer controlled value when provided; falls back to internal state.
+  const view = viewProp ?? viewInternal
+  const setView = (v) => (onViewChange ? onViewChange(v) : setViewInternal(v))
 
   useEffect(() => {
     setShots(null)
@@ -464,36 +476,38 @@ export default function ShotChart({ playerId, season, leagueBaseline, zones }) {
 
   return (
     <div className="shot-chart">
-      <div className="shot-chart-toggle">
-        <button
-          type="button"
-          className={`shot-chart-toggle-btn ${view === 'makes' ? 'active' : ''}`}
-          onClick={() => setView('makes')}
-        >
-          Shot Chart
-        </button>
-        <button
-          type="button"
-          className={`shot-chart-toggle-btn ${view === 'heatmap' ? 'active' : ''}`}
-          onClick={() => setView('heatmap')}
-        >
-          Heat Map
-        </button>
-        <button
-          type="button"
-          className={`shot-chart-toggle-btn ${view === 'hex' ? 'active' : ''}`}
-          onClick={() => setView('hex')}
-        >
-          Hex Chart
-        </button>
-        <button
-          type="button"
-          className={`shot-chart-toggle-btn ${view === 'density' ? 'active' : ''}`}
-          onClick={() => setView('density')}
-        >
-          Shot Density
-        </button>
-      </div>
+      {!hideToggle && (
+        <div className="shot-chart-toggle">
+          <button
+            type="button"
+            className={`shot-chart-toggle-btn ${view === 'makes' ? 'active' : ''}`}
+            onClick={() => setView('makes')}
+          >
+            Shot Chart
+          </button>
+          <button
+            type="button"
+            className={`shot-chart-toggle-btn ${view === 'heatmap' ? 'active' : ''}`}
+            onClick={() => setView('heatmap')}
+          >
+            Heat Map
+          </button>
+          <button
+            type="button"
+            className={`shot-chart-toggle-btn ${view === 'hex' ? 'active' : ''}`}
+            onClick={() => setView('hex')}
+          >
+            Hex Chart
+          </button>
+          <button
+            type="button"
+            className={`shot-chart-toggle-btn ${view === 'density' ? 'active' : ''}`}
+            onClick={() => setView('density')}
+          >
+            Shot Density
+          </button>
+        </div>
+      )}
 
       {view === 'makes' && (
         <>

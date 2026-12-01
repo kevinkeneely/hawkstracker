@@ -6062,6 +6062,119 @@ header {
   max-width: none;
 }
 
+/* ---- Shot Chart compare UI (Dec 1, player profile Shot Charts tab) ----
+   Side-by-side shot chart comparison of up to 5 Hawks players. Compare
+   affordance ("+ Compare with…" button) sits next to the h2 Shot Chart
+   heading. Chips show currently-compared players with × to remove.
+   Grid: 2 players = 2 cols, 3-5 = 2 cols that wrap (4 → 2x2, 5 → 2x2+1).
+   Mobile: all charts stack vertically. */
+.shot-compare-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.shot-compare-header h2 {
+  margin: 0;              /* h2 default margin interferes with the flex row */
+}
+.shot-compare-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;      /* push chips + button to the right of the heading */
+}
+.shot-compare-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 12px;
+  background: var(--code-bg);
+}
+.shot-compare-chip-x {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0 2px;
+}
+.shot-compare-chip-x:hover {
+  color: #C8102E;         /* same red as site-wide link hover */
+}
+.shot-compare-add-btn {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--text);
+}
+.shot-compare-add-btn:hover {
+  color: #C8102E;
+  border-color: #C8102E;
+}
+.shot-compare-add-select {
+  background: var(--code-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+/* View toggle rendered externally when in compare mode. Reuses .shot-chart-toggle
+   so styling matches the internal toggle exactly. .shot-compare-toggle is a
+   scoping class in case we ever want subtle differences (currently none). */
+.shot-compare-toggle {
+  margin-bottom: 12px;
+}
+
+/* Grid of per-player shot charts. Default 2-col layout; count-specific
+   overrides below tune the single-player edge case (shouldn't happen in
+   compare mode but keep it sane) and 3/5-chart layouts. */
+.shot-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.shot-compare-grid-1 { grid-template-columns: 1fr; }
+/* 3 charts: 2 cols with the 3rd wrapping to a new row — fine as-is. */
+/* 4 charts: 2x2 — fine with default 2-col. */
+/* 5 charts: 2x2 + 1 solo on the last row — fine with default 2-col. */
+
+.shot-compare-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.shot-compare-cell-head {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-h);
+  text-align: center;
+}
+
+/* Mobile: stack vertically regardless of player count. Chart widths
+   collapse to full viewport. Chips row wraps as needed above. */
+@media (max-width: 640px) {
+  .shot-compare-grid {
+    grid-template-columns: 1fr;
+  }
+  .shot-compare-header {
+    align-items: flex-start;
+  }
+  .shot-compare-chips {
+    margin-left: 0;  /* chips wrap below heading on narrow screens */
+  }
+}
+
 /* ---- Game Logs mobile (#35 Phase 4, Dec 1) ------------------------
    Treats tablets as "wide mobile" at 640px (Kevin's call matches the
    Player Stats breakpoint pattern). Shrinks to 11px / 5px padding to
