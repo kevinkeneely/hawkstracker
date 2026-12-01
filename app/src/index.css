@@ -236,6 +236,16 @@ code {
   background: var(--name-col-bg);
 }
 
+/* Dec 1: Stronger row borders on the Player column cells only. The base --border
+   (#b8b1a5 light / #2e303a dark) reads as a faint hairline against the column's
+   --name-col-bg tint, making rows hard to separate at a glance. --text-dim has
+   enough contrast against --name-col-bg in both modes to render as a clear row
+   divider without competing with the stat cells' borders elsewhere in the table.
+   Scoped to .player-stats only — no other table has this contrast issue. */
+.player-stats td:nth-child(2) {
+  border-bottom-color: var(--text-dim);
+}
+
 /* Rank (#) and Player columns are left-aligned; everything else right. */
 .player-stats th:nth-child(1),
 .player-stats th:nth-child(2),
