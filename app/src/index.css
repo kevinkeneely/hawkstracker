@@ -3662,11 +3662,13 @@ header {
 :root[data-theme="light"] .player-stats td:nth-child(1),
 :root[data-theme="light"] .player-stats th:nth-child(2),
 :root[data-theme="light"] .player-stats td:nth-child(2) {
-  background-color: #ffffff;
+  /* Nov 30 PM: was hardcoded #ffffff; now --name-col-bg so the sticky
+     Player column tint matches all other player-name columns site-wide. */
+  background-color: var(--name-col-bg);
 }
 :root[data-theme="light"] .player-stats th:nth-child(2),
 :root[data-theme="light"] .player-stats td:nth-child(2) {
-  box-shadow: 2px 0 0 0 #ffffff;
+  box-shadow: 2px 0 0 0 var(--name-col-bg);  /* Seam mask matches column */
 }
 
 /* Mobile: shrink the Player column's font size so full names fit without
@@ -4315,7 +4317,7 @@ header {
   color: var(--text-h);
 }
 
-.lineups-th-left   { text-align: left; }
+.lineups-th-left   { text-align: left; background: var(--name-col-bg); }  /* Match body column tint */
 .lineups-th-right  { text-align: right; }
 .lineups-th-center { text-align: center; }
 
@@ -4334,13 +4336,12 @@ header {
 .lineups-td-left {
   text-align: left;
   font-family: inherit;
-  /* Dark mode: pure white; light mode: pure black. Just this one column —
-     makes the player names pop vs. the mono numeric cells. */
-  color: #000;
+  /* Nov 30 PM: swapped hardcoded #000 + var(--code-bg) for shared player-column vars.
+     --accent = Cobalt in light / purple-tint in dark. --name-col-bg = subtle beige in
+     light, --code-bg in dark. Matches all other player-name columns site-wide. */
+  color: var(--accent);
   font-weight: 500;
-  /* Secondary surface — same shade as the header row, visually ties the
-     "identity" cells (name + header labels) together. */
-  background: var(--code-bg);
+  background: var(--name-col-bg);
 }
 .lineups-td-right  { text-align: right; }
 .lineups-td-center { text-align: center; }
@@ -4793,8 +4794,10 @@ header {
    Lineups / Player Stats first-column treatment. Pure black in light
    mode, pure white in dark mode (override just below), weight 500 — the
    name reads as an identity cell, not a data cell. */
-.rc-name {
-  background: var(--name-col-bg);            /* Medium Stone in light, --code-bg in dark */
+/* Specificity: .rc-table td.rc-name (0,0,2+1) beats .rc-table td (0,0,2) + source order,
+   so the cobalt color here wins over the base .rc-table td { color: var(--text-h) } rule. */
+.rc-table td.rc-name {
+  background: var(--name-col-bg);            /* Subtle beige in light, --code-bg in dark */
   color: var(--accent);                      /* Cobalt — matches player-name treatment site-wide */
   font-weight: 500;
   /* Nov 19: sticky player name column (sits immediately right of the
