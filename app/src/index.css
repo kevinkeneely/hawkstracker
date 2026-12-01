@@ -1293,7 +1293,8 @@ code {
 }
 .leader-table .col-player {
   text-align: left;
-  color: var(--text-h);
+  color: var(--accent);                      /* Cobalt — matches player-name treatment site-wide */
+  background: var(--name-col-bg);            /* Medium Stone column tint */
 }
 .leader-table .col-team {
   text-align: left;
@@ -2116,8 +2117,8 @@ header {
 .boxscore-table .col-player {
   text-align: left;
   font-weight: 500;
-  color: var(--text-h);
-  background: var(--code-bg);
+  color: var(--accent);                      /* Cobalt — matches player-name treatment site-wide */
+  background: var(--name-col-bg);            /* Medium Stone in light, --code-bg-equivalent in dark */
   border-right: 2px solid var(--border);
   /* Stick the player column to the left edge of the scroll container so
      it stays visible when the user scrolls the wide stat grid sideways.
@@ -4790,8 +4791,8 @@ header {
    mode, pure white in dark mode (override just below), weight 500 — the
    name reads as an identity cell, not a data cell. */
 .rc-name {
-  background: var(--code-bg);
-  color: #000;
+  background: var(--name-col-bg);            /* Medium Stone in light, --code-bg in dark */
+  color: var(--accent);                      /* Cobalt — matches player-name treatment site-wide */
   font-weight: 500;
   /* Nov 19: sticky player name column (sits immediately right of the
      sticky rank column at left:36px, which is .rc-rank's width).
@@ -5609,10 +5610,10 @@ header {
   text-align: left !important;
   position: sticky;
   left: 0;
-  background: var(--bg);
+  background: var(--name-col-bg);            /* Medium Stone in light, --code-bg in dark */
   z-index: 1;
   font-weight: 500;
-  color: var(--text-h);
+  color: var(--accent);                      /* Cobalt — matches player-name treatment site-wide */
 }
 .ugpp-table thead th.ugpp-col-player {
   z-index: 2;
@@ -6344,15 +6345,15 @@ header {
 /* Light mode: swap the opaque base. */
 @media (prefers-color-scheme: light) {
   .rapm-table td.rapm-col-name,
-  .rapm-table td.rapm-sub-label { background-color: #ffffff; }
-  .rapm-table th.rapm-col-name { background-color: #f5f5f5; }
+  .rapm-table td.rapm-sub-label { background-color: var(--name-col-bg); color: var(--accent); }
+  .rapm-table th.rapm-col-name { background-color: var(--name-col-bg); color: var(--text-h); }
 }
 body.light-mode .rapm-table td.rapm-col-name,
 body.light-mode .rapm-table td.rapm-sub-label,
 [data-theme="light"] .rapm-table td.rapm-col-name,
-[data-theme="light"] .rapm-table td.rapm-sub-label { background-color: #ffffff; }
+[data-theme="light"] .rapm-table td.rapm-sub-label { background-color: var(--name-col-bg); color: var(--accent); }
 body.light-mode .rapm-table th.rapm-col-name,
-[data-theme="light"] .rapm-table th.rapm-col-name { background-color: #f5f5f5; }
+[data-theme="light"] .rapm-table th.rapm-col-name { background-color: var(--name-col-bg); color: var(--text-h); }
 
 /* Value cells: whole <td> contains a .rapm-cell with the pctile bg.
  * Center the cell within the td so it reads as a chip. */
