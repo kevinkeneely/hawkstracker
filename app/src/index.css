@@ -4875,7 +4875,7 @@ header {
 }
 
 .rc-name a:hover {
-  color: var(--accent);
+  color: #C8102E;              /* Hawks torch red — matches site-wide player-name hover. Dec 1: was var(--accent) cobalt. */
   text-decoration: underline;
 }
 
@@ -5830,7 +5830,7 @@ header {
 }
 
 .pace-card-player:hover {
-  color: var(--accent);
+  color: #C8102E;              /* Hawks torch red — matches site-wide player-name hover. Dec 1: was var(--accent) cobalt. */
   text-decoration: underline;
 }
 
@@ -5926,6 +5926,7 @@ header {
 }
 
 .milestone-name:hover {
+  color: #C8102E;              /* Hawks torch red — matches site-wide player-name hover. Dec 1: added color to match. */
   text-decoration: underline;
 }
 
