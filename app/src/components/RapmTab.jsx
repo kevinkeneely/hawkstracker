@@ -1,4 +1,5 @@
 import { Fragment, useState } from 'react'
+import { Link } from 'react-router-dom'
 import {
   ResponsiveContainer, LineChart, Line, XAxis, YAxis,
   CartesianGrid, Tooltip, ReferenceLine,
@@ -104,7 +105,16 @@ export default function RapmTab({ players, singlePlayer = false }) {
                   >
                     {!singlePlayer && <td className="rapm-col-rank">{i + 1}</td>}
                     <td className="rapm-col-name">
-                      {player.name}
+                      {/* Dec 1: wrapped in Link. onClick stopPropagation
+                          keeps the row-expand toggle from firing when the
+                          player name is clicked. */}
+                      <Link
+                        to={`/players/${player.id}`}
+                        className="leader-player-link"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        {player.name}
+                      </Link>
                     </td>
                     <td>{rapmCell(r1?.total, r1?.total_pctile)}</td>
                     <td>{rapmCell(r3?.total, r3?.total_pctile)}</td>

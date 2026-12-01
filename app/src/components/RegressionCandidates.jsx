@@ -154,11 +154,12 @@ function RegressionTable({ rows, scope }) {
               <tr key={r.id} className={cls}>
                 <td className="rc-rank">{i + 1}</td>
                 <td className="rc-name">
-                  {scope === 'hawks' ? (
-                    <Link to={`/players/${r.id}`}>{r.name}</Link>
-                  ) : (
-                    r.name
-                  )}
+                  {/* Dec 1: removed scope==='hawks' gate — every player
+                      links to their profile now (non-Hawks route added
+                      as #35 Phase 5). */}
+                  {r.id != null
+                    ? <Link to={`/players/${r.id}`}>{r.name}</Link>
+                    : r.name}
                 </td>
                 {scope === 'league' && <td className="rc-team">{r.team || '—'}</td>}
                 <td className="rc-num">{fmtPct(r.actual)}</td>

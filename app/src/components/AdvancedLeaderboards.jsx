@@ -88,7 +88,9 @@ export default function AdvancedLeaderboards({ stats, hawksPlayers, leaguePlayer
               <tr key={row.p.id}>
                 <td className="col-rank">{i + 1}</td>
                 <td className="col-player">
-                  {hawksIds.has(row.p.id)
+                  {/* Dec 1: Hawks-only gate removed — every player links to their
+                      profile (non-Hawks route added as #35 Phase 5). */}
+                  {row.p.id != null
                     ? <Link to={`/players/${row.p.id}`} className="leader-player-link">{row.p.name}</Link>
                     : row.p.name}
                 </td>

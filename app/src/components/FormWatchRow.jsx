@@ -150,7 +150,7 @@ function FormWatchCard({ callout }) {
   }))
   return (
     <Link
-      to={`/players/${player.id}?tab=trend`}
+      to={`/players/${player.id}?tab=game-logs`}
       className={`form-watch-card ${stateClass}`}
     >
       <div className="form-watch-card-head">

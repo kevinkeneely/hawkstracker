@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { projectRoster, computeLeagueAverages } from '../lib/playerProjections'
 import { isOnB2B } from '../lib/schedule'
 import { colorFor } from '../lib/teamColors'
@@ -253,7 +254,10 @@ export default function UpcomingGamePlayerProjections({
             {rows.map((r) => (
               <tr key={r.player.id} className={r.dnp ? 'ugpp-row-dnp' : ''}>
                 <td className="ugpp-col-player">
-                  {r.player.name}
+                  {/* Dec 1: wrapped in Link. Was plain text before. */}
+                  <Link to={`/players/${r.player.id}`} className="leader-player-link">
+                    {r.player.name}
+                  </Link>
                   {r.injuryStatus && (
                     <span
                       className="ugpp-injury-icon"

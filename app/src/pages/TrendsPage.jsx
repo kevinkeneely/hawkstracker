@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import TrendSparkline, { formatValue } from '../components/TrendSparkline'
 
 /**
@@ -326,7 +327,9 @@ function TeamTrendCard({ stat, games, windowSize, teamHawks }) {
 export function PlayerTrendRow({ player, windowSize, onoffEntry }) {
   return (
     <div className="trends-player-row">
-      <div className="trends-player-name">{player.name}</div>
+      <div className="trends-player-name">
+        <Link to={`/players/${player.id}`} className="leader-player-link">{player.name}</Link>
+      </div>
       {PLAYER_STATS.map((stat) => {
         // Sparkline series: for percentage stats, null out games where the
         // player had zero attempts so the line doesn't dip to 0% (it would
