@@ -816,9 +816,9 @@ function GameLogsTab({ player, season }) {
               <th>FG</th><th>FGA</th><th>FG%</th>
               <th>3P</th><th>3PA</th><th>3P%</th>
               <th>FT</th><th>FTA</th><th>FT%</th>
+              <th>TS%</th><th>eFG%</th>
               <th>ORB</th><th>DRB</th><th>TRB</th>
               <th>AST</th><th>STL</th><th>BLK</th><th>TOV</th><th>PF</th><th>PTS</th>
-              <th>TS%</th><th>eFG%</th>
               <th>+/-</th>
             </tr>
           </thead>
@@ -853,10 +853,10 @@ function GameLogRow({ g }) {
       <td>{gl_int(g.fgm)}</td><td>{gl_int(g.fga)}</td><td>{gl_pct(g.fg_pct)}</td>
       <td>{gl_int(g.fg3m)}</td><td>{gl_int(g.fg3a)}</td><td>{gl_pct(g.fg3_pct)}</td>
       <td>{gl_int(g.ftm)}</td><td>{gl_int(g.fta)}</td><td>{gl_pct(g.ft_pct)}</td>
+      <td>{gl_pct(g.ts_pct)}</td><td>{gl_pct(g.efg_pct)}</td>
       <td>{gl_int(g.oreb)}</td><td>{gl_int(g.dreb)}</td><td>{gl_int(g.reb)}</td>
       <td>{gl_int(g.ast)}</td><td>{gl_int(g.stl)}</td><td>{gl_int(g.blk)}</td>
       <td>{gl_int(g.tov)}</td><td>{gl_int(g.pf)}</td><td>{gl_int(g.pts)}</td>
-      <td>{gl_pct(g.ts_pct)}</td><td>{gl_pct(g.efg_pct)}</td>
       <td>{gl_signed(g.plus_minus)}</td>
     </tr>
   )
@@ -878,10 +878,10 @@ function SummaryRow({ label, r, kind }) {
       <td>{fmtCount(r.fgm)}</td><td>{fmtCount(r.fga)}</td><td>{gl_pct(r.fg_pct)}</td>
       <td>{fmtCount(r.fg3m)}</td><td>{fmtCount(r.fg3a)}</td><td>{gl_pct(r.fg3_pct)}</td>
       <td>{fmtCount(r.ftm)}</td><td>{fmtCount(r.fta)}</td><td>{gl_pct(r.ft_pct)}</td>
+      <td>{gl_pct(r.ts_pct)}</td><td>{gl_pct(r.efg_pct)}</td>
       <td>{fmtCount(r.oreb)}</td><td>{fmtCount(r.dreb)}</td><td>{fmtCount(r.reb)}</td>
       <td>{fmtCount(r.ast)}</td><td>{fmtCount(r.stl)}</td><td>{fmtCount(r.blk)}</td>
       <td>{fmtCount(r.tov)}</td><td>{fmtCount(r.pf)}</td><td>{fmtCount(r.pts)}</td>
-      <td>{gl_pct(r.ts_pct)}</td><td>{gl_pct(r.efg_pct)}</td>
       <td>{gl_signed(r.plus_minus)}</td>
     </tr>
   )
