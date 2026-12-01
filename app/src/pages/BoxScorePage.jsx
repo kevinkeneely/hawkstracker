@@ -17,10 +17,13 @@ import { HAWKS_TEAM_ID, TRICODE_TO_TEAM_ID } from '../lib/teamIds'
 const HawksIdsContext = createContext(new Set())
 
 // Small helper used by every PlayerRow variant: renders the player's name
-// as a <Link> when their id is in hawksIds, otherwise plain text. Keeps
-// the hover treatment consistent across Traditional/Hustle/Defense/etc.
+// as a <Link> whenever the row carries a player id, otherwise plain text.
+// Phase 6 of #35 (Dec 1): the Hawks-only gate was removed — every player's
+// name now links to their profile page. Non-Hawks profiles are the pared-
+// down Game-Logs-only route added in Phase 5 (NonHawksProfile component).
+// HawksIdsContext is still populated upstream in case other consumers want
+// it, but PlayerNameCell no longer reads it.
 function PlayerNameCell({ id, name, pos, suffix }) {
-  const hawksIds = useContext(HawksIdsContext)
   const content = (
     <>
       {name}
@@ -30,7 +33,7 @@ function PlayerNameCell({ id, name, pos, suffix }) {
   )
   return (
     <td className="col-player">
-      {id != null && hawksIds.has(Number(id))
+      {id != null
         ? <Link to={`/players/${id}`} className="boxscore-player-link">{content}</Link>
         : content}
     </td>
