@@ -246,7 +246,6 @@ function App() {
           <NavLink to="/" end className="tab">Team Stats</NavLink>
           <NavLink to="/players" className="tab">Player Stats</NavLink>
           <NavLink to="/lineups" className="tab">Lineups</NavLink>
-          <NavLink to="/insights" className="tab">Insights</NavLink>
           <NavLink to="/standings" className="tab">Standings</NavLink>
           <MoreTab />
         </nav>
@@ -331,9 +330,13 @@ function MoreTab() {
   const containerRef = useRef(null)
 
   const items = [
-    { to: '/trends',   label: 'Trends',       match: (p) => p === '/trends' },
+    // Dec 1: Insights moved from top-level nav into More dropdown
+    // per Kevin — top row is now Team Stats / Player Stats /
+    // Lineups / Standings / More, matching the site's growing nav.
+    { to: '/insights', label: 'Insights',    match: (p) => p === '/insights' },
+    { to: '/trends',   label: 'Trends',      match: (p) => p === '/trends' },
     { to: '/shooting', label: 'Scatterplots', match: (p) => ['/shooting', '/defense', '/playmaking', '/hustle'].includes(p) },
-    { to: '/leaders',  label: 'Leaders',      match: (p) => p === '/leaders' },
+    { to: '/leaders',  label: 'Leaders',     match: (p) => p === '/leaders' },
   ]
   const isActive = items.some((it) => it.match(location.pathname))
 
