@@ -6045,6 +6045,33 @@ header {
   text-align: left;
 }
 
+/* ---- Game Logs mobile (#35 Phase 4, Dec 1) ------------------------
+   Treats tablets as "wide mobile" at 640px (Kevin's call matches the
+   Player Stats breakpoint pattern). Shrinks to 11px / 5px padding to
+   match .boxscore-table mobile, and re-enables position:sticky on the
+   Date column ONLY (Kevin's call — Opp stays scrolling to leave more
+   room for the 22 stat columns to the right). */
+@media (max-width: 640px) {
+  .game-logs-table th,
+  .game-logs-table td {
+    font-size: 11px;
+    padding: 5px 5px;
+  }
+  .game-logs-table th:nth-child(1),
+  .game-logs-table td:nth-child(1) {
+    position: sticky;
+    left: 0;
+    z-index: 4;
+    background-color: var(--code-bg);
+    /* background-clip:padding-box stops the sticky cell's opaque bg from
+       painting over the row border — otherwise the horizontal row dividers
+       disappear as soon as horizontal scroll activates. Same fix we used
+       on .player-stats sticky column (Dec 1 morning). */
+    background-clip: padding-box;
+    white-space: nowrap;  /* keep "2026-11-29" on one line */
+  }
+}
+
 /* ---- Advanced scatter plot: Save PNG button + actions wrapper ------
    Nov 23: added a title-actions wrapper to the right side of the chart
    title row. Holds the existing ATL toggle + the new Save PNG button
