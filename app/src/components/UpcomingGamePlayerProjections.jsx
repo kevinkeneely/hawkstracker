@@ -227,7 +227,7 @@ export default function UpcomingGamePlayerProjections({
       })()}
       {backtest && backtest.n_player_games > 0 && (
         <p className="ugpp-mae">
-          Yellow <span className="ugpp-mae-swatch">+X.X / -X.X</span> beneath each
+          Green <span className="ugpp-mae-swatch">+X.X / -X.X</span> beneath each
           projection shows our 80% prediction interval for that stat and that
           player's role (fringe / rotation / starter) — the typical range actual
           results land in, measured across {backtest.n_games} games

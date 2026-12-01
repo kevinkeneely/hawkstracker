@@ -5584,7 +5584,10 @@ header {
 }
 .ugpp-cell-band {
   font-size: 0.72em;
-  color: var(--mae-accent);  /* Site's yellow accent — matches pctile badges elsewhere */
+  /* Dec 1: was yellow var(--mae-accent). Yellow on the beige player-column tint
+     was unreadable — swapped for the Hot & Cold green (var(--rank-good-text))
+     which reads clearly on both page bg and the tinted Player column. */
+  color: var(--rank-good-text);
   line-height: 1.1;
   margin-top: 2px;
   font-variant-numeric: tabular-nums;
@@ -5592,7 +5595,7 @@ header {
 
 /* Inline yellow swatch used in the legend line beneath the projections table. */
 .ugpp-mae-swatch {
-  color: var(--mae-accent);
+  color: var(--rank-good-text);                     /* Dec 1: green — matches .ugpp-cell-band */
   font-variant-numeric: tabular-nums;
 }
 
@@ -5701,8 +5704,10 @@ header {
   text-align: center;
   font-size: 11px;
   color: var(--text-h);
-  background: rgba(255, 183, 77, 0.10);  /* soft amber */
-  border: 1px solid rgba(255, 183, 77, 0.30);
+  /* Dec 1: was soft amber. Swapped for the Hot & Cold green palette — same
+     treatment as the prediction interval numbers above, visually consistent. */
+  background: var(--rank-good-bg);
+  border: 1px solid var(--rank-good-text);
   border-radius: 6px;
   line-height: 1.5;
 }
