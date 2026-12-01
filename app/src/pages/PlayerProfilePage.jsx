@@ -37,13 +37,13 @@ export default function PlayerProfilePage({ playerData, season, leagueBaseline, 
     return () => { cancelled = true }
   }, [player?.id, season])
 
+  // Non-Hawks players: hawksData doesn't contain them, so the find()
+  // above returns undefined. Instead of "Player not found", render a
+  // pared-down profile with just the Game Logs tab (Phase 5 of #35).
+  // NonHawksProfile fetches the per-player game log file itself and
+  // 404s gracefully to "Player not found" if we don't have one.
   if (!player) {
-    return (
-      <div className="profile-missing">
-        <p>Player not found.</p>
-        <Link to="/players">← Back to all players</Link>
-      </div>
-    )
+    return <NonHawksProfile playerId={playerId} season={season} />
   }
 
   const headshotUrl = `/nba-headshots/${player.id}.png`
@@ -751,6 +751,134 @@ function CompareSelector({ currentPlayerId, playerData }) {
  * player without leaving the profile. Reuses PlayerTrendRow/PLAYER_STATS
  * from the main Trends page so the two views can't drift.
  */
+// NonHawksProfile — pared-down profile for players not in hawksData.
+// Shows name, position, current team, headshot, injury badge, and a
+// single Game Logs tab. No Career Comparison / Compare Selector / other
+// tabs (those depend on Hawks-only pipeline data). Back link uses
+// browser history rather than /players so the user returns to where
+// they came from (typically a box score where they clicked the name).
+// Added Dec 1 as Phase 5 of #35.
+function NonHawksProfile({ playerId, season }) {
+  const navigate = useNavigate()
+  const [roster, setRoster] = useState({ status: 'loading', entry: null, team: null })
+  const [gameLog, setGameLog] = useState({ status: 'loading', data: null })
+  const [injury, setInjury] = useState(null)
+
+  // Fetch per-player game log file first — if it 404s, the player isn't
+  // one we have data for and we show the "Player not found" fallback.
+  useEffect(() => {
+    let cancelled = false
+    const url = `${import.meta.env.BASE_URL}player_game_logs/${playerId}-${season}.json`
+    fetch(url)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (!cancelled) setGameLog({ status: d ? 'ok' : 'none', data: d }) })
+      .catch(() => { if (!cancelled) setGameLog({ status: 'none', data: null }) })
+    return () => { cancelled = true }
+  }, [playerId, season])
+
+  // Fetch team_rosters to look up player's position + team name. Falls
+  // back to game-log's team_tricode_latest if the roster lookup misses
+  // (player not in current roster — maybe traded away, waived, G-League).
+  useEffect(() => {
+    let cancelled = false
+    fetch(`${import.meta.env.BASE_URL}team_rosters-${season}.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (cancelled || !d) return
+        // Walk every team to find this player (teams keyed by team_id)
+        for (const team of Object.values(d.teams || {})) {
+          const entry = team.players?.find((p) => p.player_id === playerId)
+          if (entry) {
+            setRoster({ status: 'ok', entry, team })
+            return
+          }
+        }
+        setRoster({ status: 'ok', entry: null, team: null })
+      })
+      .catch(() => setRoster({ status: 'ok', entry: null, team: null }))
+    return () => { cancelled = true }
+  }, [playerId, season])
+
+  // Injury badge — same injury file Hawks profiles read, but covers all teams.
+  useEffect(() => {
+    let cancelled = false
+    fetch(`${import.meta.env.BASE_URL}injuries-${season}.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (cancelled || !d) return
+        const entry = d.players?.[String(playerId)]
+        if (entry) setInjury(entry)
+      })
+      .catch(() => {})
+    return () => { cancelled = true }
+  }, [playerId, season])
+
+  if (gameLog.status === 'loading') return <div className="profile-missing"><p>Loading…</p></div>
+  if (gameLog.status === 'none') {
+    return (
+      <div className="profile-missing">
+        <p>Player not found.</p>
+        <button type="button" onClick={() => navigate(-1)} className="profile-back"
+                style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'inherit' }}>
+          ← Back
+        </button>
+      </div>
+    )
+  }
+
+  // Resolve displayable name / position / team. Game log has name;
+  // roster lookup (if it hit) has position + team display name.
+  const name = gameLog.data.player_name
+  const position = roster.entry?.position ?? null
+  const teamName = roster.team?.name ?? gameLog.data.team_tricode_latest ?? '—'
+  // Minimal "player" shape for GameLogsTab (only needs .id + .name).
+  const playerLike = { id: playerId, name }
+  const headshotUrl = `${import.meta.env.BASE_URL}nba-headshots/${playerId}.png`
+
+  return (
+    <div className="player-profile">
+      <button type="button" onClick={() => navigate(-1)} className="profile-back"
+              style={{ background: 'none', border: 'none', cursor: 'pointer',
+                       padding: 0, font: 'inherit', color: 'inherit' }}>
+        ← Back
+      </button>
+
+      <header className="profile-header">
+        <img
+          src={headshotUrl}
+          alt={name}
+          className="profile-headshot"
+          width="1040"
+          height="760"
+          onError={(e) => (e.target.style.visibility = 'hidden')}
+        />
+        <div className="profile-identity">
+          <h1>
+            {name}
+            {injury && <InjuryBadge status={injury.status} reason={injury.reason} />}
+          </h1>
+          <p className="profile-meta">
+            {position ?? '—'} · {teamName}
+          </p>
+        </div>
+      </header>
+
+      {/* Single-tab layout: just Game Logs. Reuses the same GameLogsTab
+          Hawks profiles use — passes a minimal {id, name} object since
+          the component only reads those two fields. */}
+      <Tabs
+        tabs={[
+          {
+            key: 'game-logs',
+            label: 'Game Logs',
+            content: <GameLogsTab player={playerLike} season={season} />,
+          },
+        ]}
+      />
+    </div>
+  )
+}
+
 // Game Logs tab — per-game box-score style table for the player this season.
 // Data source: /player_game_logs/<player_id>-<season>.json (one per NBA player,
 // written by pipeline/transform_player_game_logs.py — matches bbref's player
