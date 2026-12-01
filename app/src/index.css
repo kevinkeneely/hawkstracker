@@ -3297,7 +3297,10 @@ header {
 .tracking-subtoggle-btn.active {
   color: var(--text-h);
   border-color: var(--text-h);
-  background: var(--card, #1a1a1a);
+  /* Dec 1: same phantom-var bug as .tracking-toggle-btn / .boxscore-category-tab —
+     var(--card) is never defined so this always fell back to #1a1a1a (near-black),
+     rendering charcoal text invisible in light mode. */
+  background: var(--code-bg);
 }
 
 
