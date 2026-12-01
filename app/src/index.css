@@ -16,9 +16,13 @@
   --accent: #1d4ed8;             /* Cobalt Blue — replaces old purple #aa3bff */
   --accent-bg: rgba(29, 78, 216, 0.1);
   --accent-border: rgba(29, 78, 216, 0.5);
-  --mae-accent: #1d4ed8;         /* Cobalt — replaces var(--mae-accent) (yellow) in light mode.
-                                    Dark mode keeps yellow (defined in dark block below).
-                                    Used by .ugpp-mae-swatch, .ugpp-cell-band, etc. */
+  --mae-accent: #FFC72C;         /* Yellow — tried cobalt briefly, but percentile numbers
+                                    on blue heatmap cells disappeared into the background.
+                                    Yellow pops on every heatmap color. Dark mode also yellow.
+                                    Used by .ugpp-mae-swatch, .ugpp-cell-band, percentile
+                                    numbers under stat values, etc. */
+  --name-col-bg: #8a857d;        /* Medium Stone — Player column bg site-wide (light mode).
+                                    Dark mode: subtle --code-bg tint (unchanged). */
   --trend-window: #b8763d;       /* Warm brown chart subcoloring — unchanged */
   --social-bg: rgba(200, 193, 181, 0.5);  /* Beige-tinted (was cream rgba) */
   --row-alt: rgba(224, 58, 62, 0.05);
@@ -59,7 +63,8 @@
     --accent: #c084fc;
     --accent-bg: rgba(192, 132, 252, 0.15);
     --accent-border: rgba(192, 132, 252, 0.5);
-    --mae-accent: var(--mae-accent);                         /* Keep yellow in dark mode — reads well on dark bg */
+    --mae-accent: #FFC72C;                        /* Yellow — reads well on dark bg */
+    --name-col-bg: var(--code-bg);                /* Dark mode: subtle tint (unchanged) */
     --trend-window: #d4a574;
     --social-bg: rgba(47, 48, 58, 0.5);
     --row-alt: rgba(224, 58, 62, 0.12);
@@ -82,7 +87,8 @@
   --accent: #c084fc;
   --accent-bg: rgba(192, 132, 252, 0.15);
   --accent-border: rgba(192, 132, 252, 0.5);
-  --mae-accent: var(--mae-accent);                         /* Keep yellow in dark mode — reads well on dark bg */
+  --mae-accent: #FFC72C;                        /* Yellow — reads well on dark bg */
+  --name-col-bg: var(--code-bg);                /* Dark mode: subtle tint (unchanged) */
   --trend-window: #d4a574;
   --social-bg: rgba(47, 48, 58, 0.5);
   --row-alt: rgba(224, 58, 62, 0.12);
@@ -214,7 +220,8 @@ code {
   background: linear-gradient(rgba(243, 244, 246, 0.05), rgba(243, 244, 246, 0.05)), var(--bg);
 }
 :root[data-theme="light"] .player-stats td:nth-child(2) {
-  background: linear-gradient(rgba(8, 6, 13, 0.04), rgba(8, 6, 13, 0.04)), var(--bg);
+  /* Nov 30 PM: solid Medium Stone replaces the old 4% dark-tint gradient. */
+  background: var(--name-col-bg);
 }
 
 /* Rank (#) and Player columns are left-aligned; everything else right. */
@@ -1083,9 +1090,11 @@ code {
   color: var(--text);
 }
 
-/* Clickable player names in the stats table */
+/* Clickable player names in the stats table.
+   Cobalt (via --accent) in light mode ties names to the overall accent system.
+   Hawks red on hover is intentional — red stays reserved for interactive feedback. */
 .player-link {
-  color: var(--text-h);
+  color: var(--accent);
   text-decoration: none;
 }
 .player-link:hover {
@@ -3980,8 +3989,8 @@ header {
 .trends-player-name {
   font-size: 13px;
   font-weight: 600;
-  color: var(--text-h);
-  background: var(--code-bg);
+  color: var(--accent);                /* Cobalt — matches .player-link treatment */
+  background: var(--name-col-bg);      /* Medium Stone in light, subtle tint in dark */
   /* Small horizontal padding so the background pill doesn't read as
      flush-left against the cell edge. */
   padding: 4px 8px;
@@ -4001,6 +4010,7 @@ header {
    it covers both during scroll. */
 .trends-player-name-head {
   z-index: 3;
+  color: var(--text-h);                /* Reset — header is the label "Player", not a name */
 }
 
 .trends-stat-head {
