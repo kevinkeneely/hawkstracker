@@ -3640,6 +3640,12 @@ header {
   left: 0;
   z-index: 4;
   background-color: #16171d;  /* explicit opaque, matches --bg dark */
+  /* Dec 1: background-clip padding-box so the sticky cell's opaque bg
+     stops at the padding edge instead of painting over the row border.
+     Fixes missing row dividers on mobile where horizontal scroll
+     activates the sticky positioning. Desktop was fine because the table
+     fits without scroll, so sticky doesn't actually layer above anything. */
+  background-clip: padding-box;
   width: 36px;
   min-width: 36px;
   max-width: 36px;
@@ -3651,6 +3657,7 @@ header {
   left: 36px;
   z-index: 4;
   background-color: #16171d;  /* explicit opaque, matches --bg dark */
+  background-clip: padding-box;   /* Same fix as the # column above — keeps row borders visible on mobile */
   box-sizing: border-box;
   /* Shadow mask on the right edge masks the red .adv-section-divider
      (and any colored pctile cell) from peeking through the hairline
