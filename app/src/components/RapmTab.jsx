@@ -236,13 +236,16 @@ function CareerRapmChart({ history }) {
     <div className="rapm-chart-wrap">
       <ResponsiveContainer width="100%" height={260}>
         <LineChart data={data} margin={{ top: 10, right: 16, left: 0, bottom: 10 }}>
-          <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
+          {/* Dec 1 2026: swapped hardcoded rgba(255,255,255,…) strokes for CSS
+              vars so the chart reads cleanly in both light + dark modes.
+              Same pattern RollingPowerRating uses. */}
+          <CartesianGrid stroke="var(--border)" strokeDasharray="2 3" vertical={false} />
           <XAxis
             dataKey="season"
             stroke="var(--text-dim)"
             fontSize={11}
             tickLine={false}
-            axisLine={{ stroke: 'rgba(255,255,255,0.15)' }}
+            axisLine={{ stroke: 'var(--border)' }}
             interval="preserveStartEnd"
             minTickGap={16}
           />
@@ -250,20 +253,21 @@ function CareerRapmChart({ history }) {
             stroke="var(--text-dim)"
             fontSize={11}
             tickLine={false}
-            axisLine={{ stroke: 'rgba(255,255,255,0.15)' }}
+            axisLine={{ stroke: 'var(--border)' }}
             domain={[-bound, bound]}
             tickFormatter={(v) => (v > 0 ? `+${v}` : `${v}`)}
             width={36}
           />
-          <ReferenceLine y={0} stroke="rgba(255,255,255,0.25)" strokeDasharray="3 3" />
+          <ReferenceLine y={0} stroke="var(--text)" strokeOpacity={0.35} strokeDasharray="3 3" />
           <Tooltip
             contentStyle={{
-              background: 'rgba(0,0,0,0.9)',
-              border: '1px solid rgba(255,255,255,0.15)',
+              background: 'var(--code-bg)',
+              border: '1px solid var(--border)',
               borderRadius: 4,
               fontSize: 12,
+              color: 'var(--text-h)',
             }}
-            labelStyle={{ color: '#fff', fontWeight: 600 }}
+            labelStyle={{ color: 'var(--text-h)', fontWeight: 600 }}
             formatter={(value, _name, item) => {
               const pct = item?.payload?.pctile
               const pctStr = pct != null ? ` (${Math.round(pct * 100)}p)` : ''
