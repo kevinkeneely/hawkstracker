@@ -79,10 +79,13 @@ function App() {
   const [error, setError] = useState(null)
 
   const [theme, setTheme] = useState(() => {
-    if (typeof window === 'undefined') return 'dark'
+    // Dec 1: default to 'light' for all new visitors (was: match OS prefers-color-scheme).
+    // The Nov 30 redesign made light mode the primary look — we want first-time visitors
+    // to see it. Returning visitors who've ever toggled keep their choice via localStorage.
+    if (typeof window === 'undefined') return 'light'
     const stored = localStorage.getItem('theme')
     if (stored === 'light' || stored === 'dark') return stored
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    return 'light'
   })
 
   useLayoutEffect(() => {
