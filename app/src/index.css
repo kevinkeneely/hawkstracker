@@ -1495,6 +1495,10 @@ html, body {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    /* Dec 1 AM: bump font to match Lineups mobile (13px + 500 weight).
+       Overrides the 12px inherited from the .leader-table td mobile rule above. */
+    font-size: 13px;
+    font-weight: 500;
   }
   .leader-table .col-team { width: 15%; font-size: 11px; }
   .leader-table .col-pct { width: 20%; }
