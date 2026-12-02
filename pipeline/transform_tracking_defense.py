@@ -111,6 +111,7 @@ def run():
             "id":       pid,
             "name":     row[idx["PLAYER_NAME"]],
             "team":     row[idx["PLAYER_LAST_TEAM_ABBREVIATION"]],
+            "team_id":  row[idx["PLAYER_LAST_TEAM_ID"]],
             "position": row[idx["PLAYER_POSITION"]],
             "gp":       row[idx["GP"]],
             "mpg":        mins.get("mpg"),
