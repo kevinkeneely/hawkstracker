@@ -83,9 +83,10 @@ def load_raw(pattern: str) -> tuple[dict, str]:
     for row in rs["rowSet"]:
         pid = row[idx["PLAYER_ID"]]
         by_pid[pid] = {
-            "name": row[idx["PLAYER_NAME"]],
-            "team": row[idx["PLAYER_LAST_TEAM_ABBREVIATION"]],
-            "gp":   row[idx["GP"]],
+            "name":    row[idx["PLAYER_NAME"]],
+            "team":    row[idx["PLAYER_LAST_TEAM_ABBREVIATION"]],
+            "team_id": row[idx["PLAYER_LAST_TEAM_ID"]],
+            "gp":      row[idx["GP"]],
             **{f: row[idx[f]] for f in RAW_FIELDS},
         }
     return by_pid, src.name
@@ -164,14 +165,14 @@ def run():
         for name in ("cs", "pullup"):
             p = raws[name].get(pid)
             if p is not None:
-                return {"name": p["name"], "team": p["team"], "gp": p["gp"]}
+                return {"name": p["name"], "team": p["team"], "team_id": p.get("team_id"), "gp": p["gp"]}
         # Fall back to any aggregated split.
         for name in ("contested", "uncontested"):
             for part in raws[name]:
                 p = part.get(pid)
                 if p is not None:
-                    return {"name": p["name"], "team": p["team"], "gp": p["gp"]}
-        return {"name": "?", "team": "?", "gp": 0}
+                    return {"name": p["name"], "team": p["team"], "team_id": p.get("team_id"), "gp": p["gp"]}
+        return {"name": "?", "team": "?", "team_id": None, "gp": 0}
 
     players = []
     for pid in all_pids:
@@ -180,6 +181,7 @@ def run():
             "id":           pid,
             "name":         bio["name"],
             "team":         bio["team"],
+            "team_id":      bio.get("team_id"),
             "gp":           bio["gp"],
             "cs":           build_block(raws["cs"].get(pid)),
             "pullup":       build_block(raws["pullup"].get(pid)),
