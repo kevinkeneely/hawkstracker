@@ -34,7 +34,7 @@
  * This is a rough model. It should be treated as a Hawks Tracker
  * projection, never as a betting line.
  */
-import { expectedHome } from './elo'
+import { expectedHome } from './elo.js'
 
 // Long-run NBA league-average rating. Rating == ORtg == DRtg in aggregate,
 // so we use a single constant instead of recomputing league avg nightly.

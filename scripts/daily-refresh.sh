@@ -216,6 +216,13 @@ run_step transform_team_game_logs          python3 -m pipeline.transform_team_ga
 run_step transform_player_priors          python3 -m pipeline.transform_player_priors
 run_step backtest_league_projections      node pipeline/backtest_league_player_projections.mjs
 
+# #22 (Dec 2): snapshot every upcoming-today-or-tomorrow game's pregame
+# prediction to app/public/predictions_history/<season>/<game_id>.jsonl.
+# One line per cron run per game. Powers #21 calibration tracking once
+# a few weeks of snapshots have accumulated. Reads from the data files
+# the steps above refresh, so must run AFTER them.
+run_step snapshot_predictions             node pipeline/snapshot_predictions.mjs
+
 # ---- Commit whatever changed ----------------------------------------------
 echo ""
 echo "=========================================="
