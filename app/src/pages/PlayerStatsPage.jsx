@@ -163,7 +163,9 @@ function NonHawksRapmView({ tricode, teamId, season }) {
     ])
       .then(([rostersFile, rapm1yr, rapm3yr]) => {
         if (cancelled) return
-        const team = (rostersFile.teams || []).find((t) => t.tricode === tricode)
+        // team_rosters.teams is a dict keyed by team_id (as string), not an array.
+        const teamsDict = rostersFile.teams || {}
+        const team = teamsDict[String(teamId)] || Object.values(teamsDict).find((t) => t && t.tricode === tricode)
         if (!team) {
           setState({ players: [], error: null })
           return
