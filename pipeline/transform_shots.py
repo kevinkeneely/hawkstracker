@@ -27,9 +27,24 @@ FIELDS = {
 
 
 def _load_hawks_player_ids():
-    from pipeline.config import HAWKS_DATA_FILENAME
-    with open(f"data/{HAWKS_DATA_FILENAME}") as f:
-        return [p["id"] for p in json.load(f)["players"]]
+    """Load all ~485 league player IDs from the latest league_base file.
+
+    Dec 2 2026 (Phase 1 of the league-wide pivot): name kept for backward
+    compatibility with run(); actual scope is now league-wide. See
+    claude/league-wide-pivot-plan.md.
+    """
+    raw_dir = Path(RAW_DATA_DIR) / SEASON
+    files = sorted(raw_dir.glob("league_base_*.json"))
+    if not files:
+        raise FileNotFoundError(
+            f"No league_base_*.json in {raw_dir} — run fetch_league_base.py first"
+        )
+    with open(files[-1]) as f:
+        data = json.load(f)
+    rs = next(r for r in data["resultSets"] if r["name"] == "LeagueDashPlayerStats")
+    h = rs["headers"]
+    pid_i = h.index("PLAYER_ID")
+    return [row[pid_i] for row in rs["rowSet"]]
 
 
 def _transform_one(pid):
@@ -60,7 +75,7 @@ def run():
     OUT_DIR_DATA.mkdir(parents=True, exist_ok=True)
 
     player_ids = _load_hawks_player_ids()
-    print(f"Transforming shots for {len(player_ids)} Hawks players")
+    print(f"[shots] transforming shots for {len(player_ids)} league players")
 
     for pid in player_ids:
         shots = _transform_one(pid)
