@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useState, useRef } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { createPortal } from 'react-dom'
 import PlayerStatsPage from './pages/PlayerStatsPage'
+import TeamPicker from './components/TeamPicker'
 import StandingsPage from './pages/StandingsPage'
 import PlayerProfilePage from './pages/PlayerProfilePage'
 import TeamHomePage from './pages/TeamHomePage'
@@ -206,6 +207,7 @@ function App() {
     <main>
       <header>
         <div className="header-actions">
+          <TeamPicker />
           <select
             value={season ?? CURRENT_SEASON}
             onChange={(e) => setSeason(e.target.value)}
