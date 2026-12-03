@@ -71,14 +71,19 @@ export default function ScheduleStrip({ season }) {
     <div className="schedule-strip" ref={stripRef}>
       <div className="schedule-strip-track">
         {games.map((g, i) => (
-          <GameChip key={g.game_id} game={g} isToday={i === todayIdx} />
+          <GameChip
+            key={g.game_id}
+            game={g}
+            isToday={i === todayIdx}
+            boxScoresAvailable={activeTricode === 'ATL'}
+          />
         ))}
       </div>
     </div>
   )
 }
 
-function GameChip({ game, isToday }) {
+function GameChip({ game, isToday, boxScoresAvailable }) {
   const upcoming = game.status_code !== 3
   const won =
     !upcoming &&
@@ -92,12 +97,8 @@ function GameChip({ game, isToday }) {
   else cls += won ? ' won' : ' lost'
   if (isToday) cls += ' today'
 
-  return (
-    <Link
-      to={`/games/${game.game_id}`}
-      className={cls}
-      data-today={isToday ? 'true' : undefined}
-    >
+  const chipInner = (
+    <>
       <div className="game-chip-date">{formatGameDate(game.date)}</div>
       <div className="game-chip-matchup">
         <span className="game-chip-vsat">{vsAt}</span>
@@ -113,6 +114,33 @@ function GameChip({ game, isToday }) {
           {game.team_score}-{game.opp_score}
         </div>
       )}
+    </>
+  )
+
+  // Non-Hawks teams don't have box scores on disk yet (pipeline is still
+  // Hawks-only for /boxscores/*.json). Render the chip as a non-clickable
+  // div with a tooltip rather than a Link that lands on "Box score
+  // unavailable". League-wide box score backfill is a separate pipeline
+  // session planned for Phase 2.
+  if (!boxScoresAvailable) {
+    return (
+      <div
+        className={`${cls} no-link`}
+        data-today={isToday ? 'true' : undefined}
+        title="Box scores for non-Hawks games are not yet available"
+      >
+        {chipInner}
+      </div>
+    )
+  }
+
+  return (
+    <Link
+      to={`/games/${game.game_id}`}
+      className={cls}
+      data-today={isToday ? 'true' : undefined}
+    >
+      {chipInner}
     </Link>
   )
 }
