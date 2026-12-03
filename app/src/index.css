@@ -7058,3 +7058,28 @@ body.light-mode .more-tab-menu,
 .basic-player-table tbody tr:hover {
   background: var(--border);
 }
+
+
+/* ===================================================================
+ * Phase 2 of the league-wide pivot (Dec 3, 2026): the row-highlighting
+ * class got renamed hawks-row -> active-team-row because the concept is
+ * "whichever team is active", not "Hawks specifically". Keeping both
+ * classes styled identically means old hawks-row usages (if any remain)
+ * keep working; new code uses active-team-row.
+ * =================================================================== */
+
+.standings-table tbody tr.active-team-row,
+.standings-table tbody tr.hawks-row {
+  background: rgba(200, 16, 46, 0.08);
+}
+
+.standings-table tbody tr.active-team-row:hover,
+.standings-table tbody tr.hawks-row:hover {
+  background: rgba(200, 16, 46, 0.14);
+}
+
+.active-team-row-link,
+.hawks-row-link {
+  color: var(--accent, #C8102E);
+  font-weight: 700;
+}

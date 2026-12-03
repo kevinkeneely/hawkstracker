@@ -1,21 +1,26 @@
 import { Link } from 'react-router-dom'
 import ScheduleStrip from '../components/ScheduleStrip'
+import { useActiveTeam } from '../contexts/TeamContext'
 
-const HAWKS_TEAM_ID = 1610612737
+// Phase 2 of the league-wide pivot (Dec 3, 2026): row highlighting now
+// follows the active team from TeamContext rather than being hardcoded
+// to Hawks. CSS class renamed hawks-row -> active-team-row to match the
+// new semantics (Hawks was a special case of the active-team pattern).
 
 export default function StandingsPage({ standingsData, season }) {
+  const { activeTeamId } = useActiveTeam()
   if (!standingsData) return null
 
   return (
     <div className="standings">
       <ScheduleStrip season={season} />
-      <ConferenceTable name="Eastern Conference" teams={standingsData.east} />
-      <ConferenceTable name="Western Conference" teams={standingsData.west} />
+      <ConferenceTable name="Eastern Conference" teams={standingsData.east} activeTeamId={activeTeamId} />
+      <ConferenceTable name="Western Conference" teams={standingsData.west} activeTeamId={activeTeamId} />
     </div>
   )
 }
 
-function ConferenceTable({ name, teams }) {
+function ConferenceTable({ name, teams, activeTeamId }) {
   return (
     <div className="conference">
       <h2 className="conference-name">{name}</h2>
@@ -35,13 +40,13 @@ function ConferenceTable({ name, teams }) {
           {teams.map((t) => (
             <tr
               key={t.team_id}
-              className={t.team_id === HAWKS_TEAM_ID ? 'hawks-row' : ''}
+              className={t.team_id === activeTeamId ? 'active-team-row' : ''}
             >
               <td>{t.conf_rank}</td>
               <td>
                 <Link
                   to={`/teams/${t.abbr}`}
-                  className={t.team_id === HAWKS_TEAM_ID ? 'hawks-row-link team-row-link' : 'team-row-link'}
+                  className={t.team_id === activeTeamId ? 'active-team-row-link team-row-link' : 'team-row-link'}
                 >
                   <span className="team-name-full">{t.name}</span>
                   <span className="team-name-abbr">{t.abbr}</span>
