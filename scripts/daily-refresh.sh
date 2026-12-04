@@ -15,6 +15,17 @@
 REPO="/Users/kevinkeneely/Projects/hawkstracker"
 cd "$REPO" || { echo "FATAL: cannot cd $REPO"; exit 2; }
 
+# ---- PATH setup for non-interactive launchd context (Dec 4, 2026 fix) ----
+# launchd does not source ~/.zshrc, so nvm never initializes and `node` is
+# not on PATH. This killed backtest_league_projections and
+# snapshot_predictions on the 2 AM Dec 4 cron with "command not found".
+# Fix: explicitly extend PATH to common install locations + source nvm
+# if present. Belt + suspenders so whichever node is installed is reachable.
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+if [ -s "$HOME/.nvm/nvm.sh" ]; then
+    . "$HOME/.nvm/nvm.sh" >/dev/null 2>&1 || true
+fi
+
 # ---- Logging (Nov 26, 2026) -----------------------------------------------
 # Capture ALL stdout + stderr to logs/daily-refresh-{am|pm}.log, appended
 # per run. Added because the AM launchd job's plist had no stdout/stderr
