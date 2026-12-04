@@ -54,6 +54,10 @@ from pipeline.transform import (
     build_league_pctile_pools,
     attach_pctiles_to_players,
 )
+from pipeline.transform_defensive_rates import (
+    build_league_stl_blk_rates,
+    compute_percentile,
+)
 
 OUT_DIR = Path("app/public")
 ROSTERS_PATH = OUT_DIR / f"team_rosters-{SEASON}.json"
@@ -240,6 +244,13 @@ def run():
     metrics_by_pid = load_leaderboard_metrics()
     print(f"  loaded leaderboard metrics for {len(metrics_by_pid)} players")
 
+    # STL%/BLK% + their pctiles via the factored helper from
+    # transform_defensive_rates. Uses the same formula and the same qualified
+    # pool the Hawks path uses, so a non-Hawks player's blk_pct_pctile is
+    # directly comparable to a Hawks player's.
+    stl_blk_by_pid, stl_pool, blk_pool = build_league_stl_blk_rates(verbose=False)
+    print(f"  built STL%/BLK% pools: {len(stl_pool)} STL, {len(blk_pool)} BLK (min 200 min)")
+
     teams_by_id = load_team_rosters()
     print(f"  loaded {len(teams_by_id)} team rosters")
 
@@ -270,6 +281,16 @@ def run():
             metrics = metrics_by_pid.get(p["id"])
             if metrics:
                 p.update(metrics)
+
+        # Attach STL%/BLK% + their pctiles. Rate values flow for every player
+        # the formula can resolve (even sub-200-min); pctiles only reflect the
+        # qualified pool so a 2-min cameo doesn't rank in the 99th.
+        for p in team_players:
+            stl_pct, blk_pct = stl_blk_by_pid.get(p["id"], (None, None))
+            p["stl_pct"] = stl_pct
+            p["blk_pct"] = blk_pct
+            p["stl_pct_pctile"] = compute_percentile(stl_pct, stl_pool)
+            p["blk_pct_pctile"] = compute_percentile(blk_pct, blk_pool)
 
         # Sort by mpg desc for stable display order (matches transform.py).
         team_players.sort(key=lambda p: p.get("mpg") or 0, reverse=True)
