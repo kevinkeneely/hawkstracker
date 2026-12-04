@@ -183,6 +183,12 @@ run_step transform_lineups_4          python3 -c "from pipeline.transform_lineup
 run_step transform_lineups_3          python3 -c "from pipeline.transform_lineups import run; run(3)"
 run_step transform_lineups_2          python3 -c "from pipeline.transform_lineups import run; run(2)"
 run_step transform_onoff              python3 -m pipeline.transform_onoff
+# Phase 2 (Dec 3 PM): league-wide lineups + on/off for all 30 teams.
+# Writes app/public/lineups/<SEASON>/<TEAM_ID>/latest-{2,3,4,5}man.json
+# and latest-onoff.json per team. Adds ~4-5 min to the daily cron
+# (270 API calls at 1s rate limit). Frontend LineupsPage self-fetches
+# from these per-team paths via useActiveTeam.
+run_step transform_league_lineups     python3 -m pipeline.transform_league_lineups
 
 # NBA official injury report PDF — parsed into injuries-<season>.json so
 # the frontend can show a 🏥 next to inactive players' names on their

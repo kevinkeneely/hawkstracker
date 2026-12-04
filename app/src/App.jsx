@@ -72,10 +72,6 @@ function App() {
   const [leagueBaseline, setLeagueBaseline] = useState(null)
   const [leaderboards, setLeaderboards] = useState(null)
   const [gameLogs, setGameLogs] = useState(null)
-  const [lineups5, setLineups5] = useState(null)
-  const [lineups4, setLineups4] = useState(null)
-  const [lineups3, setLineups3] = useState(null)
-  const [lineups2, setLineups2] = useState(null)
   const [onoff, setOnoff] = useState(null)
   const [error, setError] = useState(null)
 
@@ -171,28 +167,20 @@ function App() {
       fetch(`/game_logs-${season}.json`)
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null),
-      // Lineups files — optional, one per group size (2/3/4/5-man).
-      // Lineups page handles null gracefully per section.
-      fetch(`/lineups/${season}/latest-5man.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-      fetch(`/lineups/${season}/latest-4man.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-      fetch(`/lineups/${season}/latest-3man.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-      fetch(`/lineups/${season}/latest-2man.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-      // On/off splits — optional
+      // On/off splits — optional. Used by TrendsPage + PlayerProfilePage
+      // (both Hawks-scoped today). LineupsPage self-fetches its own per-team
+      // on/off via useActiveTeam as of the Dec 3 PM Lineups team-awareness ship.
       fetch(`/lineups/${season}/latest-onoff.json`)
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null),
     ])
-      .then(([players, teams, standings, baseline, lboards, logs, l5, l4, l3, l2, oo]) => {
+      .then(([players, teams, standings, baseline, lboards, logs, oo]) => {
         setPlayerData(players)
         setTeamData(teams)
         setStandingsData(standings)
         setLeagueBaseline(baseline)
         setLeaderboards(lboards)
         setGameLogs(logs)
-        setLineups5(l5)
-        setLineups4(l4)
-        setLineups3(l3)
-        setLineups2(l2)
         setOnoff(oo)
       })
       .catch((err) => setError(err.message))
@@ -263,7 +251,7 @@ function App() {
             <Route path="/standings" element={<StandingsPage standingsData={standingsData} season={season} />} />
             <Route path="/leaders" element={<LeadersPage leaderboards={leaderboards} playerData={playerData} />} />
             <Route path="/trends" element={<TrendsPage gameLogs={gameLogs} teamData={teamData} onoff={onoff} />} />
-            <Route path="/lineups" element={<LineupsPage lineups5={lineups5} lineups4={lineups4} lineups3={lineups3} lineups2={lineups2} onoff={onoff} />} />
+            <Route path="/lineups" element={<LineupsPage season={season} />} />
             <Route path="/players/:id" element={<PlayerProfilePage playerData={playerData} season={season} leagueBaseline={leagueBaseline} gameLogs={gameLogs} onoff={onoff} />} />
             <Route path="/compare/:ids" element={<ComparePage playerData={playerData} />} />
             <Route path="/career/:playerId" element={<CareerPage playerData={playerData} />} />
