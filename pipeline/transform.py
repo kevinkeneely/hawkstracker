@@ -234,17 +234,17 @@ def rows_as_dicts(raw):
     headers = result_set["headers"]
     return [dict(zip(headers, row)) for row in result_set["rowSet"]]
 
-def compute_percentiles(hawks_players):
-    """Add percentile and Per 36 fields to each Hawks player, plus 'qualified' bool.
+def build_league_pctile_pools():
+    """Build the league-wide value pools used for per-game and per-36 pctiles.
 
-    Per-game percentiles (ppg_pctile, etc.) are vs. all NBA players.
-    Per-36 values (ppg_p36, etc.) and their percentiles are computed by
-    scaling each counting stat by 36 / mpg, with the comparison pool being
-    the same scaling applied to every league player.
-    qualified = total minutes played (mpg * gp) >= MIN_PLAYED_THRESHOLD.
+    Reads league_base + league_advanced raws (both full-league, 488 rows ea).
+    Returns (league_values_pg, league_values_p36) dicts, each keyed by our
+    Hawks field names (so callers key into them the same way they key into
+    PCTILE_STATS / PCTILE_STATS_ADV / PER_36_STATS). Pure function - no
+    dependency on any player data.
 
-    Returns a dict of league medians per PCTILE field, suitable for crosshairs
-    on the Charts tab. Keyed by our Hawks field names.
+    Extracted Dec 3 (Phase A1 of league-wide pivot) so transform_team_player_stats
+    can share the exact same pool with transform.py's Hawks path.
     """
     league = rows_as_dicts(load_raw("league_base"))
     league_adv = rows_as_dicts(load_raw("league_advanced"))
@@ -259,7 +259,7 @@ def compute_percentiles(hawks_players):
     # Advanced-measure pools. TM_TOV_PCT comes from the API as a percent number
     # (11.1), so divide by 100 to match our normalized Hawks tov_pct (0.111).
     # AST_PCT already arrives as a decimal (0.325) and needs no rescaling.
-    # fta_rate is special — not in league_advanced, built from league_base
+    # fta_rate is special - not in league_advanced, built from league_base
     # FTA/FGA so we can compute FTr = FTA / FGA per player.
     for hawks_field, league_col in PCTILE_STATS_ADV.items():
         if league_col == "__COMPUTED_FTA_RATE__":
@@ -291,13 +291,26 @@ def compute_percentiles(hawks_players):
             values.append(val * 36 / mpg)
         league_values_p36[hawks_field] = values
 
-    for player in hawks_players:
+    return league_values_pg, league_values_p36
+
+
+def attach_pctiles_to_players(players, league_values_pg, league_values_p36):
+    """Mutate each player dict in-place to add pctile, per-36, and qualified fields.
+
+    Takes the pools built by build_league_pctile_pools() so callers can reuse
+    one pool across many teams without re-reading the raws per team.
+
+    Extracted Dec 3 (Phase A1) from the former compute_percentiles() body.
+    Lower-is-better pctile inversion (PCTILE_INVERT) is preserved here, not
+    the caller's responsibility.
+    """
+    for player in players:
         mpg = player.get("mpg") or 0
         gp = player.get("gp") or 0
         player["qualified"] = (mpg * gp) >= MIN_PLAYED_THRESHOLD
 
         # Per-game percentiles for every PCTILE_STATS and PCTILE_STATS_ADV field.
-        # Inversion for lower-is-better stats (see PCTILE_INVERT above) — without
+        # Inversion for lower-is-better stats (see PCTILE_INVERT above) - without
         # this branch, tov_pct and def_rating render backwards (#34).
         for hawks_field in list(PCTILE_STATS) + list(PCTILE_STATS_ADV):
             value = player.get(hawks_field)
@@ -324,7 +337,7 @@ def compute_percentiles(hawks_players):
             if not values_p36:
                 player[f"{hawks_field}_p36_pctile"] = None
                 continue
-            # Inversion for lower-is-better stats — currently just "tov"
+            # Inversion for lower-is-better stats - currently just "tov"
             # within PER_36_STATS, but checked consistently so new additions
             # inherit the right behavior.
             if hawks_field in PCTILE_INVERT:
@@ -333,9 +346,14 @@ def compute_percentiles(hawks_players):
                 rank = sum(1 for v in values_p36 if v < value_p36)
             player[f"{hawks_field}_p36_pctile"] = rank / len(values_p36)
 
-    # League medians per field — used by the Charts tab crosshair so dashed
-    # lines read as the league midpoint (stable even with 1 Hawks game played)
-    # instead of a tiny Hawks sample.
+
+def compute_league_medians(league_values_pg):
+    """League medians per field - used by the Charts tab crosshair so dashed
+    lines read as the league midpoint (stable even with 1 Hawks game played)
+    instead of a tiny Hawks sample.
+
+    Extracted Dec 3 (Phase A1) from the former compute_percentiles() tail.
+    """
     league_medians = {}
     def _median(vals):
         s = sorted(v for v in vals if v is not None)
@@ -345,6 +363,28 @@ def compute_percentiles(hawks_players):
     for field in list(PCTILE_STATS) + list(PCTILE_STATS_ADV):
         league_medians[field] = _median(league_values_pg[field])
     return league_medians
+
+
+def compute_percentiles(hawks_players):
+    """Add percentile and Per 36 fields to each Hawks player, plus 'qualified' bool.
+
+    Per-game percentiles (ppg_pctile, etc.) are vs. all NBA players.
+    Per-36 values (ppg_p36, etc.) and their percentiles are computed by
+    scaling each counting stat by 36 / mpg, with the comparison pool being
+    the same scaling applied to every league player.
+    qualified = total minutes played (mpg * gp) >= MIN_PLAYED_THRESHOLD.
+
+    Returns a dict of league medians per PCTILE field, suitable for crosshairs
+    on the Charts tab. Keyed by our Hawks field names.
+
+    Dec 3 (Phase A1): now a thin wrapper over three extracted helpers
+    (build_league_pctile_pools, attach_pctiles_to_players, compute_league_medians)
+    so transform_team_player_stats can reuse the exact same pool-builder and
+    attach logic without duplicating.
+    """
+    league_values_pg, league_values_p36 = build_league_pctile_pools()
+    attach_pctiles_to_players(hawks_players, league_values_pg, league_values_p36)
+    return compute_league_medians(league_values_pg)
 
 def build_players():
     """Read all raw endpoints, merge by PLAYER_ID, return list of player dicts."""
