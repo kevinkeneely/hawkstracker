@@ -175,19 +175,17 @@ run_step fetch_boxscore_advanced      python3 -m pipeline.fetch_boxscore_advance
 # (traditional + advanced) is available for the newest games.
 run_step transform_game_logs          python3 -m pipeline.transform_game_logs
 
-# Lineups tab feeds — four lineup sizes + on/off. Each call hits NBA.com
-# directly (no separate fetch step) and writes both a dated snapshot and
-# a stable latest-<N>man.json / latest-onoff.json the frontend reads.
-run_step transform_lineups_5          python3 -c "from pipeline.transform_lineups import run; run(5)"
-run_step transform_lineups_4          python3 -c "from pipeline.transform_lineups import run; run(4)"
-run_step transform_lineups_3          python3 -c "from pipeline.transform_lineups import run; run(3)"
-run_step transform_lineups_2          python3 -c "from pipeline.transform_lineups import run; run(2)"
-run_step transform_onoff              python3 -m pipeline.transform_onoff
-# Phase 2 (Dec 3 PM): league-wide lineups + on/off for all 30 teams.
+# Lineups tab feeds — league-wide lineups + on/off for all 30 teams.
 # Writes app/public/lineups/<SEASON>/<TEAM_ID>/latest-{2,3,4,5}man.json
-# and latest-onoff.json per team. Adds ~4-5 min to the daily cron
-# (270 API calls at 1s rate limit). Frontend LineupsPage self-fetches
-# from these per-team paths via useActiveTeam.
+# and latest-onoff.json per team. ~4-5 min of API calls total (270 at
+# 1s rate limit). Frontend LineupsPage self-fetches from these per-team
+# paths via useActiveTeam.
+#
+# The old Hawks-only transform_lineups + transform_onoff scripts were
+# removed from this chain on Dec 4 after the new league-wide pipeline
+# proved stable. The scripts themselves still exist in pipeline/ for
+# reference; the old /lineups/<SEASON>/latest-{2,3,4,5}man.json and
+# latest-onoff.json paths are now orphaned (nothing reads them).
 run_step transform_league_lineups     python3 -m pipeline.transform_league_lineups
 
 # NBA official injury report PDF — parsed into injuries-<season>.json so
