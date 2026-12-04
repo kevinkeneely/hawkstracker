@@ -50,7 +50,7 @@ export default function PlayerStatsPage({ playerData }) {
         {
           key: 'stats',
           label: 'Stats',
-          content: <NonHawksStatsView tricode={activeTricode} season={season} />,
+          content: <NonHawksStatsView tricode={activeTricode} teamId={activeTeamId} season={season} />,
         },
         {
           key: 'rapm',
@@ -62,26 +62,34 @@ export default function PlayerStatsPage({ playerData }) {
   )
 }
 
-/* -------- Non-Hawks Stats tab (Phase 2 Session 1 canary) ----------- */
+/* -------- Non-Hawks Stats tab (Phase A3, Dec 3) --------------------
+   Fetches the per-team enriched file written by
+   pipeline/transform_team_player_stats.py and feeds it straight into
+   the same PlayerStatsTable component Hawks uses. The per-team file
+   mirrors hawksData.players[] shape for every field PlayerStatsTable
+   reads, so the component needs no changes.
+   A2 gap: the Advanced mode's Shooting and Defense sections (shot-
+   tracking + defense-tracking nested blocks) are still Hawks-only.
+   Rendering falls through to '—' for every non-Hawks row in those
+   two sections until Phase A2 ships.
+   ----------------------------------------------------------------- */
 
-function NonHawksStatsView({ tricode, season }) {
+function NonHawksStatsView({ tricode, teamId, season }) {
   const [players, setPlayers] = useState(null)
   const [error, setError] = useState(null)
 
   useEffect(() => {
     let cancelled = false
     setPlayers(null); setError(null)
-    fetch(`/league_leaderboards-${season}.json`)
+    fetch(`/team_player_stats-${teamId}-${season}.json`)
       .then((r) => r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`)))
       .then((data) => {
         if (cancelled) return
-        const roster = (data.players || []).filter((p) => p.team === tricode)
-        roster.sort((a, b) => (b.mpg || 0) - (a.mpg || 0))
-        setPlayers(roster)
+        setPlayers(data.players || [])
       })
       .catch((e) => !cancelled && setError(e.message))
     return () => { cancelled = true }
-  }, [tricode, season])
+  }, [teamId, season])
 
   if (error) return <p className="muted">Could not load player stats for {tricode}: {error}</p>
   if (players === null) return <p className="muted">Loading {tricode} roster…</p>
@@ -90,43 +98,12 @@ function NonHawksStatsView({ tricode, season }) {
   return (
     <div className="non-hawks-player-stats">
       <div className="phase2-canary-banner">
-        Phase 2 preview — showing {tricode}. The Advanced tab (custom metrics
-        PER / FFOS / PIS / TWI+ in tabular form) comes online in a later Phase 2
-        session. Switch back to <strong>ATL</strong> via the team picker for
-        the full Hawks view.
+        Phase 2 preview — showing {tricode}. The Advanced mode&apos;s Shooting
+        and Defense sections (shot-tracking metrics) light up in a later
+        session; everything else is live. Switch back to <strong>ATL</strong>
+        via the team picker for the full Hawks view.
       </div>
-      <table className="basic-player-table">
-        <thead>
-          <tr>
-            <th>Player</th>
-            <th className="num">GP</th>
-            <th className="num">MPG</th>
-            <th className="num">PPG</th>
-            <th className="num">RPG</th>
-            <th className="num">APG</th>
-            <th className="num">FG%</th>
-            <th className="num">3P%</th>
-            <th className="num">TS%</th>
-            <th className="num">PER</th>
-          </tr>
-        </thead>
-        <tbody>
-          {players.map((p) => (
-            <tr key={p.id}>
-              <td>{p.name}</td>
-              <td className="num">{p.gp}</td>
-              <td className="num">{p.mpg?.toFixed(1)}</td>
-              <td className="num">{p.ppg?.toFixed(1)}</td>
-              <td className="num">{p.defense?.rpg?.toFixed(1) ?? '—'}</td>
-              <td className="num">{p.apg?.toFixed(1)}</td>
-              <td className="num">{((p.overall?.fg_pct ?? 0) * 100).toFixed(1)}</td>
-              <td className="num">{((p.fg3_pct ?? 0) * 100).toFixed(1)}</td>
-              <td className="num">{((p.ts_pct ?? 0) * 100).toFixed(1)}</td>
-              <td className="num">{p.per?.toFixed(1) ?? '—'}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <PlayerStatsTable players={players} />
     </div>
   )
 }
