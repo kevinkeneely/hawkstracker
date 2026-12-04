@@ -1,4 +1,9 @@
 {
+  "functions": {
+    "api/**/*.js": {
+      "runtime": "nodejs22.x"
+    }
+  },
   "rewrites": [
     { "source": "/nba-headshots/:id.png", "destination": "https://cdn.nba.com/headshots/nba/latest/1040x760/:id.png" },
     { "source": "/api/(.*)", "destination": "/api/$1" },
