@@ -116,15 +116,17 @@ function OnOffView({ data, tricode = 'ATL' }) {
   const [sortKey, setSortKey] = useState('min_on')
   const [sortDir, setSortDir] = useState('desc')
 
+  // Hooks must run in the same order on every render, so compute rows
+  // BEFORE the early return. Treat null data as an empty player list.
+  const rows = useMemo(() => {
+    if (!data) return []
+    const filtered = (data.players || []).filter((p) => (p.min_on ?? 0) >= minMin)
+    return [...filtered].sort(sortCompare(sortKey, sortDir))
+  }, [data, minMin, sortKey, sortDir])
+
   if (!data) {
     return <TableEmpty msg="On/Off data isn't available yet. It'll appear after the next pipeline refresh." />
   }
-
-  const rows = useMemo(() => {
-    const filtered = (data.players || []).filter((p) => (p.min_on ?? 0) >= minMin)
-    const sorted = [...filtered].sort(sortCompare(sortKey, sortDir))
-    return sorted
-  }, [data, minMin, sortKey, sortDir])
 
   return (
     <>
@@ -191,14 +193,17 @@ function GroupManView({ data, groupSize, tricode = 'ATL' }) {
   const [sortKey, setSortKey] = useState('min')
   const [sortDir, setSortDir] = useState('desc')
 
-  if (!data) {
-    return <TableEmpty msg={`${groupSize}-Man lineup data isn\'t available yet. It\'ll appear after the next pipeline refresh.`} />
-  }
-
+  // Hooks must run in the same order on every render, so compute rows
+  // BEFORE the early return. Treat null data as an empty lineup list.
   const rows = useMemo(() => {
+    if (!data) return []
     const filtered = (data.lineups || []).filter((l) => (l.min ?? 0) >= minMin)
     return [...filtered].sort(sortCompare(sortKey, sortDir))
   }, [data, minMin, sortKey, sortDir])
+
+  if (!data) {
+    return <TableEmpty msg={`${groupSize}-Man lineup data isn\'t available yet. It\'ll appear after the next pipeline refresh.`} />
+  }
 
   return (
     <>
