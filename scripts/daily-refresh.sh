@@ -78,6 +78,11 @@ run_step transform_league_baseline    python3 -m pipeline.transform_league_basel
 run_step transform_league_leaderboards python3 -m pipeline.transform_league_leaderboards
 run_step fetch_hustle                 python3 -m pipeline.fetch_hustle
 run_step fetch_league_clutch          python3 -m pipeline.fetch_league_clutch
+# Phase A1 (Dec 3): league-wide season totals (PerMode=Totals). Consumed
+# by transform_team_player_stats below to populate non-Hawks Player Stats
+# tables' Totals view with exact per-season integers rather than ppg*gp
+# estimates. One API call, league-wide.
+run_step fetch_league_totals          python3 -m pipeline.fetch_league_totals
 run_step transform_hustle             python3 -m pipeline.transform_hustle
 run_step transform_clutch             python3 -m pipeline.transform_clutch
 run_step transform_defensive_rates    python3 -m pipeline.transform_defensive_rates
@@ -187,6 +192,15 @@ run_step fetch_injury_report          python3 -m pipeline.fetch_injury_report
 run_step merge_manual_injuries        python3 -m pipeline.merge_manual_injuries
 run_step fetch_team_rosters           python3 -m pipeline.fetch_team_rosters
 run_step transform_team_rosters       python3 -m pipeline.transform_team_rosters
+# Phase A1 (Dec 3): per-team player stats files for non-Hawks Player Stats
+# tab. Reads league_base + league_advanced + league_totals (fetched above)
+# + league_leaderboards + team_rosters (both built above) and emits one
+# app/public/team_player_stats-<TEAM_ID>-<SEASON>.json per team. Shape
+# matches hawksData.players[] for the fields PlayerStatsTable reads, so
+# the frontend swap in Phase A3 is a data-source change rather than a
+# component rewrite. See post-launch-followups #36 for context.
+# Depends on: fetch_league_totals, transform_league_leaderboards, transform_team_rosters.
+run_step transform_team_player_stats  python3 -m pipeline.transform_team_player_stats
 
 # Phase 7 (Nov 29): league-wide player-projection backtest + baselines.
 # Replays the current projection model AND three naive baselines (season-to-
