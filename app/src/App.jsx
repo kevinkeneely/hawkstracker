@@ -135,10 +135,6 @@ function App() {
     setLeagueBaseline(null)
     setLeaderboards(null)
     setGameLogs(null)
-    setLineups5(null)
-    setLineups4(null)
-    setLineups3(null)
-    setLineups2(null)
     setOnoff(null)
     setError(null)
 
