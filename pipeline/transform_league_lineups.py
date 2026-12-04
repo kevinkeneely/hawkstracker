@@ -227,24 +227,36 @@ def run():
     print(f"[league_lineups] season={SEASON}, {len(teams)} teams, ~270 API calls total")
     start = time.time()
 
+    # Dec 4 fix (3:40 AM): wrap each team's fetches in try/except.
+    # Tonight's cron crashed when NBA.com returned non-JSON (likely an
+    # HTML throttle page) on team 8's on/off call — killed the whole run.
+    # Now a single team's failure is logged and skipped so the other 29
+    # teams' data still refreshes.
+    failed = []
     for team_idx, (team_id, tricode, name) in enumerate(teams, 1):
         print(f"  [{team_idx:2d}/{len(teams)}] {tricode} ({name})")
+        try:
+            # Group sizes 5/4/3/2 — each needs Advanced + Base calls
+            for gq in GROUP_SIZES:
+                lineups = fetch_team_lineups(team_id, gq)
+                time.sleep(RATE_LIMIT_SLEEP)
+                enrich_team_with_base_stats(team_id, lineups, gq)
+                time.sleep(RATE_LIMIT_SLEEP)
+                write_team_lineups(team_id, gq, lineups)
 
-        # Group sizes 5/4/3/2 — each needs Advanced + Base calls
-        for gq in GROUP_SIZES:
-            lineups = fetch_team_lineups(team_id, gq)
+            # On/off for this team
+            players = fetch_team_onoff(team_id)
             time.sleep(RATE_LIMIT_SLEEP)
-            enrich_team_with_base_stats(team_id, lineups, gq)
-            time.sleep(RATE_LIMIT_SLEEP)
-            write_team_lineups(team_id, gq, lineups)
-
-        # On/off for this team
-        players = fetch_team_onoff(team_id)
-        time.sleep(RATE_LIMIT_SLEEP)
-        write_team_onoff(team_id, players)
+            write_team_onoff(team_id, players)
+        except Exception as e:
+            print(f"    FAILED {tricode}: {type(e).__name__}: {e}")
+            failed.append(tricode)
 
     elapsed = time.time() - start
-    print(f"[league_lineups] done, {elapsed:.1f}s elapsed")
+    if failed:
+        print(f"[league_lineups] done in {elapsed:.1f}s with {len(failed)} team failures: {', '.join(failed)}")
+    else:
+        print(f"[league_lineups] done, {elapsed:.1f}s elapsed")
 
 
 if __name__ == "__main__":
