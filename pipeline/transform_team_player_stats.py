@@ -62,6 +62,13 @@ from pipeline.transform_defensive_rates import (
 OUT_DIR = Path("app/public")
 ROSTERS_PATH = OUT_DIR / f"team_rosters-{SEASON}.json"
 LEADERBOARDS_PATH = OUT_DIR / f"league_leaderboards-{SEASON}.json"
+# Phase A2 (Dec 3): per-team tracking enrichment dirs, already written by
+# transform_hawks_shooting_tracking and transform_hawks_defense_tracking
+# (both of which already emit all-30-teams files as of Dec 2's Phase 1
+# pipeline work). We just merge the right blocks into each team's player
+# records below.
+SHOOTING_TRACKING_DIR = OUT_DIR / "shooting_tracking"
+DEFENSE_TRACKING_DIR = OUT_DIR / "defense_tracking"
 
 # Field maps per raw source. Mirrors transform.py's FIELDS but tuned for the
 # league-wide raws (which carry TEAM_ID so we can filter per team).
@@ -204,6 +211,27 @@ def load_leaderboard_metrics():
     return out
 
 
+def load_team_tracking_block(team_id, dir_path, block_key):
+    """Load app/public/<dir>/<team_id>-<SEASON>.json and return {player_id: block_dict}.
+
+    `block_key` is the per-player field name holding the enrichment nested
+    block (e.g. "shooting_tracking" or "defense_tracking") inside each
+    player entry. Returns empty dict if the file doesn't exist — the
+    tracking pipeline may lag behind on an early-season run.
+    """
+    path = dir_path / f"{team_id}-{SEASON}.json"
+    if not path.exists():
+        return {}
+    data = json.load(open(path))
+    out = {}
+    for pl in data.get("players", []):
+        pid = pl.get("id")
+        block = pl.get(block_key)
+        if pid is not None and block is not None:
+            out[pid] = block
+    return out
+
+
 def load_team_rosters():
     """Return dict: team_id (int) -> {tricode, name, player_positions: {player_id: pos}}.
 
@@ -291,6 +319,27 @@ def run():
             p["blk_pct"] = blk_pct
             p["stl_pct_pctile"] = compute_percentile(stl_pct, stl_pool)
             p["blk_pct_pctile"] = compute_percentile(blk_pct, blk_pool)
+
+        # Phase A2: merge the per-team tracking nested blocks (already written
+        # by transform_hawks_shooting_tracking and transform_hawks_defense_tracking,
+        # both of which emit all-30-teams files). PlayerStatsTable reads these
+        # directly as p.shooting_tracking.cs.fg3_pct.{value,pctile} and
+        # p.defense_tracking.d_fg_pct.{value,pctile}, so merging them in here
+        # populates the Advanced mode's Shooting + Defense sections for
+        # non-Hawks teams without any PlayerStatsTable change.
+        shooting_by_pid = load_team_tracking_block(
+            team_id, SHOOTING_TRACKING_DIR, "shooting_tracking"
+        )
+        defense_by_pid = load_team_tracking_block(
+            team_id, DEFENSE_TRACKING_DIR, "defense_tracking"
+        )
+        for p in team_players:
+            shooting = shooting_by_pid.get(p["id"])
+            defense = defense_by_pid.get(p["id"])
+            if shooting is not None:
+                p["shooting_tracking"] = shooting
+            if defense is not None:
+                p["defense_tracking"] = defense
 
         # Sort by mpg desc for stable display order (matches transform.py).
         team_players.sort(key=lambda p: p.get("mpg") or 0, reverse=True)
