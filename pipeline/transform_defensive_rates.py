@@ -118,18 +118,31 @@ def compute_percentile(value, pool: list) -> float | None:
     return below / len(valid)
 
 
-def run():
+def build_league_stl_blk_rates(verbose: bool = False):
+    """Compute STL%/BLK% for every league player and return the qualified pools.
+
+    Returns (rates_by_pid, stl_pool, blk_pool):
+      - rates_by_pid: {player_id: (stl_pct, blk_pct)} for ALL 488 league players
+        (rates are None where the formula can't resolve — missing minutes,
+        unknown team pace, etc.).
+      - stl_pool / blk_pool: lists of valid rates for players above
+        MIN_PLAYED_THRESHOLD total minutes, for percentile ranking.
+
+    Extracted Dec 3 (Phase A1 of the league-wide pivot) so the per-team
+    player-stats transform can share the exact same rate values and pool
+    with the Hawks path rather than duplicating the formula.
+    """
     league   = load_rows("league_base_*.json")
     tm_base  = load_rows("team_base_*.json")
     tm_opp   = load_rows("team_opponent_*.json")
-    print(f"[def_rates] loaded {len(league)} league players, "
-          f"{len(tm_base)} team_base, {len(tm_opp)} team_opponent rows")
+    if verbose:
+        print(f"[def_rates] loaded {len(league)} league players, "
+              f"{len(tm_base)} team_base, {len(tm_opp)} team_opponent rows")
 
     team_pace = compute_team_pace(tm_base, tm_opp)
-    print(f"[def_rates] built pace table for {len(team_pace)} teams")
+    if verbose:
+        print(f"[def_rates] built pace table for {len(team_pace)} teams")
 
-    # Compute per-player rates for ALL league players (for the pool),
-    # filtered to meaningful minutes.
     stl_pool: list[float] = []
     blk_pool: list[float] = []
     rates_by_pid: dict[int, tuple[float | None, float | None]] = {}
@@ -140,8 +153,14 @@ def run():
         if total_min >= MIN_PLAYED_THRESHOLD:
             if stl_pct is not None: stl_pool.append(stl_pct)
             if blk_pct is not None: blk_pool.append(blk_pct)
-    print(f"[def_rates] pool: {len(stl_pool)} STL%, {len(blk_pool)} BLK% "
-          f"(min {MIN_PLAYED_THRESHOLD} total minutes to qualify)")
+    if verbose:
+        print(f"[def_rates] pool: {len(stl_pool)} STL%, {len(blk_pool)} BLK% "
+              f"(min {MIN_PLAYED_THRESHOLD} total minutes to qualify)")
+    return rates_by_pid, stl_pool, blk_pool
+
+
+def run():
+    rates_by_pid, stl_pool, blk_pool = build_league_stl_blk_rates(verbose=True)
 
     hawks = json.loads(HAWKS_DATA.read_text())
     updated = 0

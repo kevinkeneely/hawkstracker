@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useActiveTeam } from '../contexts/TeamContext'
 
 function formatGameDate(iso) {
   if (!iso) return ''
@@ -8,21 +9,33 @@ function formatGameDate(iso) {
 }
 
 export default function ScheduleStrip({ season }) {
+  const { activeTeamId, activeTricode } = useActiveTeam()
   const [schedule, setSchedule] = useState(null)
   const [error, setError] = useState(null)
   const stripRef = useRef(null)
 
   useEffect(() => {
-    if (!season) return
+    if (!season || !activeTeamId) return
     setSchedule(null)
-    fetch(`/schedule-${season}.json`)
+    setError(null)
+    // league_schedule-<season>.json carries every team's games in one file,
+    // keyed by team_id (as string) under schedules_by_team. We pull just
+    // the active team's slice here.
+    fetch(`/league_schedule-${season}.json`)
       .then((r) => {
-        if (!r.ok) throw new Error(`Failed to load schedule-${season}.json (${r.status})`)
+        if (!r.ok) throw new Error(`Failed to load league_schedule-${season}.json (${r.status})`)
         return r.json()
       })
-      .then(setSchedule)
+      .then((file) => {
+        const teamEntry = file?.schedules_by_team?.[String(activeTeamId)]
+        if (!teamEntry) {
+          setError(`No schedule found for ${activeTricode}`)
+          return
+        }
+        setSchedule({ season: file.season, games: teamEntry.games || [] })
+      })
       .catch((e) => setError(e.message))
-  }, [season])
+  }, [season, activeTeamId, activeTricode])
 
   // Auto-scroll to center today's game (or next upcoming) once chips render
   useLayoutEffect(() => {
@@ -58,7 +71,11 @@ export default function ScheduleStrip({ season }) {
     <div className="schedule-strip" ref={stripRef}>
       <div className="schedule-strip-track">
         {games.map((g, i) => (
-          <GameChip key={g.game_id} game={g} isToday={i === todayIdx} />
+          <GameChip
+            key={g.game_id}
+            game={g}
+            isToday={i === todayIdx}
+          />
         ))}
       </div>
     </div>
@@ -69,9 +86,9 @@ function GameChip({ game, isToday }) {
   const upcoming = game.status_code !== 3
   const won =
     !upcoming &&
-    game.hawks_score != null &&
+    game.team_score != null &&
     game.opp_score != null &&
-    game.hawks_score > game.opp_score
+    game.team_score > game.opp_score
   const vsAt = game.home_away === 'home' ? 'vs' : '@'
 
   let cls = 'game-chip'
@@ -79,12 +96,8 @@ function GameChip({ game, isToday }) {
   else cls += won ? ' won' : ' lost'
   if (isToday) cls += ' today'
 
-  return (
-    <Link
-      to={`/games/${game.game_id}`}
-      className={cls}
-      data-today={isToday ? 'true' : undefined}
-    >
+  const chipInner = (
+    <>
       <div className="game-chip-date">{formatGameDate(game.date)}</div>
       <div className="game-chip-matchup">
         <span className="game-chip-vsat">{vsAt}</span>
@@ -97,9 +110,19 @@ function GameChip({ game, isToday }) {
       ) : (
         <div className="game-chip-score">
           <span className="game-chip-result">{won ? 'W' : 'L'}</span>{' '}
-          {game.hawks_score}-{game.opp_score}
+          {game.team_score}-{game.opp_score}
         </div>
       )}
+    </>
+  )
+
+  return (
+    <Link
+      to={`/games/${game.game_id}`}
+      className={cls}
+      data-today={isToday ? 'true' : undefined}
+    >
+      {chipInner}
     </Link>
   )
 }

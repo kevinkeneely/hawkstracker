@@ -44,6 +44,7 @@ Nov 26: added per-season `seasons` array for the Career Comparison view.
 """
 
 import json
+from datetime import datetime
 from pathlib import Path
 
 from pipeline.config import (
@@ -51,6 +52,10 @@ from pipeline.config import (
     RAW_DATA_DIR,
     HAWKS_DATA_FILENAME,
 )
+
+# Phase 1 of the league-wide pivot (Dec 2 2026): per-player career files
+# for all ~485 league players. See claude/league-wide-pivot-plan.md.
+PER_PLAYER_DIR = Path("app/public") / "careers"
 
 # NBA.com column names in SeasonTotalsRegularSeason (positional index in rowSet)
 # All of these also appear in CareerTotalsRegularSeason with the same name.
@@ -904,6 +909,77 @@ def _career_block(data):
     }
 
 
+def _load_league_roster():
+    """Return [(player_id, player_name)] from the latest league_base file.
+
+    Phase 1 helper: we need every league player's ID to produce per-player
+    career files, not just the Hawks roster.
+    """
+    raw_dir = Path(RAW_DATA_DIR) / SEASON
+    files = sorted(raw_dir.glob("league_base_*.json"))
+    if not files:
+        return []
+    with open(files[-1]) as f:
+        data = json.load(f)
+    rs = next(r for r in data["resultSets"] if r["name"] == "LeagueDashPlayerStats")
+    h = rs["headers"]
+    pid_i = h.index("PLAYER_ID")
+    name_i = h.index("PLAYER_NAME")
+    return [(row[pid_i], row[name_i]) for row in rs["rowSet"]]
+
+
+def write_per_player_files(raw_dir: Path) -> None:
+    """Write app/public/careers/<pid>-<SEASON>.json for every league player
+    who has a career raw file on disk.
+
+    Phase 1 scope: the raw career block only (totals, hawks_totals,
+    best_season, seasons_played, seasons). No historical percentile
+    enrichment — the Hawks-side logic that attaches _pctile fields stays
+    Hawks-only in run() above. Phase 2 can decide whether non-Hawks need
+    historical percentiles.
+
+    File shape:
+      {
+        "player_id": 1630700,
+        "player_name": "Dyson Daniels",
+        "season": "2026-27",
+        "generated_at": "2026-12-02T...",
+        "career": { totals, hawks_totals, best_season, seasons_played, seasons }
+      }
+    """
+    PER_PLAYER_DIR.mkdir(parents=True, exist_ok=True)
+    roster = _load_league_roster()
+    if not roster:
+        print("[transform-player-career] WARNING: no league_base file; skipping per-player writes")
+        return
+
+    generated_at = datetime.utcnow().isoformat(timespec="seconds") + "Z"
+    written = 0
+    missing = 0
+    for pid, name in roster:
+        src = _latest_career_file(raw_dir, pid)
+        if src is None:
+            missing += 1
+            continue
+        with open(src) as f:
+            raw = json.load(f)
+        block = _career_block(raw)
+        if block is None:
+            missing += 1
+            continue
+        out_path = PER_PLAYER_DIR / f"{pid}-{SEASON}.json"
+        out_path.write_text(json.dumps({
+            "player_id": pid,
+            "player_name": name,
+            "season": SEASON,
+            "generated_at": generated_at,
+            "career": block,
+        }, indent=2))
+        written += 1
+
+    print(f"[transform-player-career] wrote {written} per-player files to {PER_PLAYER_DIR} ({missing} missing raw files)")
+
+
 def run():
     # NOTE: no season-match check — PlayerCareerStats spans all seasons.
     raw_dir = Path(RAW_DATA_DIR) / SEASON
@@ -993,6 +1069,12 @@ def run():
 
     with open(data_path, "w") as f:
         json.dump(hawks, f, indent=2)
+
+    # Phase 1 (Dec 2 2026): write per-player files for all league players.
+    # This runs AFTER the Hawks merge so Hawks players' per-player files
+    # get the raw career block (without historical percentile enrichment,
+    # which stays Hawks-only in hawksData.json).
+    write_per_player_files(raw_dir)
 
     # Report what landed and (importantly) what didn't, so a missing historical
     # fetch doesn't fail silently.

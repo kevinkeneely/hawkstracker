@@ -1,6 +1,12 @@
 {
+  "functions": {
+    "api/**/*.js": {
+      "maxDuration": 10
+    }
+  },
   "rewrites": [
     { "source": "/nba-headshots/:id.png", "destination": "https://cdn.nba.com/headshots/nba/latest/1040x760/:id.png" },
+    { "source": "/api/(.*)", "destination": "/api/$1" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

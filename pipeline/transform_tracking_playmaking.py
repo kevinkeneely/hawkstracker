@@ -129,10 +129,11 @@ def load_bios() -> tuple[dict, str]:
     for row in rs["rowSet"]:
         pid = row[idx["PLAYER_ID"]]
         bios[pid] = {
-            "name": row[idx["PLAYER_NAME"]],
-            "team": row[idx["TEAM_ABBREVIATION"]],
-            "gp":   row[idx["GP"]],
-            "mpg":  row[idx["MIN"]],
+            "name":    row[idx["PLAYER_NAME"]],
+            "team":    row[idx["TEAM_ABBREVIATION"]],
+            "team_id": row[idx["TEAM_ID"]],
+            "gp":      row[idx["GP"]],
+            "mpg":     row[idx["MIN"]],
         }
     return bios, src.name
 
@@ -150,13 +151,14 @@ def run():
 
     players = []
     for pid in all_pids:
-        bio = bios.get(pid, {"name": "?", "team": "?", "gp": 0, "mpg": 0})
+        bio = bios.get(pid, {"name": "?", "team": "?", "team_id": None, "gp": 0, "mpg": 0})
         gp  = bio["gp"] or 0
         mpg = bio["mpg"] or 0
         players.append({
             "id":           pid,
             "name":         bio["name"],
             "team":         bio["team"],
+            "team_id":      bio.get("team_id"),
             "gp":           gp,
             "mpg":          mpg,
             # Season total minutes — used by the frontend Advanced page to

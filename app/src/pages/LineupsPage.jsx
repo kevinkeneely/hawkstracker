@@ -1,16 +1,24 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { useActiveTeam } from '../contexts/TeamContext'
 
 /**
  * Lineups tab — section toggle lets the user switch between views.
  *   - "On/Off": per-player split of team Net Rating when that player is on
  *     court vs. off court, plus the Swing (On - Off).
- *   - "5-Man": every Hawks 5-man group that's played together this season.
+ *   - "5-Man" / "4-Man" / "3-Man" / "2-Man": every N-man group that's
+ *     played together this season for the active team.
  *
- * Future sections (same tab, same toggle): 4-Man, 3-Man, 2-Man combos.
+ * Phase 2 (Dec 3 PM): self-fetches per-team data based on useActiveTeam,
+ * reading from the per-team files written by transform_league_lineups
+ * (introduced same session). Old Hawks-only /lineups/<season>/latest-*.json
+ * paths are orphaned; nothing reads them anymore.
  *
- * Data:
- *   lineups5 — /lineups/<season>/latest-5man.json
- *   onoff    — /lineups/<season>/latest-onoff.json
+ * Data (per active team):
+ *   /lineups/<season>/<team_id>/latest-5man.json
+ *   /lineups/<season>/<team_id>/latest-4man.json
+ *   /lineups/<season>/<team_id>/latest-3man.json
+ *   /lineups/<season>/<team_id>/latest-2man.json
+ *   /lineups/<season>/<team_id>/latest-onoff.json
  */
 
 const SECTIONS = [
@@ -23,17 +31,41 @@ const SECTIONS = [
 
 const DEFAULT_SECTION = 'onoff'
 
-export default function LineupsPage({ lineups5, lineups4, lineups3, lineups2, onoff }) {
+export default function LineupsPage({ season = '2026-27' }) {
+  const { activeTeamId, activeTricode } = useActiveTeam()
   const [section, setSection] = useState(DEFAULT_SECTION)
+  const [data, setData] = useState({
+    lineups5: null, lineups4: null, lineups3: null, lineups2: null, onoff: null,
+  })
 
-  // Group-size views all share the same table shape (the NBA endpoint
-  // returns the same columns regardless of group_quantity), so one
-  // component handles them — we just pass different data + label.
+  useEffect(() => {
+    if (!activeTeamId || !season) return
+    let cancelled = false
+    setData({ lineups5: null, lineups4: null, lineups3: null, lineups2: null, onoff: null })
+
+    const base = `/lineups/${season}/${activeTeamId}`
+    const read = (name) =>
+      fetch(`${base}/${name}`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+
+    Promise.all([
+      read('latest-5man.json'),
+      read('latest-4man.json'),
+      read('latest-3man.json'),
+      read('latest-2man.json'),
+      read('latest-onoff.json'),
+    ]).then(([l5, l4, l3, l2, oo]) => {
+      if (cancelled) return
+      setData({ lineups5: l5, lineups4: l4, lineups3: l3, lineups2: l2, onoff: oo })
+    })
+
+    return () => { cancelled = true }
+  }, [activeTeamId, season])
+
   const groupData = {
-    '5man': lineups5,
-    '4man': lineups4,
-    '3man': lineups3,
-    '2man': lineups2,
+    '5man': data.lineups5,
+    '4man': data.lineups4,
+    '3man': data.lineups3,
+    '2man': data.lineups2,
   }
   const groupSize = { '5man': 5, '4man': 4, '3man': 3, '2man': 2 }
 
@@ -52,9 +84,13 @@ export default function LineupsPage({ lineups5, lineups4, lineups3, lineups2, on
         ))}
       </div>
 
-      {section === 'onoff' && <OnOffView data={onoff} />}
+      {section === 'onoff' && <OnOffView data={data.onoff} tricode={activeTricode} />}
       {section in groupData && (
-        <GroupManView data={groupData[section]} groupSize={groupSize[section]} />
+        <GroupManView
+          data={groupData[section]}
+          groupSize={groupSize[section]}
+          tricode={activeTricode}
+        />
       )}
     </div>
   )
@@ -72,7 +108,7 @@ const ONOFF_COLS = [
 
 const DEFAULT_ONOFF_MIN = 100  // filter out noise from tiny-sample players
 
-function OnOffView({ data }) {
+function OnOffView({ data, tricode = 'ATL' }) {
   const [minMin, setMinMin] = useState(DEFAULT_ONOFF_MIN)
   // Nov 19: initial sort by Min On (total on-court minutes) so the
   // table lands on rotation players first. Users can click any
@@ -80,22 +116,24 @@ function OnOffView({ data }) {
   const [sortKey, setSortKey] = useState('min_on')
   const [sortDir, setSortDir] = useState('desc')
 
+  // Hooks must run in the same order on every render, so compute rows
+  // BEFORE the early return. Treat null data as an empty player list.
+  const rows = useMemo(() => {
+    if (!data) return []
+    const filtered = (data.players || []).filter((p) => (p.min_on ?? 0) >= minMin)
+    return [...filtered].sort(sortCompare(sortKey, sortDir))
+  }, [data, minMin, sortKey, sortDir])
+
   if (!data) {
     return <TableEmpty msg="On/Off data isn't available yet. It'll appear after the next pipeline refresh." />
   }
-
-  const rows = useMemo(() => {
-    const filtered = (data.players || []).filter((p) => (p.min_on ?? 0) >= minMin)
-    const sorted = [...filtered].sort(sortCompare(sortKey, sortDir))
-    return sorted
-  }, [data, minMin, sortKey, sortDir])
 
   return (
     <>
       <div className="lineups-header">
         <h2>On/Off Splits</h2>
         <p className="lineups-sub">
-          How the Hawks score and defend with each player on court vs. off.
+          How the {tricode} score and defend with each player on court vs. off.
           <strong> Swing</strong> is the player's impact — how much the team's
           Net Rating changes when they're on the floor. Big positive Swing = team
           is meaningfully better with them playing.
@@ -146,7 +184,7 @@ const FIVE_MAN_COLS = [
 // still override via the filter bar.
 const DEFAULT_MIN_BY_GROUP = { 5: 20, 4: 30, 3: 50, 2: 100 }
 
-function GroupManView({ data, groupSize }) {
+function GroupManView({ data, groupSize, tricode = 'ATL' }) {
   const defaultMin = DEFAULT_MIN_BY_GROUP[groupSize] ?? 20
   const [minMin, setMinMin] = useState(defaultMin)
   // Nov 19: initial sort by MIN (total minutes the lineup has played)
@@ -155,21 +193,24 @@ function GroupManView({ data, groupSize }) {
   const [sortKey, setSortKey] = useState('min')
   const [sortDir, setSortDir] = useState('desc')
 
-  if (!data) {
-    return <TableEmpty msg={`${groupSize}-Man lineup data isn\'t available yet. It\'ll appear after the next pipeline refresh.`} />
-  }
-
+  // Hooks must run in the same order on every render, so compute rows
+  // BEFORE the early return. Treat null data as an empty lineup list.
   const rows = useMemo(() => {
+    if (!data) return []
     const filtered = (data.lineups || []).filter((l) => (l.min ?? 0) >= minMin)
     return [...filtered].sort(sortCompare(sortKey, sortDir))
   }, [data, minMin, sortKey, sortDir])
+
+  if (!data) {
+    return <TableEmpty msg={`${groupSize}-Man lineup data isn\'t available yet. It\'ll appear after the next pipeline refresh.`} />
+  }
 
   return (
     <>
       <div className="lineups-header">
         <h2>{groupSize}-Man Lineups</h2>
         <p className="lineups-sub">
-          Every Hawks {groupSize}-man group that's played together this season,
+          Every {tricode} {groupSize}-man group that's played together this season,
           sorted by total minutes played. Click any column header to re-sort.
           Change the minimum minutes to see more or fewer lineups.
         </p>

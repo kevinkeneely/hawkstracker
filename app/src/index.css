@@ -2051,7 +2051,7 @@ header {
   padding: 10px 12px;
   text-transform: uppercase;
 }
-.boxscore-team.is-hawks h2 {
+.boxscore-team.is-active-team h2 {
   background: #C8102E;
   color: #fff;
 }
@@ -6911,5 +6911,176 @@ body.light-mode .more-tab-menu,
 }
 .lineups-table th.lineups-col-rank {
   font-family: inherit;
+}
+
+
+/* ===================================================================
+ * TeamPicker — top-nav pill + dropdown for the active team
+ * Phase 2 of the league-wide pivot (Dec 3, 2026).
+ * Reuses --accent / header-btn tokens for visual consistency.
+ * =================================================================== */
+
+.team-picker {
+  position: relative;
+  display: inline-block;
+}
+
+.team-picker-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--fg);
+  background: var(--bg-elevated, var(--bg));
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.team-picker-button:hover {
+  background: var(--bg-hover, var(--border));
+  border-color: var(--fg-muted, var(--border));
+}
+
+.team-picker-caret {
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.team-picker-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 4px;
+  min-width: 220px;
+  max-height: 360px;
+  overflow-y: auto;
+  background: var(--bg-elevated, var(--bg));
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  padding: 4px 0;
+}
+
+.team-picker-option {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--fg);
+}
+
+.team-picker-option:hover {
+  background: var(--border);
+}
+
+.team-picker-option.is-active {
+  background: var(--accent, #C8102E);
+  color: white;
+}
+
+.team-picker-option.is-active:hover {
+  background: var(--accent, #C8102E);
+}
+
+.team-picker-option-tricode {
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  min-width: 34px;
+}
+
+.team-picker-option-name {
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+/* ===================================================================
+ * Phase 2 canary — non-Hawks PlayerStats view
+ * Minimal styling; real styling arrives when non-Hawks gets the full
+ * PlayerStatsTable treatment in a later Phase 2 session.
+ * =================================================================== */
+
+.non-hawks-player-stats {
+  padding: 8px 0;
+}
+
+.phase2-canary-banner {
+  background: rgba(200, 16, 46, 0.08);
+  border: 1px solid rgba(200, 16, 46, 0.3);
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--fg);
+}
+
+.basic-player-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.basic-player-table th,
+.basic-player-table td {
+  padding: 7px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.basic-player-table th {
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fg-muted, var(--fg));
+}
+
+.basic-player-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.basic-player-table tbody tr:hover {
+  background: var(--border);
+}
+
+
+/* ===================================================================
+ * Phase 2 of the league-wide pivot (Dec 3, 2026): the row-highlighting
+ * class got renamed hawks-row -> active-team-row because the concept is
+ * "whichever team is active", not "Hawks specifically". Keeping both
+ * classes styled identically means old hawks-row usages (if any remain)
+ * keep working; new code uses active-team-row.
+ * =================================================================== */
+
+.standings-table tbody tr.active-team-row,
+.standings-table tbody tr.hawks-row {
+  background: rgba(200, 16, 46, 0.08);
+}
+
+.standings-table tbody tr.active-team-row:hover,
+.standings-table tbody tr.hawks-row:hover {
+  background: rgba(200, 16, 46, 0.14);
+}
+
+.active-team-row-link,
+.hawks-row-link {
+  color: var(--accent, #C8102E);
+  font-weight: 700;
 }
 

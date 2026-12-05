@@ -108,6 +108,11 @@ run_step transform_league_baseline    python3 -m pipeline.transform_league_basel
 run_step transform_league_leaderboards python3 -m pipeline.transform_league_leaderboards
 run_step fetch_hustle                 python3 -m pipeline.fetch_hustle
 run_step fetch_league_clutch          python3 -m pipeline.fetch_league_clutch
+# Phase A1 (Dec 3): league-wide season totals (PerMode=Totals). Consumed
+# by transform_team_player_stats below to populate non-Hawks Player Stats
+# tables' Totals view with exact per-season integers rather than ppg*gp
+# estimates. One API call, league-wide.
+run_step fetch_league_totals          python3 -m pipeline.fetch_league_totals
 run_step transform_hustle             python3 -m pipeline.transform_hustle
 run_step transform_clutch             python3 -m pipeline.transform_clutch
 run_step transform_defensive_rates    python3 -m pipeline.transform_defensive_rates
@@ -195,19 +200,31 @@ run_step fetch_boxscore_player_track  python3 -m pipeline.fetch_boxscore_player_
 run_step fetch_boxscore_scoring       python3 -m pipeline.fetch_boxscore_scoring
 run_step fetch_boxscore_advanced      python3 -m pipeline.fetch_boxscore_advanced
 
+# League-wide box scores -> Vercel Blob (all 30 teams, 6 types per game).
+# Added Dec 4, 2026. Runs AFTER the Hawks-only fetch_boxscore_* steps
+# above so Hawks' local-disk files still land for transform_game_logs.
+# Idempotent: HEADs Blob before each fetch and skips already-uploaded.
+# Eventually replaces the Hawks-only scripts above, once BoxScorePage
+# and transform_game_logs read from Blob instead of local disk.
+run_step fetch_league_boxscores       python3 -m pipeline.fetch_league_boxscores
+
 # Transform per-game box scores into the game_logs JSON the Trends tab and
 # Form Watch read. Runs after all fetch_boxscore_* steps so every column
 # (traditional + advanced) is available for the newest games.
 run_step transform_game_logs          python3 -m pipeline.transform_game_logs
 
-# Lineups tab feeds — four lineup sizes + on/off. Each call hits NBA.com
-# directly (no separate fetch step) and writes both a dated snapshot and
-# a stable latest-<N>man.json / latest-onoff.json the frontend reads.
-run_step transform_lineups_5          python3 -c "from pipeline.transform_lineups import run; run(5)"
-run_step transform_lineups_4          python3 -c "from pipeline.transform_lineups import run; run(4)"
-run_step transform_lineups_3          python3 -c "from pipeline.transform_lineups import run; run(3)"
-run_step transform_lineups_2          python3 -c "from pipeline.transform_lineups import run; run(2)"
-run_step transform_onoff              python3 -m pipeline.transform_onoff
+# Lineups tab feeds — league-wide lineups + on/off for all 30 teams.
+# Writes app/public/lineups/<SEASON>/<TEAM_ID>/latest-{2,3,4,5}man.json
+# and latest-onoff.json per team. ~4-5 min of API calls total (270 at
+# 1s rate limit). Frontend LineupsPage self-fetches from these per-team
+# paths via useActiveTeam.
+#
+# The old Hawks-only transform_lineups + transform_onoff scripts were
+# removed from this chain on Dec 4 after the new league-wide pipeline
+# proved stable. The scripts themselves still exist in pipeline/ for
+# reference; the old /lineups/<SEASON>/latest-{2,3,4,5}man.json and
+# latest-onoff.json paths are now orphaned (nothing reads them).
+run_step transform_league_lineups     python3 -m pipeline.transform_league_lineups
 
 # NBA official injury report PDF — parsed into injuries-<season>.json so
 # the frontend can show a 🏥 next to inactive players' names on their
@@ -217,6 +234,15 @@ run_step fetch_injury_report          python3 -m pipeline.fetch_injury_report
 run_step merge_manual_injuries        python3 -m pipeline.merge_manual_injuries
 run_step fetch_team_rosters           python3 -m pipeline.fetch_team_rosters
 run_step transform_team_rosters       python3 -m pipeline.transform_team_rosters
+# Phase A1 (Dec 3): per-team player stats files for non-Hawks Player Stats
+# tab. Reads league_base + league_advanced + league_totals (fetched above)
+# + league_leaderboards + team_rosters (both built above) and emits one
+# app/public/team_player_stats-<TEAM_ID>-<SEASON>.json per team. Shape
+# matches hawksData.players[] for the fields PlayerStatsTable reads, so
+# the frontend swap in Phase A3 is a data-source change rather than a
+# component rewrite. See post-launch-followups #36 for context.
+# Depends on: fetch_league_totals, transform_league_leaderboards, transform_team_rosters.
+run_step transform_team_player_stats  python3 -m pipeline.transform_team_player_stats
 
 # Phase 7 (Nov 29): league-wide player-projection backtest + baselines.
 # Replays the current projection model AND three naive baselines (season-to-

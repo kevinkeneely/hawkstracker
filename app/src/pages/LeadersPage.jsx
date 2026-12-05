@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useActiveTeam } from '../contexts/TeamContext'
 
 // ─── Section config ─────────────────────────────────────────
 // Three top-level sections (Offense, Defense, Hustle) chosen by the
@@ -180,7 +181,12 @@ function volumeHeader(source, stat) {
 // ─── Main page ──────────────────────────────────────────────
 
 export default function LeadersPage({ leaderboards, playerData }) {
-  const [source, setSource] = useState('hawks')
+  const { activeTricode } = useActiveTeam()
+  // Dec 4 (Phase 2): the former "Hawks" button is now the active-team
+  // button — label and data source both follow activeTricode. 'team' is
+  // the new state key for that slot; 'hawks' was kept as the state value
+  // through the migration but renaming makes the code self-documenting.
+  const [source, setSource] = useState('team')
   const [activeSection, setActiveSection] = useState('offense')
   // Hustle-only Per Game / Per 36 toggle. Keeping it per-section (not
   // global) so the Shooting + Defense sections stay single-mode and don't
@@ -195,29 +201,37 @@ export default function LeadersPage({ leaderboards, playerData }) {
     )
   }
 
+  // ATL still uses the richer hawksData shape (flat fields, enriched
+  // blocks). Non-Hawks teams filter the league leaderboards file by
+  // tricode — the shape adapter handles both via `player.overall ?? player`.
+  const isHawks = activeTricode === 'ATL'
   const players =
     source === 'league'
       ? leaderboards.players
-      : (playerData?.players || [])
+      : isHawks
+        ? (playerData?.players || [])
+        : (leaderboards.players || []).filter((p) => p.team === activeTricode)
 
-  const title = source === 'league' ? 'League Leaders' : 'Hawks Leaders'
+  const title = source === 'league' ? 'League Leaders' : `${activeTricode} Leaders`
   const sub =
     source === 'league'
       ? `Top ${TOP_N} · minimum ${leaderboards.min_gp} GP`
-      : `Top ${TOP_N} Hawks`
+      : `Top ${TOP_N} ${activeTricode}`
 
   const section = SECTION_CONFIG[activeSection]
 
   return (
     <div className="leaders-page">
-      {/* Hawks / League toggle — stays at top. */}
+      {/* Team / League toggle — stays at top. The team button's label
+          follows the active team (ATL / DEN / ...), driven by the global
+          TeamPicker in the nav. */}
       <div className="leaders-toggle">
         <button
           type="button"
-          className={`leaders-toggle-btn ${source === 'hawks' ? 'active' : ''}`}
-          onClick={() => setSource('hawks')}
+          className={`leaders-toggle-btn ${source === 'team' ? 'active' : ''}`}
+          onClick={() => setSource('team')}
         >
-          Hawks
+          {activeTricode}
         </button>
         <button
           type="button"
@@ -228,7 +242,7 @@ export default function LeadersPage({ leaderboards, playerData }) {
         </button>
       </div>
 
-      {/* Section toggle — sits under the Hawks/League row. */}
+      {/* Section toggle — sits under the Team/League row. */}
       <div className="leaders-toggle leaders-section-toggle">
         {Object.keys(SECTION_CONFIG).map((key) => (
           <button

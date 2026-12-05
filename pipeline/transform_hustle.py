@@ -1,21 +1,28 @@
 """
-Compute Hawks players' hustle stats + percentiles vs the full league.
+Compute hustle stats + percentiles for all league players.
 
 Reads: data/raw/<SEASON>/league_hustle_<date>.json (latest)
-Reads+writes: app/public/hawksData.json (adds player.hustle nested object)
+Writes:
+  - app/public/hawksData.json (adds player.hustle nested object for Hawks — unchanged behavior)
+  - app/public/hustle/<team_id>-<SEASON>.json (NEW Dec 2 2026): per-team files
+    for all 30 teams. Phase 1 of the league-wide pivot. See
+    claude/league-wide-pivot-plan.md.
 
 Must run AFTER transform.py (writes hawksData.json) and fetch_hustle.py.
 """
 
 import json
+from collections import defaultdict
+from datetime import datetime
 from pathlib import Path
 
 from pipeline.config import SEASON, HAWKS_DATA_FILENAME, assert_raw_season_matches
 
 HAWKS_DATA = Path("app/public") / HAWKS_DATA_FILENAME
+PER_TEAM_DIR = Path("app/public") / "hustle"
 RAW_DIR = Path("data/raw") / SEASON
 
-MIN_GP = 5  # Early-season threshold; matches Leaders page floor
+MIN_GP = 10  # Dec 2 2026: bumped from 5 (now 20+ games into season)
 
 # 11 hustle stats we track, mapped from NBA.com column → our JSON key
 HUSTLE_FIELDS = {
@@ -63,6 +70,87 @@ def compute_percentile(value, pool: list) -> float | None:
     return round(below / len(valid), 4)
 
 
+def build_hustle_block(row: dict, pool_by_stat: dict) -> dict:
+    """Build the 11-field hustle block for one player.
+
+    Matches the behavior of the Hawks merge below: percentile is always
+    computed against the pool regardless of this player's own GP. The
+    pool itself only includes MIN_GP qualifiers, so percentiles are
+    stable against a stable baseline.
+    """
+    block = {}
+    for nba_key, our_key in HUSTLE_FIELDS.items():
+        value = row.get(nba_key)
+        pctile = compute_percentile(value, pool_by_stat[nba_key])
+        block[our_key] = {"value": value, "pctile": pctile}
+    return block
+
+
+def write_per_team_files(rows: list[dict], gp_key: str, pool_by_stat: dict) -> None:
+    """Group all league players by team and write one file per team.
+
+    Phase 1 of the league-wide pivot (Dec 2 2026). These files back the
+    league-wide hustle views Phase 2 will wire into the frontend.
+
+    File shape:
+      {
+        "season": "2026-27",
+        "team_id": 1610612737,
+        "team_abbr": "ATL",
+        "generated_at": "2026-12-02T19:25:00Z",
+        "min_gp": 10,
+        "players": [
+          { "id": ..., "name": ..., "gp": ..., "mpg": ...,
+            "hustle": { ... 11 stats ... },
+            "stl_p75": null, "deflections_p75": null },
+          ...
+        ]
+      }
+
+    On the two null fields: computing per-75-possessions requires per-player
+    pace + mpg, which only hawksData has for Hawks players today. Left as
+    null in per-team files for now (see pivot plan Phase 1 design call #3).
+    Phase 2 can backfill using team-average pace as a proxy if a widget
+    needs them.
+    """
+    PER_TEAM_DIR.mkdir(parents=True, exist_ok=True)
+    by_team = defaultdict(list)
+    team_abbr_by_id = {}
+
+    for row in rows:
+        team_id = row.get("TEAM_ID")
+        # Skip free agents / unassigned (TEAM_ID = 0 or missing)
+        if not team_id:
+            continue
+        team_abbr_by_id.setdefault(team_id, row.get("TEAM_ABBREVIATION"))
+        by_team[team_id].append({
+            "id": row.get("PLAYER_ID"),
+            "name": row.get("PLAYER_NAME"),
+            "gp": row.get(gp_key),
+            "mpg": row.get("MIN"),
+            "hustle": build_hustle_block(row, pool_by_stat),
+            "stl_p75": None,          # per-75 note in docstring above
+            "deflections_p75": None,
+        })
+
+    generated_at = datetime.utcnow().isoformat(timespec="seconds") + "Z"
+    for team_id, players_list in by_team.items():
+        # Sort by games played desc (most established first), then name
+        players_list.sort(key=lambda p: (-(p.get("gp") or 0), p.get("name") or ""))
+        out_path = PER_TEAM_DIR / f"{team_id}-{SEASON}.json"
+        out_path.write_text(json.dumps({
+            "season": SEASON,
+            "team_id": team_id,
+            "team_abbr": team_abbr_by_id.get(team_id),
+            "generated_at": generated_at,
+            "min_gp": MIN_GP,
+            "players": players_list,
+        }, indent=2))
+
+    total_players = sum(len(p) for p in by_team.values())
+    print(f"[hustle] wrote {len(by_team)} per-team files ({total_players} players) to {PER_TEAM_DIR}")
+
+
 def run():
     rows, headers = load_rows()
     print(f"[hustle] loaded {len(rows)} players from latest league hustle file")
@@ -83,7 +171,7 @@ def run():
     # Index all rows by PLAYER_ID for O(1) Hawks lookup
     by_pid = {r["PLAYER_ID"]: r for r in rows}
 
-    # Load hawksData.json, add hustle to each Hawks player
+    # ---- Hawks merge (unchanged behavior, still writes hawksData.json) ----
     hawks = json.loads(HAWKS_DATA.read_text())
     players = hawks.get("players", [])
 
@@ -131,6 +219,9 @@ def run():
 
     HAWKS_DATA.write_text(json.dumps(hawks, indent=2))
     print(f"[hustle] updated {updated} Hawks players ({missing} missing from league file)")
+
+    # ---- Phase 1 (Dec 2 2026): write per-team files for all 30 teams ----
+    write_per_team_files(rows, gp_key, pool_by_stat)
 
 
 if __name__ == "__main__":

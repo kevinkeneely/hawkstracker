@@ -21,6 +21,7 @@
  */
 
 import { useMemo, useRef, useState } from 'react'
+import { useActiveTeam } from '../contexts/TeamContext'
 import { downloadNodeAsPng } from '../utils/downloadImage'
 
 // Nov 23: hardcoded here to build the Save PNG filename. Matches the
@@ -62,6 +63,7 @@ export default function AdvancedScatterPlot({
   // again on the same player or on the empty background.
   const [pinned, setPinned] = useState(null)
   const [highlightHawks, setHighlightHawks] = useState(false)
+  const { activeTricode } = useActiveTeam()
 
   // Save-PNG plumbing — matches the pattern used on ComparePage. The ref
   // sits on the whole <section>, so the saved image includes the title,
@@ -151,10 +153,10 @@ export default function AdvancedScatterPlot({
               type="button"
               className={`adv-scatter-hawks-toggle ${highlightHawks ? 'active' : ''}`}
               onClick={() => setHighlightHawks(v => !v)}
-              title={highlightHawks ? 'Show all players normally' : 'Highlight Hawks players'}
+              title={highlightHawks ? 'Show all players normally' : `Highlight ${activeTricode} players`}
               aria-pressed={highlightHawks}
             >
-              ATL
+              {activeTricode}
             </button>
             <button
               type="button"
@@ -216,13 +218,13 @@ export default function AdvancedScatterPlot({
             .slice()
             .sort((a, b) => {
               if (!highlightHawks) return 0
-              const ah = a.team === 'ATL' ? 1 : 0
-              const bh = b.team === 'ATL' ? 1 : 0
+              const ah = a.team === activeTricode ? 1 : 0
+              const bh = b.team === activeTricode ? 1 : 0
               return ah - bh // Hawks last → painted on top
             })
             .map((p) => {
             const cx = scale.toX(p.x), cy = scale.toY(p.y)
-            const isHawk = p.team === 'ATL'
+            const isHawk = p.team === activeTricode
             const groupOpacity = highlightHawks && !isHawk ? 0.25 : 1
             const ringClass = `adv-scatter-dot-ring${p.qualified ? '' : ' faded'}${highlightHawks && isHawk ? ' hawks-highlight' : ''}${isHawk ? ' is-hawk' : ''}`
             return (

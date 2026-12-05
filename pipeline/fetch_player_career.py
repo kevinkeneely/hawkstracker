@@ -1,15 +1,21 @@
 """
-Fetch career stats for each Hawks player (one call per player).
+Fetch career stats for every league player (one call per player).
 
 NBA.com's `playercareerstats` endpoint returns:
   - SeasonTotalsRegularSeason — per-season rows (GP, PTS, REB, AST, etc.)
   - CareerTotalsRegularSeason — single row of lifetime totals
 
-We save the raw JSON per player under data/raw/<season>/career_<player_id>_<date>.json
-for transform_player_career.py to consume. Used by B3 (milestone tracker)
-on the Insights tab.
+We save the raw JSON per player under data/raw/<SEASON>/career_<player_id>_<date>.json
+for transform_player_career.py to consume.
 
-Hawks roster is ~14 players → ~14 API calls → ~15s added to the pipeline.
+Dec 2 2026 (Phase 1 of the league-wide pivot): expanded from 14 Hawks players
+to ~485 league players. See claude/league-wide-pivot-plan.md.
+
+- Player IDs sourced from the latest league_base_<date>.json file (league-wide).
+- Idempotent: skips any player whose career_<pid>_<today>.json already exists
+  on disk, so a mid-run crash can be resumed without re-fetching from scratch.
+- RATE_LIMIT_SLEEP bumped 1.0 -> 1.5s to be polite to NBA.com under the
+  increased load (~485 calls = ~13 min at 1.5s).
 """
 
 import json
@@ -20,10 +26,10 @@ from pathlib import Path
 from pipeline import config  # noqa: F401 — triggers NBA.com header override
 from nba_api.stats.endpoints import playercareerstats
 
-from pipeline.config import SEASON, RAW_DATA_DIR, HAWKS_DATA_FILENAME
+from pipeline.config import SEASON, RAW_DATA_DIR
 from pipeline.fetch import fetch_with_retries, TIMEOUT
 
-RATE_LIMIT_SLEEP = 1.0
+RATE_LIMIT_SLEEP = 1.5  # Dec 2 2026: bumped from 1.0 for league-wide
 
 
 def _fetch_career(player_id):
@@ -37,10 +43,23 @@ def _fetch_career(player_id):
     return result.get_dict()
 
 
-def _load_hawks_player_ids():
-    """Read the current hawksData.json to get the Hawks roster."""
-    with open(f"data/{HAWKS_DATA_FILENAME}") as f:
-        return [(p["id"], p["name"]) for p in json.load(f)["players"]]
+def _load_league_player_ids():
+    """Read the latest league_base file to get all ~485 league player IDs
+    + names. Raises if no league_base file exists (fetch_league_base must
+    run first)."""
+    raw_dir = Path(RAW_DATA_DIR) / SEASON
+    files = sorted(raw_dir.glob("league_base_*.json"))
+    if not files:
+        raise FileNotFoundError(
+            f"No league_base_*.json in {raw_dir} — run fetch_league_base.py first"
+        )
+    with open(files[-1]) as f:
+        data = json.load(f)
+    rs = next(r for r in data["resultSets"] if r["name"] == "LeagueDashPlayerStats")
+    h = rs["headers"]
+    pid_i = h.index("PLAYER_ID")
+    name_i = h.index("PLAYER_NAME")
+    return [(row[pid_i], row[name_i]) for row in rs["rowSet"]]
 
 
 def run():
@@ -48,23 +67,32 @@ def run():
     out_dir = Path(RAW_DATA_DIR) / SEASON
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    roster = _load_hawks_player_ids()
-    print(f"[player-career] fetching career stats for {len(roster)} Hawks players")
+    roster = _load_league_player_ids()
+    total = len(roster)
+    print(f"[player-career] fetching career stats for {total} league players ({SEASON})")
+    print(f"[player-career] rate limit: {RATE_LIMIT_SLEEP}s between calls; idempotent (skips existing today's files)")
 
     ok = 0
-    for pid, name in roster:
-        print(f"  → {name} ({pid})... ", end="", flush=True)
+    skipped = 0
+    failed = 0
+    for i, (pid, name) in enumerate(roster, 1):
+        out_path = out_dir / f"career_{pid}_{today}.json"
+        if out_path.exists():
+            skipped += 1
+            continue
+
+        print(f"  [{i:3d}/{total}] {name} ({pid})... ", end="", flush=True)
         try:
             data = _fetch_career(pid)
-            out_path = out_dir / f"career_{pid}_{today}.json"
             out_path.write_text(json.dumps(data))
             print("ok")
             ok += 1
         except Exception as e:
             print(f"FAILED: {e}")
+            failed += 1
         time.sleep(RATE_LIMIT_SLEEP)
 
-    print(f"[player-career] wrote {ok}/{len(roster)} player career files")
+    print(f"[player-career] summary: ok={ok}  skipped(existing)={skipped}  failed={failed}  total={total}")
 
 
 if __name__ == "__main__":

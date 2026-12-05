@@ -1,0 +1,164 @@
+"""
+Fetch all 5 box score types for every played game in the league and
+upload each to Vercel Blob at a predictable path.
+
+Reads:  app/public/league_schedule-<SEASON>.json  (all 30 teams' games)
+Writes: Vercel Blob at boxscores/<gid>[-<type>].json
+
+Box score paths (matches the layout of existing app/public/boxscores/):
+    traditional   -> boxscores/<gid>.json              (no suffix)
+    advanced      -> boxscores/<gid>-advanced.json
+    hustle        -> boxscores/<gid>-hustle.json
+    player-track  -> boxscores/<gid>-player-track.json
+    scoring       -> boxscores/<gid>-scoring.json
+
+Idempotent: HEADs Blob before each fetch and skips if the file already
+exists. Final-status games never change, so a single successful upload
+is permanent. One-off backfill: ~392 played games x 5 types = ~1,960
+NBA API calls (~33 min at 1s sleep each). Daily runs after backfill
+only hit NBA.com for newly-completed games.
+
+Exhibition / preseason games excluded by filtering the league schedule
+to only the 30 real NBA team buckets (NBA_TEAM_IDS below).
+
+Error handling: a single game-type failure does not kill the run.
+Failures are counted and reported at the end; the script exits non-zero
+if any failed so the launchd cron (daily-refresh.sh) surfaces it.
+
+Must run AFTER whichever step produces app/public/league_schedule-*.json
+(currently fetch_schedule + friends; the daily-refresh.sh order is
+already right).
+
+REPLACES the 5 Hawks-only fetch_boxscore*.py scripts in the cron chain.
+The old scripts remain in the repo as rollback safety for ~1 week.
+"""
+import json
+import time
+from pathlib import Path
+
+from nba_api.stats.endpoints import (
+    boxscoretraditionalv2,
+    boxscoreadvancedv3,
+    boxscorehustlev2,
+    boxscoreplayertrackv3,
+    boxscorescoringv3,
+    boxscoredefensivev2,
+)
+
+from pipeline.fetch import TIMEOUT, fetch_with_retries
+from pipeline.config import SEASON
+from pipeline.blob_storage import upload_json, list_blob_paths
+
+LEAGUE_SCHEDULE_PATH = Path(f"app/public/league_schedule-{SEASON}.json")
+SLEEP_BETWEEN_CALLS = 1.0
+
+# The 30 real NBA team IDs (standard NBA.com encoding). Keys in the
+# league schedule's schedules_by_team dict are strings, so we store
+# these as strings. The schedule also contains a 31st "exhibition"
+# bucket (e.g. team_id 50015) that we exclude.
+NBA_TEAM_IDS = frozenset(str(tid) for tid in range(1610612737, 1610612767))
+
+# (path_suffix, endpoint_class). Empty suffix = traditional.
+BOX_TYPES = [
+    ("",              boxscoretraditionalv2.BoxScoreTraditionalV2),
+    ("-advanced",     boxscoreadvancedv3.BoxScoreAdvancedV3),
+    ("-hustle",       boxscorehustlev2.BoxScoreHustleV2),
+    ("-player-track", boxscoreplayertrackv3.BoxScorePlayerTrackV3),
+    ("-scoring",      boxscorescoringv3.BoxScoreScoringV3),
+    ("-defensive",    boxscoredefensivev2.BoxScoreDefensiveV2),
+]
+
+
+def fetch_one(endpoint_cls, game_id: str) -> dict:
+    """Fetch one box score type for one game.
+
+    The traditional v2 endpoint takes extra range/period args (same as
+    pipeline/fetch_boxscores.py). All v3 endpoints take only game_id.
+    """
+    if endpoint_cls is boxscoretraditionalv2.BoxScoreTraditionalV2:
+        endpoint = fetch_with_retries(
+            endpoint_cls,
+            game_id=game_id,
+            start_period=1, end_period=10,
+            start_range=0, end_range=55800, range_type=2,
+            timeout=TIMEOUT,
+        )
+    else:
+        endpoint = fetch_with_retries(
+            endpoint_cls, game_id=game_id, timeout=TIMEOUT,
+        )
+    return json.loads(endpoint.get_json())
+
+
+def collect_played_games(schedule: dict) -> list[dict]:
+    """
+    league_schedule has each game once per team bucket (home + away),
+    so de-dupe by game_id. Keep only:
+      - games from the 30 real NBA team buckets (NBA_TEAM_IDS)
+      - Final games (status_code == 3)
+    """
+    seen = set()
+    out = []
+    for team_id, team_info in schedule.get("schedules_by_team", {}).items():
+        if team_id not in NBA_TEAM_IDS:
+            continue  # skip exhibition / preseason buckets
+        for g in team_info.get("games", []):
+            gid = g.get("game_id")
+            if gid and gid not in seen and g.get("status_code") == 3:
+                seen.add(gid)
+                out.append(g)
+    return out
+
+
+def run():
+    if not LEAGUE_SCHEDULE_PATH.exists():
+        raise FileNotFoundError(
+            f"{LEAGUE_SCHEDULE_PATH} missing - the league schedule fetch "
+            f"must run first (fetch_schedule.py / transform_league_schedule.py)."
+        )
+    schedule = json.loads(LEAGUE_SCHEDULE_PATH.read_text())
+    played = collect_played_games(schedule)
+    print(f"[league-boxscores] {len(played)} unique played games (30 real teams)")
+
+    # One bulk listing instead of per-blob HEAD checks: Vercel rate-limits
+    # around 2k+ sequential HEAD requests, which the daily cron hits on
+    # its idempotent skip pass. One paginated query returns every existing
+    # blob under the prefix, and we do set membership locally after that.
+    print("[league-boxscores] listing existing blobs under boxscores/ ...")
+    existing = list_blob_paths("boxscores/")
+    print(f"[league-boxscores] {len(existing)} blobs already uploaded")
+
+    uploaded = 0
+    skipped = 0
+    failed = 0
+
+    for i, game in enumerate(played, 1):
+        gid = game["game_id"]
+        for suffix, endpoint_cls in BOX_TYPES:
+            path = f"boxscores/{gid}{suffix}.json"
+            if path in existing:
+                skipped += 1
+                continue
+
+            label = suffix[1:] if suffix else "traditional"
+            print(f"[league-boxscores] ({i}/{len(played)}) {gid} {label}")
+            try:
+                data = fetch_one(endpoint_cls, gid)
+                upload_json(path, data)
+                uploaded += 1
+                time.sleep(SLEEP_BETWEEN_CALLS)
+            except Exception as e:
+                print(f"[league-boxscores]   FAILED {label}: {e}")
+                failed += 1
+                # keep going - one bad game-type should not stall the batch
+
+    print(
+        f"[league-boxscores] done - "
+        f"uploaded={uploaded} skipped={skipped} failed={failed}"
+    )
+    if failed > 0:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    run()
