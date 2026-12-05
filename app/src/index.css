@@ -7084,12 +7084,3 @@ body.light-mode .more-tab-menu,
   font-weight: 700;
 }
 
-/* Phase 2: non-Hawks game chips are shown but not yet clickable (box
-   score pipeline is still Hawks-only; see post-launch-followups). */
-.game-chip.no-link {
-  cursor: default;
-}
-.game-chip.no-link:hover {
-  transform: none;
-  box-shadow: none;
-}

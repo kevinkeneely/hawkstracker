@@ -75,7 +75,6 @@ export default function ScheduleStrip({ season }) {
             key={g.game_id}
             game={g}
             isToday={i === todayIdx}
-            boxScoresAvailable={activeTricode === 'ATL'}
           />
         ))}
       </div>
@@ -83,7 +82,7 @@ export default function ScheduleStrip({ season }) {
   )
 }
 
-function GameChip({ game, isToday, boxScoresAvailable }) {
+function GameChip({ game, isToday }) {
   const upcoming = game.status_code !== 3
   const won =
     !upcoming &&
@@ -116,23 +115,6 @@ function GameChip({ game, isToday, boxScoresAvailable }) {
       )}
     </>
   )
-
-  // Non-Hawks teams don't have box scores on disk yet (pipeline is still
-  // Hawks-only for /boxscores/*.json). Render the chip as a non-clickable
-  // div with a tooltip rather than a Link that lands on "Box score
-  // unavailable". League-wide box score backfill is a separate pipeline
-  // session planned for Phase 2.
-  if (!boxScoresAvailable) {
-    return (
-      <div
-        className={`${cls} no-link`}
-        data-today={isToday ? 'true' : undefined}
-        title="Box scores for non-Hawks games are not yet available"
-      >
-        {chipInner}
-      </div>
-    )
-  }
 
   return (
     <Link
