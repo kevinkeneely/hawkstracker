@@ -1,11 +1,13 @@
-// Base URL for Vercel Blob public-store assets.
+// Base URL for Cloudflare R2 public object storage.
 //
-// Our Blob store (hawkstracker-boxscores, created Dec 4 2026) serves files
-// at https://<store-id>.public.blob.vercel-storage.com/<pathname>. The
-// store-id slug is derived from BLOB_STORE_ID by lowercasing and dropping
-// the "store_" prefix.
+// Our bucket (hawkstracker-boxscores, created Dec 5 2026 after migrating
+// off Vercel Blob which blew through its Hobby plan advanced-ops limit)
+// is served at a pub-<hash>.r2.dev public URL. The hash is assigned by
+// Cloudflare when public access is enabled and never changes for a given
+// bucket.
 //
-// If the store is ever recreated or rotated, update this base and also the
-// BLOB_READ_WRITE_TOKEN in .env + Vercel project env vars.
+// If the bucket is ever recreated or we move providers, update this
+// base here AND the R2_PUBLIC_URL_BASE constant in pipeline/blob_storage.py
+// (the pipeline hardcodes its own copy for returning upload URLs).
 export const BLOB_BOXSCORE_BASE =
-  'https://jibahjckpjx8nv7k.public.blob.vercel-storage.com/boxscores'
+  'https://pub-1576a7e81e164bd5bf0379f1754125c8.r2.dev/boxscores'
