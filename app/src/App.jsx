@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom'
 import PlayerStatsPage from './pages/PlayerStatsPage'
 import TeamPicker from './components/TeamPicker'
 import { useActiveTeam } from './contexts/TeamContext'
+import { nicknameFor } from './lib/teamIds'
 import StandingsPage from './pages/StandingsPage'
 import PlayerProfilePage from './pages/PlayerProfilePage'
 import TeamHomePage from './pages/TeamHomePage'
@@ -186,6 +187,15 @@ function App() {
 
   const { activeTricode } = useActiveTeam()
   const location = useLocation()
+  // Site title tracks the active team ("Hawks Tracker", "Lakers Tracker",
+  // "Trail Blazers Tracker") until the site itself is renamed — see Phase 7
+  // of the league-wide pivot plan. Applies to the visible <h1> below and
+  // the browser tab <title> via the effect further down.
+  const siteTitle = `${nicknameFor(activeTricode)} Tracker`
+
+  useEffect(() => {
+    document.title = siteTitle
+  }, [siteTitle])
   const hawks = teamData?.teams.find((t) => t.id === HAWKS_TEAM_ID)
   // `hawks` is now only used by the legacy HomePage (which `/` no longer
   // routes to — it redirects to /teams/<activeTricode> instead, see
@@ -229,7 +239,7 @@ function App() {
             {theme === 'dark' ? 'Light mode' : 'Dark mode'}
           </button>
         </div>
-        <Link to="/" style={{ color: "inherit", textDecoration: "none" }}><h1 className="site-title">Hawks Tracker</h1></Link>
+        <Link to="/" style={{ color: "inherit", textDecoration: "none" }}><h1 className="site-title">{siteTitle}</h1></Link>
         <p>Atlanta Hawks {playerData?.season ?? season ?? '2025–26'} season dashboard</p>
         {leaderboards?.generated_at && (
           <p className="last-updated">Updated {formatUpdatedAt(leaderboards.generated_at)}</p>

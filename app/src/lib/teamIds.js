@@ -64,3 +64,45 @@ export function teamIdFor(tricode) {
 export function tricodeFor(teamId) {
   return TEAM_ID_TO_TRICODE[teamId]
 }
+
+// Team nicknames (the mascot portion of the full name). Used for the
+// site title — "Lakers Tracker", "Trail Blazers Tracker" — so parsing
+// from the full team_name isn't needed (and would be fragile for
+// multi-word nicknames like Trail Blazers). Add a new entry if the
+// league ever expands.
+export const TRICODE_TO_NICKNAME = {
+  ATL: 'Hawks',
+  BOS: 'Celtics',
+  CLE: 'Cavaliers',
+  NOP: 'Pelicans',
+  CHI: 'Bulls',
+  DAL: 'Mavericks',
+  DEN: 'Nuggets',
+  GSW: 'Warriors',
+  HOU: 'Rockets',
+  LAC: 'Clippers',
+  LAL: 'Lakers',
+  MIA: 'Heat',
+  MIL: 'Bucks',
+  MIN: 'Timberwolves',
+  BKN: 'Nets',
+  NYK: 'Knicks',
+  ORL: 'Magic',
+  IND: 'Pacers',
+  PHI: '76ers',
+  PHX: 'Suns',
+  POR: 'Trail Blazers',
+  SAC: 'Kings',
+  SAS: 'Spurs',
+  OKC: 'Thunder',
+  TOR: 'Raptors',
+  UTA: 'Jazz',
+  MEM: 'Grizzlies',
+  WAS: 'Wizards',
+  DET: 'Pistons',
+  CHA: 'Hornets',
+}
+
+export function nicknameFor(tricode) {
+  return TRICODE_TO_NICKNAME[tricode] || 'Hawks'  // Hawks as safe fallback
+}
