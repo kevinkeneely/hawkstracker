@@ -95,12 +95,27 @@ export function TeamProvider({ children }) {
     } catch {
       // localStorage disabled — state still updates in-memory
     }
-    // Update URL ?team= in place. Use replace so we don't flood the
-    // history stack on every switch (user expects back-button to leave
-    // the previous page, not the previous team on the same page).
+    // URL sync — two cases.
+    //   A) On a `/teams/<tricode>[/...]` page the team identity lives in the
+    //      path, not the query string. Swap the tricode segment in-place
+    //      and drop any redundant ?team= query param. This makes the picker
+    //      update the visible page immediately on team dashboards.
+    //   B) Everywhere else: set ?team= on the current path (unchanged
+    //      behavior — Trends, Lineups, Leaders, etc. read it via the hook).
+    // Both cases use `replace` so we don't flood the history stack on every
+    // switch (user expects back-button to leave the previous page, not the
+    // previous team on the same page).
+    const teamsMatch = location.pathname.match(/^\/teams\/[^/]+(\/.*)?$/)
     const params = new URLSearchParams(location.search)
-    params.set('team', tricode)
-    navigate(`${location.pathname}?${params.toString()}`, { replace: true })
+    if (teamsMatch) {
+      const rest = teamsMatch[1] || ''
+      params.delete('team')
+      const q = params.toString()
+      navigate(`/teams/${tricode}${rest}${q ? `?${q}` : ''}`, { replace: true })
+    } else {
+      params.set('team', tricode)
+      navigate(`${location.pathname}?${params.toString()}`, { replace: true })
+    }
   }, [location.pathname, location.search, navigate])
 
   const value = useMemo(() => ({
