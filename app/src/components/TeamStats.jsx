@@ -1,4 +1,5 @@
 import DotPlot from './DotPlot'
+import { nicknameFor } from '../lib/teamIds'
 
 const pctFmt = (v) => (v * 100).toFixed(1) + '%'
 // Same scaling as pctFmt but no trailing % — for ratios like FTr (FTA/FGA)
@@ -80,7 +81,7 @@ export default function TeamStats({ team, allTeams }) {
       {/* Paired table — Hawks column | Opponents column */}
       <section className="team-stats">
         <div className="ts-pair-header">
-          <span>Hawks</span>
+          <span>{nicknameFor(team.abbr)}</span>
           <span>Opponents</span>
         </div>
         {PAIRED_SECTIONS.map((section) => (
