@@ -17,3 +17,7 @@ logs/
 # scoring projections against historical actuals. Rebuilt daily from
 # data/raw/ fetches, so no value in versioning.
 data/backtest/
+
+# Local env — holds secrets like Vercel Blob token
+.env
+.env.local

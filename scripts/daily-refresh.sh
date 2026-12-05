@@ -181,6 +181,14 @@ run_step fetch_boxscore_player_track  python3 -m pipeline.fetch_boxscore_player_
 run_step fetch_boxscore_scoring       python3 -m pipeline.fetch_boxscore_scoring
 run_step fetch_boxscore_advanced      python3 -m pipeline.fetch_boxscore_advanced
 
+# League-wide box scores -> Vercel Blob (all 30 teams, 6 types per game).
+# Added Dec 4, 2026. Runs AFTER the Hawks-only fetch_boxscore_* steps
+# above so Hawks' local-disk files still land for transform_game_logs.
+# Idempotent: HEADs Blob before each fetch and skips already-uploaded.
+# Eventually replaces the Hawks-only scripts above, once BoxScorePage
+# and transform_game_logs read from Blob instead of local disk.
+run_step fetch_league_boxscores       python3 -m pipeline.fetch_league_boxscores
+
 # Transform per-game box scores into the game_logs JSON the Trends tab and
 # Form Watch read. Runs after all fetch_boxscore_* steps so every column
 # (traditional + advanced) is available for the newest games.
