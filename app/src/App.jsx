@@ -163,9 +163,10 @@ function App() {
       fetch(`/game_logs-${season}.json`)
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null),
-      // On/off splits — optional. Used by TrendsPage + PlayerProfilePage
-      // (both Hawks-scoped today). LineupsPage self-fetches its own per-team
-      // on/off via useActiveTeam as of the Dec 3 PM Lineups team-awareness ship.
+      // On/off splits — optional. Used by PlayerProfilePage (Hawks-scoped
+      // today). LineupsPage and TrendsPage self-fetch their own per-team
+      // on/off via useActiveTeam (LineupsPage as of the Dec 3 PM ship,
+      // TrendsPage as of Dec 5 — Phase 2 league-wide pivot).
       fetch(`/lineups/${season}/latest-onoff.json`)
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null),
@@ -246,7 +247,7 @@ function App() {
             <Route path="/insights" element={<InsightsPage playerData={playerData} leagueLeaderboards={leaderboards} gameLogs={gameLogs} />} />
             <Route path="/standings" element={<StandingsPage standingsData={standingsData} season={season} />} />
             <Route path="/leaders" element={<LeadersPage leaderboards={leaderboards} playerData={playerData} />} />
-            <Route path="/trends" element={<TrendsPage gameLogs={gameLogs} teamData={teamData} onoff={onoff} />} />
+            <Route path="/trends" element={<TrendsPage teamData={teamData} season={season} />} />
             <Route path="/lineups" element={<LineupsPage season={season} />} />
             <Route path="/players/:id" element={<PlayerProfilePage playerData={playerData} season={season} leagueBaseline={leagueBaseline} gameLogs={gameLogs} onoff={onoff} />} />
             <Route path="/compare/:ids" element={<ComparePage playerData={playerData} />} />

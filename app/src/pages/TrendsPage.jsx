@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import TrendSparkline, { formatValue } from '../components/TrendSparkline'
+import { useActiveTeam } from '../contexts/TeamContext'
 
 /**
  * Trends tab — per-player + team-level rolling-window form view.
@@ -156,10 +157,34 @@ const TEAM_STATS = [
 export const WINDOW_OPTIONS = [5, 10, 15, 20]
 export const DEFAULT_WINDOW = 10
 
-const HAWKS_TEAM_ID = 1610612737
-
-export default function TrendsPage({ gameLogs, teamData, onoff }) {
+export default function TrendsPage({ teamData, season }) {
+  const { activeTeamId } = useActiveTeam()
   const [windowSize, setWindowSize] = useState(DEFAULT_WINDOW)
+  // Self-loaded per-team data (Dec 5 2026 — Phase 2 league-wide pivot).
+  // Previously this page received `gameLogs` and `onoff` as props from
+  // App.jsx (Hawks-only). Now it fetches the active team's files itself
+  // so switching teams via useActiveTeam re-fetches without touching
+  // App.jsx's shared state (which still serves InsightsPage / PlayerProfilePage).
+  const [gameLogs, setGameLogs] = useState(null)
+  const [onoff, setOnoff] = useState(null)
+  const [loaded, setLoaded] = useState(false)
+
+  useEffect(() => {
+    if (!season || !activeTeamId) return
+    setLoaded(false)
+    Promise.all([
+      fetch(`/team_game_logs/${activeTeamId}-${season}.json`)
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null),
+      fetch(`/lineups/${season}/${activeTeamId}/latest-onoff.json`)
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null),
+    ]).then(([gl, oo]) => {
+      setGameLogs(gl)
+      setOnoff(oo)
+      setLoaded(true)
+    })
+  }, [season, activeTeamId])
 
   // All hooks must be called unconditionally before any early return.
   // Filter players who have at least played some games.
@@ -169,12 +194,21 @@ export default function TrendsPage({ gameLogs, teamData, onoff }) {
   )
   // On/off per-player map for the NET column season override — matches the
   // Lineups tab's "On NET" exactly, since both come from the same NBA.com
-  // teamplayeronoffsummary endpoint.
+  // teamplayeronoffsummary endpoint. Teams without an onoff file get an
+  // empty map and the NET column falls back to the gameLogs-derived average.
   const onoffByPid = useMemo(() => {
     const m = new Map()
     for (const pl of onoff?.players || []) m.set(pl.player_id, pl)
     return m
   }, [onoff])
+
+  if (!loaded) {
+    return (
+      <div className="trends-empty">
+        <p>Loading…</p>
+      </div>
+    )
+  }
 
   if (!gameLogs) {
     return (
@@ -184,10 +218,11 @@ export default function TrendsPage({ gameLogs, teamData, onoff }) {
     )
   }
 
-  // Hawks season row from teamData (authoritative NBA.com season aggregates
-  // for team-level stats). Null if teamData hasn't loaded yet; team card
-  // falls back to aggregating game_logs in that case.
-  const teamHawks = teamData?.teams?.find?.((t) => t.id === HAWKS_TEAM_ID) ?? null
+  // Active team's season row from teamData (authoritative NBA.com season
+  // aggregates for team-level stats). Null if teamData hasn't loaded yet
+  // or the active team isn't in teamData; team card falls back to
+  // aggregating per-game data in that case.
+  const teamSeason = teamData?.teams?.find?.((t) => t.id === activeTeamId) ?? null
   const teamGames = gameLogs.team?.games || []
   // Hide options that would exceed the available game count. Always show at
   // least one option (the smallest) so the UI isn't empty early in the season.
@@ -203,7 +238,7 @@ export default function TrendsPage({ gameLogs, teamData, onoff }) {
       <div className="trends-header">
         <h2>Rolling form</h2>
         <p className="trends-sub">
-          How the Hawks and each player are trending. Line shows every game played; dashed line is the season average; last-{effectiveWindow} window highlighted.
+          How the {gameLogs.team_name || 'team'} and each player are trending. Line shows every game played; dashed line is the season average; last-{effectiveWindow} window highlighted.
         </p>
         <div className="trends-window-group" role="group" aria-label="Rolling window size">
           <span className="trends-window-label">Rolling window:</span>
@@ -231,7 +266,7 @@ export default function TrendsPage({ gameLogs, teamData, onoff }) {
                 stat={stat}
                 games={teamGames}
                 windowSize={effectiveWindow}
-                teamHawks={teamHawks}
+                teamSeason={teamSeason}
               />
             ))}
           </div>
@@ -264,7 +299,7 @@ export default function TrendsPage({ gameLogs, teamData, onoff }) {
   )
 }
 
-function TeamTrendCard({ stat, games, windowSize, teamHawks }) {
+function TeamTrendCard({ stat, games, windowSize, teamSeason }) {
   const seriesData = useMemo(
     () =>
       games.map((g) => ({
@@ -279,8 +314,8 @@ function TeamTrendCard({ stat, games, windowSize, teamHawks }) {
   // the Team Stats page). Fall back to game_logs aggregation when the
   // stat has no seasonKey or teamData isn't loaded.
   let seasonAvg = null
-  if (stat.seasonKey && teamHawks && teamHawks[stat.seasonKey] != null) {
-    seasonAvg = teamHawks[stat.seasonKey]
+  if (stat.seasonKey && teamSeason && teamSeason[stat.seasonKey] != null) {
+    seasonAvg = teamSeason[stat.seasonKey]
   } else if (stat.aggregate) {
     seasonAvg = stat.aggregate(games)
   } else {
