@@ -3,6 +3,7 @@ import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from
 import { createPortal } from 'react-dom'
 import PlayerStatsPage from './pages/PlayerStatsPage'
 import TeamPicker from './components/TeamPicker'
+import { useActiveTeam } from './contexts/TeamContext'
 import StandingsPage from './pages/StandingsPage'
 import PlayerProfilePage from './pages/PlayerProfilePage'
 import TeamHomePage from './pages/TeamHomePage'
@@ -183,9 +184,13 @@ function App() {
       .catch((err) => setError(err.message))
   }, [season])
 
+  const { activeTricode } = useActiveTeam()
+  const location = useLocation()
   const hawks = teamData?.teams.find((t) => t.id === HAWKS_TEAM_ID)
-  // Team Stats needs `hawks`, but every other tab works without it, so we
-  // keep hawks optional and let HomePage render its own empty state.
+  // `hawks` is now only used by the legacy HomePage (which `/` no longer
+  // routes to — it redirects to /teams/<activeTricode> instead, see
+  // HomeRedirect below). Kept as a prop in case any Phase 3 rebuild of
+  // `/` wants it; empty-state handling lives in HomePage itself.
   const loaded = season && playerData && teamData && standingsData
 
   return (
@@ -230,7 +235,17 @@ function App() {
           <p className="last-updated">Updated {formatUpdatedAt(leaderboards.generated_at)}</p>
         )}
         <nav className="tabs">
-          <NavLink to="/" end className="tab">Team Stats</NavLink>
+          <NavLink
+            to={`/teams/${activeTricode}`}
+            className={() => {
+              // Active for any team page (including the legacy `/` route
+              // which redirects there) — so switching teams from a `/teams/XXX`
+              // page keeps the tab highlighted.
+              const p = location.pathname
+              const onTeamStats = p === '/' || p.startsWith('/teams/')
+              return `tab${onTeamStats ? ' active' : ''}`
+            }}
+          >Team Stats</NavLink>
           <NavLink to="/players" className="tab">Player Stats</NavLink>
           <NavLink to="/lineups" className="tab">Lineups</NavLink>
           <NavLink to="/standings" className="tab">Standings</NavLink>
@@ -242,7 +257,7 @@ function App() {
         {!error && !loaded && <p>Loading…</p>}
         {loaded && (
           <Routes>
-            <Route path="/" element={<HomePage hawks={hawks} teamData={teamData} season={season} />} />
+            <Route path="/" element={<HomeRedirect />} />
             <Route path="/players" element={<PlayerStatsPage playerData={playerData} />} />
             <Route path="/insights" element={<InsightsPage playerData={playerData} leagueLeaderboards={leaderboards} gameLogs={gameLogs} />} />
             <Route path="/standings" element={<StandingsPage standingsData={standingsData} season={season} />} />
@@ -268,6 +283,15 @@ function App() {
 }
 
 export default App
+
+// Redirect `/` to the user's active team page. Phase 2 of the league-wide
+// pivot — the Team Stats tab now always lands on /teams/<activeTricode>
+// rather than a Hawks-hardcoded home. HomePage.jsx is kept (unused) as a
+// starting point for the Phase 3 rebuild of `/` into a league-wide dashboard.
+function HomeRedirect() {
+  const { activeTricode } = useActiveTeam()
+  return <Navigate to={`/teams/${activeTricode}`} replace />
+}
 
 function _AdvancedDropdown_OLD() {
   const navigate = useNavigate()
