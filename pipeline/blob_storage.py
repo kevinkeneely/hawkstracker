@@ -19,7 +19,7 @@ import os
 from pathlib import Path
 
 from dotenv import load_dotenv
-from vercel.blob.sync import put_blob, head_blob
+from vercel.blob.sync import put_blob, head_blob, query_blobs
 from vercel.blob.errors import BlobNotFoundError
 
 # Load .env from the project root, regardless of where this module is
@@ -58,3 +58,14 @@ def blob_exists(pathname: str) -> bool:
         return True
     except BlobNotFoundError:
         return False
+
+def list_blob_paths(prefix: str) -> set[str]:
+    """Return the set of all blob pathnames under `prefix`.
+
+    One paginated listing call (up to 1000 blobs per page) instead of
+    per-blob HEAD requests. Use this instead of blob_exists() when you
+    need to check many paths at once (backfills, migrations), since
+    per-item HEADs hit Vercel's rate limit around 2k+ requests.
+    """
+    return {b.pathname for b in query_blobs(prefix=prefix)}
+

@@ -47,7 +47,7 @@ from nba_api.stats.endpoints import (
 
 from pipeline.fetch import TIMEOUT, fetch_with_retries
 from pipeline.config import SEASON
-from pipeline.blob_storage import upload_json, blob_exists
+from pipeline.blob_storage import upload_json, list_blob_paths
 
 LEAGUE_SCHEDULE_PATH = Path(f"app/public/league_schedule-{SEASON}.json")
 SLEEP_BETWEEN_CALLS = 1.0
@@ -120,6 +120,14 @@ def run():
     played = collect_played_games(schedule)
     print(f"[league-boxscores] {len(played)} unique played games (30 real teams)")
 
+    # One bulk listing instead of per-blob HEAD checks: Vercel rate-limits
+    # around 2k+ sequential HEAD requests, which the daily cron hits on
+    # its idempotent skip pass. One paginated query returns every existing
+    # blob under the prefix, and we do set membership locally after that.
+    print("[league-boxscores] listing existing blobs under boxscores/ ...")
+    existing = list_blob_paths("boxscores/")
+    print(f"[league-boxscores] {len(existing)} blobs already uploaded")
+
     uploaded = 0
     skipped = 0
     failed = 0
@@ -128,7 +136,7 @@ def run():
         gid = game["game_id"]
         for suffix, endpoint_cls in BOX_TYPES:
             path = f"boxscores/{gid}{suffix}.json"
-            if blob_exists(path):
+            if path in existing:
                 skipped += 1
                 continue
 
