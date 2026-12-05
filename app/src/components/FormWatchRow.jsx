@@ -18,12 +18,16 @@ const AGG_BY_KEY = Object.fromEntries(
 /**
  * Form Watch — a short row of "who's trending up/down right now" cards.
  *
- * For each Hawks player, computes their Last-5-game average minus their
- * season average for each tracked stat. Ranks by magnitude relative to a
- * per-stat threshold ("exceedance"). Picks the top 3 hot + top 2 cold and
- * renders as linked cards with a mini sparkline.
+ * For each player on the passed-in `gameLogs.players`, computes their
+ * Last-5-game average minus their season average for each tracked stat.
+ * Ranks by magnitude relative to a per-stat threshold ("exceedance").
+ * Picks the top 3 hot + top 2 cold and renders as linked cards with a
+ * mini sparkline.
  *
- * Data source: /game_logs-<season>.json (loaded in App.jsx as `gameLogs`).
+ * Data source: a `gameLogs` prop shaped like /game_logs-<season>.json OR
+ * /team_game_logs/<team_id>-<season>.json (same shape by design). As of
+ * Dec 5, 2026 the Insights tab passes per-team game logs so the widget
+ * is team-aware; the caller controls which team by picking the right file.
  */
 
 // The eight stats we watch. `key` is the field name on each game entry;

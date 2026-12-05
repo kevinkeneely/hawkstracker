@@ -7084,3 +7084,43 @@ body.light-mode .more-tab-menu,
   font-weight: 700;
 }
 
+
+/* Insights team-pill row — 30 small tricodes above the Form Watch column,
+   horizontal-scrollable on narrow screens. Styled like .trends-window-btn
+   but smaller (we have 30, not 4) and packed tight. Dec 5, 2026. */
+.insights-pill-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  overflow-x: auto;
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  /* Thin scrollbar so the row doesn't shove Form Watch down much */
+  scrollbar-width: thin;
+}
+
+.insights-pill {
+  flex: 0 0 auto;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.insights-pill:hover {
+  color: var(--text-h);
+  border-color: var(--text);
+}
+
+.insights-pill.active {
+  color: #fff;
+  background: #C8102E;
+  border-color: #C8102E;
+}

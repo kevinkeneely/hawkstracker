@@ -187,7 +187,7 @@ function RegressionTable({ rows, scope }) {
  * mount this component twice (once per view) without blowing up — the
  * computations are small (≤500 player rows).
  */
-export default function RegressionCandidates({ hawksPlayers, leaguePlayers, view = 'full' }) {
+export default function RegressionCandidates({ teamPlayers, leaguePlayers, teamTricode = 'ATL', view = 'full' }) {
   const [scope, setScope] = useState('league')
 
   // Compute league zone averages once (same pool powers both tabs — it's
@@ -216,15 +216,15 @@ export default function RegressionCandidates({ hawksPlayers, leaguePlayers, view
     }
   }, [leaguePlayers, leagueZonePcts])
 
-  const hawksRows = useMemo(() => {
-    return (hawksPlayers || [])
+  const teamRows = useMemo(() => {
+    return (teamPlayers || [])
       .map((p) => {
         const r = evaluatePlayer(p, leagueZonePcts)
         if (!r) return null
-        return { id: p.id, name: p.name, team: 'ATL', ...r }
+        return { id: p.id, name: p.name, team: teamTricode, ...r }
       })
       .filter(Boolean)
-  }, [hawksPlayers, leagueZonePcts])
+  }, [teamPlayers, teamTricode, leagueZonePcts])
 
   const leagueRows = useMemo(() => {
     return (leaguePlayers || [])
@@ -236,12 +236,12 @@ export default function RegressionCandidates({ hawksPlayers, leaguePlayers, view
       .filter(Boolean)
   }, [leaguePlayers, leagueZonePcts])
 
-  const rows = scope === 'hawks' ? hawksRows : leagueRows
+  const rows = scope === 'team' ? teamRows : leagueRows
 
   if (view === 'scatter') {
     return (
       <section className="rc-section rc-section--scatter-only">
-        <HawksScatter hawksRows={hawksRows} leagueAverages={leagueAverages} />
+        <HawksScatter hawksRows={teamRows} leagueAverages={leagueAverages} />
       </section>
     )
   }
@@ -262,11 +262,11 @@ export default function RegressionCandidates({ hawksPlayers, leaguePlayers, view
           <button
             type="button"
             role="tab"
-            aria-selected={scope === 'hawks'}
-            className={`rc-tab ${scope === 'hawks' ? 'active' : ''}`}
-            onClick={() => setScope('hawks')}
+            aria-selected={scope === 'team'}
+            className={`rc-tab ${scope === 'team' ? 'active' : ''}`}
+            onClick={() => setScope('team')}
           >
-            Hawks
+            {teamTricode}
           </button>
           <button
             type="button"
@@ -281,7 +281,7 @@ export default function RegressionCandidates({ hawksPlayers, leaguePlayers, view
       </header>
       <RegressionTable rows={rows} scope={scope} />
       {view !== 'table' && (
-        <HawksScatter hawksRows={hawksRows} leagueAverages={leagueAverages} />
+        <HawksScatter hawksRows={teamRows} leagueAverages={leagueAverages} />
       )}
     </section>
   )

@@ -269,7 +269,7 @@ function App() {
           <Routes>
             <Route path="/" element={<HomeRedirect />} />
             <Route path="/players" element={<PlayerStatsPage playerData={playerData} />} />
-            <Route path="/insights" element={<InsightsPage playerData={playerData} leagueLeaderboards={leaderboards} gameLogs={gameLogs} />} />
+            <Route path="/insights" element={<InsightsPage leagueLeaderboards={leaderboards} season={season} />} />
             <Route path="/standings" element={<StandingsPage standingsData={standingsData} season={season} />} />
             <Route path="/leaders" element={<LeadersPage leaderboards={leaderboards} playerData={playerData} />} />
             <Route path="/trends" element={<TrendsPage teamData={teamData} season={season} />} />
