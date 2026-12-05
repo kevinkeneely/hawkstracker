@@ -81,8 +81,17 @@ function NonHawksStatsView({ tricode, teamId, season }) {
   useEffect(() => {
     let cancelled = false
     setPlayers(null); setError(null)
+    // Vite's dev server returns the SPA fallback HTML (200 OK) for missing
+    // public files, not a real 404. Vercel prod does the same. Rely on
+    // JSON-parsability rather than the status code: anything that doesn't
+    // parse as JSON is treated as "file not available for this team/season."
     fetch(`/team_player_stats-${teamId}-${season}.json`)
-      .then((r) => r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`)))
+      .then(async (r) => {
+        if (!r.ok) return Promise.reject(new Error(`HTTP ${r.status}`))
+        const text = await r.text()
+        try { return JSON.parse(text) }
+        catch { return Promise.reject(new Error('NOT_AVAILABLE')) }
+      })
       .then((data) => {
         if (cancelled) return
         setPlayers(data.players || [])
@@ -91,6 +100,7 @@ function NonHawksStatsView({ tricode, teamId, season }) {
     return () => { cancelled = true }
   }, [teamId, season])
 
+  if (error === 'NOT_AVAILABLE') return <p className="muted">Player stats for {tricode} aren't available for the {season} season yet.</p>
   if (error) return <p className="muted">Could not load player stats for {tricode}: {error}</p>
   if (players === null) return <p className="muted">Loading {tricode} roster…</p>
   if (players.length === 0) return <p className="muted">No qualifying players for {tricode} yet.</p>
@@ -133,10 +143,27 @@ function NonHawksRapmView({ tricode, teamId, season }) {
 
     // Fetch team roster, 1yr rapm, 3yr rapm in parallel. The roster
     // gives us name + id; the two rapm files each carry one window.
+    // Helper: detect non-JSON responses (missing files that come back as the
+    // SPA fallback HTML with 200 OK, both in Vite dev and Vercel prod) by
+    // trying to parse the body. Required fetches reject on failure; optional
+    // ones resolve to null so the caller can degrade gracefully.
+    const fetchOrNull = (url, required) => fetch(url).then(async (r) => {
+      if (!r.ok) {
+        return required ? Promise.reject(new Error(`HTTP ${r.status}`)) : null
+      }
+      const text = await r.text()
+      try { return JSON.parse(text) }
+      catch {
+        return required ? Promise.reject(new Error(`NOT_AVAILABLE:${url}`)) : null
+      }
+    })
     Promise.all([
-      fetch(`/team_rosters-${season}.json`).then((r) => r.json()),
-      fetch(`/engelmann_rapm-1yr-${season}.json`).then((r) => r.json()),
-      fetch(`/engelmann_rapm-3yr-${season}.json`).then((r) => r.json()),
+      fetchOrNull(`/team_rosters-${season}.json`, true),
+      fetchOrNull(`/engelmann_rapm-1yr-${season}.json`, true),
+      // 3yr file only exists for the current season (2026-27). Past seasons
+      // get null → NonHawksRapmView falls back to 1yr-only, same graceful
+      // treatment the Hawks RAPM tab uses when a window has no data.
+      fetchOrNull(`/engelmann_rapm-3yr-${season}.json`, false),
     ])
       .then(([rostersFile, rapm1yr, rapm3yr]) => {
         if (cancelled) return
@@ -152,7 +179,7 @@ function NonHawksRapmView({ tricode, teamId, season }) {
           (rapm1yr.players || []).map((e) => [e.player_id, e])
         )
         const rapm3yrByPid = new Map(
-          (rapm3yr.players || []).map((e) => [e.player_id, e])
+          ((rapm3yr && rapm3yr.players) || []).map((e) => [e.player_id, e])
         )
         const players = (team.players || []).map((p) => ({
           id: p.player_id,

@@ -20,6 +20,16 @@ import { BASE_RATING, uniqueGames, runSeason, carryOver, ratingHistoryByDate, ra
 
 const CURRENT_SEASON = '2026-27'
 const PRIOR_SEASON = '2025-26'
+
+// Given "2025-26", return "2024-25". Used when the component renders a
+// historical season — ELO carryover baseline comes from the prior
+// season's final file (if it exists; falls back to fresh-start when not).
+function priorSeasonOf(s) {
+  const m = /^(\d{4})-(\d{2})$/.exec(s || '')
+  if (!m) return null
+  const startYear = parseInt(m[1], 10)
+  return `${startYear - 1}-${String((startYear) % 100).padStart(2, '0')}`
+}
 const HAWKS_ID = 1610612737
 
 // Milliseconds in a 7-day span — used for the "last week" header callout.
@@ -43,7 +53,7 @@ function snapshotNear(history, fromDate, daysAgo) {
   return best
 }
 
-export default function RollingPowerRating({ teamId = HAWKS_ID, teamName = 'Hawks' } = {}) {
+export default function RollingPowerRating({ teamId = HAWKS_ID, teamName = 'Hawks', season = CURRENT_SEASON } = {}) {
   const [games25, setGames25] = useState(null)
   const [games26, setGames26] = useState(null)
   const [stats, setStats] = useState(null)  // for tricode lookup
@@ -51,10 +61,19 @@ export default function RollingPowerRating({ teamId = HAWKS_ID, teamName = 'Hawk
 
   useEffect(() => {
     let cancelled = false
+    const prior = priorSeasonOf(season)
+    // Per-fetch .catch() so that one missing file (e.g. prior season not on
+    // disk, OR dev server returning the SPA fallback HTML for a 404 instead
+    // of a real 404) doesn't reject the whole Promise.all and silently flip
+    // the component to the error-null state via the outer .catch.
+    const safeFetch = (url) =>
+      fetch(url)
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null)
     Promise.all([
-      fetch(`/league_team_games-${PRIOR_SEASON}.json`).then((r) => (r.ok ? r.json() : null)),
-      fetch(`/league_team_games-${CURRENT_SEASON}.json`).then((r) => (r.ok ? r.json() : null)),
-      fetch(`/league_team_stats-${CURRENT_SEASON}.json`).then((r) => (r.ok ? r.json() : null)),
+      prior ? safeFetch(`/league_team_games-${prior}.json`) : Promise.resolve(null),
+      safeFetch(`/league_team_games-${season}.json`),
+      safeFetch(`/league_team_stats-${season}.json`),
     ])
       .then(([g25, g26, s]) => {
         if (cancelled) return
@@ -64,14 +83,21 @@ export default function RollingPowerRating({ teamId = HAWKS_ID, teamName = 'Hawk
       })
       .catch((e) => { if (!cancelled) setError(e.message) })
     return () => { cancelled = true }
-  }, [])
+  }, [season])
 
   const data = useMemo(() => {
-    if (!games25 || !games26 || !stats) return null
-    // 1. End-of-2025-26 ratings
-    const games25list = uniqueGames(games25)
-    const final25 = runSeason(games25list, {})
-    // 2. Carry 75% into 2026-27 starting ratings
+    // Current-season games + league stats are required. Prior-season games
+    // are optional — when the prior season's file doesn't exist on disk
+    // (e.g. rendering a historical season whose predecessor pre-dates the
+    // pipeline), we start the ELO fresh with no carryover baseline. Hawks
+    // 2025-26 is the first such case: league_team_games-2024-25.json isn't
+    // on disk, so games25 arrives as null — handle that cleanly rather than
+    // silent-rendering nothing.
+    if (!games26 || !stats) return null
+    // 1. End-of-prior-season ratings (empty if prior data is missing)
+    const games25list = games25 ? uniqueGames(games25) : []
+    const final25 = games25list.length ? runSeason(games25list, {}) : {}
+    // 2. Carry 75% into this season's starting ratings (empty carry when no prior)
     const start26 = carryOver(final25)
     // 3. Walk 2026-27 games and snapshot per date
     const games26list = uniqueGames(games26)

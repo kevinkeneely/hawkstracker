@@ -278,7 +278,7 @@ function App() {
             <Route path="/compare/:ids" element={<ComparePage playerData={playerData} />} />
             <Route path="/career/:playerId" element={<CareerPage playerData={playerData} />} />
             <Route path="/games/:id" element={<BoxScorePage season={season} playerData={playerData} />} />
-            <Route path="/teams/:tricode" element={<TeamHomePage teamData={teamData} standingsData={standingsData} season={season} />} />
+            <Route path="/teams/:tricode" element={<TeamHomePage teamData={teamData} standingsData={standingsData} season={season} isCurrentSeason={season === CURRENT_SEASON} />} />
             <Route path="/shooting"   element={<ShootingPage   playerData={playerData} season={season} />} />
             <Route path="/defense"    element={<DefensePage    playerData={playerData} season={season} />} />
             <Route path="/playmaking" element={<PlaymakingPage playerData={playerData} season={season} />} />

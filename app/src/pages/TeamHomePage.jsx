@@ -25,7 +25,7 @@ import MatchupPreview from '../components/MatchupPreview'
  * reflect the selected team (e.g. BOS's player stats on /teams/BOS), that's
  * a much bigger lift — see the followup doc.
  */
-export default function TeamHomePage({ teamData, standingsData, season }) {
+export default function TeamHomePage({ teamData, standingsData, season, isCurrentSeason = true }) {
   const { tricode } = useParams()
   const upper = (tricode || '').toUpperCase()
 
@@ -75,11 +75,13 @@ export default function TeamHomePage({ teamData, standingsData, season }) {
         }}
       >
         <section className="home-elo" style={{ minWidth: 0, maxWidth: '100%', overflowX: 'hidden' }}>
-          <RollingPowerRating teamId={team.id} teamName={standingsRow.name} />
+          <RollingPowerRating teamId={team.id} teamName={standingsRow.name} season={season} />
         </section>
-        <section className="home-matchup" style={{ minWidth: 0, maxWidth: '100%', overflowX: 'hidden' }}>
-          <MatchupPreview teamId={team.id} />
-        </section>
+        {isCurrentSeason && (
+          <section className="home-matchup" style={{ minWidth: 0, maxWidth: '100%', overflowX: 'hidden' }}>
+            <MatchupPreview teamId={team.id} />
+          </section>
+        )}
       </div>
 
       {/* Row 2: KPI tiles (2×4) + Cumulative point differential. */}
