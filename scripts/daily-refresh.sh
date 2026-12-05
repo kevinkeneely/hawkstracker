@@ -45,6 +45,25 @@ echo "=========================================="
 echo "Daily refresh — $(date)"
 echo "=========================================="
 
+# ---- Branch guard (Dec 3, 2026) -------------------------------------------
+# The cron commits + pushes at the end — it MUST do that on `main`, not on
+# whatever branch happened to be checked out when the cron fired. This
+# bit on Dec 3 2026 when the working tree was left on `league-wide` after
+# Phase 1 work the night before: the AM cron silently committed to
+# league-wide instead of main, and production hawkstracker.com showed
+# stale data until a manual recovery. Guard against it by switching to
+# main up front. If the tree has uncommitted changes, this will fail and
+# the whole run aborts — next cron picks up once the tree is clean.
+current_branch=$(git rev-parse --abbrev-ref HEAD)
+if [ "$current_branch" != "main" ]; then
+    echo "[branch-guard] on '$current_branch', switching to main..."
+    git checkout main || {
+        echo "[branch-guard] ABORT: cannot switch to main (likely uncommitted changes in working tree). Resolve and the next cron will succeed."
+        exit 1
+    }
+    echo "[branch-guard] now on main."
+fi
+
 # Activate the virtual env so nba_api etc. are available
 source .venv/bin/activate
 

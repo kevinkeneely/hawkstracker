@@ -12751,7 +12751,7 @@
         "deflections": 0.5,
         "box_outs": 0.33,
         "pct_box_outs_off": 0.0,
-        "pct_box_outs_def": 1.0,
+        "pct_box_outs_def": 0.5,
         "loose_balls_recovered": 0.0,
         "charges_drawn": 0.0,
         "screen_assists": 0.33,
@@ -17398,7 +17398,7 @@
         "screen_ast_pts": 0.6
       },
       "per": 7.79,
-      "per_pctile": 0.066,
+      "per_pctile": 0.069,
       "pis": 9.44,
       "twi_plus": 75.57
     },
@@ -22246,7 +22246,7 @@
         "screen_ast_pts": 1.25
       },
       "per": 7.35,
-      "per_pctile": 0.048,
+      "per_pctile": 0.051,
       "pis": 7.69,
       "twi_plus": 68.05
     },
@@ -28684,8 +28684,8 @@
         "efg_pct": 0.5769230769230769,
         "ft_pct": 0.828,
         "fga": 2.6,
-        "fta": 1.2,
-        "fgm": 1.5,
+        "fta": 1.3,
+        "fgm": 1.4,
         "ppg": 3.9,
         "apg": 1.3,
         "mpg": 15.1,
@@ -31735,7 +31735,7 @@
         "tov_pct": 0.10800000000000001
       },
       "defense": {
-        "spg": 1.6,
+        "spg": 1.7,
         "bpg": 0.1,
         "rpg": 2.5,
         "orpg": 0.9,
@@ -34139,6 +34139,26 @@
           "fga": 25,
           "fgm": 12,
           "pct": 0.48
+        },
+        "mid": {
+          "fga": 11,
+          "fgm": 3,
+          "pct": 0.2727
+        },
+        "corner_3": {
+          "fga": 49,
+          "fgm": 19,
+          "pct": 0.3878
+        },
+        "l_corner_3": {
+          "fga": 28,
+          "fgm": 9,
+          "pct": 0.3214
+        },
+        "r_corner_3": {
+          "fga": 21,
+          "fgm": 10,
+          "pct": 0.4762
         },
         "above_break_3": {
           "fga": 74,
