@@ -106,3 +106,43 @@ export const TRICODE_TO_NICKNAME = {
 export function nicknameFor(tricode) {
   return TRICODE_TO_NICKNAME[tricode] || 'Hawks'  // Hawks as safe fallback
 }
+
+// Full "<City> <Nickname>" labels for the title subtitle and any other
+// place that needs the long form. TeamPicker.jsx keeps its own local
+// TEAM_LABELS for now — could be deduped to this map in a later pass.
+export const TRICODE_TO_FULL_NAME = {
+  ATL: 'Atlanta Hawks',
+  BOS: 'Boston Celtics',
+  CLE: 'Cleveland Cavaliers',
+  NOP: 'New Orleans Pelicans',
+  CHI: 'Chicago Bulls',
+  DAL: 'Dallas Mavericks',
+  DEN: 'Denver Nuggets',
+  GSW: 'Golden State Warriors',
+  HOU: 'Houston Rockets',
+  LAC: 'LA Clippers',
+  LAL: 'Los Angeles Lakers',
+  MIA: 'Miami Heat',
+  MIL: 'Milwaukee Bucks',
+  MIN: 'Minnesota Timberwolves',
+  BKN: 'Brooklyn Nets',
+  NYK: 'New York Knicks',
+  ORL: 'Orlando Magic',
+  IND: 'Indiana Pacers',
+  PHI: 'Philadelphia 76ers',
+  PHX: 'Phoenix Suns',
+  POR: 'Portland Trail Blazers',
+  SAC: 'Sacramento Kings',
+  SAS: 'San Antonio Spurs',
+  OKC: 'Oklahoma City Thunder',
+  TOR: 'Toronto Raptors',
+  UTA: 'Utah Jazz',
+  MEM: 'Memphis Grizzlies',
+  WAS: 'Washington Wizards',
+  DET: 'Detroit Pistons',
+  CHA: 'Charlotte Hornets',
+}
+
+export function fullNameFor(tricode) {
+  return TRICODE_TO_FULL_NAME[tricode] || 'Atlanta Hawks'
+}

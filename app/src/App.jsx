@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom'
 import PlayerStatsPage from './pages/PlayerStatsPage'
 import TeamPicker from './components/TeamPicker'
 import { useActiveTeam } from './contexts/TeamContext'
-import { nicknameFor } from './lib/teamIds'
+import { nicknameFor, fullNameFor } from './lib/teamIds'
 import StandingsPage from './pages/StandingsPage'
 import PlayerProfilePage from './pages/PlayerProfilePage'
 import TeamHomePage from './pages/TeamHomePage'
@@ -240,7 +240,7 @@ function App() {
           </button>
         </div>
         <Link to="/" style={{ color: "inherit", textDecoration: "none" }}><h1 className="site-title">{siteTitle}</h1></Link>
-        <p>Atlanta Hawks {playerData?.season ?? season ?? '2025–26'} season dashboard</p>
+        <p>{fullNameFor(activeTricode)} {playerData?.season ?? season ?? '2025–26'} season dashboard</p>
         {leaderboards?.generated_at && (
           <p className="last-updated">Updated {formatUpdatedAt(leaderboards.generated_at)}</p>
         )}
