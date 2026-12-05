@@ -9,6 +9,8 @@ import {
 import UpcomingGamePrediction from '../components/UpcomingGamePrediction'
 import UpcomingGamePlayerProjections from '../components/UpcomingGamePlayerProjections'
 import { HAWKS_TEAM_ID, TRICODE_TO_TEAM_ID } from '../lib/teamIds'
+import { BLOB_BOXSCORE_BASE } from '../lib/blob'
+import { useActiveTeam } from '../contexts/TeamContext'
 
 // Context: Set<number> of Hawks player ids. Any PlayerRow inside this
 // provider can read it with useContext(HawksIdsContext) to decide whether
@@ -114,6 +116,7 @@ function plusMinusClass(v) {
 
 export default function BoxScorePage({ season, playerData }) {
   const { id } = useParams()
+  const { activeTricode, activeTeamId } = useActiveTeam()
 
   // Build the Hawks id Set once per playerData change — shared with every
   // PlayerRow below via <HawksIdsContext.Provider>.
@@ -143,13 +146,13 @@ export default function BoxScorePage({ season, playerData }) {
 
   useEffect(() => {
     if (category === 'hustle' && !hustle && !hustleError) {
-      fetch(`/boxscores/${id}-hustle.json`)
+      fetch(`${BLOB_BOXSCORE_BASE}/${id}-hustle.json`)
         .then((r) => (r.ok ? r.json() : Promise.reject(new Error('not available'))))
         .then((d) => setHustle(d?.boxScoreHustle || null))
         .catch((e) => setHustleError(e.message))
     }
     if (category === 'defense' && !defense && !defenseError) {
-      fetch(`/boxscores/${id}-defensive.json`)
+      fetch(`${BLOB_BOXSCORE_BASE}/${id}-defensive.json`)
         .then((r) => (r.ok ? r.json() : Promise.reject(new Error('not available'))))
         .then((d) => setDefense(d?.boxScoreDefensive || null))
         .catch((e) => setDefenseError(e.message))
@@ -158,13 +161,13 @@ export default function BoxScorePage({ season, playerData }) {
     // needs the scoring file. Fire whichever requests are missing.
     const needsPlayerTrack = category === 'playmaking' || category === 'shooting'
     if (needsPlayerTrack && !playerTrack && !playerTrackError) {
-      fetch(`/boxscores/${id}-player-track.json`)
+      fetch(`${BLOB_BOXSCORE_BASE}/${id}-player-track.json`)
         .then((r) => (r.ok ? r.json() : Promise.reject(new Error('not available'))))
         .then((d) => setPlayerTrack(d?.boxScorePlayerTrack || null))
         .catch((e) => setPlayerTrackError(e.message))
     }
     if (category === 'shooting' && !scoring && !scoringError) {
-      fetch(`/boxscores/${id}-scoring.json`)
+      fetch(`${BLOB_BOXSCORE_BASE}/${id}-scoring.json`)
         .then((r) => (r.ok ? r.json() : Promise.reject(new Error('not available'))))
         .then((d) => setScoring(d?.boxScoreScoring || null))
         .catch((e) => setScoringError(e.message))
@@ -174,27 +177,36 @@ export default function BoxScorePage({ season, playerData }) {
   useEffect(() => {
     setLoaded(false)
     Promise.all([
-      fetch(`/boxscores/${id}.json`)
+      fetch(`${BLOB_BOXSCORE_BASE}/${id}.json`)
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null),
       season
-        ? fetch(`/schedule-${season}.json`)
-            .then((r) => (r.ok ? r.json() : null))
-            .catch(() => null)
+        ? (activeTricode === 'ATL'
+            ? fetch(`/schedule-${season}.json`)
+                .then((r) => (r.ok ? r.json() : null))
+                .catch(() => null)
+            : fetch(`/league_schedule-${season}.json`)
+                .then((r) => (r.ok ? r.json() : null))
+                .catch(() => null)
+                .then((ls) =>
+                  ls
+                    ? { games: ls.schedules_by_team?.[activeTeamId]?.games || [] }
+                    : null
+                ))
         : Promise.resolve(null),
     ]).then(([b, s]) => {
       setBox(b)
       setSchedule(s)
       setLoaded(true)
     })
-  }, [id, season])
+  }, [id, season, activeTricode, activeTeamId])
 
   if (!loaded) return <p>Loading…</p>
 
   const game = schedule?.games?.find((g) => g.game_id === id)
 
   // Upcoming game — no box score yet
-  if (!box && game && game.status_code !== 3) {
+  if (!box && game && game.status_code !== 3 && activeTricode === 'ATL') {
     const vsAt = game.home_away === 'home' ? 'vs' : '@'
     return (
       <div className="boxscore">
@@ -370,6 +382,7 @@ export default function BoxScorePage({ season, playerData }) {
 }
 
 function TeamBox({ team, players }) {
+  const { activeTricode } = useActiveTeam()
   const starters = players
     .filter((p) => p.pos)
     .sort((a, b) => (b.min ?? 0) - (a.min ?? 0))
@@ -378,7 +391,7 @@ function TeamBox({ team, players }) {
     .sort((a, b) => (b.min ?? 0) - (a.min ?? 0))
   const dnp = players.filter((p) => !p.pos && !p.min)
 
-  const teamClass = team === 'ATL' ? 'is-hawks' : 'is-opponent'
+  const teamClass = team === activeTricode ? 'is-active-team' : 'is-opponent'
   return (
     <section className={`boxscore-team ${teamClass}`}>
       <h2><Link to={`/teams/${team}`} className="boxscore-team-section-link" title={`Open ${team} team page`}>{team}</Link></h2>
@@ -524,13 +537,14 @@ function HustleView({ hustle, error, teamsOrder }) {
 }
 
 function HustleTeamBox({ team }) {
+  const { activeTricode } = useActiveTeam()
   const players = (team.players || []).filter((p) => {
     // Skip DNPs — their statistics block is empty/zero. Keep anyone with any
     // minutes.
     const mins = p.statistics?.minutes
     return mins && mins !== '0:00' && mins !== '00:00'
   })
-  const teamClass = team.teamTricode === 'ATL' ? 'is-hawks' : 'is-opponent'
+  const teamClass = team.teamTricode === activeTricode ? 'is-active-team' : 'is-opponent'
   return (
     <section className={`boxscore-team ${teamClass}`}>
       <h2><Link to={`/teams/${team.teamTricode}`} className="boxscore-team-section-link" title={`Open ${team.teamTricode} team page`}>{team.teamTricode}</Link></h2>
@@ -628,11 +642,12 @@ function DefenseView({ defense, error, teamsOrder }) {
 }
 
 function DefenseTeamBox({ team }) {
+  const { activeTricode } = useActiveTeam()
   const players = (team.players || []).filter((p) => {
     const m = p.statistics?.matchupMinutes
     return m && m !== '0:00' && m !== '00:00'
   })
-  const teamClass = team.teamTricode === 'ATL' ? 'is-hawks' : 'is-opponent'
+  const teamClass = team.teamTricode === activeTricode ? 'is-active-team' : 'is-opponent'
   return (
     <section className={`boxscore-team ${teamClass}`}>
       <h2><Link to={`/teams/${team.teamTricode}`} className="boxscore-team-section-link" title={`Open ${team.teamTricode} team page`}>{team.teamTricode}</Link></h2>
@@ -726,8 +741,9 @@ function ShootingView({ playerTrack, scoring, error, teamsOrder }) {
 }
 
 function ShootingTeamBox({ team }) {
+  const { activeTricode } = useActiveTeam()
   const players = (team.players || []).filter(playedMinutes)
-  const teamClass = team.teamTricode === 'ATL' ? 'is-hawks' : 'is-opponent'
+  const teamClass = team.teamTricode === activeTricode ? 'is-active-team' : 'is-opponent'
   return (
     <section className={`boxscore-team ${teamClass}`}>
       <h2><Link to={`/teams/${team.teamTricode}`} className="boxscore-team-section-link" title={`Open ${team.teamTricode} team page`}>{team.teamTricode}</Link></h2>
@@ -800,8 +816,9 @@ function PlaymakingView({ playerTrack, error, teamsOrder }) {
 }
 
 function PlaymakingTeamBox({ team }) {
+  const { activeTricode } = useActiveTeam()
   const players = (team.players || []).filter(playedMinutes)
-  const teamClass = team.teamTricode === 'ATL' ? 'is-hawks' : 'is-opponent'
+  const teamClass = team.teamTricode === activeTricode ? 'is-active-team' : 'is-opponent'
   return (
     <section className={`boxscore-team ${teamClass}`}>
       <h2><Link to={`/teams/${team.teamTricode}`} className="boxscore-team-section-link" title={`Open ${team.teamTricode} team page`}>{team.teamTricode}</Link></h2>
