@@ -22,19 +22,34 @@ For each Hawks player we attach two shapes:
 
 Only Hawks get this data. The full league files stay on disk for potential
 league-leaderboard work later.
+
+Season routing: all paths derive from pipeline.config.SEASON. Daily cron
+runs without HAWKSTRACKER_SEASON set, so it operates on the current
+season (what SEASON defaults to). For past-season regens (e.g. after
+running compute_rapm with --through 2025-26), run this with
+HAWKSTRACKER_SEASON=2025-26 to merge the new per-season files into the
+archived hawksData-2025-26.json. See followups #39 for the Dec 6 2026
+case that motivated this flag.
 """
 import json
 from pathlib import Path
 import re
 
+from pipeline.config import SEASON
+
 PUB = Path("app/public")
-HAWKS_PATH = PUB / "hawksData-2026-27.json"
-RAPM_1YR_CURRENT = PUB / "engelmann_rapm-1yr-2026-27.json"
-RAPM_3YR_CURRENT = PUB / "engelmann_rapm-3yr-2026-27.json"
+HAWKS_PATH = PUB / f"hawksData-{SEASON}.json"
+RAPM_1YR_CURRENT = PUB / f"engelmann_rapm-1yr-{SEASON}.json"
+RAPM_3YR_CURRENT = PUB / f"engelmann_rapm-3yr-{SEASON}.json"
 
 # Any file matching this pattern becomes an entry in rapm_history.
 RAPM_HISTORY_GLOB = "engelmann_rapm-1yr-*.json"
 SEASON_FROM_PATH = re.compile(r"engelmann_rapm-1yr-(\d{4}-\d{2})\.json")
+
+def _prior_season(s, n):
+    """'2026-27' with n=2 -> '2024-25'. Walks back n years from the start year."""
+    start = int(s.split('-')[0])
+    return f"{start-n}-{str(start-n+1)[-2:]}"
 
 def load(p): return json.loads(p.read_text())
 
@@ -69,7 +84,9 @@ for player in hawks_data["players"]:
     player["rapm"] = {"1yr": subset(r1), "3yr": subset(r3)}
     attached_current += 1
 
-# --- 2. Per-season history (every 1yr file on disk) -----------------------
+# --- 2. Per-season history (every 1yr file on disk up to SEASON) ---------
+# Past-season regens: exclude seasons that came AFTER the target season so
+# a 2025-26 hawksData doesn't end up with 2026-27 in its history dict.
 history_files = sorted(PUB.glob(RAPM_HISTORY_GLOB))
 # Build { season_str: { player_id: subset } } once, then pivot per player
 by_season = {}
@@ -78,6 +95,8 @@ for f in history_files:
     if not m:
         continue
     season = m.group(1)
+    if season > SEASON:  # lexical compare on YYYY-YY sorts chronologically
+        continue
     data = load(f)
     by_season[season] = {p["player_id"]: subset(p) for p in data["players"]}
 
@@ -102,17 +121,18 @@ hawks_data["rapm_meta"] = {
     "qualifier":    "500+ possessions in window for percentile rank",
     "snapshot_end": "2026-11-15",
     "windows":      {
-        "1yr": {"seasons": ["2026-27"],                           "n_players": rapm_1yr["n_players"], "n_poss": rapm_1yr["n_possessions"]},
-        "3yr": {"seasons": ["2024-25", "2025-26", "2026-27"],     "n_players": rapm_3yr["n_players"], "n_poss": rapm_3yr["n_possessions"]},
+        "1yr": {"seasons": [SEASON],                                                 "n_players": rapm_1yr["n_players"], "n_poss": rapm_1yr["n_possessions"]},
+        "3yr": {"seasons": [_prior_season(SEASON, 2), _prior_season(SEASON, 1), SEASON], "n_players": rapm_3yr["n_players"], "n_poss": rapm_3yr["n_possessions"]},
     },
     "history_seasons": seasons_sorted_desc,
 }
 
 HAWKS_PATH.write_text(json.dumps(hawks_data, indent=2))
 
+print(f"[merge-rapm] season={SEASON}")
 print(f"[merge-rapm] current-snapshot RAPM: {attached_current} Hawks")
-print(f"[merge-rapm] per-season history: {len(seasons_sorted_desc)} seasons on disk")
-print(f"[merge-rapm] history seasons: {seasons_sorted_desc[-1]} → {seasons_sorted_desc[0]}")
+print(f"[merge-rapm] per-season history: {len(seasons_sorted_desc)} seasons on disk (filtered to <= {SEASON})")
+print(f"[merge-rapm] history seasons: {seasons_sorted_desc[-1]} -> {seasons_sorted_desc[0]}")
 print()
 print(f"{'Name':<22} {'History seasons':>16}")
 for name, n in sorted(history_counts, key=lambda x: -x[1]):
