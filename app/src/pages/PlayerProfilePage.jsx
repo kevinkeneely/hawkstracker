@@ -43,7 +43,7 @@ export default function PlayerProfilePage({ playerData, season, leagueBaseline, 
   // NonHawksProfile fetches the per-player game log file itself and
   // 404s gracefully to "Player not found" if we don't have one.
   if (!player) {
-    return <NonHawksProfile playerId={playerId} season={season} />
+    return <NonHawksProfile playerId={playerId} season={season} leagueBaseline={leagueBaseline} />
   }
 
   const headshotUrl = `/nba-headshots/${player.id}.png`
@@ -914,11 +914,19 @@ function CompareSelector({ currentPlayerId, playerData }) {
 // browser history rather than /players so the user returns to where
 // they came from (typically a box score where they clicked the name).
 // Added Dec 1 as Phase 5 of #35.
-function NonHawksProfile({ playerId, season }) {
+function NonHawksProfile({ playerId, season, leagueBaseline }) {
   const navigate = useNavigate()
   const [roster, setRoster] = useState({ status: 'loading', entry: null, team: null })
   const [gameLog, setGameLog] = useState({ status: 'loading', data: null })
   const [injury, setInjury] = useState(null)
+  // RAPM + zones data (Option A — Dec 6, 2026). Used by the RAPM and
+  // Shot Charts tabs. All three fetches degrade gracefully when the
+  // underlying files are missing (past seasons lack the 3yr RAPM file;
+  // some players may not be in league_leaderboards; etc.).
+  const [rapm1yr, setRapm1yr] = useState(null)
+  const [rapm3yr, setRapm3yr] = useState(null)
+  const [rapmHistory, setRapmHistory] = useState(null)
+  const [zones, setZones] = useState(null)
 
   // Fetch per-player game log file first — if it 404s, the player isn't
   // one we have data for and we show the "Player not found" fallback.
@@ -964,6 +972,92 @@ function NonHawksProfile({ playerId, season }) {
         if (cancelled || !d) return
         const entry = d.players?.[String(playerId)]
         if (entry) setInjury(entry)
+      })
+      .catch(() => {})
+    return () => { cancelled = true }
+  }, [playerId, season])
+
+  // RAPM current snapshot (1yr + 3yr) — use the same SPA-fallback-safe
+  // JSON-parse pattern we use elsewhere (missing files return the HTML
+  // SPA shell with 200 OK, not a real 404, in both Vite dev and Vercel
+  // prod). 3yr file only exists for the current season (2026-27) — past
+  // seasons get null and RapmTab renders em-dashes.
+  useEffect(() => {
+    let cancelled = false
+    const safeJsonFetch = (url) => fetch(url).then(async (r) => {
+      if (!r.ok) return null
+      const text = await r.text()
+      try { return JSON.parse(text) } catch { return null }
+    }).catch(() => null)
+    Promise.all([
+      safeJsonFetch(`/engelmann_rapm-1yr-${season}.json`),
+      safeJsonFetch(`/engelmann_rapm-3yr-${season}.json`),
+    ]).then(([f1, f3]) => {
+      if (cancelled) return
+      const pick = (file) => {
+        if (!file?.players) return null
+        const entry = file.players.find((p) => p.player_id === playerId)
+        if (!entry) return null
+        return {
+          off:          Math.round(entry.off_rapm * 100) / 100,
+          def:          Math.round(entry.def_rapm * 100) / 100,
+          total:        Math.round(entry.total_rapm * 100) / 100,
+          off_pctile:   entry.off_rapm_pctile,
+          def_pctile:   entry.def_rapm_pctile,
+          total_pctile: entry.total_rapm_pctile,
+          poss:         entry.poss,
+        }
+      }
+      setRapm1yr(pick(f1))
+      setRapm3yr(pick(f3))
+    })
+    return () => { cancelled = true }
+  }, [playerId, season])
+
+  // RAPM per-season history — walk every engelmann_rapm-1yr-*.json file we
+  // have on disk. For simplicity we hardcode the known season range (same
+  // range the pipeline runs for). RapmTab shows the single-line career
+  // chart when history is non-empty.
+  useEffect(() => {
+    let cancelled = false
+    const SEASONS = [
+      '2013-14','2014-15','2015-16','2016-17','2017-18','2018-19','2019-20',
+      '2020-21','2021-22','2022-23','2023-24','2024-25','2025-26','2026-27',
+    ]
+    const safeJsonFetch = (url) => fetch(url).then(async (r) => {
+      if (!r.ok) return null
+      const text = await r.text()
+      try { return JSON.parse(text) } catch { return null }
+    }).catch(() => null)
+    Promise.all(SEASONS.map((s) => safeJsonFetch(`/engelmann_rapm-1yr-${s}.json`)))
+      .then((files) => {
+        if (cancelled) return
+        const history = {}
+        files.forEach((f, i) => {
+          if (!f?.players) return
+          const e = f.players.find((p) => p.player_id === playerId)
+          if (!e) return
+          history[SEASONS[i]] = {
+            total:        Math.round(e.total_rapm * 100) / 100,
+            total_pctile: e.total_rapm_pctile,
+            poss:         e.poss,
+          }
+        })
+        setRapmHistory(Object.keys(history).length ? history : null)
+      })
+    return () => { cancelled = true }
+  }, [playerId])
+
+  // Shot zones for ShotChart — pulled from league_leaderboards (every
+  // qualifying player has the zone aggregate with fga/fgm/pct per zone).
+  useEffect(() => {
+    let cancelled = false
+    fetch(`/league_leaderboards-${season}.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (cancelled || !d?.players) return
+        const entry = d.players.find((p) => p.id === playerId)
+        setZones(entry?.zones || null)
       })
       .catch(() => {})
     return () => { cancelled = true }
@@ -1019,15 +1113,43 @@ function NonHawksProfile({ playerId, season }) {
         </div>
       </header>
 
-      {/* Single-tab layout: just Game Logs. Reuses the same GameLogsTab
-          Hawks profiles use — passes a minimal {id, name} object since
-          the component only reads those two fields. */}
+      {/* Multi-tab layout (Option A, Dec 6 2026): Game Logs, RAPM, Shot
+          Charts. RAPM + Shot Charts tabs are populated by the fetches
+          above and reuse the same components Hawks profiles use. Tabs
+          that need Hawks-only enrichment (Traditional/Advanced/Hustle/
+          Tracking/Career Comparison) are deferred to Option C. */}
       <Tabs
         tabs={[
           {
             key: 'game-logs',
             label: 'Game Logs',
             content: <GameLogsTab player={playerLike} season={season} />,
+          },
+          {
+            key: 'rapm',
+            label: 'RAPM',
+            content: <RapmTab
+              players={[{
+                id: playerId,
+                name,
+                rapm: { '1yr': rapm1yr, '3yr': rapm3yr },
+                rapm_history: rapmHistory || undefined,
+              }]}
+              singlePlayer={true}
+            />,
+          },
+          {
+            key: 'shot-charts',
+            label: 'Shot Charts',
+            // playerData={{players: []}} disables cross-player compare
+            // for now — Option C would wire this to league-wide so users
+            // can compare any player to any player.
+            content: <ShotChartTab
+              player={{ id: playerId, name, zones: zones || {} }}
+              season={season}
+              leagueBaseline={leagueBaseline}
+              playerData={{ players: [] }}
+            />,
           },
         ]}
       />
