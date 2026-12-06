@@ -2,132 +2,513 @@
   "season": "2026-27",
   "team_id": 1610612757,
   "team_abbr": "POR",
-  "generated_at": "2026-12-06T07:40:00Z",
+  "generated_at": "2026-12-06T18:48:47Z",
   "min_gp": 10,
   "players": [
     {
       "id": 1642270,
       "name": "Donovan Clingan",
-      "gp": 22,
+      "gp": 23,
       "shooting_tracking": {
         "cs": {
           "fgm": {
-            "value": 4.0,
-            "pctile": 0.9315
+            "value": 3.96,
+            "pctile": 0.9317
           },
           "fga": {
-            "value": 6.95,
-            "pctile": 0.874
+            "value": 6.91,
+            "pctile": 0.8716
           },
           "fg_pct": {
-            "value": 0.575,
-            "pctile": 0.863
+            "value": 0.572,
+            "pctile": 0.8634
           },
           "efg_pct": {
-            "value": 0.611,
-            "pctile": 0.6712
+            "value": 0.607,
+            "pctile": 0.6585
           },
           "fg3m": {
-            "value": 0.5,
-            "pctile": 0.2767
+            "value": 0.48,
+            "pctile": 0.2732
           },
           "fg3a": {
-            "value": 1.77,
-            "pctile": 0.2904
+            "value": 1.78,
+            "pctile": 0.2951
           },
           "fg3_pct": {
-            "value": 0.282,
-            "pctile": 0.2018
+            "value": 0.268,
+            "pctile": 0.1599
           }
         },
         "pullup": {
           "fgm": {
-            "value": 0.59,
-            "pctile": 0.4341
+            "value": 0.65,
+            "pctile": 0.4767
           },
           "fga": {
-            "value": 1.27,
-            "pctile": 0.4176
+            "value": 1.3,
+            "pctile": 0.4274
           },
           "fg_pct": {
-            "value": 0.464,
-            "pctile": 0.5714
+            "value": 0.5,
+            "pctile": 0.6986
           },
           "efg_pct": {
-            "value": 0.589,
-            "pctile": 0.8489
+            "value": 0.65,
+            "pctile": 0.926
           },
           "fg3m": {
-            "value": 0.32,
-            "pctile": 0.7995
+            "value": 0.39,
+            "pctile": 0.8356
           },
           "fg3a": {
-            "value": 0.64,
-            "pctile": 0.6896
+            "value": 0.7,
+            "pctile": 0.7178
           },
           "fg3_pct": {
-            "value": 0.5,
-            "pctile": 0.8172
+            "value": 0.563,
+            "pctile": 0.9175
           }
         },
         "contested": {
           "fgm": {
-            "value": 3.23,
-            "pctile": 0.8521
+            "value": 3.13,
+            "pctile": 0.847
           },
           "fga": {
-            "value": 5.05,
-            "pctile": 0.7671
+            "value": 4.87,
+            "pctile": 0.7486
           },
           "fg_pct": {
-            "value": 0.6396,
-            "pctile": 0.9178
+            "value": 0.6427,
+            "pctile": 0.929
           },
           "efg_pct": {
-            "value": 0.6535,
-            "pctile": 0.9178
+            "value": 0.6561,
+            "pctile": 0.9372
           },
           "fg3m": {
-            "value": 0.14,
-            "pctile": 0.6822
+            "value": 0.13,
+            "pctile": 0.6612
           },
           "fg3a": {
-            "value": 0.37,
-            "pctile": 0.6027
+            "value": 0.35,
+            "pctile": 0.5956
           },
           "fg3_pct": {
-            "value": 0.3784,
-            "pctile": 0.7432
+            "value": 0.3714,
+            "pctile": 0.7338
           }
         },
         "uncontested": {
           "fgm": {
-            "value": 1.28,
-            "pctile": 0.3846
+            "value": 1.4,
+            "pctile": 0.4411
           },
           "fga": {
-            "value": 2.86,
-            "pctile": 0.3681
+            "value": 3.04,
+            "pctile": 0.3945
           },
           "fg_pct": {
-            "value": 0.4476,
-            "pctile": 0.6071
+            "value": 0.4605,
+            "pctile": 0.6658
           },
           "efg_pct": {
-            "value": 0.5752,
-            "pctile": 0.6099
+            "value": 0.5888,
+            "pctile": 0.6658
           },
           "fg3m": {
-            "value": 0.73,
-            "pctile": 0.3736
+            "value": 0.78,
+            "pctile": 0.3973
           },
           "fg3a": {
-            "value": 2.05,
-            "pctile": 0.3434
+            "value": 2.13,
+            "pctile": 0.3699
           },
           "fg3_pct": {
-            "value": 0.3561,
-            "pctile": 0.516
+            "value": 0.3662,
+            "pctile": 0.5652
+          }
+        }
+      }
+    },
+    {
+      "id": 1630703,
+      "name": "Scoot Henderson",
+      "gp": 23,
+      "shooting_tracking": {
+        "cs": {
+          "fgm": {
+            "value": 1.52,
+            "pctile": 0.3251
+          },
+          "fga": {
+            "value": 3.83,
+            "pctile": 0.3962
+          },
+          "fg_pct": {
+            "value": 0.398,
+            "pctile": 0.2459
+          },
+          "efg_pct": {
+            "value": 0.534,
+            "pctile": 0.3552
+          },
+          "fg3m": {
+            "value": 1.04,
+            "pctile": 0.571
+          },
+          "fg3a": {
+            "value": 2.87,
+            "pctile": 0.5383
+          },
+          "fg3_pct": {
+            "value": 0.364,
+            "pctile": 0.5698
+          }
+        },
+        "pullup": {
+          "fgm": {
+            "value": 1.52,
+            "pctile": 0.726
+          },
+          "fga": {
+            "value": 4.04,
+            "pctile": 0.7753
+          },
+          "fg_pct": {
+            "value": 0.376,
+            "pctile": 0.2575
+          },
+          "efg_pct": {
+            "value": 0.392,
+            "pctile": 0.2411
+          },
+          "fg3m": {
+            "value": 0.13,
+            "pctile": 0.5808
+          },
+          "fg3a": {
+            "value": 1.26,
+            "pctile": 0.8548
+          },
+          "fg3_pct": {
+            "value": 0.103,
+            "pctile": 0.2577
+          }
+        },
+        "contested": {
+          "fgm": {
+            "value": 1.79,
+            "pctile": 0.612
+          },
+          "fga": {
+            "value": 3.61,
+            "pctile": 0.6148
+          },
+          "fg_pct": {
+            "value": 0.4958,
+            "pctile": 0.5191
+          },
+          "efg_pct": {
+            "value": 0.5083,
+            "pctile": 0.4645
+          },
+          "fg3m": {
+            "value": 0.09,
+            "pctile": 0.5601
+          },
+          "fg3a": {
+            "value": 0.47,
+            "pctile": 0.6639
+          },
+          "fg3_pct": {
+            "value": 0.1915,
+            "pctile": 0.3379
+          }
+        },
+        "uncontested": {
+          "fgm": {
+            "value": 1.91,
+            "pctile": 0.5918
+          },
+          "fga": {
+            "value": 5.87,
+            "pctile": 0.7534
+          },
+          "fg_pct": {
+            "value": 0.3254,
+            "pctile": 0.0959
+          },
+          "efg_pct": {
+            "value": 0.4259,
+            "pctile": 0.1068
+          },
+          "fg3m": {
+            "value": 1.18,
+            "pctile": 0.6082
+          },
+          "fg3a": {
+            "value": 4.26,
+            "pctile": 0.7616
+          },
+          "fg3_pct": {
+            "value": 0.277,
+            "pctile": 0.1913
+          }
+        }
+      }
+    },
+    {
+      "id": 1631321,
+      "name": "Sidy Cissoko",
+      "gp": 23,
+      "shooting_tracking": {
+        "cs": {
+          "fgm": {
+            "value": 1.87,
+            "pctile": 0.459
+          },
+          "fga": {
+            "value": 4.83,
+            "pctile": 0.5738
+          },
+          "fg_pct": {
+            "value": 0.387,
+            "pctile": 0.2022
+          },
+          "efg_pct": {
+            "value": 0.523,
+            "pctile": 0.2978
+          },
+          "fg3m": {
+            "value": 1.3,
+            "pctile": 0.694
+          },
+          "fg3a": {
+            "value": 4.09,
+            "pctile": 0.8115
+          },
+          "fg3_pct": {
+            "value": 0.319,
+            "pctile": 0.3285
+          }
+        },
+        "pullup": {
+          "fgm": {
+            "value": 0.57,
+            "pctile": 0.4247
+          },
+          "fga": {
+            "value": 1.13,
+            "pctile": 0.3671
+          },
+          "fg_pct": {
+            "value": 0.5,
+            "pctile": 0.6986
+          },
+          "efg_pct": {
+            "value": 0.5,
+            "pctile": 0.5315
+          },
+          "fg3m": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3a": {
+            "value": 0.09,
+            "pctile": 0.3123
+          },
+          "fg3_pct": {
+            "value": 0.0,
+            "pctile": 0.0
+          }
+        },
+        "contested": {
+          "fgm": {
+            "value": 0.56,
+            "pctile": 0.1667
+          },
+          "fga": {
+            "value": 1.39,
+            "pctile": 0.1995
+          },
+          "fg_pct": {
+            "value": 0.4029,
+            "pctile": 0.1749
+          },
+          "efg_pct": {
+            "value": 0.4173,
+            "pctile": 0.1448
+          },
+          "fg3m": {
+            "value": 0.04,
+            "pctile": 0.3934
+          },
+          "fg3a": {
+            "value": 0.31,
+            "pctile": 0.5601
+          },
+          "fg3_pct": {
+            "value": 0.129,
+            "pctile": 0.273
+          }
+        },
+        "uncontested": {
+          "fgm": {
+            "value": 1.74,
+            "pctile": 0.5479
+          },
+          "fga": {
+            "value": 4.13,
+            "pctile": 0.5425
+          },
+          "fg_pct": {
+            "value": 0.4213,
+            "pctile": 0.4932
+          },
+          "efg_pct": {
+            "value": 0.5581,
+            "pctile": 0.5507
+          },
+          "fg3m": {
+            "value": 1.13,
+            "pctile": 0.5918
+          },
+          "fg3a": {
+            "value": 3.44,
+            "pctile": 0.6247
+          },
+          "fg3_pct": {
+            "value": 0.3285,
+            "pctile": 0.3652
+          }
+        }
+      }
+    },
+    {
+      "id": 1641739,
+      "name": "Toumani Camara",
+      "gp": 23,
+      "shooting_tracking": {
+        "cs": {
+          "fgm": {
+            "value": 3.3,
+            "pctile": 0.8333
+          },
+          "fga": {
+            "value": 7.52,
+            "pctile": 0.9126
+          },
+          "fg_pct": {
+            "value": 0.439,
+            "pctile": 0.4262
+          },
+          "efg_pct": {
+            "value": 0.598,
+            "pctile": 0.6202
+          },
+          "fg3m": {
+            "value": 2.39,
+            "pctile": 0.9727
+          },
+          "fg3a": {
+            "value": 6.17,
+            "pctile": 0.9754
+          },
+          "fg3_pct": {
+            "value": 0.387,
+            "pctile": 0.657
+          }
+        },
+        "pullup": {
+          "fgm": {
+            "value": 1.04,
+            "pctile": 0.6055
+          },
+          "fga": {
+            "value": 2.39,
+            "pctile": 0.6219
+          },
+          "fg_pct": {
+            "value": 0.436,
+            "pctile": 0.4466
+          },
+          "efg_pct": {
+            "value": 0.464,
+            "pctile": 0.4301
+          },
+          "fg3m": {
+            "value": 0.13,
+            "pctile": 0.5808
+          },
+          "fg3a": {
+            "value": 0.61,
+            "pctile": 0.6822
+          },
+          "fg3_pct": {
+            "value": 0.214,
+            "pctile": 0.3677
+          }
+        },
+        "contested": {
+          "fgm": {
+            "value": 1.21,
+            "pctile": 0.4508
+          },
+          "fga": {
+            "value": 2.48,
+            "pctile": 0.4317
+          },
+          "fg_pct": {
+            "value": 0.4879,
+            "pctile": 0.4918
+          },
+          "efg_pct": {
+            "value": 0.4879,
+            "pctile": 0.3552
+          },
+          "fg3m": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3a": {
+            "value": 0.26,
+            "pctile": 0.5328
+          },
+          "fg3_pct": {
+            "value": 0.0,
+            "pctile": 0.0
+          }
+        },
+        "uncontested": {
+          "fgm": {
+            "value": 2.92,
+            "pctile": 0.8247
+          },
+          "fga": {
+            "value": 6.96,
+            "pctile": 0.8466
+          },
+          "fg_pct": {
+            "value": 0.4195,
+            "pctile": 0.474
+          },
+          "efg_pct": {
+            "value": 0.5941,
+            "pctile": 0.6849
+          },
+          "fg3m": {
+            "value": 2.43,
+            "pctile": 0.9562
+          },
+          "fg3a": {
+            "value": 6.22,
+            "pctile": 0.9534
+          },
+          "fg3_pct": {
+            "value": 0.3907,
+            "pctile": 0.6696
           }
         }
       }
@@ -140,502 +521,121 @@
         "cs": {
           "fgm": {
             "value": 2.14,
-            "pctile": 0.5644
+            "pctile": 0.571
           },
           "fga": {
             "value": 4.86,
-            "pctile": 0.5753
+            "pctile": 0.5765
           },
           "fg_pct": {
             "value": 0.439,
-            "pctile": 0.4274
+            "pctile": 0.4262
           },
           "efg_pct": {
             "value": 0.584,
-            "pctile": 0.5671
+            "pctile": 0.5656
           },
           "fg3m": {
             "value": 1.41,
-            "pctile": 0.7397
+            "pctile": 0.7404
           },
           "fg3a": {
             "value": 3.5,
-            "pctile": 0.6822
+            "pctile": 0.6803
           },
           "fg3_pct": {
             "value": 0.403,
-            "pctile": 0.7456
+            "pctile": 0.7413
           }
         },
         "pullup": {
           "fgm": {
             "value": 1.5,
-            "pctile": 0.7225
+            "pctile": 0.7178
           },
           "fga": {
             "value": 3.45,
-            "pctile": 0.7335
+            "pctile": 0.7315
           },
           "fg_pct": {
             "value": 0.434,
-            "pctile": 0.4396
+            "pctile": 0.4384
           },
           "efg_pct": {
             "value": 0.48,
-            "pctile": 0.478
+            "pctile": 0.474
           },
           "fg3m": {
             "value": 0.32,
-            "pctile": 0.7995
+            "pctile": 0.8
           },
           "fg3a": {
             "value": 1.27,
-            "pctile": 0.8599
+            "pctile": 0.8603
           },
           "fg3_pct": {
             "value": 0.25,
-            "pctile": 0.4138
+            "pctile": 0.4089
           }
         },
         "contested": {
           "fgm": {
             "value": 1.5,
-            "pctile": 0.5425
+            "pctile": 0.5464
           },
           "fga": {
             "value": 3.73,
-            "pctile": 0.6301
+            "pctile": 0.6311
           },
           "fg_pct": {
             "value": 0.4021,
-            "pctile": 0.1699
+            "pctile": 0.1721
           },
           "efg_pct": {
             "value": 0.4209,
-            "pctile": 0.1452
+            "pctile": 0.1503
           },
           "fg3m": {
             "value": 0.14,
-            "pctile": 0.6822
+            "pctile": 0.6831
           },
           "fg3a": {
             "value": 0.5,
-            "pctile": 0.6849
+            "pctile": 0.6885
           },
           "fg3_pct": {
             "value": 0.28,
-            "pctile": 0.5342
+            "pctile": 0.5256
           }
         },
         "uncontested": {
           "fgm": {
             "value": 2.95,
-            "pctile": 0.8297
+            "pctile": 0.8329
           },
           "fga": {
             "value": 6.37,
-            "pctile": 0.7912
+            "pctile": 0.7918
           },
           "fg_pct": {
             "value": 0.4631,
-            "pctile": 0.6731
+            "pctile": 0.674
           },
           "efg_pct": {
             "value": 0.6279,
-            "pctile": 0.7775
+            "pctile": 0.7808
           },
           "fg3m": {
             "value": 2.1,
-            "pctile": 0.9121
+            "pctile": 0.9178
           },
           "fg3a": {
             "value": 5.05,
-            "pctile": 0.8681
+            "pctile": 0.8685
           },
           "fg3_pct": {
             "value": 0.4158,
-            "pctile": 0.7697
-          }
-        }
-      }
-    },
-    {
-      "id": 1630703,
-      "name": "Scoot Henderson",
-      "gp": 22,
-      "shooting_tracking": {
-        "cs": {
-          "fgm": {
-            "value": 1.5,
-            "pctile": 0.3123
-          },
-          "fga": {
-            "value": 3.82,
-            "pctile": 0.3945
-          },
-          "fg_pct": {
-            "value": 0.393,
-            "pctile": 0.2219
-          },
-          "efg_pct": {
-            "value": 0.524,
-            "pctile": 0.3096
-          },
-          "fg3m": {
-            "value": 1.0,
-            "pctile": 0.5452
-          },
-          "fg3a": {
-            "value": 2.82,
-            "pctile": 0.5288
-          },
-          "fg3_pct": {
-            "value": 0.355,
-            "pctile": 0.5205
-          }
-        },
-        "pullup": {
-          "fgm": {
-            "value": 1.45,
-            "pctile": 0.706
-          },
-          "fga": {
-            "value": 3.91,
-            "pctile": 0.7582
-          },
-          "fg_pct": {
-            "value": 0.372,
-            "pctile": 0.25
-          },
-          "efg_pct": {
-            "value": 0.384,
-            "pctile": 0.2143
-          },
-          "fg3m": {
-            "value": 0.09,
-            "pctile": 0.5302
-          },
-          "fg3a": {
-            "value": 1.23,
-            "pctile": 0.8516
-          },
-          "fg3_pct": {
-            "value": 0.074,
-            "pctile": 0.2552
-          }
-        },
-        "contested": {
-          "fgm": {
-            "value": 1.82,
-            "pctile": 0.6137
-          },
-          "fga": {
-            "value": 3.59,
-            "pctile": 0.6137
-          },
-          "fg_pct": {
-            "value": 0.507,
-            "pctile": 0.5589
-          },
-          "efg_pct": {
-            "value": 0.5195,
-            "pctile": 0.5205
-          },
-          "fg3m": {
-            "value": 0.09,
-            "pctile": 0.5644
-          },
-          "fg3a": {
-            "value": 0.5,
-            "pctile": 0.6849
-          },
-          "fg3_pct": {
-            "value": 0.18,
-            "pctile": 0.3322
-          }
-        },
-        "uncontested": {
-          "fgm": {
-            "value": 1.82,
-            "pctile": 0.5632
-          },
-          "fga": {
-            "value": 5.77,
-            "pctile": 0.7308
-          },
-          "fg_pct": {
-            "value": 0.3154,
-            "pctile": 0.0769
-          },
-          "efg_pct": {
-            "value": 0.4099,
-            "pctile": 0.0852
-          },
-          "fg3m": {
-            "value": 1.09,
-            "pctile": 0.5577
-          },
-          "fg3a": {
-            "value": 4.14,
-            "pctile": 0.7418
-          },
-          "fg3_pct": {
-            "value": 0.2633,
-            "pctile": 0.1574
-          }
-        }
-      }
-    },
-    {
-      "id": 1631321,
-      "name": "Sidy Cissoko",
-      "gp": 22,
-      "shooting_tracking": {
-        "cs": {
-          "fgm": {
-            "value": 1.91,
-            "pctile": 0.4795
-          },
-          "fga": {
-            "value": 4.77,
-            "pctile": 0.5671
-          },
-          "fg_pct": {
-            "value": 0.4,
-            "pctile": 0.2521
-          },
-          "efg_pct": {
-            "value": 0.543,
-            "pctile": 0.4027
-          },
-          "fg3m": {
-            "value": 1.36,
-            "pctile": 0.7178
-          },
-          "fg3a": {
-            "value": 4.05,
-            "pctile": 0.8055
-          },
-          "fg3_pct": {
-            "value": 0.337,
-            "pctile": 0.4152
-          }
-        },
-        "pullup": {
-          "fgm": {
-            "value": 0.59,
-            "pctile": 0.4341
-          },
-          "fga": {
-            "value": 1.14,
-            "pctile": 0.3709
-          },
-          "fg_pct": {
-            "value": 0.52,
-            "pctile": 0.7747
-          },
-          "efg_pct": {
-            "value": 0.52,
-            "pctile": 0.6456
-          },
-          "fg3m": {
-            "value": 0.0,
-            "pctile": 0.0
-          },
-          "fg3a": {
-            "value": 0.09,
-            "pctile": 0.3159
-          },
-          "fg3_pct": {
-            "value": 0.0,
-            "pctile": 0.0
-          }
-        },
-        "contested": {
-          "fgm": {
-            "value": 0.59,
-            "pctile": 0.1726
-          },
-          "fga": {
-            "value": 1.37,
-            "pctile": 0.2
-          },
-          "fg_pct": {
-            "value": 0.4307,
-            "pctile": 0.2411
-          },
-          "efg_pct": {
-            "value": 0.4489,
-            "pctile": 0.2164
-          },
-          "fg3m": {
-            "value": 0.05,
-            "pctile": 0.4082
-          },
-          "fg3a": {
-            "value": 0.32,
-            "pctile": 0.5726
-          },
-          "fg3_pct": {
-            "value": 0.1562,
-            "pctile": 0.3048
-          }
-        },
-        "uncontested": {
-          "fgm": {
-            "value": 1.77,
-            "pctile": 0.5495
-          },
-          "fga": {
-            "value": 4.04,
-            "pctile": 0.5247
-          },
-          "fg_pct": {
-            "value": 0.4381,
-            "pctile": 0.5604
-          },
-          "efg_pct": {
-            "value": 0.5842,
-            "pctile": 0.6374
-          },
-          "fg3m": {
-            "value": 1.18,
-            "pctile": 0.6071
-          },
-          "fg3a": {
-            "value": 3.36,
-            "pctile": 0.6071
-          },
-          "fg3_pct": {
-            "value": 0.3512,
-            "pctile": 0.4985
-          }
-        }
-      }
-    },
-    {
-      "id": 1641739,
-      "name": "Toumani Camara",
-      "gp": 22,
-      "shooting_tracking": {
-        "cs": {
-          "fgm": {
-            "value": 3.41,
-            "pctile": 0.8548
-          },
-          "fga": {
-            "value": 7.55,
-            "pctile": 0.9123
-          },
-          "fg_pct": {
-            "value": 0.452,
-            "pctile": 0.4959
-          },
-          "efg_pct": {
-            "value": 0.614,
-            "pctile": 0.6877
-          },
-          "fg3m": {
-            "value": 2.45,
-            "pctile": 0.9726
-          },
-          "fg3a": {
-            "value": 6.18,
-            "pctile": 0.9753
-          },
-          "fg3_pct": {
-            "value": 0.397,
-            "pctile": 0.7164
-          }
-        },
-        "pullup": {
-          "fgm": {
-            "value": 1.05,
-            "pctile": 0.6044
-          },
-          "fga": {
-            "value": 2.36,
-            "pctile": 0.6126
-          },
-          "fg_pct": {
-            "value": 0.442,
-            "pctile": 0.4698
-          },
-          "efg_pct": {
-            "value": 0.471,
-            "pctile": 0.4533
-          },
-          "fg3m": {
-            "value": 0.14,
-            "pctile": 0.5989
-          },
-          "fg3a": {
-            "value": 0.64,
-            "pctile": 0.6896
-          },
-          "fg3_pct": {
-            "value": 0.214,
-            "pctile": 0.3724
-          }
-        },
-        "contested": {
-          "fgm": {
-            "value": 1.22,
-            "pctile": 0.4548
-          },
-          "fga": {
-            "value": 2.41,
-            "pctile": 0.4219
-          },
-          "fg_pct": {
-            "value": 0.5062,
-            "pctile": 0.5562
-          },
-          "efg_pct": {
-            "value": 0.5062,
-            "pctile": 0.4493
-          },
-          "fg3m": {
-            "value": 0.0,
-            "pctile": 0.0
-          },
-          "fg3a": {
-            "value": 0.27,
-            "pctile": 0.5342
-          },
-          "fg3_pct": {
-            "value": 0.0,
-            "pctile": 0.0
-          }
-        },
-        "uncontested": {
-          "fgm": {
-            "value": 3.0,
-            "pctile": 0.8379
-          },
-          "fga": {
-            "value": 7.0,
-            "pctile": 0.8462
-          },
-          "fg_pct": {
-            "value": 0.4286,
-            "pctile": 0.5275
-          },
-          "efg_pct": {
-            "value": 0.6071,
-            "pctile": 0.7143
-          },
-          "fg3m": {
-            "value": 2.5,
-            "pctile": 0.9615
-          },
-          "fg3a": {
-            "value": 6.23,
-            "pctile": 0.9533
-          },
-          "fg3_pct": {
-            "value": 0.4013,
-            "pctile": 0.7318
+            "pctile": 0.7739
           }
         }
       }
@@ -643,126 +643,126 @@
     {
       "id": 1630166,
       "name": "Deni Avdija",
-      "gp": 20,
+      "gp": 21,
       "shooting_tracking": {
         "cs": {
           "fgm": {
-            "value": 3.75,
-            "pctile": 0.8904
+            "value": 3.76,
+            "pctile": 0.8934
           },
           "fga": {
-            "value": 6.75,
-            "pctile": 0.8548
+            "value": 6.9,
+            "pctile": 0.8661
           },
           "fg_pct": {
-            "value": 0.556,
-            "pctile": 0.8438
+            "value": 0.545,
+            "pctile": 0.8251
           },
           "efg_pct": {
-            "value": 0.663,
-            "pctile": 0.8466
+            "value": 0.655,
+            "pctile": 0.8251
           },
           "fg3m": {
-            "value": 1.45,
-            "pctile": 0.7616
+            "value": 1.52,
+            "pctile": 0.7842
           },
           "fg3a": {
-            "value": 3.7,
-            "pctile": 0.7096
+            "value": 3.76,
+            "pctile": 0.735
           },
           "fg3_pct": {
-            "value": 0.392,
-            "pctile": 0.6813
+            "value": 0.405,
+            "pctile": 0.7471
           }
         },
         "pullup": {
           "fgm": {
-            "value": 2.75,
-            "pctile": 0.8984
+            "value": 2.86,
+            "pctile": 0.9151
           },
           "fga": {
-            "value": 6.6,
-            "pctile": 0.9313
+            "value": 6.71,
+            "pctile": 0.9397
           },
           "fg_pct": {
-            "value": 0.417,
-            "pctile": 0.3516
+            "value": 0.426,
+            "pctile": 0.3945
           },
           "efg_pct": {
-            "value": 0.447,
-            "pctile": 0.3846
+            "value": 0.457,
+            "pctile": 0.4082
           },
           "fg3m": {
-            "value": 0.4,
-            "pctile": 0.8407
+            "value": 0.43,
+            "pctile": 0.8521
           },
           "fg3a": {
-            "value": 1.35,
-            "pctile": 0.8709
+            "value": 1.38,
+            "pctile": 0.8712
           },
           "fg3_pct": {
-            "value": 0.296,
-            "pctile": 0.5207
+            "value": 0.31,
+            "pctile": 0.5361
           }
         },
         "contested": {
           "fgm": {
             "value": 4.0,
-            "pctile": 0.9151
+            "pctile": 0.9153
           },
           "fga": {
-            "value": 6.9,
-            "pctile": 0.8795
+            "value": 7.04,
+            "pctile": 0.8852
           },
           "fg_pct": {
-            "value": 0.5797,
-            "pctile": 0.7973
+            "value": 0.5682,
+            "pctile": 0.7732
           },
           "efg_pct": {
-            "value": 0.587,
-            "pctile": 0.7616
+            "value": 0.5753,
+            "pctile": 0.7377
           },
           "fg3m": {
             "value": 0.1,
-            "pctile": 0.5753
+            "pctile": 0.5738
           },
           "fg3a": {
-            "value": 0.25,
-            "pctile": 0.5151
+            "value": 0.24,
+            "pctile": 0.5055
           },
           "fg3_pct": {
-            "value": 0.4,
-            "pctile": 0.7637
+            "value": 0.4167,
+            "pctile": 0.7918
           }
         },
         "uncontested": {
           "fgm": {
-            "value": 3.25,
-            "pctile": 0.8901
+            "value": 3.33,
+            "pctile": 0.9041
           },
           "fga": {
-            "value": 7.35,
-            "pctile": 0.8681
+            "value": 7.48,
+            "pctile": 0.8712
           },
           "fg_pct": {
-            "value": 0.4422,
-            "pctile": 0.5824
+            "value": 0.4452,
+            "pctile": 0.5973
           },
           "efg_pct": {
-            "value": 0.5714,
-            "pctile": 0.5852
+            "value": 0.5789,
+            "pctile": 0.6192
           },
           "fg3m": {
-            "value": 1.9,
-            "pctile": 0.8571
+            "value": 2.0,
+            "pctile": 0.8849
           },
           "fg3a": {
-            "value": 4.95,
-            "pctile": 0.8462
+            "value": 5.04,
+            "pctile": 0.8658
           },
           "fg3_pct": {
-            "value": 0.3838,
-            "pctile": 0.6501
+            "value": 0.3968,
+            "pctile": 0.7072
           }
         }
       }
@@ -775,11 +775,11 @@
         "cs": {
           "fgm": {
             "value": 1.94,
-            "pctile": 0.4877
+            "pctile": 0.4891
           },
           "fga": {
             "value": 6.33,
-            "pctile": 0.8027
+            "pctile": 0.8033
           },
           "fg_pct": {
             "value": 0.307,
@@ -787,101 +787,101 @@
           },
           "efg_pct": {
             "value": 0.447,
-            "pctile": 0.0849
+            "pctile": 0.0874
           },
           "fg3m": {
             "value": 1.78,
-            "pctile": 0.8877
+            "pctile": 0.888
           },
           "fg3a": {
             "value": 5.72,
-            "pctile": 0.9644
+            "pctile": 0.9645
           },
           "fg3_pct": {
             "value": 0.311,
-            "pctile": 0.2836
+            "pctile": 0.2878
           }
         },
         "pullup": {
           "fgm": {
             "value": 2.0,
-            "pctile": 0.8187
+            "pctile": 0.8192
           },
           "fga": {
             "value": 4.06,
-            "pctile": 0.7885
+            "pctile": 0.789
           },
           "fg_pct": {
             "value": 0.493,
-            "pctile": 0.6896
+            "pctile": 0.6849
           },
           "efg_pct": {
             "value": 0.575,
-            "pctile": 0.8187
+            "pctile": 0.8164
           },
           "fg3m": {
             "value": 0.67,
-            "pctile": 0.9231
+            "pctile": 0.9233
           },
           "fg3a": {
             "value": 1.44,
-            "pctile": 0.8929
+            "pctile": 0.8932
           },
           "fg3_pct": {
             "value": 0.462,
-            "pctile": 0.7931
+            "pctile": 0.7869
           }
         },
         "contested": {
           "fgm": {
             "value": 1.95,
-            "pctile": 0.6384
+            "pctile": 0.6393
           },
           "fga": {
             "value": 5.39,
-            "pctile": 0.7973
+            "pctile": 0.8005
           },
           "fg_pct": {
             "value": 0.3618,
-            "pctile": 0.1014
+            "pctile": 0.1011
           },
           "efg_pct": {
             "value": 0.3924,
-            "pctile": 0.1123
+            "pctile": 0.1148
           },
           "fg3m": {
             "value": 0.33,
-            "pctile": 0.8712
+            "pctile": 0.8689
           },
           "fg3a": {
             "value": 1.56,
-            "pctile": 0.9288
+            "pctile": 0.929
           },
           "fg3_pct": {
             "value": 0.2115,
-            "pctile": 0.3836
+            "pctile": 0.3788
           }
         },
         "uncontested": {
           "fgm": {
             "value": 3.27,
-            "pctile": 0.8984
+            "pctile": 0.8932
           },
           "fga": {
             "value": 8.34,
-            "pctile": 0.9368
+            "pctile": 0.937
           },
           "fg_pct": {
             "value": 0.3921,
-            "pctile": 0.3324
+            "pctile": 0.3397
           },
           "efg_pct": {
             "value": 0.542,
-            "pctile": 0.4615
+            "pctile": 0.4658
           },
           "fg3m": {
             "value": 2.5,
-            "pctile": 0.9615
+            "pctile": 0.9644
           },
           "fg3a": {
             "value": 6.78,
@@ -889,7 +889,7 @@
           },
           "fg3_pct": {
             "value": 0.3687,
-            "pctile": 0.5743
+            "pctile": 0.5739
           }
         }
       }
@@ -897,54 +897,54 @@
     {
       "id": 1629057,
       "name": "Robert Williams III",
-      "gp": 16,
+      "gp": 17,
       "shooting_tracking": {
         "cs": {
           "fgm": {
-            "value": 2.5,
-            "pctile": 0.6712
+            "value": 2.35,
+            "pctile": 0.6339
           },
           "fga": {
-            "value": 3.63,
-            "pctile": 0.3507
+            "value": 3.71,
+            "pctile": 0.3689
           },
           "fg_pct": {
-            "value": 0.69,
-            "pctile": 0.9671
+            "value": 0.635,
+            "pctile": 0.9262
           },
           "efg_pct": {
-            "value": 0.69,
-            "pctile": 0.9151
+            "value": 0.635,
+            "pctile": 0.7541
           },
           "fg3m": {
             "value": 0.0,
             "pctile": 0.0
           },
           "fg3a": {
-            "value": 0.0,
-            "pctile": 0.0
+            "value": 0.06,
+            "pctile": 0.0628
           },
           "fg3_pct": {
-            "value": null,
-            "pctile": null
+            "value": 0.0,
+            "pctile": 0.0
           }
         },
         "pullup": {
           "fgm": {
-            "value": 0.19,
-            "pctile": 0.1511
+            "value": 0.18,
+            "pctile": 0.1315
           },
           "fga": {
-            "value": 0.31,
-            "pctile": 0.0852
+            "value": 0.29,
+            "pctile": 0.074
           },
           "fg_pct": {
             "value": 0.6,
-            "pctile": 0.8956
+            "pctile": 0.8959
           },
           "efg_pct": {
             "value": 0.6,
-            "pctile": 0.8599
+            "pctile": 0.8575
           },
           "fg3m": {
             "value": 0.0,
@@ -961,20 +961,147 @@
         },
         "contested": {
           "fgm": {
-            "value": 2.06,
-            "pctile": 0.663
+            "value": 1.95,
+            "pctile": 0.6393
           },
           "fga": {
-            "value": 3.13,
-            "pctile": 0.5479
+            "value": 3.18,
+            "pctile": 0.5546
           },
           "fg_pct": {
-            "value": 0.6581,
-            "pctile": 0.9534
+            "value": 0.6132,
+            "pctile": 0.8579
           },
           "efg_pct": {
-            "value": 0.6581,
-            "pctile": 0.9425
+            "value": 0.6132,
+            "pctile": 0.8388
+          },
+          "fg3m": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3a": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3_pct": {
+            "value": null,
+            "pctile": null
+          }
+        },
+        "uncontested": {
+          "fgm": {
+            "value": 0.24,
+            "pctile": 0.0493
+          },
+          "fga": {
+            "value": 0.47,
+            "pctile": 0.0466
+          },
+          "fg_pct": {
+            "value": 0.5106,
+            "pctile": 0.8411
+          },
+          "efg_pct": {
+            "value": 0.5106,
+            "pctile": 0.3178
+          },
+          "fg3m": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3a": {
+            "value": 0.06,
+            "pctile": 0.0575
+          },
+          "fg3_pct": {
+            "value": 0.0,
+            "pctile": 0.0
+          }
+        }
+      }
+    },
+    {
+      "id": 1642382,
+      "name": "Branden Carlson",
+      "gp": 16,
+      "shooting_tracking": {
+        "cs": {
+          "fgm": {
+            "value": 0.63,
+            "pctile": 0.0683
+          },
+          "fga": {
+            "value": 1.69,
+            "pctile": 0.082
+          },
+          "fg_pct": {
+            "value": 0.37,
+            "pctile": 0.1393
+          },
+          "efg_pct": {
+            "value": 0.407,
+            "pctile": 0.0328
+          },
+          "fg3m": {
+            "value": 0.13,
+            "pctile": 0.1148
+          },
+          "fg3a": {
+            "value": 1.0,
+            "pctile": 0.1749
+          },
+          "fg3_pct": {
+            "value": 0.125,
+            "pctile": 0.0407
+          }
+        },
+        "pullup": {
+          "fgm": {
+            "value": 0.19,
+            "pctile": 0.1534
+          },
+          "fga": {
+            "value": 0.25,
+            "pctile": 0.0438
+          },
+          "fg_pct": {
+            "value": 0.75,
+            "pctile": 0.9781
+          },
+          "efg_pct": {
+            "value": 0.75,
+            "pctile": 0.9726
+          },
+          "fg3m": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3a": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3_pct": {
+            "value": null,
+            "pctile": null
+          }
+        },
+        "contested": {
+          "fgm": {
+            "value": 0.44,
+            "pctile": 0.112
+          },
+          "fga": {
+            "value": 0.56,
+            "pctile": 0.0246
+          },
+          "fg_pct": {
+            "value": 0.7857,
+            "pctile": 0.9945
+          },
+          "efg_pct": {
+            "value": 0.7857,
+            "pctile": 0.9945
           },
           "fg3m": {
             "value": 0.0,
@@ -992,158 +1119,31 @@
         "uncontested": {
           "fgm": {
             "value": 0.25,
-            "pctile": 0.0495
+            "pctile": 0.0521
           },
           "fga": {
-            "value": 0.44,
-            "pctile": 0.044
+            "value": 1.07,
+            "pctile": 0.1014
           },
           "fg_pct": {
-            "value": 0.5682,
-            "pctile": 0.9011
+            "value": 0.2336,
+            "pctile": 0.0192
           },
           "efg_pct": {
-            "value": 0.5682,
-            "pctile": 0.5769
-          },
-          "fg3m": {
-            "value": 0.0,
-            "pctile": 0.0
-          },
-          "fg3a": {
-            "value": 0.0,
-            "pctile": 0.0
-          },
-          "fg3_pct": {
-            "value": null,
-            "pctile": null
-          }
-        }
-      }
-    },
-    {
-      "id": 1642382,
-      "name": "Branden Carlson",
-      "gp": 15,
-      "shooting_tracking": {
-        "cs": {
-          "fgm": {
-            "value": 0.67,
-            "pctile": 0.0685
-          },
-          "fga": {
-            "value": 1.73,
-            "pctile": 0.0822
-          },
-          "fg_pct": {
-            "value": 0.385,
-            "pctile": 0.189
-          },
-          "efg_pct": {
-            "value": 0.423,
-            "pctile": 0.0575
+            "value": 0.2944,
+            "pctile": 0.0192
           },
           "fg3m": {
             "value": 0.13,
             "pctile": 0.1151
           },
           "fg3a": {
-            "value": 1.0,
-            "pctile": 0.1753
+            "value": 0.94,
+            "pctile": 0.1589
           },
           "fg3_pct": {
-            "value": 0.133,
-            "pctile": 0.038
-          }
-        },
-        "pullup": {
-          "fgm": {
-            "value": 0.2,
-            "pctile": 0.1648
-          },
-          "fga": {
-            "value": 0.27,
-            "pctile": 0.0632
-          },
-          "fg_pct": {
-            "value": 0.75,
-            "pctile": 0.978
-          },
-          "efg_pct": {
-            "value": 0.75,
-            "pctile": 0.9725
-          },
-          "fg3m": {
-            "value": 0.0,
-            "pctile": 0.0
-          },
-          "fg3a": {
-            "value": 0.0,
-            "pctile": 0.0
-          },
-          "fg3_pct": {
-            "value": null,
-            "pctile": null
-          }
-        },
-        "contested": {
-          "fgm": {
-            "value": 0.47,
-            "pctile": 0.126
-          },
-          "fga": {
-            "value": 0.6,
-            "pctile": 0.0329
-          },
-          "fg_pct": {
-            "value": 0.7833,
-            "pctile": 0.9945
-          },
-          "efg_pct": {
-            "value": 0.7833,
-            "pctile": 0.9945
-          },
-          "fg3m": {
-            "value": 0.0,
-            "pctile": 0.0
-          },
-          "fg3a": {
-            "value": 0.0,
-            "pctile": 0.0
-          },
-          "fg3_pct": {
-            "value": null,
-            "pctile": null
-          }
-        },
-        "uncontested": {
-          "fgm": {
-            "value": 0.27,
-            "pctile": 0.0549
-          },
-          "fga": {
-            "value": 1.07,
-            "pctile": 0.1016
-          },
-          "fg_pct": {
-            "value": 0.2523,
-            "pctile": 0.0247
-          },
-          "efg_pct": {
-            "value": 0.3131,
-            "pctile": 0.0247
-          },
-          "fg3m": {
-            "value": 0.13,
-            "pctile": 0.1154
-          },
-          "fg3a": {
-            "value": 0.93,
-            "pctile": 0.1593
-          },
-          "fg3_pct": {
-            "value": 0.1398,
-            "pctile": 0.0379
+            "value": 0.1383,
+            "pctile": 0.0406
           }
         }
       }
@@ -1151,62 +1151,62 @@
     {
       "id": 1630695,
       "name": "Micah Potter",
-      "gp": 13,
+      "gp": 14,
       "shooting_tracking": {
         "cs": {
           "fgm": {
-            "value": 0.62,
-            "pctile": 0.0603
+            "value": 0.57,
+            "pctile": 0.0546
           },
           "fga": {
-            "value": 1.69,
-            "pctile": 0.0795
+            "value": 1.79,
+            "pctile": 0.0902
           },
           "fg_pct": {
-            "value": 0.364,
-            "pctile": 0.1151
+            "value": 0.32,
+            "pctile": 0.041
           },
           "efg_pct": {
-            "value": 0.5,
-            "pctile": 0.2
+            "value": 0.44,
+            "pctile": 0.071
           },
           "fg3m": {
-            "value": 0.46,
-            "pctile": 0.2548
+            "value": 0.43,
+            "pctile": 0.2377
           },
           "fg3a": {
-            "value": 1.31,
-            "pctile": 0.2274
+            "value": 1.43,
+            "pctile": 0.2432
           },
           "fg3_pct": {
-            "value": 0.353,
-            "pctile": 0.5029
+            "value": 0.3,
+            "pctile": 0.2471
           }
         },
         "pullup": {
           "fgm": {
-            "value": 0.31,
-            "pctile": 0.2363
+            "value": 0.29,
+            "pctile": 0.2274
           },
           "fga": {
-            "value": 0.69,
-            "pctile": 0.2143
+            "value": 0.64,
+            "pctile": 0.2027
           },
           "fg_pct": {
             "value": 0.444,
-            "pctile": 0.4835
+            "pctile": 0.4795
           },
           "efg_pct": {
             "value": 0.444,
-            "pctile": 0.3709
+            "pctile": 0.3726
           },
           "fg3m": {
             "value": 0.0,
             "pctile": 0.0
           },
           "fg3a": {
-            "value": 0.08,
-            "pctile": 0.294
+            "value": 0.07,
+            "pctile": 0.2849
           },
           "fg3_pct": {
             "value": 0.0,
@@ -1215,28 +1215,28 @@
         },
         "contested": {
           "fgm": {
-            "value": 0.54,
-            "pctile": 0.1507
+            "value": 0.5,
+            "pctile": 0.1311
           },
           "fga": {
-            "value": 1.08,
-            "pctile": 0.1315
+            "value": 1.0,
+            "pctile": 0.1038
           },
           "fg_pct": {
             "value": 0.5,
-            "pctile": 0.5178
+            "pctile": 0.5246
           },
           "efg_pct": {
             "value": 0.5,
-            "pctile": 0.3945
+            "pctile": 0.4044
           },
           "fg3m": {
             "value": 0.0,
             "pctile": 0.0
           },
           "fg3a": {
-            "value": 0.08,
-            "pctile": 0.2767
+            "value": 0.07,
+            "pctile": 0.276
           },
           "fg3_pct": {
             "value": 0.0,
@@ -1245,32 +1245,32 @@
         },
         "uncontested": {
           "fgm": {
-            "value": 0.46,
-            "pctile": 0.0824
+            "value": 0.43,
+            "pctile": 0.0795
           },
           "fga": {
-            "value": 1.31,
-            "pctile": 0.1236
+            "value": 1.43,
+            "pctile": 0.126
           },
           "fg_pct": {
-            "value": 0.3511,
-            "pctile": 0.1374
+            "value": 0.3007,
+            "pctile": 0.0658
           },
           "efg_pct": {
-            "value": 0.5267,
-            "pctile": 0.3929
+            "value": 0.451,
+            "pctile": 0.1425
           },
           "fg3m": {
-            "value": 0.46,
-            "pctile": 0.25
+            "value": 0.43,
+            "pctile": 0.2356
           },
           "fg3a": {
-            "value": 1.23,
-            "pctile": 0.2115
+            "value": 1.36,
+            "pctile": 0.2247
           },
           "fg3_pct": {
-            "value": 0.374,
-            "pctile": 0.6035
+            "value": 0.3162,
+            "pctile": 0.313
           }
         }
       }
@@ -1278,54 +1278,54 @@
     {
       "id": 1643257,
       "name": "Jayson Kent",
-      "gp": 11,
+      "gp": 12,
       "shooting_tracking": {
         "cs": {
           "fgm": {
-            "value": 1.18,
-            "pctile": 0.1973
+            "value": 1.08,
+            "pctile": 0.1749
           },
           "fga": {
-            "value": 3.09,
-            "pctile": 0.2575
+            "value": 3.0,
+            "pctile": 0.2377
           },
           "fg_pct": {
-            "value": 0.382,
-            "pctile": 0.1808
+            "value": 0.361,
+            "pctile": 0.1148
           },
           "efg_pct": {
-            "value": 0.529,
-            "pctile": 0.3288
+            "value": 0.5,
+            "pctile": 0.1995
           },
           "fg3m": {
-            "value": 0.91,
-            "pctile": 0.5096
+            "value": 0.83,
+            "pctile": 0.4617
           },
           "fg3a": {
-            "value": 2.45,
-            "pctile": 0.4575
+            "value": 2.42,
+            "pctile": 0.4399
           },
           "fg3_pct": {
-            "value": 0.37,
-            "pctile": 0.5936
+            "value": 0.345,
+            "pctile": 0.468
           }
         },
         "pullup": {
           "fgm": {
-            "value": 0.18,
-            "pctile": 0.1264
+            "value": 0.17,
+            "pctile": 0.1151
           },
           "fga": {
-            "value": 0.55,
-            "pctile": 0.1676
+            "value": 0.5,
+            "pctile": 0.1534
           },
           "fg_pct": {
             "value": 0.333,
-            "pctile": 0.1676
+            "pctile": 0.1699
           },
           "efg_pct": {
             "value": 0.333,
-            "pctile": 0.1346
+            "pctile": 0.137
           },
           "fg3m": {
             "value": 0.0,
@@ -1342,62 +1342,62 @@
         },
         "contested": {
           "fgm": {
-            "value": 0.54,
-            "pctile": 0.1507
+            "value": 0.5,
+            "pctile": 0.1311
           },
           "fga": {
-            "value": 1.09,
-            "pctile": 0.1342
+            "value": 1.08,
+            "pctile": 0.1366
           },
           "fg_pct": {
-            "value": 0.4954,
-            "pctile": 0.5123
+            "value": 0.463,
+            "pctile": 0.3907
           },
           "efg_pct": {
-            "value": 0.578,
-            "pctile": 0.737
+            "value": 0.5417,
+            "pctile": 0.623
           },
           "fg3m": {
-            "value": 0.18,
-            "pctile": 0.7425
+            "value": 0.17,
+            "pctile": 0.7268
           },
           "fg3a": {
-            "value": 0.27,
-            "pctile": 0.5342
+            "value": 0.33,
+            "pctile": 0.5792
           },
           "fg3_pct": {
-            "value": 0.6667,
-            "pctile": 0.9452
+            "value": 0.5152,
+            "pctile": 0.901
           }
         },
         "uncontested": {
           "fgm": {
-            "value": 0.72,
-            "pctile": 0.1676
+            "value": 0.67,
+            "pctile": 0.1479
           },
           "fga": {
-            "value": 2.45,
-            "pctile": 0.2775
+            "value": 2.34,
+            "pctile": 0.263
           },
           "fg_pct": {
-            "value": 0.2939,
-            "pctile": 0.0495
+            "value": 0.2863,
+            "pctile": 0.0438
           },
           "efg_pct": {
-            "value": 0.4408,
-            "pctile": 0.1291
+            "value": 0.4295,
+            "pctile": 0.1178
           },
           "fg3m": {
-            "value": 0.72,
-            "pctile": 0.3654
+            "value": 0.67,
+            "pctile": 0.337
           },
           "fg3a": {
-            "value": 2.18,
-            "pctile": 0.3791
+            "value": 2.08,
+            "pctile": 0.3589
           },
           "fg3_pct": {
-            "value": 0.3303,
-            "pctile": 0.3615
+            "value": 0.3221,
+            "pctile": 0.342
           }
         }
       }
@@ -1410,79 +1410,79 @@
         "cs": {
           "fgm": {
             "value": 0.73,
-            "pctile": 0.0877
+            "pctile": 0.0902
           },
           "fga": {
             "value": 1.64,
-            "pctile": 0.074
+            "pctile": 0.0765
           },
           "fg_pct": {
             "value": 0.444,
-            "pctile": 0.4575
+            "pctile": 0.4563
           },
           "efg_pct": {
             "value": 0.556,
-            "pctile": 0.4575
+            "pctile": 0.4563
           },
           "fg3m": {
             "value": 0.36,
-            "pctile": 0.2055
+            "pctile": 0.2104
           },
           "fg3a": {
             "value": 0.82,
-            "pctile": 0.1589
+            "pctile": 0.1585
           },
           "fg3_pct": {
             "value": 0.444,
-            "pctile": 0.8567
+            "pctile": 0.8547
           }
         },
         "pullup": {
           "fgm": {
             "value": 0.18,
-            "pctile": 0.1264
+            "pctile": 0.1315
           },
           "fga": {
             "value": 0.36,
-            "pctile": 0.1071
+            "pctile": 0.1068
           },
           "fg_pct": {
             "value": 0.5,
-            "pctile": 0.7033
+            "pctile": 0.6986
           },
           "efg_pct": {
             "value": 0.625,
-            "pctile": 0.9038
+            "pctile": 0.8986
           },
           "fg3m": {
             "value": 0.09,
-            "pctile": 0.5302
+            "pctile": 0.5288
           },
           "fg3a": {
             "value": 0.09,
-            "pctile": 0.3159
+            "pctile": 0.3123
           },
           "fg3_pct": {
             "value": 1.0,
-            "pctile": 0.9552
+            "pctile": 0.9553
           }
         },
         "contested": {
           "fgm": {
             "value": 0.36,
-            "pctile": 0.063
+            "pctile": 0.0656
           },
           "fga": {
             "value": 1.0,
-            "pctile": 0.1014
+            "pctile": 0.1038
           },
           "fg_pct": {
             "value": 0.36,
-            "pctile": 0.0959
+            "pctile": 0.0956
           },
           "efg_pct": {
             "value": 0.36,
-            "pctile": 0.0849
+            "pctile": 0.0847
           },
           "fg3m": {
             "value": 0.0,
@@ -1500,31 +1500,31 @@
         "uncontested": {
           "fgm": {
             "value": 0.55,
-            "pctile": 0.1209
+            "pctile": 0.1233
           },
           "fga": {
             "value": 1.0,
-            "pctile": 0.0852
+            "pctile": 0.0849
           },
           "fg_pct": {
             "value": 0.55,
-            "pctile": 0.8874
+            "pctile": 0.8932
           },
           "efg_pct": {
             "value": 0.775,
-            "pctile": 0.9643
+            "pctile": 0.9671
           },
           "fg3m": {
             "value": 0.45,
-            "pctile": 0.2418
+            "pctile": 0.2466
           },
           "fg3a": {
             "value": 0.91,
-            "pctile": 0.1566
+            "pctile": 0.1562
           },
           "fg3_pct": {
             "value": 0.4945,
-            "pctile": 0.9446
+            "pctile": 0.942
           }
         }
       }
@@ -1532,36 +1532,36 @@
     {
       "id": 1642959,
       "name": "Chris Youngblood",
-      "gp": 7,
+      "gp": 8,
       "shooting_tracking": {
         "cs": {
           "fgm": {
-            "value": 1.29,
-            "pctile": 0.2493
+            "value": 1.13,
+            "pctile": 0.194
           },
           "fga": {
-            "value": 3.71,
-            "pctile": 0.3699
+            "value": 3.5,
+            "pctile": 0.3361
           },
           "fg_pct": {
-            "value": 0.346,
-            "pctile": 0.0877
+            "value": 0.321,
+            "pctile": 0.0437
           },
           "efg_pct": {
-            "value": 0.5,
-            "pctile": 0.2
+            "value": 0.464,
+            "pctile": 0.1257
           },
           "fg3m": {
-            "value": 1.14,
-            "pctile": 0.6192
+            "value": 1.0,
+            "pctile": 0.5464
           },
           "fg3a": {
-            "value": 3.43,
-            "pctile": 0.6658
+            "value": 3.25,
+            "pctile": 0.6421
           },
           "fg3_pct": {
-            "value": 0.333,
-            "pctile": 0.3626
+            "value": 0.308,
+            "pctile": 0.2733
           }
         },
         "pullup": {
@@ -1596,28 +1596,28 @@
         },
         "contested": {
           "fgm": {
-            "value": 0.28,
-            "pctile": 0.0384
+            "value": 0.38,
+            "pctile": 0.0792
           },
           "fga": {
-            "value": 0.71,
-            "pctile": 0.0548
+            "value": 0.76,
+            "pctile": 0.0601
           },
           "fg_pct": {
-            "value": 0.3944,
-            "pctile": 0.1479
+            "value": 0.5,
+            "pctile": 0.5246
           },
           "efg_pct": {
-            "value": 0.3944,
-            "pctile": 0.1151
+            "value": 0.5,
+            "pctile": 0.4044
           },
           "fg3m": {
             "value": 0.0,
             "pctile": 0.0
           },
           "fg3a": {
-            "value": 0.29,
-            "pctile": 0.5425
+            "value": 0.25,
+            "pctile": 0.5164
           },
           "fg3_pct": {
             "value": 0.0,
@@ -1626,32 +1626,32 @@
         },
         "uncontested": {
           "fgm": {
-            "value": 0.71,
-            "pctile": 0.1676
+            "value": 0.76,
+            "pctile": 0.1836
           },
           "fga": {
-            "value": 2.28,
-            "pctile": 0.2473
+            "value": 2.38,
+            "pctile": 0.2685
           },
           "fg_pct": {
-            "value": 0.3114,
-            "pctile": 0.0742
+            "value": 0.3193,
+            "pctile": 0.0849
           },
           "efg_pct": {
-            "value": 0.4671,
-            "pctile": 0.1868
+            "value": 0.479,
+            "pctile": 0.2164
           },
           "fg3m": {
-            "value": 0.71,
-            "pctile": 0.3571
+            "value": 0.76,
+            "pctile": 0.3863
           },
           "fg3a": {
-            "value": 2.28,
-            "pctile": 0.4011
+            "value": 2.38,
+            "pctile": 0.4329
           },
           "fg3_pct": {
-            "value": 0.3114,
-            "pctile": 0.2915
+            "value": 0.3193,
+            "pctile": 0.3275
           }
         }
       }
@@ -1659,84 +1659,84 @@
     {
       "id": 1629630,
       "name": "Ja Morant",
-      "gp": 7,
+      "gp": 8,
       "shooting_tracking": {
         "cs": {
           "fgm": {
-            "value": 1.57,
-            "pctile": 0.3479
+            "value": 1.5,
+            "pctile": 0.3115
           },
           "fga": {
-            "value": 4.0,
-            "pctile": 0.4219
+            "value": 4.13,
+            "pctile": 0.4481
           },
           "fg_pct": {
-            "value": 0.393,
-            "pctile": 0.2219
+            "value": 0.364,
+            "pctile": 0.1202
           },
           "efg_pct": {
-            "value": 0.5,
-            "pctile": 0.2
+            "value": 0.47,
+            "pctile": 0.1257
           },
           "fg3m": {
-            "value": 0.86,
-            "pctile": 0.4795
+            "value": 0.88,
+            "pctile": 0.4945
           },
           "fg3a": {
-            "value": 2.57,
-            "pctile": 0.4904
+            "value": 2.88,
+            "pctile": 0.541
           },
           "fg3_pct": {
-            "value": 0.333,
-            "pctile": 0.3626
+            "value": 0.304,
+            "pctile": 0.2674
           }
         },
         "pullup": {
           "fgm": {
-            "value": 2.57,
-            "pctile": 0.8764
+            "value": 2.75,
+            "pctile": 0.9014
           },
           "fga": {
-            "value": 4.57,
-            "pctile": 0.8434
+            "value": 4.75,
+            "pctile": 0.8438
           },
           "fg_pct": {
-            "value": 0.563,
-            "pctile": 0.8709
+            "value": 0.579,
+            "pctile": 0.8877
           },
           "efg_pct": {
-            "value": 0.641,
-            "pctile": 0.9258
+            "value": 0.658,
+            "pctile": 0.9315
           },
           "fg3m": {
-            "value": 0.71,
-            "pctile": 0.9396
+            "value": 0.75,
+            "pctile": 0.9452
           },
           "fg3a": {
-            "value": 1.29,
-            "pctile": 0.8709
+            "value": 1.25,
+            "pctile": 0.8548
           },
           "fg3_pct": {
-            "value": 0.556,
-            "pctile": 0.9138
+            "value": 0.6,
+            "pctile": 0.9244
           }
         },
         "contested": {
           "fgm": {
-            "value": 3.0,
-            "pctile": 0.8274
+            "value": 3.13,
+            "pctile": 0.847
           },
           "fga": {
-            "value": 6.15,
-            "pctile": 0.8438
+            "value": 6.38,
+            "pctile": 0.8579
           },
           "fg_pct": {
-            "value": 0.4878,
-            "pctile": 0.4877
+            "value": 0.4906,
+            "pctile": 0.4973
           },
           "efg_pct": {
-            "value": 0.4878,
-            "pctile": 0.3479
+            "value": 0.4906,
+            "pctile": 0.3689
           },
           "fg3m": {
             "value": 0.0,
@@ -1753,32 +1753,32 @@
         },
         "uncontested": {
           "fgm": {
-            "value": 3.42,
-            "pctile": 0.9148
+            "value": 3.75,
+            "pctile": 0.9479
           },
           "fga": {
-            "value": 7.42,
-            "pctile": 0.8709
+            "value": 8.13,
+            "pctile": 0.9178
           },
           "fg_pct": {
-            "value": 0.4609,
-            "pctile": 0.6676
+            "value": 0.4613,
+            "pctile": 0.6685
           },
           "efg_pct": {
-            "value": 0.5667,
-            "pctile": 0.5769
+            "value": 0.5769,
+            "pctile": 0.611
           },
           "fg3m": {
-            "value": 1.57,
-            "pctile": 0.7582
+            "value": 1.88,
+            "pctile": 0.8575
           },
           "fg3a": {
-            "value": 4.28,
-            "pctile": 0.7665
+            "value": 4.75,
+            "pctile": 0.8274
           },
           "fg3_pct": {
-            "value": 0.3668,
-            "pctile": 0.5685
+            "value": 0.3958,
+            "pctile": 0.7043
           }
         }
       }
@@ -1791,49 +1791,49 @@
         "cs": {
           "fgm": {
             "value": 0.57,
-            "pctile": 0.0548
+            "pctile": 0.0546
           },
           "fga": {
             "value": 2.14,
-            "pctile": 0.1123
+            "pctile": 0.1148
           },
           "fg_pct": {
             "value": 0.267,
-            "pctile": 0.011
+            "pctile": 0.0137
           },
           "efg_pct": {
             "value": 0.367,
-            "pctile": 0.011
+            "pctile": 0.0137
           },
           "fg3m": {
             "value": 0.43,
-            "pctile": 0.2356
+            "pctile": 0.2377
           },
           "fg3a": {
             "value": 2.0,
-            "pctile": 0.3397
+            "pctile": 0.3415
           },
           "fg3_pct": {
             "value": 0.214,
-            "pctile": 0.0789
+            "pctile": 0.0814
           }
         },
         "pullup": {
           "fgm": {
             "value": 0.29,
-            "pctile": 0.228
+            "pctile": 0.2274
           },
           "fga": {
             "value": 0.43,
-            "pctile": 0.1346
+            "pctile": 0.1315
           },
           "fg_pct": {
             "value": 0.667,
-            "pctile": 0.9505
+            "pctile": 0.9507
           },
           "efg_pct": {
             "value": 0.667,
-            "pctile": 0.9341
+            "pctile": 0.9342
           },
           "fg3m": {
             "value": 0.0,
@@ -1851,61 +1851,61 @@
         "contested": {
           "fgm": {
             "value": 0.43,
-            "pctile": 0.1014
+            "pctile": 0.1066
           },
           "fga": {
             "value": 1.43,
-            "pctile": 0.2164
+            "pctile": 0.2186
           },
           "fg_pct": {
             "value": 0.3007,
-            "pctile": 0.0329
+            "pctile": 0.0355
           },
           "efg_pct": {
             "value": 0.3497,
-            "pctile": 0.0685
+            "pctile": 0.0683
           },
           "fg3m": {
             "value": 0.14,
-            "pctile": 0.6822
+            "pctile": 0.6831
           },
           "fg3a": {
             "value": 0.86,
-            "pctile": 0.8356
+            "pctile": 0.8333
           },
           "fg3_pct": {
             "value": 0.1628,
-            "pctile": 0.3185
+            "pctile": 0.3174
           }
         },
         "uncontested": {
           "fgm": {
             "value": 0.43,
-            "pctile": 0.0797
+            "pctile": 0.0795
           },
           "fga": {
             "value": 1.43,
-            "pctile": 0.1291
+            "pctile": 0.126
           },
           "fg_pct": {
             "value": 0.3007,
-            "pctile": 0.0632
+            "pctile": 0.0658
           },
           "efg_pct": {
             "value": 0.4021,
-            "pctile": 0.0769
+            "pctile": 0.0767
           },
           "fg3m": {
             "value": 0.29,
-            "pctile": 0.1703
+            "pctile": 0.1699
           },
           "fg3a": {
             "value": 1.29,
-            "pctile": 0.217
+            "pctile": 0.2164
           },
           "fg3_pct": {
             "value": 0.2248,
-            "pctile": 0.0933
+            "pctile": 0.0986
           }
         }
       }
@@ -1913,66 +1913,66 @@
     {
       "id": 1642910,
       "name": "John Tonje",
-      "gp": 5,
+      "gp": 6,
       "shooting_tracking": {
         "cs": {
           "fgm": {
-            "value": 0.6,
-            "pctile": 0.0603
+            "value": 0.5,
+            "pctile": 0.0437
           },
           "fga": {
-            "value": 1.6,
-            "pctile": 0.074
+            "value": 1.33,
+            "pctile": 0.0601
           },
           "fg_pct": {
             "value": 0.375,
-            "pctile": 0.1507
+            "pctile": 0.1585
           },
           "efg_pct": {
             "value": 0.438,
-            "pctile": 0.0685
+            "pctile": 0.0683
           },
           "fg3m": {
-            "value": 0.2,
-            "pctile": 0.137
+            "value": 0.17,
+            "pctile": 0.1257
           },
           "fg3a": {
-            "value": 1.0,
-            "pctile": 0.1753
+            "value": 0.83,
+            "pctile": 0.1612
           },
           "fg3_pct": {
             "value": 0.2,
-            "pctile": 0.0556
+            "pctile": 0.0581
           }
         },
         "pullup": {
           "fgm": {
-            "value": 0.2,
-            "pctile": 0.1648
+            "value": 0.17,
+            "pctile": 0.1151
           },
           "fga": {
-            "value": 0.6,
-            "pctile": 0.1896
+            "value": 0.5,
+            "pctile": 0.1534
           },
           "fg_pct": {
             "value": 0.333,
-            "pctile": 0.1676
+            "pctile": 0.1699
           },
           "efg_pct": {
             "value": 0.5,
-            "pctile": 0.533
+            "pctile": 0.5315
           },
           "fg3m": {
-            "value": 0.2,
-            "pctile": 0.6786
+            "value": 0.17,
+            "pctile": 0.6575
           },
           "fg3a": {
-            "value": 0.4,
-            "pctile": 0.5687
+            "value": 0.33,
+            "pctile": 0.5205
           },
           "fg3_pct": {
             "value": 0.5,
-            "pctile": 0.8172
+            "pctile": 0.8076
           }
         },
         "contested": {
@@ -1981,8 +1981,8 @@
             "pctile": 0.0
           },
           "fga": {
-            "value": 0.6,
-            "pctile": 0.0329
+            "value": 0.5,
+            "pctile": 0.0109
           },
           "fg_pct": {
             "value": 0.0,
@@ -2007,32 +2007,32 @@
         },
         "uncontested": {
           "fgm": {
-            "value": 0.8,
-            "pctile": 0.1896
+            "value": 0.66,
+            "pctile": 0.1479
           },
           "fga": {
-            "value": 2.0,
-            "pctile": 0.1951
+            "value": 1.67,
+            "pctile": 0.1671
           },
           "fg_pct": {
-            "value": 0.4,
-            "pctile": 0.3846
+            "value": 0.3952,
+            "pctile": 0.3616
           },
           "efg_pct": {
-            "value": 0.5,
-            "pctile": 0.2775
+            "value": 0.497,
+            "pctile": 0.2822
           },
           "fg3m": {
-            "value": 0.4,
-            "pctile": 0.217
+            "value": 0.34,
+            "pctile": 0.1836
           },
           "fg3a": {
-            "value": 1.6,
-            "pctile": 0.25
+            "value": 1.33,
+            "pctile": 0.2219
           },
           "fg3_pct": {
-            "value": 0.25,
-            "pctile": 0.1224
+            "value": 0.2556,
+            "pctile": 0.142
           }
         }
       }
