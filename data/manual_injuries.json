@@ -1,7 +1,7 @@
 {
   "_doc": "Manual injury overrides, league-wide. Each entry has a `team_id` field so non-Hawks injuries can be hand-added (reporter-sourced news before NBA filing). Merged into app/public/injuries-<SEASON>.json by pipeline/merge_manual_injuries.py after each fetch_injury_report run. Official NBA report wins on conflict (per-team scope). Entries with an 'until' date (YYYY-MM-DD) auto-drop after that date. Hawks team_id is 1610612737.",
   "season": "2026-27",
-  "updated_at": "2026-11-30",
+  "updated_at": "2026-12-07",
   "players": {
     "203468": {
       "name": "CJ McCollum",
@@ -15,13 +15,6 @@
       "status": "Out",
       "reason": "Left great toe plantar plate tear \u2014 surgery Nov 17, re-eval in ~4 months",
       "until": "2027-03-17",
-      "team_id": 1610612737
-    },
-    "1629111": {
-      "name": "Jock Landale",
-      "status": "Out",
-      "reason": "Hip (announced Nov 28)",
-      "until": "2026-12-15",
       "team_id": 1610612737
     }
   }

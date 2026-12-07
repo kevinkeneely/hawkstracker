@@ -76,6 +76,63 @@ def _drop_expired(manual):
     return kept
 
 
+def _drop_if_recently_played(manual, days=3):
+    """Drop manual-Out entries for players who have appeared in a game within
+    the last N days — the player is clearly active, the override is stale.
+
+    Reads per-player game log files (app/public/player_game_logs/<pid>-<SEASON>.json)
+    written by transform_player_game_logs. Looks at the max game date for each
+    manual-override player; if the latest game is within `days` days of today,
+    skips the override and logs a warning so Kevin can clean up the manual entry
+    at his leisure. Does NOT modify data/manual_injuries.json itself — that's
+    the user's file; the guard is runtime-only.
+
+    Why this exists: the `until` date handles "player is out for N weeks" cleanup,
+    but not "player recovered faster than expected and is back in the lineup."
+    Dec 7 2026 example: Jock Landale was added as Out on Nov 30 with until=Dec 15,
+    but played Dec 4 — the manual override was silently stripping him from
+    projections for days after he returned.
+    """
+    from datetime import date, timedelta
+    today = date.today()
+    cutoff = today - timedelta(days=days)
+    GAME_LOG_DIR = Path('app/public/player_game_logs')
+    kept = {}
+    dropped = []
+    for pid, entry in manual.items():
+        glpath = GAME_LOG_DIR / f'{pid}-{SEASON}.json'
+        if not glpath.exists():
+            # No game log — can't verify activity. Keep the override (safer to
+            # trust Kevin's manual entry than to drop it on missing data).
+            kept[pid] = entry
+            continue
+        try:
+            gl = json.loads(glpath.read_text())
+        except json.JSONDecodeError:
+            kept[pid] = entry
+            continue
+        games = gl.get('games', [])
+        if not games:
+            kept[pid] = entry
+            continue
+        # Game dates are YYYY-MM-DD strings; max() string-compare works.
+        latest_date_str = max(g.get('date', '') for g in games)
+        try:
+            latest_date = date.fromisoformat(latest_date_str)
+        except ValueError:
+            kept[pid] = entry
+            continue
+        if latest_date >= cutoff:
+            dropped.append(f"{entry.get('name', pid)} (played {latest_date_str}, within {days}d)")
+            continue
+        kept[pid] = entry
+    if dropped:
+        print(f'[merge-manual-injuries] auto-guard dropped (player is active): '
+              f'{", ".join(dropped)} — consider removing these entries from '
+              f'{MANUAL_PATH}')
+    return kept
+
+
 def _strip_manual_fields(entry):
     """Match the shape produced by fetch_injury_report.match_players.
     The manual file carries extras (name, until) for human-readability;
@@ -95,6 +152,11 @@ def run():
     manual = _drop_expired(manual)
     if not manual:
         print('[merge-manual-injuries] all manual entries expired')
+        return
+
+    manual = _drop_if_recently_played(manual)
+    if not manual:
+        print('[merge-manual-injuries] all manual entries dropped by recent-play guard')
         return
 
     if not OFFICIAL_PATH.exists():
