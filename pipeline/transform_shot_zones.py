@@ -4,6 +4,9 @@ Aggregate Hawks players' shots into named zones and merge into hawksData.json.
 Reads: data/shots/<player_id>.json (one file per Hawks player, written by
        transform_shots.py — array of {x, y, made, type, dist, zone})
 Reads+writes: app/public/hawksData.json (adds player.zones to each player)
+Reads+writes: app/public/league_leaderboards-<SEASON>.json (adds .pctile to
+each zone's {fga, fgm, pct} block for every player — so non-Hawks player
+profiles can render Shot Zones bars with the same pctile coloring as Hawks).
 
 Must run AFTER transform.py (which writes hawksData.json) and after
 transform_shots.py (which writes the per-player shot files).
@@ -140,6 +143,29 @@ def run():
     pool_sizes = {z: len(pools[z]) for z in PCTILE_ZONES}
     print(f"[shot-zones] updated {updated} players ({skipped} skipped — no shot file)")
     print(f"[shot-zones] league pools: {pool_sizes}")
+
+    # Dec 7 2026: also enrich league_leaderboards.json with the same
+    # pctiles, so non-Hawks player profiles (NonHawksProfile) can render
+    # Shot Zones bars with coloring. The pools above already include every
+    # qualifying league player; reuse them to compute pctiles in place for
+    # all 437+ players' 5 ranked zones. Idempotent: the next run reads the
+    # already-enriched file and computes identical pctiles against the
+    # same pcts. See post-launch followup for Dec 7 Shot Zones fix.
+    if LEAGUE_LEADERBOARDS.exists():
+        league = json.loads(LEAGUE_LEADERBOARDS.read_text())
+        enriched = 0
+        for lp in league.get("players", []):
+            zones = lp.get("zones") or {}
+            for z in PCTILE_ZONES:
+                zd = zones.get(z)
+                if zd is None:
+                    continue
+                zd["pctile"] = compute_pctile(zd.get("pct"), pools[z])
+            enriched += 1
+        LEAGUE_LEADERBOARDS.write_text(json.dumps(league, indent=2))
+        print(f"[shot-zones] enriched {enriched} players in {LEAGUE_LEADERBOARDS.name}")
+    else:
+        print(f"[shot-zones] skipped league enrichment — {LEAGUE_LEADERBOARDS.name} not found")
 
 
 if __name__ == "__main__":
