@@ -7140,20 +7140,37 @@ body.light-mode .more-tab-menu,
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 12px;
   cursor: pointer;
   /* Resets so the <button> inherits site look like a <select> would */
   font: inherit;
   text-align: left;
+  /* min-width:0 lets this flex child shrink inside its parent so narrow
+     viewports don't push content past the button edge */
+  min-width: 0;
+  /* Prevent layout jank if a caller class gave height via line-height only */
+  line-height: 1.25;
 }
 .custom-dropdown-trigger:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
+.custom-dropdown-label {
+  /* Truncate long labels with an ellipsis instead of wrapping or clipping;
+     works at every viewport width for every dropdown on the site. */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  flex: 1 1 auto;
+}
 .custom-dropdown-chevron {
   font-size: 10px;
   opacity: 0.7;
   pointer-events: none;
+  /* Keep the chevron visible even when the label would otherwise push it
+     off the right edge */
+  flex-shrink: 0;
 }
 .custom-dropdown-menu {
   position: absolute;
