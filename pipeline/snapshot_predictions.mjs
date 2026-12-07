@@ -81,8 +81,22 @@ const SEASON = process.env.HAWKSTRACKER_SEASON || '2026-27'
 // Fallback: infer from local hour. Not critical — just a label for
 // distinguishing "pre-injury-report morning" from "post-injury-report
 // afternoon" snapshots in the JSONL stream later.
+// ─── CLI args (Phase 3, Dec 7): --game-id <id> --kind <am|pm|pre_tipoff> ──
+// When --game-id is passed, snapshot ONLY that one game (used by the
+// pretipoff poller). When --kind is passed, use that as the `run` label.
+// If both omitted, existing today+tomorrow batch behavior with run label
+// from env var or hour-of-day fallback.
+const args = process.argv.slice(2)
+let cliGameId = null
+let cliKind = null
+for (let i = 0; i < args.length; i++) {
+  if (args[i] === '--game-id' && args[i + 1]) { cliGameId = args[i + 1]; i++ }
+  else if (args[i] === '--kind' && args[i + 1]) { cliKind = args[i + 1]; i++ }
+}
+
 const now = new Date()
-const runLabel = process.env.HAWKSTRACKER_SNAPSHOT_RUN
+const runLabel = cliKind
+  || process.env.HAWKSTRACKER_SNAPSHOT_RUN
   || (now.getHours() < 11 ? 'am' : 'pm')
 
 // ─── Inputs we need ──────────────────────────────────────────────────
@@ -162,8 +176,12 @@ const upcoming = new Map() // game_id → { game_id, date, home_team_id, away_te
 for (const [teamIdStr, teamSched] of Object.entries(schedule.schedules_by_team || {})) {
   const teamId = Number(teamIdStr)
   for (const g of teamSched.games || []) {
-    if (!targetDates.has(g.date)) continue
-    if (g.status_code !== 1) continue // 1 = scheduled (not yet started/completed)
+    if (cliGameId) {
+      if (g.game_id !== cliGameId) continue
+    } else {
+      if (!targetDates.has(g.date)) continue
+      if (g.status_code !== 1) continue // 1 = scheduled (not yet started/completed)
+    }
     const existing = upcoming.get(g.game_id)
     if (existing) {
       // Fill in the other side
@@ -182,7 +200,11 @@ for (const [teamIdStr, teamSched] of Object.entries(schedule.schedules_by_team |
 
 // Drop games missing a side (shouldn't happen but defensive)
 const games = [...upcoming.values()].filter((g) => g.home_team_id && g.away_team_id)
-console.log(`[snapshot] ${games.length} upcoming games on ${todayStr} / ${tomorrowStr} (run: ${runLabel})`)
+if (cliGameId) {
+  console.log(`[snapshot] single-game mode for ${cliGameId}: ${games.length} match(es) found (run: ${runLabel})`)
+} else {
+  console.log(`[snapshot] ${games.length} upcoming games on ${todayStr} / ${tomorrowStr} (run: ${runLabel})`)
+}
 
 // ─── Build + write one snapshot per game ─────────────────────────────
 const outDir = join(ROOT, `app/public/predictions_history/${SEASON}`)
@@ -303,7 +325,25 @@ for (const g of games) {
     players: playerSnap,
   }
 
-  appendFileSync(join(outDir, `${g.game_id}.jsonl`), JSON.stringify(snap) + '\n')
+  // Pre-tipoff idempotency: the poller fires every 10 min, so a successful
+  // snapshot shouldn't be re-taken on the next poll within the same tip
+  // window. Skip if a pre_tipoff snapshot for this game was written in the
+  // last 15 min.
+  const outPath = join(outDir, `${g.game_id}.jsonl`)
+  if (runLabel === 'pre_tipoff' && existsSync(outPath)) {
+    const existing = readFileSync(outPath, 'utf8').trim().split('\n')
+      .map((l) => { try { return JSON.parse(l) } catch { return null } })
+      .filter(Boolean)
+    const lastPre = existing.filter((s) => s.run === 'pre_tipoff')
+      .sort((a, b) => b.ts.localeCompare(a.ts))[0]
+    if (lastPre && (now - new Date(lastPre.ts)) < 15 * 60 * 1000) {
+      console.log(`[snapshot] skip pre_tipoff for ${g.game_id}: last one at ${lastPre.ts}`)
+      skipped++
+      continue
+    }
+  }
+
+  appendFileSync(outPath, JSON.stringify(snap) + '\n')
   written++
 }
 

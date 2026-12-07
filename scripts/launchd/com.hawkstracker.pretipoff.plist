@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.hawkstracker.pretipoff</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/kevinkeneely/Projects/hawkstracker/scripts/pretipoff-poll.sh</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/kevinkeneely/Projects/hawkstracker</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+
+  <!-- Fire every 10 minutes. The script itself early-exits outside the
+       14:00-23:59 ET window, so this is cheap off-hours. -->
+  <key>StartInterval</key>
+  <integer>600</integer>
+
+  <key>RunAtLoad</key>
+  <false/>
+
+  <key>StandardOutPath</key>
+  <string>/Users/kevinkeneely/Library/Logs/hawkstracker-pretipoff.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/kevinkeneely/Library/Logs/hawkstracker-pretipoff.log</string>
+</dict>
+</plist>
