@@ -937,6 +937,11 @@ function NonHawksProfile({ playerId, season, leagueBaseline }) {
   const [shootingTracking, setShootingTracking] = useState(null)
   const [defenseTracking, setDefenseTracking] = useState(null)
   const [playmakingTracking, setPlaymakingTracking] = useState(null)
+  // Per-team stats block (Traditional + Advanced tabs — Dec 6 PM 2026).
+  // Holds the single team_player_stats row for this player, which carries
+  // all the counting/pct stats + their pctiles that TraditionalTab's
+  // StatLine/PercentileBars and AdvancedTab's GroupedPctileBars read.
+  const [playerStats, setPlayerStats] = useState(null)
 
   // Fetch per-player game log file first — if it 404s, the player isn't
   // one we have data for and we show the "Player not found" fallback.
@@ -1104,12 +1109,20 @@ function NonHawksProfile({ playerId, season, leagueBaseline }) {
       safeJsonFetch(`/defense_tracking/${teamId}-${season}.json`),
       safeJsonFetch(`/playmaking_tracking/${teamId}-${season}.json`),
       safeJsonFetch(`/hustle/${teamId}-${season}.json`),
-    ]).then(([shoot, def, play, hust]) => {
+      safeJsonFetch(`/team_player_stats-${teamId}-${season}.json`),
+    ]).then(([shoot, def, play, hust, stats]) => {
       if (cancelled) return
       setShootingTracking(pick(shoot, 'shooting_tracking'))
       setDefenseTracking(pick(def, 'defense_tracking'))
       setPlaymakingTracking(pick(play, 'playmaking_tracking'))
       setHustle(pick(hust, 'hustle'))
+      // Per-team stats file keys players by `.id` (same as league_leaderboards),
+      // and each row IS the full trad+adv stats block — no sub-key pick like
+      // the tracking files. Grab the whole row for this player.
+      if (stats?.players) {
+        const entry = stats.players.find((p) => p.id === playerId)
+        setPlayerStats(entry || null)
+      }
     })
     return () => { cancelled = true }
   }, [playerId, season, teamId])
@@ -1164,18 +1177,43 @@ function NonHawksProfile({ playerId, season, leagueBaseline }) {
         </div>
       </header>
 
-      {/* 5-tab layout (Option A Dec 6 → Option C Phase 1 Dec 6 PM, 2026):
-          Game Logs / Hustle / Shot Charts / Tracking / RAPM. All reuse
-          the same components HawksProfile uses. The "enriched" player
-          object built below merges in data the tabs expect. Deferred to
-          Option C Phase 2: Career Comparison link (needs per-player
-          career files for the full league — see #39). */}
+      {/* 7-tab layout (Option A Dec 6 → Option C Phase 1 Dec 6 PM →
+          Traditional + Advanced added Dec 6 PM, 2026). Order matches
+          HawksProfile: Traditional / Advanced / Hustle / Shot Charts /
+          Game Logs / Tracking / RAPM. All reuse the same components
+          HawksProfile uses. The "enriched" player object built below
+          merges per-team stats + zones + tracking blocks so the tabs
+          can read the fields they expect regardless of source file.
+          Deferred to Option C Phase 2: Career Comparison link (needs
+          per-player career files for the full league — see #39). */}
       <Tabs
         tabs={[
           {
-            key: 'game-logs',
-            label: 'Game Logs',
-            content: <GameLogsTab player={playerLike} season={season} />,
+            key: 'traditional',
+            label: 'Traditional',
+            // TraditionalTab reads StatLine fields (gp/mpg), PercentileBars
+            // fields (ppg/rpg/... + their _pctile siblings), and optionally
+            // player.zones. Per-team stats file has all of those except
+            // zones, which comes from league_leaderboards (zones state).
+            content: <TraditionalTab
+              player={{ ...(playerStats || {}), id: playerId, name, zones: zones || undefined }}
+              leagueBaseline={leagueBaseline}
+            />,
+          },
+          {
+            key: 'advanced',
+            label: 'Advanced',
+            // AdvancedTab reads advanced ratio fields + their _pctile
+            // siblings, plus nested shooting_tracking + defense_tracking
+            // blocks. Per-team stats file has the ratios; tracking blocks
+            // come from the per-team tracking files fetched above.
+            content: <AdvancedTab player={{
+              ...(playerStats || {}),
+              id: playerId,
+              name,
+              shooting_tracking: shootingTracking,
+              defense_tracking: defenseTracking,
+            }} />,
           },
           {
             key: 'hustle',
@@ -1194,6 +1232,11 @@ function NonHawksProfile({ playerId, season, leagueBaseline }) {
               leagueBaseline={leagueBaseline}
               playerData={{ players: [] }}
             />,
+          },
+          {
+            key: 'game-logs',
+            label: 'Game Logs',
+            content: <GameLogsTab player={playerLike} season={season} />,
           },
           {
             key: 'tracking',
