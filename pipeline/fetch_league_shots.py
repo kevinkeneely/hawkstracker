@@ -15,7 +15,10 @@ from nba_api.stats.endpoints import commonallplayers, shotchartdetail
 from pipeline.config import SEASON  # e.g. "2025-26"
 from pipeline.fetch import TIMEOUT, fetch_with_retries
 
-RAW_DIR = Path("data/raw") / SEASON / "league_shots"
+# Dec 6 2026: write raw files FLAT to data/raw/<SEASON>/ (not a league_shots/
+# subdir) so transform_shots.py — which globs flat — finds them. Unifies
+# with fetch_shots.py (Hawks-only, production). See post-launch followups #40.
+RAW_DIR = Path("data/raw") / SEASON
 SLEEP_BETWEEN_CALLS = 0.6  # polite spacing — 0.6s × 500 players ≈ 5 min of pure sleep
 
 
@@ -52,15 +55,20 @@ def fetch_player_shots(player: dict, today: str) -> int:
         context_measure_simple="FGA",
         timeout=TIMEOUT,
     )
-    raw = endpoint.get_normalized_dict()
-    shots = raw.get("Shot_Chart_Detail", [])
+    # Use get_dict() (raw NBA API shape — resultSets with headers + rowSet)
+    # to match the format transform_shots expects. Dec 6 2026: previously
+    # used get_normalized_dict() which silently broke transform_shots for
+    # ~557 non-Hawks players in the 2025-26 backfill. See post-launch
+    # followups #40 for the full writeup.
+    raw = endpoint.get_dict()
+    rows = raw["resultSets"][0]["rowSet"]
 
     # Skip saving if the player hasn't taken any shots yet
-    if not shots:
+    if not rows:
         return 0
 
     out_path.write_text(json.dumps(raw))
-    return len(shots)
+    return len(rows)
 
 
 def run():

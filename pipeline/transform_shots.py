@@ -53,12 +53,28 @@ def _transform_one(pid):
     Picks the newest shots_{pid}_*.json on disk rather than today's date, so
     manual re-runs tolerate stale data (same policy as load_raw in transform.py).
     Returns an empty list if no shot file exists yet.
+
+    Format contract (Dec 6 2026): raw files MUST be in NBA API "get_dict()"
+    shape with resultSets[0].headers + rowSet. Both fetch_shots.py (Hawks)
+    and fetch_league_shots.py (league-wide) must save in this format. If a
+    new fetcher ever writes the normalized shape ({"Shot_Chart_Detail": [...]})
+    this assertion crashes LOUDLY so the problem is caught at the pipeline
+    step rather than silently producing empty output files — which is how we
+    lost 557 non-Hawks 2025-26 shot files before this guardrail landed.
     """
     files = sorted((Path(RAW_DATA_DIR) / SEASON).glob(f"shots_{pid}_*.json"))
     if not files:
         return []
     with open(files[-1]) as f:
         raw = json.load(f)
+
+    if "resultSets" not in raw:
+        raise ValueError(
+            f"[transform_shots] {files[-1]} is not in get_dict() format "
+            f"(missing 'resultSets' key — top-level keys: {list(raw.keys())}). "
+            f"The fetcher that wrote this file must use endpoint.get_dict(), "
+            f"not endpoint.get_normalized_dict(). See post-launch followups #40."
+        )
 
     rs = raw["resultSets"][0]
     headers = rs["headers"]
@@ -75,7 +91,21 @@ def run():
     OUT_DIR_DATA.mkdir(parents=True, exist_ok=True)
 
     player_ids = _load_hawks_player_ids()
+    # Loud-failure companion to the format assertion in _transform_one: count
+    # raw files on disk before iterating. If the count is 0 — or far below the
+    # player_ids count — a fetcher likely wrote to the wrong directory (Dec 6
+    # 2026 bug: fetch_league_shots wrote to a league_shots/ subdir transform
+    # didn't look at). See post-launch followups #40.
+    raw_count = len(list((Path(RAW_DATA_DIR) / SEASON).glob("shots_*.json")))
     print(f"[shots] transforming shots for {len(player_ids)} league players")
+    print(f"[shots] raw files on disk at data/raw/{SEASON}/shots_*.json: {raw_count}")
+    if raw_count == 0:
+        raise ValueError(
+            f"[transform_shots] NO raw shot files in data/raw/{SEASON}/ "
+            f"(looking for shots_*.json, flat — no subdirs). Either no fetch has "
+            f"run yet, or a fetcher wrote to the wrong location. "
+            f"See post-launch followups #40."
+        )
 
     for pid in player_ids:
         shots = _transform_one(pid)

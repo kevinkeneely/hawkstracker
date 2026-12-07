@@ -907,13 +907,15 @@ function CompareSelector({ currentPlayerId, playerData }) {
  * player without leaving the profile. Reuses PlayerTrendRow/PLAYER_STATS
  * from the main Trends page so the two views can't drift.
  */
-// NonHawksProfile — pared-down profile for players not in hawksData.
-// Shows name, position, current team, headshot, injury badge, and a
-// single Game Logs tab. No Career Comparison / Compare Selector / other
-// tabs (those depend on Hawks-only pipeline data). Back link uses
-// browser history rather than /players so the user returns to where
-// they came from (typically a box score where they clicked the name).
-// Added Dec 1 as Phase 5 of #35.
+// NonHawksProfile — league-wide player profile for non-Hawks players.
+// Shows name, position, current team, headshot, injury badge, and 5 tabs:
+//   Game Logs / Hustle / Shot Charts / Tracking / RAPM
+// Career Comparison link still deferred — requires per-player career files
+// for the full league (currently transform_player_career.py is Hawks-only).
+// Back link uses browser history rather than /players so the user returns
+// to where they came from (typically a box score where they clicked the
+// name). Added Dec 1 as Phase 5 of #35; expanded to 3 tabs Dec 6 (Option A
+// #39); expanded to 5 tabs Dec 6 PM (Option C Phase 1 #39).
 function NonHawksProfile({ playerId, season, leagueBaseline }) {
   const navigate = useNavigate()
   const [roster, setRoster] = useState({ status: 'loading', entry: null, team: null })
@@ -927,6 +929,14 @@ function NonHawksProfile({ playerId, season, leagueBaseline }) {
   const [rapm3yr, setRapm3yr] = useState(null)
   const [rapmHistory, setRapmHistory] = useState(null)
   const [zones, setZones] = useState(null)
+  // Hustle + 3 tracking blocks (Option C Phase 1 — Dec 6, 2026). Fed to
+  // HustleTab and TrackingTab, same components HawksProfile uses. Hustle
+  // lives on league_leaderboards (pulled in the zones useEffect below);
+  // the 3 tracking blocks live in per-team files keyed by team_id.
+  const [hustle, setHustle] = useState(null)
+  const [shootingTracking, setShootingTracking] = useState(null)
+  const [defenseTracking, setDefenseTracking] = useState(null)
+  const [playmakingTracking, setPlaymakingTracking] = useState(null)
 
   // Fetch per-player game log file first — if it 404s, the player isn't
   // one we have data for and we show the "Player not found" fallback.
@@ -949,11 +959,14 @@ function NonHawksProfile({ playerId, season, leagueBaseline }) {
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (cancelled || !d) return
-        // Walk every team to find this player (teams keyed by team_id)
-        for (const team of Object.values(d.teams || {})) {
+        // Walk every team to find this player (teams keyed by team_id).
+        // Attach team_id to the team object — the key is the id, and
+        // downstream useEffects (tracking, hustle) need it for per-team
+        // file fetches like /shooting_tracking/<team_id>-<season>.json.
+        for (const [teamIdStr, team] of Object.entries(d.teams || {})) {
           const entry = team.players?.find((p) => p.player_id === playerId)
           if (entry) {
-            setRoster({ status: 'ok', entry, team })
+            setRoster({ status: 'ok', entry, team: { ...team, team_id: Number(teamIdStr) } })
             return
           }
         }
@@ -1050,6 +1063,9 @@ function NonHawksProfile({ playerId, season, leagueBaseline }) {
 
   // Shot zones for ShotChart — pulled from league_leaderboards (every
   // qualifying player has the zone aggregate with fga/fgm/pct per zone).
+  // Note: league_leaderboards.hustle has FLAT values with no pctile; we
+  // pull hustle from the per-team /hustle/<teamId>-<season>.json files
+  // instead (enriched with {value, pctile} by transform_hustle.py).
   useEffect(() => {
     let cancelled = false
     fetch(`/league_leaderboards-${season}.json`)
@@ -1062,6 +1078,41 @@ function NonHawksProfile({ playerId, season, leagueBaseline }) {
       .catch(() => {})
     return () => { cancelled = true }
   }, [playerId, season])
+
+  // Per-team tracking files (Option C Phase 1). Needs teamId from the
+  // roster useEffect above; waits until that resolves. Each file holds
+  // the full roster for that team-season with the matching tracking
+  // block attached to each player. Missing file / missing player -> null
+  // state -> TrackingTab shows its built-in "No X data available" state
+  // for that sub-category (shooting / defense / playmaking).
+  const teamId = roster.team?.team_id ?? null
+  useEffect(() => {
+    if (!teamId) return
+    let cancelled = false
+    const safeJsonFetch = (url) => fetch(url).then(async (r) => {
+      if (!r.ok) return null
+      const text = await r.text()
+      try { return JSON.parse(text) } catch { return null }
+    }).catch(() => null)
+    const pick = (file, key) => {
+      if (!file?.players) return null
+      const entry = file.players.find((p) => p.id === playerId)
+      return entry?.[key] || null
+    }
+    Promise.all([
+      safeJsonFetch(`/shooting_tracking/${teamId}-${season}.json`),
+      safeJsonFetch(`/defense_tracking/${teamId}-${season}.json`),
+      safeJsonFetch(`/playmaking_tracking/${teamId}-${season}.json`),
+      safeJsonFetch(`/hustle/${teamId}-${season}.json`),
+    ]).then(([shoot, def, play, hust]) => {
+      if (cancelled) return
+      setShootingTracking(pick(shoot, 'shooting_tracking'))
+      setDefenseTracking(pick(def, 'defense_tracking'))
+      setPlaymakingTracking(pick(play, 'playmaking_tracking'))
+      setHustle(pick(hust, 'hustle'))
+    })
+    return () => { cancelled = true }
+  }, [playerId, season, teamId])
 
   if (gameLog.status === 'loading') return <div className="profile-missing"><p>Loading…</p></div>
   if (gameLog.status === 'none') {
@@ -1113,11 +1164,12 @@ function NonHawksProfile({ playerId, season, leagueBaseline }) {
         </div>
       </header>
 
-      {/* Multi-tab layout (Option A, Dec 6 2026): Game Logs, RAPM, Shot
-          Charts. RAPM + Shot Charts tabs are populated by the fetches
-          above and reuse the same components Hawks profiles use. Tabs
-          that need Hawks-only enrichment (Traditional/Advanced/Hustle/
-          Tracking/Career Comparison) are deferred to Option C. */}
+      {/* 5-tab layout (Option A Dec 6 → Option C Phase 1 Dec 6 PM, 2026):
+          Game Logs / Hustle / Shot Charts / Tracking / RAPM. All reuse
+          the same components HawksProfile uses. The "enriched" player
+          object built below merges in data the tabs expect. Deferred to
+          Option C Phase 2: Career Comparison link (needs per-player
+          career files for the full league — see #39). */}
       <Tabs
         tabs={[
           {
@@ -1126,17 +1178,9 @@ function NonHawksProfile({ playerId, season, leagueBaseline }) {
             content: <GameLogsTab player={playerLike} season={season} />,
           },
           {
-            key: 'rapm',
-            label: 'RAPM',
-            content: <RapmTab
-              players={[{
-                id: playerId,
-                name,
-                rapm: { '1yr': rapm1yr, '3yr': rapm3yr },
-                rapm_history: rapmHistory || undefined,
-              }]}
-              singlePlayer={true}
-            />,
+            key: 'hustle',
+            label: 'Hustle',
+            content: <HustleTab player={{ id: playerId, name, hustle }} />,
           },
           {
             key: 'shot-charts',
@@ -1149,6 +1193,30 @@ function NonHawksProfile({ playerId, season, leagueBaseline }) {
               season={season}
               leagueBaseline={leagueBaseline}
               playerData={{ players: [] }}
+            />,
+          },
+          {
+            key: 'tracking',
+            label: 'Tracking',
+            content: <TrackingTab player={{
+              id: playerId,
+              name,
+              shooting_tracking: shootingTracking,
+              defense_tracking: defenseTracking,
+              playmaking_tracking: playmakingTracking,
+            }} />,
+          },
+          {
+            key: 'rapm',
+            label: 'RAPM',
+            content: <RapmTab
+              players={[{
+                id: playerId,
+                name,
+                rapm: { '1yr': rapm1yr, '3yr': rapm3yr },
+                rapm_history: rapmHistory || undefined,
+              }]}
+              singlePlayer={true}
             />,
           },
         ]}
