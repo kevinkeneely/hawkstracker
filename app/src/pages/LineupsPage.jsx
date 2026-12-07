@@ -155,10 +155,11 @@ function OnOffView({ data, tricode = 'ATL' }) {
         onSort={(k) => toggleSortHandler(k, sortKey, setSortKey, setSortDir, 'player_name')}
         rowKey={(r) => r.player_id}
         cellClass={(row, col) => {
-          // Color-code the Swing column by sign
-          if (col.key !== 'net_swing') return ''
-          if (row.net_swing > 0) return 'net-good'
-          if (row.net_swing < 0) return 'net-bad'
+          // Color-code the On NET and Swing columns by sign
+          if (col.key !== 'net_swing' && col.key !== 'net_rating_on') return ''
+          const v = row[col.key]
+          if (v > 0) return 'net-good'
+          if (v < 0) return 'net-bad'
           return ''
         }}
       />
