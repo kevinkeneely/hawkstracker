@@ -12,6 +12,7 @@
  *   leaguePlayers: array of league players (from the appropriate league JSON)
  */
 
+import CustomDropdown from './CustomDropdown.jsx'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 
@@ -64,13 +65,13 @@ export default function AdvancedLeaderboards({ stats, hawksPlayers, leaguePlayer
         </button>
       </div>
       <div className="adv-leaderboards-picker">
-        <select className="leader-select"
-                value={selectedKey}
-                onChange={(e) => setSelectedKey(e.target.value)}>
-          {stats.map(s => (
-            <option key={s.key} value={s.key}>{s.label}</option>
-          ))}
-        </select>
+        <CustomDropdown
+          className="leader-select"
+          value={selectedKey}
+          onChange={setSelectedKey}
+          options={stats.map(s => ({ value: s.key, label: s.label }))}
+          ariaLabel="Pick a leaderboard"
+        />
       </div>
       <section className="leader-card">
         <h3 className="leader-card-title">{stat.label}</h3>

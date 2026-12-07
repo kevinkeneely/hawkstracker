@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import CustomDropdown from '../components/CustomDropdown.jsx'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import Tabs from '../components/Tabs'
 import { downloadNodeAsPng } from '../utils/downloadImage'
@@ -290,22 +291,18 @@ function AddPlayerSlot({ playerData, currentIds, onAdd }) {
   }
   return (
     <div className="compare-add-picker">
-      <select
+      <CustomDropdown
         autoFocus
-        onChange={(e) => {
-          const id = Number(e.target.value)
+        value=""
+        placeholder="Add player…"
+        onChange={(v) => {
+          const id = Number(v)
           if (id) onAdd(id)
-          setPicking(false)
         }}
-        onBlur={() => setPicking(false)}
-        aria-label="Pick a player to add"
-        defaultValue=""
-      >
-        <option value="" disabled>Add player…</option>
-        {available.map(p => (
-          <option key={p.id} value={p.id}>{p.name}</option>
-        ))}
-      </select>
+        onClose={() => setPicking(false)}
+        options={available.map(p => ({ value: String(p.id), label: p.name }))}
+        ariaLabel="Pick a player to add"
+      />
     </div>
   )
 }

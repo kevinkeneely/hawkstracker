@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useState, useRef } from 'react'
+import CustomDropdown from './components/CustomDropdown.jsx'
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { createPortal } from 'react-dom'
 import PlayerStatsPage from './pages/PlayerStatsPage'
@@ -208,17 +209,14 @@ function App() {
       <header>
         <div className="header-actions">
           <TeamPicker />
-          <select
+          <CustomDropdown
             value={season ?? CURRENT_SEASON}
-            onChange={(e) => setSeason(e.target.value)}
+            onChange={setSeason}
+            options={SEASONS.map((s) => ({ value: s, label: s }))}
             className="header-btn header-btn-season"
-            aria-label="Select season"
+            ariaLabel="Select season"
             disabled={!season}
-          >
-            {SEASONS.map((s) => (
-              <option key={s} value={s}>{s}</option>
-            ))}
-          </select>
+          />
           <a
             href="https://x.com/KevinKeneely1"
             target="_blank"
@@ -319,19 +317,13 @@ function _AdvancedDropdown_OLD() {
   // the .active class, not the <select>'s own selected value.
   const value = ''
   return (
-    <select
+    <CustomDropdown
       className={`tab tab-advanced-dropdown ${isActive ? 'active' : ''}`}
       value={value}
-      onChange={(e) => {
-        if (e.target.value) navigate(e.target.value)
-      }}
-    >
-      {items.map((item) => (
-        <option key={item.value || 'label'} value={item.value}>
-          {item.label}
-        </option>
-      ))}
-    </select>
+      onChange={(v) => { if (v) navigate(v) }}
+      options={items.map((item) => ({ value: item.value, label: item.label }))}
+      ariaLabel="More"
+    />
   )
 }
 

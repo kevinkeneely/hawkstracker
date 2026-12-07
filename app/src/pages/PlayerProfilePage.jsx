@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import CustomDropdown from '../components/CustomDropdown.jsx'
 import { useParams, Link, useNavigate, useSearchParams } from 'react-router-dom'
 import ShotChart from '../components/ShotChart'
 import Tabs from '../components/Tabs'
@@ -531,23 +532,19 @@ function ShotCompareAddPicker({ playerData, excludeIds, onAdd }) {
     )
   }
   return (
-    <select
+    <CustomDropdown
       autoFocus
       className="shot-compare-add-select"
-      defaultValue=""
-      onChange={(e) => {
-        const id = Number(e.target.value)
+      value=""
+      placeholder="Pick a player…"
+      onChange={(v) => {
+        const id = Number(v)
         if (id) onAdd(id)
-        setPicking(false)
       }}
-      onBlur={() => setPicking(false)}
-      aria-label="Pick a player to compare"
-    >
-      <option value="" disabled>Pick a player…</option>
-      {available.map((p) => (
-        <option key={p.id} value={p.id}>{p.name}</option>
-      ))}
-    </select>
+      onClose={() => setPicking(false)}
+      options={available.map((p) => ({ value: String(p.id), label: p.name }))}
+      ariaLabel="Pick a player to compare"
+    />
   )
 }
 
@@ -882,20 +879,14 @@ function CompareSelector({ currentPlayerId, playerData }) {
     .sort((a, b) => (b.mpg ?? 0) - (a.mpg ?? 0))
   if (others.length === 0) return null
   return (
-    <select
+    <CustomDropdown
       className="compare-select"
       value=""
-      onChange={(e) => {
-        const otherId = e.target.value
-        if (otherId) navigate(`/compare/${currentPlayerId},${otherId}`)
-      }}
-      aria-label="Compare with another Hawks player"
-    >
-      <option value="">Compare with…</option>
-      {others.map((p) => (
-        <option key={p.id} value={p.id}>{p.name}</option>
-      ))}
-    </select>
+      placeholder="Compare with…"
+      onChange={(otherId) => { if (otherId) navigate(`/compare/${currentPlayerId},${otherId}`) }}
+      options={[{ value: '', label: 'Compare with…' }, ...others.map((p) => ({ value: String(p.id), label: p.name }))]}
+      ariaLabel="Compare with another Hawks player"
+    />
   )
 }
 

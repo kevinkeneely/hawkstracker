@@ -7124,3 +7124,68 @@ body.light-mode .more-tab-menu,
   background: #C8102E;
   border-color: #C8102E;
 }
+
+/* CustomDropdown (post-launch-followups #14, Dec 7, 2026) ────────────
+   Reusable styled dropdown that replaces 6 native <select> elements
+   across the site. The .custom-dropdown-trigger takes the className
+   passed through by each caller (.leader-select / .header-btn-season /
+   .tab-advanced-dropdown / .shot-compare-add-select / .compare-select)
+   so existing per-site styling keeps working — only the OPEN MENU
+   behavior changes (now a styled drop-down instead of OS-native popup). */
+.custom-dropdown {
+  position: relative;
+  display: inline-block;
+}
+.custom-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  /* Resets so the <button> inherits site look like a <select> would */
+  font: inherit;
+  text-align: left;
+}
+.custom-dropdown-trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.custom-dropdown-chevron {
+  font-size: 10px;
+  opacity: 0.7;
+  pointer-events: none;
+}
+.custom-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 100%;
+  max-height: 320px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background-color: var(--bg);
+  color: var(--text-h);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  z-index: 100;
+}
+.custom-dropdown-option {
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 15px;
+}
+.custom-dropdown-option.active {
+  background-color: var(--accent, #e03a3e);
+  color: #fff;
+}
+.custom-dropdown-option.selected:not(.active) {
+  font-weight: 600;
+}
+.custom-dropdown-menu:focus {
+  outline: none;
+}
