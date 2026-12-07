@@ -244,6 +244,16 @@ run_step transform_team_rosters       python3 -m pipeline.transform_team_rosters
 # Depends on: fetch_league_totals, transform_league_leaderboards, transform_team_rosters.
 run_step transform_team_player_stats  python3 -m pipeline.transform_team_player_stats
 
+# Dec 7, 2026: re-run transform_shot_zones LATE so its zone pctile
+# enrichment on league_leaderboards survives the wholesale rebuilds
+# upstream transforms do to that file. Early invocation above (line
+# ~105) handles the hawksData.players[].zones pctiles; this late
+# invocation restores the league_leaderboards.players[].zones.pctile
+# fields that NonHawksProfile reads to render shot-zone bars for
+# non-Hawks players. See post-launch-followups #4 (5th instance of
+# wholesale-overwrite pattern).
+run_step transform_shot_zones_late    python3 -m pipeline.transform_shot_zones
+
 # Phase 7 (Nov 29): league-wide player-projection backtest + baselines.
 # Replays the current projection model AND three naive baselines (season-to-
 # date avg, last-10 avg, prior-season avg) against every completed NBA
