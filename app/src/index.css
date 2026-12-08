@@ -7442,15 +7442,61 @@ body.light-mode .more-tab-menu,
   padding: 16px 0;
 }
 
-/* Mobile: collapse grid + stack cards */
+/* Mobile: stack the row vertically so nothing competes for space.
+   Row 1: matchup (left) | miss (center-right) | expand chevron (right)
+   Row 2: pred score + win% on one inline line, full width
+   Row 3: bullet chart, full width
+   Then the per-player table drops to single-column. */
 @media (max-width: 720px) {
   .results-game-head {
-    grid-template-columns: 1fr auto 20px;
-    grid-template-rows: auto auto;
-    gap: 6px;
+    grid-template-columns: 1fr auto auto;
+    grid-template-rows: auto auto auto;
+    gap: 4px 10px;
+    padding: 10px 12px;
   }
-  .results-game-pred { grid-column: 2; grid-row: 1; }
-  .results-bullet { grid-column: 1 / -1; grid-row: 2; }
-  .results-game-miss { grid-column: 3; grid-row: 1; }
-  .results-players { grid-template-columns: 1fr; }
+  .results-game-matchup {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 14px;
+    flex-wrap: wrap;
+  }
+  .results-game-miss {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+  }
+  .results-game-expand-ind {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: center;
+  }
+  .results-game-pred {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 10px;
+    font-size: 12px;
+  }
+  .results-game-pred-score { font-size: 12px; }
+  .results-game-pred-wp { font-size: 12px; }
+  .results-bullet {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: 4px;
+  }
+  .results-players {
+    grid-template-columns: 1fr;
+    padding: 10px;
+    gap: 12px;
+  }
+  .results-players-table {
+    font-size: 12px;
+  }
+  .results-players-table th, .results-players-table td {
+    padding: 3px 4px;
+  }
+  /* Day picker shrinks too */
+  .results-daypicker { max-width: 100%; }
 }
