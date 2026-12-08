@@ -7572,3 +7572,36 @@ body.light-mode .more-tab-menu,
   min-width: 36px;
 }
 
+
+/* PlayerHeadshot — circular inline headshot for tables + rows (Dec 8, 2026)
+   The NBA source image is 260x190 (wider than tall); we crop to a circle
+   with object-fit:cover and a subtle background so the circular frame
+   reads clean even on the silhouette fallback. */
+.player-headshot {
+  display: inline-block;
+  vertical-align: middle;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.06);
+  flex-shrink: 0;
+}
+.player-headshot-empty {
+  display: inline-block;
+}
+
+/* Player-name cell helpers used across the tables we add headshots to.
+   The cell becomes an inline-flex container so the headshot + link sit
+   on one baseline with a predictable gap. */
+.player-name-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.player-name-cell > a, .player-name-cell > span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}

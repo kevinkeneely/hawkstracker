@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import PlayerHeadshot from '../components/PlayerHeadshot'
 import { useActiveTeam } from '../contexts/TeamContext'
 
 /**
@@ -99,7 +100,7 @@ export default function LineupsPage({ season = '2026-27' }) {
 /* ─── On/Off view ───────────────────────────────────────────────── */
 
 const ONOFF_COLS = [
-  { key: 'player_name',    label: 'Player',  align: 'left',   format: (v) => formatPlayerName(v) },
+  { key: 'player_name',    label: 'Player',  align: 'left',   format: (v, row) => (<span className="player-name-cell"><PlayerHeadshot playerId={row.player_id} name={formatPlayerName(v)} size={26} />{formatPlayerName(v)}</span>) },
   { key: 'min_on',         label: 'Min On',  align: 'right',  format: (v) => v?.toFixed(0) ?? '—' },
   { key: 'net_rating_on',  label: 'On NET',  align: 'right',  format: (v) => fmtSigned(v) },
   { key: 'net_rating_off', label: 'Off NET', align: 'right',  format: (v) => fmtSigned(v) },
@@ -311,7 +312,7 @@ function SortableTable({ cols, rows, sortKey, sortDir, onSort, rowKey, cellClass
                     key={c.key}
                     className={`lineups-td lineups-td-${c.align} ${cellClass ? cellClass(row, c) : ''}`}
                   >
-                    {c.format(row[c.key])}
+                    {c.format(row[c.key], row)}
                   </td>
                 ))}
               </tr>

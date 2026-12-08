@@ -1,4 +1,5 @@
 import { Fragment, useMemo, useState } from 'react'
+import PlayerHeadshot from './PlayerHeadshot'
 import { Link } from 'react-router-dom'
 import { ADVANCED_GLOSSARY } from '../lib/advancedGlossary'
 
@@ -276,7 +277,7 @@ export default function PlayerStatsTable({ players }) {
                   return (
                     <tr key={p.id} className={faded}>
                       <td>{i + 1}</td>
-                      <td><Link to={`/players/${p.id}`} className="player-link">{p.name}</Link></td>
+                      <td className="col-player"><div className="player-name-cell"><PlayerHeadshot playerId={p.id} name={p.name} size={28} /><Link to={`/players/${p.id}`} className="player-link">{p.name}</Link></div></td>
                       <td>{num(p.min_total)}</td>
                       {ADVANCED_SECTIONS.map((section, si) => (
                         <Fragment key={section.name}>
@@ -370,7 +371,7 @@ export default function PlayerStatsTable({ players }) {
                 return (
                   <tr key={p.id} className={faded}>
                     <td>{i + 1}</td>
-                    <td><Link to={`/players/${p.id}`} className="player-link">{p.name}</Link></td>
+                    <td className="col-player"><div className="player-name-cell"><PlayerHeadshot playerId={p.id} name={p.name} size={28} /><Link to={`/players/${p.id}`} className="player-link">{p.name}</Link></div></td>
                     <td>{p.age}</td>
                     <td>{p.gp}</td>
                     <td>{num(p.min_total)}</td>
@@ -389,7 +390,7 @@ export default function PlayerStatsTable({ players }) {
               return (
                 <tr key={p.id}>
                   <td>{i + 1}</td>
-                  <td><Link to={`/players/${p.id}`} className="player-link">{p.name}</Link></td>
+                  <td className="col-player"><div className="player-name-cell"><PlayerHeadshot playerId={p.id} name={p.name} size={28} /><Link to={`/players/${p.id}`} className="player-link">{p.name}</Link></div></td>
                   <td>{p.age}</td>
                   <td>{p.gp}</td>
                   <td>{fmt(p.mpg)}</td>

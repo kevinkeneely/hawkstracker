@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import PlayerHeadshot from '../components/PlayerHeadshot'
 import { Link, useParams } from 'react-router-dom'
 import {
   HUSTLE_GLOSSARY,
@@ -27,18 +28,23 @@ const HawksIdsContext = createContext(new Set())
 // HawksIdsContext is still populated upstream in case other consumers want
 // it, but PlayerNameCell no longer reads it.
 function PlayerNameCell({ id, name, pos, suffix }) {
-  const content = (
+  const nameNode = (
     <>
       {name}
       {pos && <span className="boxscore-pos"> {pos}</span>}
       {suffix}
     </>
   )
+  // Dec 8: headshot to the left of the player name on every box score row.
+  // Shared .player-name-cell flex layout keeps the headshot + link aligned.
   return (
     <td className="col-player">
-      {id != null
-        ? <Link to={`/players/${id}`} className="boxscore-player-link">{content}</Link>
-        : content}
+      <div className="player-name-cell">
+        <PlayerHeadshot playerId={id} name={typeof name === 'string' ? name : undefined} size={26} />
+        {id != null
+          ? <Link to={`/players/${id}`} className="boxscore-player-link">{nameNode}</Link>
+          : nameNode}
+      </div>
     </td>
   )
 }
