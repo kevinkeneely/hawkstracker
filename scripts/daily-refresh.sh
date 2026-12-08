@@ -289,6 +289,14 @@ run_step backtest_league_projections      node pipeline/backtest_league_player_p
 # the steps above refresh, so must run AFTER them.
 run_step snapshot_predictions             node pipeline/snapshot_predictions.mjs
 
+# #22 Phase 4 (Dec 8): join every snapshot to its actual box score and
+# emit scored_predictions-<season>.jsonl — one line per (game_id, ts)
+# pair. The D&T-style per-game results view and the #21 calibration
+# viz both read this file. Incremental by default: skips (game_id, ts)
+# pairs already in the output. Depends on fetch_league_boxscores (R2)
+# + snapshot_predictions having run first, hence placement here.
+run_step score_predictions                node pipeline/score_predictions.mjs
+
 # ---- Commit whatever changed ----------------------------------------------
 echo ""
 echo "=========================================="
