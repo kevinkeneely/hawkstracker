@@ -4003,7 +4003,7 @@ header {
      (SEASON + LAST N labels + delta pill + sparkline) and with 12 stat
      columns, forcing 1fr makes everything crush. Horizontal scroll on the
      wrapper lets the user swipe through the full set. */
-  grid-template-columns: 140px repeat(12, 160px);
+  grid-template-columns: 240px repeat(12, 160px);
   gap: 8px;
   align-items: center;
   padding: 6px 0;
@@ -4087,6 +4087,17 @@ header {
 .trends-player-row:last-child {
   border-bottom: none;
 }
+/* Trends: disable the .player-name-cell ellipsis so full names render
+   intact. Trends has the column width to spare; box score tables keep
+   their shared truncation behavior. */
+.trends-player-name .player-name-cell,
+.trends-player-name .player-name-cell > a,
+.trends-player-name .player-name-cell > span {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
 
 /* Column dividers across the Trends player grid — matches the Lineups
    table pattern. :last-child skip means last column has no right border. */
