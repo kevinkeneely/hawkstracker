@@ -14,6 +14,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useActiveTeam } from '../contexts/TeamContext'
 import { TRICODE_TO_TEAM_ID } from '../lib/teamIds'
+import TeamLogo from './TeamLogo'
 
 // Display-order list of teams for the dropdown. We alphabetize by tricode
 // for predictability — users scanning for "LAL" don't have to parse by
@@ -98,6 +99,7 @@ export default function TeamPicker() {
         aria-haspopup="listbox"
         aria-expanded={open}
       >
+        <TeamLogo tricode={activeTricode} size={18} />
         <span className="team-picker-label">{activeTricode}</span>
         <span className="team-picker-caret" aria-hidden="true">▾</span>
       </button>
@@ -112,6 +114,7 @@ export default function TeamPicker() {
               className={`team-picker-option ${tricode === activeTricode ? 'is-active' : ''}`}
               onClick={() => handlePick(tricode)}
             >
+              <TeamLogo tricode={tricode} size={22} />
               <span className="team-picker-option-tricode">{tricode}</span>
               <span className="team-picker-option-name">{TEAM_LABELS[tricode]}</span>
             </button>

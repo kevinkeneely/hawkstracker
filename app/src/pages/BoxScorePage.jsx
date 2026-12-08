@@ -9,6 +9,7 @@ import {
 import UpcomingGamePrediction from '../components/UpcomingGamePrediction'
 import UpcomingGamePlayerProjections from '../components/UpcomingGamePlayerProjections'
 import { HAWKS_TEAM_ID, TRICODE_TO_TEAM_ID } from '../lib/teamIds'
+import TeamLogo from '../components/TeamLogo'
 import { BLOB_BOXSCORE_BASE } from '../lib/blob'
 import { useActiveTeam } from '../contexts/TeamContext'
 
@@ -216,9 +217,9 @@ export default function BoxScorePage({ season, playerData }) {
         <header className="boxscore-header">
           <div className="boxscore-date">{formatGameDate(game.date)}</div>
           <h1>
-            <Link to="/teams/ATL" className="boxscore-team-name" title="Open ATL team page">ATL</Link>{' '}
+            <Link to="/teams/ATL" className="boxscore-team-name" title="Open ATL team page"><TeamLogo tricode="ATL" size={28} />ATL</Link>{' '}
             <span className="boxscore-vs">{vsAt}</span>{' '}
-            <Link to={`/teams/${game.opp_tricode}`} className="boxscore-team-name" title={`Open ${game.opp_tricode} team page`}>{game.opp_tricode}</Link>
+            <Link to={`/teams/${game.opp_tricode}`} className="boxscore-team-name" title={`Open ${game.opp_tricode} team page`}><TeamLogo tricode={game.opp_tricode} size={28} />{game.opp_tricode}</Link>
           </h1>
           <p className="boxscore-upcoming-note">Scheduled: {game.status || 'TBD'}</p>
           <p className="boxscore-upcoming-sub">
@@ -329,6 +330,7 @@ export default function BoxScorePage({ season, playerData }) {
                   className={`boxscore-team-name${faded}`}
                   title={`Open ${t} team page`}
                 >
+                  <TeamLogo tricode={t} size={28} />
                   {t}
                 </Link>{' '}
                 <span className={`boxscore-team-score${faded}`}>{teamScores[t] ?? '—'}</span>
@@ -394,7 +396,7 @@ function TeamBox({ team, players }) {
   const teamClass = team === activeTricode ? 'is-active-team' : 'is-opponent'
   return (
     <section className={`boxscore-team ${teamClass}`}>
-      <h2><Link to={`/teams/${team}`} className="boxscore-team-section-link" title={`Open ${team} team page`}>{team}</Link></h2>
+      <h2><TeamLogo tricode={team} size={22} /><Link to={`/teams/${team}`} className="boxscore-team-section-link" title={`Open ${team} team page`}>{team}</Link></h2>
       <div className="boxscore-table-wrap">
         <table className="boxscore-table">
           <thead>
@@ -547,7 +549,7 @@ function HustleTeamBox({ team }) {
   const teamClass = team.teamTricode === activeTricode ? 'is-active-team' : 'is-opponent'
   return (
     <section className={`boxscore-team ${teamClass}`}>
-      <h2><Link to={`/teams/${team.teamTricode}`} className="boxscore-team-section-link" title={`Open ${team.teamTricode} team page`}>{team.teamTricode}</Link></h2>
+      <h2><TeamLogo tricode={team.teamTricode} size={22} /><Link to={`/teams/${team.teamTricode}`} className="boxscore-team-section-link" title={`Open ${team.teamTricode} team page`}>{team.teamTricode}</Link></h2>
       <div className="boxscore-table-wrap">
         <table className="boxscore-table">
           <thead>
@@ -650,7 +652,7 @@ function DefenseTeamBox({ team }) {
   const teamClass = team.teamTricode === activeTricode ? 'is-active-team' : 'is-opponent'
   return (
     <section className={`boxscore-team ${teamClass}`}>
-      <h2><Link to={`/teams/${team.teamTricode}`} className="boxscore-team-section-link" title={`Open ${team.teamTricode} team page`}>{team.teamTricode}</Link></h2>
+      <h2><TeamLogo tricode={team.teamTricode} size={22} /><Link to={`/teams/${team.teamTricode}`} className="boxscore-team-section-link" title={`Open ${team.teamTricode} team page`}>{team.teamTricode}</Link></h2>
       <div className="boxscore-table-wrap">
         <table className="boxscore-table">
           <thead>
@@ -746,7 +748,7 @@ function ShootingTeamBox({ team }) {
   const teamClass = team.teamTricode === activeTricode ? 'is-active-team' : 'is-opponent'
   return (
     <section className={`boxscore-team ${teamClass}`}>
-      <h2><Link to={`/teams/${team.teamTricode}`} className="boxscore-team-section-link" title={`Open ${team.teamTricode} team page`}>{team.teamTricode}</Link></h2>
+      <h2><TeamLogo tricode={team.teamTricode} size={22} /><Link to={`/teams/${team.teamTricode}`} className="boxscore-team-section-link" title={`Open ${team.teamTricode} team page`}>{team.teamTricode}</Link></h2>
       <div className="boxscore-table-wrap">
         <table className="boxscore-table">
           <thead>
@@ -821,7 +823,7 @@ function PlaymakingTeamBox({ team }) {
   const teamClass = team.teamTricode === activeTricode ? 'is-active-team' : 'is-opponent'
   return (
     <section className={`boxscore-team ${teamClass}`}>
-      <h2><Link to={`/teams/${team.teamTricode}`} className="boxscore-team-section-link" title={`Open ${team.teamTricode} team page`}>{team.teamTricode}</Link></h2>
+      <h2><TeamLogo tricode={team.teamTricode} size={22} /><Link to={`/teams/${team.teamTricode}`} className="boxscore-team-section-link" title={`Open ${team.teamTricode} team page`}>{team.teamTricode}</Link></h2>
       <div className="boxscore-table-wrap">
         <table className="boxscore-table">
           <thead>

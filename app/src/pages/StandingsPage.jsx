@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import ScheduleStrip from '../components/ScheduleStrip'
 import { useActiveTeam } from '../contexts/TeamContext'
+import TeamLogo from '../components/TeamLogo'
 
 // Phase 2 of the league-wide pivot (Dec 3, 2026): row highlighting now
 // follows the active team from TeamContext rather than being hardcoded
@@ -48,6 +49,7 @@ function ConferenceTable({ name, teams, activeTeamId }) {
                   to={`/teams/${t.abbr}`}
                   className={t.team_id === activeTeamId ? 'active-team-row-link team-row-link' : 'team-row-link'}
                 >
+                  <TeamLogo teamId={t.team_id} size={20} className="team-row-logo" />
                   <span className="team-name-full">{t.name}</span>
                   <span className="team-name-abbr">{t.abbr}</span>
                 </Link>

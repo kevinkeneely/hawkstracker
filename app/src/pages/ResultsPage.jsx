@@ -21,6 +21,7 @@
  *     projected well vs missed on. D&T is team-level only.
  */
 import { useEffect, useMemo, useState } from 'react'
+import TeamLogo from '../components/TeamLogo'
 
 // Standard NBA margin standard deviation (pts) — well-known empirical value
 // around 12–13 across the last decade. Backfill of our 169 scored snapshots
@@ -231,9 +232,15 @@ function GameRow({ game, expanded, onToggle }) {
       <button type="button" className="results-game-head" onClick={onToggle}
               aria-expanded={expanded} aria-label={`Toggle details for ${s.away_tricode} at ${s.home_tricode}`}>
         <div className="results-game-matchup">
-          <span className="results-game-away">{s.away_tricode} {s.actual.away_pts}</span>
+          <span className="results-game-away">
+            <TeamLogo teamId={s.away_team_id} size={18} />
+            {s.away_tricode} {s.actual.away_pts}
+          </span>
           <span className="results-game-sep">@</span>
-          <span className="results-game-home">{s.home_tricode} {s.actual.home_pts}</span>
+          <span className="results-game-home">
+            <TeamLogo teamId={s.home_team_id} size={18} />
+            {s.home_tricode} {s.actual.home_pts}
+          </span>
           {s.replayed && <span className="results-game-replayed-tag" title="Replayed snapshot — inputs reconstructed, not live">replayed</span>}
         </div>
         <div className="results-game-pred">

@@ -7500,3 +7500,75 @@ body.light-mode .more-tab-menu,
   /* Day picker shrinks too */
   .results-daypicker { max-width: 100%; }
 }
+
+/* TeamLogo — small inline NBA team logo (Dec 8, 2026) ────────────────
+   Used in Standings rows, Results game headers, BoxScorePage team
+   headers, TeamHomePage, and the TeamPicker dropdown. Vertically
+   aligned with text, with a small right-margin for inline use. */
+.team-logo {
+  display: inline-block;
+  vertical-align: middle;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Logo placement helpers across the pages that use TeamLogo ───────── */
+
+/* Standings row link: logo sits before the team name, pushed slightly down */
+.team-row-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.team-row-logo {
+  margin-right: 0;
+}
+
+/* Results game header: logos sit inline with tricode + score */
+.results-game-away, .results-game-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* BoxScorePage main h1 + section h2s: logo + text aligned */
+.boxscore-team-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.boxscore-team-section-link {
+  /* allows the TeamLogo sibling to sit next to it comfortably */
+  margin-left: 6px;
+}
+/* The h2 wrapping TeamLogo + Link — flex it */
+.boxscore-team h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* TeamHomePage header title */
+.team-home-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* TeamPicker — give the dropdown a bit more room for the logo + text */
+.team-picker-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.team-picker-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  /* Slightly roomier so the 22px logo + tricode + name fit comfortably */
+  padding: 8px 12px;
+}
+.team-picker-option-tricode {
+  min-width: 36px;
+}
+

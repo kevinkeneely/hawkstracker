@@ -1,4 +1,5 @@
 import { useParams, Link } from 'react-router-dom'
+import TeamLogo from '../components/TeamLogo'
 import HeaderStats from '../components/HeaderStats'
 import TeamStats from '../components/TeamStats'
 import PointDifferentialChart from '../components/PointDifferentialChart'
@@ -59,7 +60,7 @@ export default function TeamHomePage({ teamData, standingsData, season, isCurren
     <>
       <div className="team-home-header">
         <Link to="/standings" className="team-home-back">← Back to Standings</Link>
-        <h2 className="team-home-name">{standingsRow.name}</h2>
+        <h2 className="team-home-name"><TeamLogo teamId={standingsRow.team_id} size={32} />{standingsRow.name}</h2>
       </div>
 
       {/* Row 1: ELO + Matchup Preview — mirrors the Hawks HomePage layout. */}
