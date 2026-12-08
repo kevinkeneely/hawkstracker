@@ -299,7 +299,7 @@ export default function ResultsPage({ season }) {
     if (dates.length && !date) setDate(dates[dates.length - 1])
   }, [dates, date])
 
-  const gamesToday = date ? (byDate.get(date) || []) : []
+  const gamesToday = byDate.get(resolvedDate) || []
   const dayStats = useMemo(() => {
     if (!gamesToday.length) return null
     const n = gamesToday.length
@@ -327,6 +327,10 @@ export default function ResultsPage({ season }) {
       </div>
     )
   }
+  // date defaults to the latest-with-data via the useEffect above, but that
+  // runs AFTER the first render, so on the first pass after rows load it's
+  // still null. Resolve synchronously here so children never see null.
+  const resolvedDate = date || dates[dates.length - 1]
 
   return (
     <div className="results-page">
@@ -344,7 +348,7 @@ export default function ResultsPage({ season }) {
         </p>
       </div>
 
-      <DayPicker date={date} dates={dates} onChange={setDate} />
+      <DayPicker date={resolvedDate} dates={dates} onChange={setDate} />
 
       {dayStats && (
         <div className="results-daystats">
