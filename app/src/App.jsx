@@ -208,16 +208,7 @@ function App() {
   return (
     <main>
       <header>
-        <div className="header-actions">
-          <TeamPicker />
-          <CustomDropdown
-            value={season ?? CURRENT_SEASON}
-            onChange={setSeason}
-            options={SEASONS.map((s) => ({ value: s, label: s }))}
-            className="header-btn header-btn-season"
-            ariaLabel="Select season"
-            disabled={!season}
-          />
+        <div className="header-actions header-actions-left">
           <a
             href="https://x.com/KevinKeneely1"
             target="_blank"
@@ -237,6 +228,17 @@ function App() {
           >
             {theme === 'dark' ? 'Light mode' : 'Dark mode'}
           </button>
+        </div>
+        <div className="header-actions header-actions-right">
+          <TeamPicker />
+          <CustomDropdown
+            value={season ?? CURRENT_SEASON}
+            onChange={setSeason}
+            options={SEASONS.map((s) => ({ value: s, label: s }))}
+            className="header-btn header-btn-season"
+            ariaLabel="Select season"
+            disabled={!season}
+          />
         </div>
         <Link to="/" style={{ color: "inherit", textDecoration: "none" }}><h1 className="site-title">{siteTitle}</h1></Link>
         <p>{fullNameFor(activeTricode)} {playerData?.season ?? season ?? '2025–26'} season dashboard</p>

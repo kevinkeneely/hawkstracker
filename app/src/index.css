@@ -1808,15 +1808,18 @@ header {
   position: relative;
 }
 
+/* Dec 8: header split into left (X + Dark mode) and right (TeamPicker +
+   Season) so four buttons stop cramming into the right corner. */
 .header-actions {
   position: absolute;
   top: 16px;
-  right: 20px;
   display: flex;
   align-items: center;
   gap: 10px;
   z-index: 10;
 }
+.header-actions-left { left: 20px; }
+.header-actions-right { right: 20px; }
 
 .header-btn {
   display: inline-flex;
@@ -1866,14 +1869,18 @@ header {
 
 @media (max-width: 640px) {
   /* Pull the buttons out of absolute positioning on narrow screens so they
-     don't overlap the centered <h1>. They sit on their own row above the title. */
+     don't overlap the centered <h1>. Each side keeps its own alignment. */
   .header-actions {
     position: static;
     top: auto;
-    right: auto;
-    justify-content: flex-end;
     padding: 10px 12px 4px;
   }
+  .header-actions-left { justify-content: flex-start; left: auto; }
+  .header-actions-right { justify-content: flex-end; right: auto; }
+  /* Both action rows stack above the title on mobile. */
+  header { display: flex; flex-direction: column; }
+  .header-actions-right { order: -1; }  /* team/season picker on top */
+  .header-actions-left { order: -1; }   /* X + theme below */
   .header-btn-theme {
     padding: 6px 10px;
     font-size: 11px;
