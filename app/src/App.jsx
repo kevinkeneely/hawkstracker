@@ -7,6 +7,7 @@ import TeamPicker from './components/TeamPicker'
 import { useActiveTeam } from './contexts/TeamContext'
 import { nicknameFor, fullNameFor } from './lib/teamIds'
 import StandingsPage from './pages/StandingsPage'
+import ResultsPage from './pages/ResultsPage'
 import PlayerProfilePage from './pages/PlayerProfilePage'
 import TeamHomePage from './pages/TeamHomePage'
 import LeadersPage from './pages/LeadersPage'
@@ -256,7 +257,7 @@ function App() {
           >Team Stats</NavLink>
           <NavLink to="/players" className="tab">Player Stats</NavLink>
           <NavLink to="/lineups" className="tab">Lineups</NavLink>
-          <NavLink to="/standings" className="tab">Standings</NavLink>
+          <StandingsTab />
           <MoreTab />
         </nav>
       </header>
@@ -269,6 +270,7 @@ function App() {
             <Route path="/players" element={<PlayerStatsPage playerData={playerData} />} />
             <Route path="/insights" element={<InsightsPage leagueLeaderboards={leaderboards} season={season} />} />
             <Route path="/standings" element={<StandingsPage standingsData={standingsData} season={season} />} />
+            <Route path="/results" element={<ResultsPage season={season} />} />
             <Route path="/leaders" element={<LeadersPage leaderboards={leaderboards} playerData={playerData} />} />
             <Route path="/trends" element={<TrendsPage teamData={teamData} season={season} />} />
             <Route path="/lineups" element={<LineupsPage season={season} />} />
@@ -299,6 +301,90 @@ export default App
 function HomeRedirect() {
   const { activeTricode } = useActiveTeam()
   return <Navigate to={`/teams/${activeTricode}`} replace />
+}
+
+
+/* ─── StandingsTab ───────────────────────────────────────────────
+ * Dropdown-style nav tab: clicking it opens a menu with Standings +
+ * Results. Same viewport-positioned pattern as MoreTab so it doesn't
+ * get clipped by the horizontally-scrolling .tabs container on mobile.
+ * Active for both /standings and /results. Opened Dec 8, 2026 as part
+ * of the v1 Results-view build (post-launch-followups-part2.md).
+ */
+function StandingsTab() {
+  const location = useLocation()
+  const navigate = useNavigate()
+  const [open, setOpen] = useState(false)
+  const containerRef = useRef(null)
+
+  const items = [
+    { to: '/standings', label: 'Standings', match: (p) => p === '/standings' },
+    { to: '/results',   label: 'Results',   match: (p) => p === '/results' },
+  ]
+  const isActive = items.some((it) => it.match(location.pathname))
+
+  useEffect(() => {
+    if (!open) return
+    function onDown(e) {
+      if (!containerRef.current) return
+      if (containerRef.current.contains(e.target)) return
+      if (e.target.closest && e.target.closest('.more-tab-menu')) return
+      setOpen(false)
+    }
+    function onKey(e) { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('pointerdown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  function selectItem(to) { setOpen(false); navigate(to) }
+
+  const buttonRef = useRef(null)
+  const [menuPos, setMenuPos] = useState(null)
+  useEffect(() => {
+    if (!open || !buttonRef.current) { setMenuPos(null); return }
+    const r = buttonRef.current.getBoundingClientRect()
+    setMenuPos({ top: Math.round(r.bottom + 4), right: Math.round(window.innerWidth - r.right) })
+  }, [open])
+
+  return (
+    <div className="more-tab-wrap" ref={containerRef}>
+      <button
+        ref={buttonRef}
+        type="button"
+        className={`tab more-tab-button ${isActive ? 'active' : ''}`}
+        onPointerDown={(e) => { e.stopPropagation(); setOpen((v) => !v) }}
+        aria-haspopup="menu"
+        aria-expanded={open}
+      >
+        Standings
+        <span className="more-tab-caret" aria-hidden="true">{open ? '▴' : '▾'}</span>
+      </button>
+      {open && menuPos && createPortal(
+        <div
+          className="more-tab-menu"
+          role="menu"
+          style={{ position: 'fixed', top: `${menuPos.top}px`, right: `${menuPos.right}px`, zIndex: 9999 }}
+        >
+          {items.map((it) => (
+            <button
+              key={it.to}
+              type="button"
+              role="menuitem"
+              className={`more-tab-item ${it.match(location.pathname) ? 'active' : ''}`}
+              onPointerDown={(e) => { e.stopPropagation(); selectItem(it.to) }}
+            >
+              {it.label}
+            </button>
+          ))}
+        </div>,
+        document.body
+      )}
+    </div>
+  )
 }
 
 function _AdvancedDropdown_OLD() {
