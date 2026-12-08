@@ -166,11 +166,21 @@ async function scoreSnapshot(snap) {
     const bp = boxByPid[pid]
     const pred = projPlayer.proj
     const actual = bp ? bp.stats : null
+    // Per-stat delta. When a predicted stat is null (we marked the player
+    // DNP at prediction time), we compute a null delta for that stat
+    // rather than treating null as 0 — otherwise a predicted-DNP who
+    // actually played would record a delta from zero, not from our
+    // (nonexistent) prediction. Keeps per-stat aggregate MAE honest.
+    const dstat = (a, p) => (p == null ? null : +(a - p).toFixed(2))
     const deltas = actual ? {
-      min: +(actual.min - pred.min).toFixed(2),
-      pts: actual.pts - pred.pts, reb: actual.reb - pred.reb, ast: actual.ast - pred.ast,
-      stl: actual.stl - pred.stl, blk: actual.blk - pred.blk,
-      fg3m: actual.fg3m - pred.fg3m, tov: actual.tov - pred.tov,
+      min:  dstat(actual.min,  pred.min),
+      pts:  dstat(actual.pts,  pred.pts),
+      reb:  dstat(actual.reb,  pred.reb),
+      ast:  dstat(actual.ast,  pred.ast),
+      stl:  dstat(actual.stl,  pred.stl),
+      blk:  dstat(actual.blk,  pred.blk),
+      fg3m: dstat(actual.fg3m, pred.fg3m),
+      tov:  dstat(actual.tov,  pred.tov),
     } : null
     playerRows.push({
       player_id: Number(pid), team_id: projPlayer.team_id, name: projPlayer.name,
