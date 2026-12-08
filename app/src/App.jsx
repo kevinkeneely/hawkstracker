@@ -208,6 +208,7 @@ function App() {
   return (
     <main>
       <header>
+        <div className="header-actions-row">
         <div className="header-actions header-actions-left">
           <a
             href="https://x.com/KevinKeneely1"
@@ -239,6 +240,7 @@ function App() {
             ariaLabel="Select season"
             disabled={!season}
           />
+        </div>
         </div>
         <Link to="/" style={{ color: "inherit", textDecoration: "none" }}><h1 className="site-title">{siteTitle}</h1></Link>
         <p>{fullNameFor(activeTricode)} {playerData?.season ?? season ?? '2025–26'} season dashboard</p>

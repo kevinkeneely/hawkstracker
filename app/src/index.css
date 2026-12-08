@@ -1821,6 +1821,11 @@ header {
 .header-actions-left { left: 20px; }
 .header-actions-right { right: 20px; }
 
+/* Desktop: wrapper is transparent to layout so the inner absolute
+   positioning (left/right) still works. On mobile the wrapper flips to
+   a visible flex row — see the media query below. */
+.header-actions-row { display: contents; }
+
 .header-btn {
   display: inline-flex;
   align-items: center;
@@ -1868,19 +1873,24 @@ header {
 }
 
 @media (max-width: 640px) {
-  /* Pull the buttons out of absolute positioning on narrow screens so they
-     don't overlap the centered <h1>. Each side keeps its own alignment. */
+  /* On narrow screens pull the buttons out of absolute positioning so they
+     don't overlap the centered <h1>. Both action groups sit on ONE row
+     above the title: wrapper becomes a visible flex row with space-between,
+     inner groups go static. */
+  .header-actions-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px 4px;
+  }
   .header-actions {
     position: static;
     top: auto;
-    padding: 10px 12px 4px;
   }
-  .header-actions-left { justify-content: flex-start; left: auto; }
-  .header-actions-right { justify-content: flex-end; right: auto; }
-  /* Both action rows stack above the title on mobile. */
-  header { display: flex; flex-direction: column; }
-  .header-actions-right { order: -1; }  /* team/season picker on top */
-  .header-actions-left { order: -1; }   /* X + theme below */
+  .header-actions-left { justify-content: flex-start; left: auto; padding: 0; }
+  .header-actions-right { justify-content: flex-end; right: auto; padding: 0; }
   .header-btn-theme {
     padding: 6px 10px;
     font-size: 11px;
