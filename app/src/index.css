@@ -4107,6 +4107,20 @@ header {
   text-overflow: clip;
   white-space: nowrap;
 }
+/* Mobile: long player names wrap to two lines inside the Trends name
+   column rather than overflowing past it (the sticky position + z-index
+   had them overlapping the NET column data on narrow phones). Rows get
+   a touch taller when a name wraps, which is a fair trade for not
+   having "Nickeil Alexander-Walker" bleed into the sparkline cell. */
+@media (max-width: 640px) {
+  .trends-player-name .player-name-cell,
+  .trends-player-name .player-name-cell > a,
+  .trends-player-name .player-name-cell > span {
+    white-space: normal;
+    line-height: 1.2;
+  }
+}
+
 
 
 /* Column dividers across the Trends player grid — matches the Lineups
