@@ -212,8 +212,15 @@ export default function BoxScorePage({ season, playerData }) {
 
   const game = schedule?.games?.find((g) => g.game_id === id)
 
-  // Upcoming game — no box score yet
-  if (!box && game && game.status_code !== 3 && activeTricode === 'ATL') {
+  // Upcoming game — no box score yet. Generalized Dec 8, 2026 (#41):
+  // previously gated on activeTricode === 'ATL' so non-Hawks team pages
+  // fell through to "Box score unavailable" when clicking an upcoming
+  // game chip. Now uses activeTeamId/activeTricode throughout so the
+  // preview renders for any active team on any scheduled game.
+  // `game.home_away` is from the active team's perspective (per
+  // league_schedule's schedules_by_team shape), so activeTeamId is
+  // always the "team" slot and game.opp_tricode the "opp" slot.
+  if (!box && game && game.status_code !== 3) {
     const vsAt = game.home_away === 'home' ? 'vs' : '@'
     return (
       <div className="boxscore">
@@ -223,7 +230,7 @@ export default function BoxScorePage({ season, playerData }) {
         <header className="boxscore-header">
           <div className="boxscore-date">{formatGameDate(game.date)}</div>
           <h1>
-            <Link to="/teams/ATL" className="boxscore-team-name" title="Open ATL team page"><TeamLogo tricode="ATL" size={28} />ATL</Link>{' '}
+            <Link to={`/teams/${activeTricode}`} className="boxscore-team-name" title={`Open ${activeTricode} team page`}><TeamLogo tricode={activeTricode} size={28} />{activeTricode}</Link>{' '}
             <span className="boxscore-vs">{vsAt}</span>{' '}
             <Link to={`/teams/${game.opp_tricode}`} className="boxscore-team-name" title={`Open ${game.opp_tricode} team page`}><TeamLogo tricode={game.opp_tricode} size={28} />{game.opp_tricode}</Link>
           </h1>
@@ -233,12 +240,13 @@ export default function BoxScorePage({ season, playerData }) {
           </p>
         </header>
         <UpcomingGamePrediction
+          teamId={activeTeamId}
           oppTricode={game.opp_tricode}
-          hawksAreHome={game.home_away === 'home'}
+          teamIsHome={game.home_away === 'home'}
           gameDate={game.date}
         />
         <UpcomingGamePlayerProjections
-          teamId={HAWKS_TEAM_ID}
+          teamId={activeTeamId}
           oppTricode={game.opp_tricode}
           gameDate={game.date}
           teamIsHome={game.home_away === 'home'}
@@ -246,7 +254,7 @@ export default function BoxScorePage({ season, playerData }) {
         {TRICODE_TO_TEAM_ID[game.opp_tricode] && (
           <UpcomingGamePlayerProjections
             teamId={TRICODE_TO_TEAM_ID[game.opp_tricode]}
-            oppTricode="ATL"
+            oppTricode={activeTricode}
             gameDate={game.date}
             teamIsHome={game.home_away === 'away'}
           />

@@ -6,7 +6,7 @@ Continuing from `post-launch-followups.md` (#1–40), which was getting too long
 
 ---
 
-## 41. Pregame previews for non-Hawks upcoming games — OPEN (opened Dec 7, 2026)
+## 41. Pregame previews for non-Hawks upcoming games — ✅ SHIPPED (Dec 8, 2026)
 
 **Context:** Clicking an upcoming game from a non-Hawks team page (e.g. MIA's home page → tonight's game) shows "Box score unavailable" instead of a pregame preview. The Hawks upcoming-game preview (`UpcomingGamePrediction` + `UpcomingGamePlayerProjections`) was built during the launch arc and extended Nov 30 (#32) to include opponent projections when a Hawks game is being viewed, but there's no code path for "neither team is the Hawks."
 
@@ -43,6 +43,17 @@ Continuing from `post-launch-followups.md` (#1–40), which was getting too long
 
 ---
 
+
+
+### Ship note (Dec 8, 2026)
+
+Shipped per the plan above. BoxScorePage.jsx line 215 (previously 209) — removed the `activeTricode === 'ATL'` gate and generalized the body to use `activeTeamId` + `activeTricode` throughout. The first `UpcomingGamePlayerProjections` now passes `teamId={activeTeamId}`, the second (opp side) passes `oppTricode={activeTricode}`. `UpcomingGamePrediction` already accepted a `teamId` prop (added during the Nov 30 #32 league-wide pivot), so it just needed the arg wired through. `game.home_away` is from the active team's perspective in `league_schedule`'s per-team shape, so the home/away mapping is correct for any active team without further rewiring.
+
+Verified build clean. No regression on Hawks upcoming games (same props now derived from activeTeamId which equals HAWKS_TEAM_ID when active team is Hawks). No regression on completed box scores (unchanged — the branch sits below the box-not-found fallback).
+
+Unblocks: clicking an upcoming game chip from any team's page now shows a real preview instead of "Box score unavailable."
+
+---
 
 ## 42. Results page — v1 of the D&T-style per-game results view — ✅ SHIPPED (Dec 8, 2026)
 
