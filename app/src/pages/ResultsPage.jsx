@@ -192,8 +192,10 @@ function PerPlayerTable({ game }) {
               {(byTeam.get(tid) || []).map((p) => (
                 <tr key={p.player_id}>
                   <td className="col-player">{p.name}</td>
-                  <td>{p.actual ? `${Math.round(p.pred.min)}/${Math.round(p.actual.min)}` : Math.round(p.pred.min)}</td>
-                  <td>{p.pred.pts.toFixed(1)}</td>
+                  <td>{p.actual
+                    ? `${p.pred.min != null ? Math.round(p.pred.min) : '—'}/${Math.round(p.actual.min)}`
+                    : (p.pred.min != null ? Math.round(p.pred.min) : '—')}</td>
+                  <td>{p.pred.pts != null ? p.pred.pts.toFixed(1) : '—'}</td>
                   <td>{p.actual ? p.actual.pts : '—'}</td>
                   <td className={`results-players-delta ${p.deltas && Math.abs(p.deltas.pts) >= 10 ? 'big' : ''}`}>
                     {p.deltas ? fmtDelta(p.deltas.pts) : '—'}
@@ -229,7 +231,14 @@ function GameRow({ game, expanded, onToggle }) {
         </div>
         <div className="results-game-pred">
           <span className="results-game-pred-score">pred {s.predicted.proj_away_pts}-{s.predicted.proj_home_pts}</span>
-          <span className="results-game-pred-wp">{Math.round(s.predicted.win_prob_home * 100)}%</span>
+          <span className="results-game-pred-wp">
+            {(() => {
+              const wp = s.predicted.win_prob_home
+              const fav = wp >= 0.5 ? s.home_tricode : s.away_tricode
+              const pct = Math.round((wp >= 0.5 ? wp : 1 - wp) * 100)
+              return `${fav} ${pct}%`
+            })()}
+          </span>
         </div>
         <BulletChart game={game} />
         <div className="results-game-miss">
