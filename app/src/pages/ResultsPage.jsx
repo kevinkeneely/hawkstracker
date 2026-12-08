@@ -121,13 +121,20 @@ function BulletChart({ game }) {
         <span className="results-bullet-axis-label results-bullet-axis-right">{latest.home_tricode}</span>
       </div>
       <svg className="results-bullet-svg" viewBox="0 0 100 24" preserveAspectRatio="none">
+        {/* Horizontal axis track — spans the chart's full width so an outlier
+            actual diamond lands ON a visible axis instead of looking like it's
+            floating free from the band when we missed badly. */}
+        <line x1={0} y1={12} x2={100} y2={12} stroke="var(--border)" strokeWidth="0.4" opacity="0.6" />
+        {/* End caps on the axis */}
+        <line x1={0.3} y1={9} x2={0.3} y2={15} stroke="var(--border)" strokeWidth="0.4" opacity="0.6" />
+        <line x1={99.7} y1={9} x2={99.7} y2={15} stroke="var(--border)" strokeWidth="0.4" opacity="0.6" />
         {/* Pickem line at 0 */}
-        <line x1={zero} y1={2} x2={zero} y2={22} stroke="var(--border)" strokeWidth="0.3" strokeDasharray="1 1" />
+        <line x1={zero} y1={3} x2={zero} y2={21} stroke="var(--text-m)" strokeWidth="0.3" strokeDasharray="1 1" opacity="0.5" />
         {/* 80% prediction interval band */}
         <rect x={bandLoPct} y={9} width={Math.max(0, bandHiPct - bandLoPct)} height={6}
-              fill="var(--accent, #e03a3e)" opacity="0.18" rx="1" />
+              fill="var(--accent, #e03a3e)" opacity="0.22" rx="1" />
         {/* Predicted mean tick */}
-        <line x1={meanPct} y1={7} x2={meanPct} y2={17} stroke="var(--accent, #e03a3e)" strokeWidth="0.6" />
+        <line x1={meanPct} y1={6} x2={meanPct} y2={18} stroke="var(--accent, #e03a3e)" strokeWidth="0.8" />
         {/* Actual outcome marker (diamond) */}
         <polygon points={`${actPct},6 ${actPct + 1.2},12 ${actPct},18 ${actPct - 1.2},12`}
                  fill="var(--text-h)" stroke="var(--bg)" strokeWidth="0.3" />
