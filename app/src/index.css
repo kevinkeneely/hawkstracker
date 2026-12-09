@@ -4552,6 +4552,10 @@ header {
     /* Lineup name column can be long — keep it readable, let others shrink */
     min-width: 180px;
     font-size: 11px;
+    /* Dec 8: bumped to font-weight: 500 to match .player-stats name column
+       on mobile. Without this, Lineups player names rendered at weight 400
+       while Player Stats names rendered at 500 — a visible mismatch. */
+    font-weight: 500;
   }
 }
 
@@ -6681,6 +6685,16 @@ header {
 .rapm-table .rapm-row td:not(.rapm-col-rank):not(.rapm-col-name) {
   width: 1%;
   white-space: nowrap;
+}
+
+/* Dec 8: mobile font-weight bump on the RAPM name column, mirroring the
+   .player-stats and .lineups-td-left mobile overrides. Without this, RAPM
+   player names rendered at weight 400 on mobile while Player Stats names
+   rendered at 500 — a visible mismatch. */
+@media (max-width: 640px) {
+  .rapm-table td.rapm-col-name {
+    font-weight: 500;
+  }
 }
 
 .rapm-row {
