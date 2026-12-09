@@ -107,12 +107,6 @@ function NonHawksStatsView({ tricode, teamId, season }) {
 
   return (
     <div className="non-hawks-player-stats">
-      <div className="phase2-canary-banner">
-        Phase 2 preview — showing {tricode}. The Advanced mode&apos;s Shooting
-        and Defense sections (shot-tracking metrics) light up in a later
-        session; everything else is live. Switch back to <strong>ATL</strong>
-        via the team picker for the full Hawks view.
-      </div>
       <PlayerStatsTable players={players} />
     </div>
   )
