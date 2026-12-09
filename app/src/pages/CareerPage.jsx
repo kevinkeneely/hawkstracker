@@ -178,10 +178,17 @@ function CareerStatsTable({ seasons, stats, gridCols, naChecker }) {
               }
               const pctile = stat.pctile ? s[`${stat.key}_pctile`] : null
               const bg = stat.pctile ? colorForPctile(pctile) : undefined
+              // Dec 9: below-qualifier seasons (set by pipeline when the
+              // player's gp*mpg was under HISTORICAL_MIN_TOTAL) still get a
+              // computed pctile, just marked faded so the color-but-hatched
+              // treatment reads as "small sample, take with a grain of salt"
+              // instead of looking like a rendering bug.
+              const faded = stat.pctile && s.pctile_below_qualifier === true
+              const className = `career-value-cell${faded ? ' faded' : ''}`
               return (
                 <div
                   key={s.season}
-                  className="career-value-cell"
+                  className={className}
                   style={bg ? { backgroundColor: bg } : undefined}
                 >
                   <div className="career-value-num">{fmt(s[stat.key], stat.format)}</div>

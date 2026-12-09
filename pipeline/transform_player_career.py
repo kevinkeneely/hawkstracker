@@ -583,7 +583,17 @@ def _attach_percentiles(seasons, pools, current_season):
     against the historical pool for its season. The current season is left
     without pctile fields on this path — the frontend reuses the player's
     existing current-season percentiles that live elsewhere on the player
-    record (Decision 2a)."""
+    record (Decision 2a).
+
+    Dec 9: for below-qualifier seasons (gp×mpg < HISTORICAL_MIN_TOTAL), we
+    still compute pctiles against the season's qualified pool and tag the
+    entry with `pctile_below_qualifier: true`. The frontend uses that flag
+    to render the cell colored-but-faded (same visual treatment as the
+    `.player-stats td.pctile-cell.faded` rows). Previously we set pctiles
+    to None, which made these cells render completely colorless and read
+    as a visual bug. Pctiles against the qualifier pool are directionally
+    meaningful for small-sample seasons even though they're not strictly
+    apples-to-apples."""
     for entry in seasons:
         sid = entry["season"]
         if sid == current_season:
@@ -596,17 +606,18 @@ def _attach_percentiles(seasons, pools, current_season):
             continue
 
         # Did this player qualify in that season's pool? Same threshold as
-        # the pool filter itself, so a non-qualifier gets no color anywhere.
+        # the pool filter itself. Below-qualifier seasons still get pctiles
+        # computed, just flagged so the frontend can fade them.
         gp = entry.get("gp") or 0
         mpg = entry.get("min") or 0
-        if gp * mpg < HISTORICAL_MIN_TOTAL:
-            for key in PCTILE_SPEC:
-                entry[f"{key}_pctile"] = None
-            continue
+        below_qualifier = (gp * mpg) < HISTORICAL_MIN_TOTAL
 
         for key, invert in PCTILE_SPEC.items():
             pool_values = [p[key] for p in pool if p.get(key) is not None]
             entry[f"{key}_pctile"] = _percentile(entry.get(key), pool_values, invert=invert)
+
+        if below_qualifier:
+            entry["pctile_below_qualifier"] = True
 
 
 def _latest_career_file(raw_dir, player_id):
