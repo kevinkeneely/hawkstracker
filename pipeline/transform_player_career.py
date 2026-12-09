@@ -939,23 +939,100 @@ def _load_league_roster():
     return [(row[pid_i], row[name_i]) for row in rs["rowSet"]]
 
 
-def write_per_player_files(raw_dir: Path) -> None:
+def _load_current_season_lookups():
+    """Walk the 30 per-team current-season files once and build two
+    {player_id -> data} dicts so write_per_player_files can enrich each
+    player's current-season career entry without re-reading those files.
+
+    Returns:
+      (current_pctile_lookup, current_hustle_lookup)
+
+    current_pctile_lookup[pid] is a dict shaped like one row from
+    team_player_stats (ppg_pctile, rpg_pctile, ..., reb_pct, usg_pct, etc.)
+    — the same shape _attach_current_season_pctiles reads from the live
+    hawks.players[*] object.
+
+    current_hustle_lookup[pid] is the player's `hustle` sub-dict
+    (contested_shots: {value, pctile}, deflections: {value, pctile}, ...)
+    — the same shape _attach_current_season_hustle reads from
+    hawks.players[*]['hustle'].
+
+    Either dict may miss a player (traded between the file build and the
+    career-file fetch, or didn't qualify for one but not the other). The
+    attach_* helpers handle missing data gracefully — they just leave the
+    relevant pctiles None for that player's current-season entry.
+    """
+    public = Path("app/public")
+
+    current_pctile_lookup = {}
+    tps_files = list(public.glob(f"team_player_stats-*-{SEASON}.json"))
+    for fp in tps_files:
+        try:
+            with open(fp) as f:
+                data = json.load(f)
+        except (json.JSONDecodeError, OSError):
+            continue
+        for player in data.get("players", []):
+            pid = player.get("id")
+            if pid is not None:
+                current_pctile_lookup[pid] = player
+
+    current_hustle_lookup = {}
+    hustle_dir = public / "hustle"
+    if hustle_dir.exists():
+        for fp in hustle_dir.glob(f"*-{SEASON}.json"):
+            try:
+                with open(fp) as f:
+                    data = json.load(f)
+            except (json.JSONDecodeError, OSError):
+                continue
+            for player in data.get("players", []):
+                pid = player.get("id")
+                if pid is not None and isinstance(player.get("hustle"), dict):
+                    current_hustle_lookup[pid] = player["hustle"]
+
+    print(f"[transform-player-career] loaded current-season lookups: "
+          f"{len(current_pctile_lookup)} players (traditional+advanced), "
+          f"{len(current_hustle_lookup)} players (hustle), "
+          f"from {len(tps_files)} team_player_stats files")
+    return current_pctile_lookup, current_hustle_lookup
+
+
+def write_per_player_files(raw_dir: Path, pools=None, adv_pools=None,
+                           hustle_pools=None, current_pctile_lookup=None,
+                           current_hustle_lookup=None) -> None:
     """Write app/public/careers/<pid>-<SEASON>.json for every league player
     who has a career raw file on disk.
 
-    Phase 1 scope: the raw career block only (totals, hawks_totals,
-    best_season, seasons_played, seasons). No historical percentile
-    enrichment — the Hawks-side logic that attaches _pctile fields stays
-    Hawks-only in run() above. Phase 2 can decide whether non-Hawks need
-    historical percentiles.
+    Dec 9: now runs the full enrichment pipeline (historical Traditional /
+    Advanced / Hustle pctiles + current-season Traditional / Advanced / Hustle
+    from per-team files) on each player before writing, so non-Hawks per-
+    player files get the same career-enriched shape Hawks do in hawksData.
+    This unblocks CareerPage working for any player, not just Hawks.
 
-    File shape:
+    Pools and current-season lookups are passed in (built once in run()
+    and reused) — not loaded per-player, since 485 × 13 seasons × several
+    file reads would be slow and redundant.
+
+    File shape (with Dec 9 enrichment):
       {
         "player_id": 1630700,
         "player_name": "Dyson Daniels",
         "season": "2026-27",
-        "generated_at": "2026-12-02T...",
-        "career": { totals, hawks_totals, best_season, seasons_played, seasons }
+        "generated_at": "2026-12-09T...",
+        "career": {
+          totals, hawks_totals, best_season, seasons_played,
+          seasons: [
+            { season, team, age, gp, min, pts, reb, ...,
+              <stat>_pctile fields,
+              pctile_below_qualifier?: true,
+              hustle_available?: false,
+              Advanced values (reb_pct, ast_pct, usg_pct, ...) and pctiles,
+              Hustle values (contested_shots, deflections, ...) and pctiles,
+            },
+            ...
+          ]
+        }
       }
     """
     PER_PLAYER_DIR.mkdir(parents=True, exist_ok=True)
@@ -963,6 +1040,14 @@ def write_per_player_files(raw_dir: Path) -> None:
     if not roster:
         print("[transform-player-career] WARNING: no league_base file; skipping per-player writes")
         return
+
+    # Defaults so the function still works if called without pools (keeps
+    # backwards compat for any caller that doesn't need enrichment).
+    pools = pools or {}
+    adv_pools = adv_pools or {}
+    hustle_pools = hustle_pools or {}
+    current_pctile_lookup = current_pctile_lookup or {}
+    current_hustle_lookup = current_hustle_lookup or {}
 
     generated_at = datetime.utcnow().isoformat(timespec="seconds") + "Z"
     written = 0
@@ -978,6 +1063,30 @@ def write_per_player_files(raw_dir: Path) -> None:
         if block is None:
             missing += 1
             continue
+
+        # Dec 9: enrich seasons with the same calls the Hawks loop uses in
+        # run(). _attach_current_season_pctiles / _attach_current_season_hustle
+        # take a player-shaped object — for Hawks that's the live
+        # hawks.players[*] record; for non-Hawks we synthesize an equivalent
+        # dict from the per-team files loaded into current_*_lookup.
+        seasons = block.get("seasons", [])
+        if seasons:
+            _attach_percentiles(seasons, pools, SEASON)
+            _attach_advanced_percentiles_for_player(seasons, pid, adv_pools, SEASON)
+            _attach_hustle_percentiles_for_player(seasons, pid, hustle_pools, SEASON)
+
+            # Build a pseudo-player object for the current-season attach
+            # helpers. They only read the keys listed in CURRENT_PCTILE_SRC /
+            # CURRENT_ADV_VALUE_SRC / the hustle sub-dict — all of which
+            # live on team_player_stats rows and hustle file entries.
+            tps_row = current_pctile_lookup.get(pid, {})
+            hustle_row = current_hustle_lookup.get(pid)
+            pseudo_player = dict(tps_row)  # shallow copy so we don't mutate the shared lookup
+            if hustle_row:
+                pseudo_player["hustle"] = hustle_row
+            _attach_current_season_pctiles(seasons, pseudo_player, SEASON)
+            _attach_current_season_hustle(seasons, pseudo_player, SEASON)
+
         out_path = PER_PLAYER_DIR / f"{pid}-{SEASON}.json"
         out_path.write_text(json.dumps({
             "player_id": pid,
@@ -1083,9 +1192,24 @@ def run():
 
     # Phase 1 (Dec 2 2026): write per-player files for all league players.
     # This runs AFTER the Hawks merge so Hawks players' per-player files
-    # get the raw career block (without historical percentile enrichment,
-    # which stays Hawks-only in hawksData.json).
-    write_per_player_files(raw_dir)
+    # get the raw career block.
+    #
+    # Dec 9: per-player files now receive the SAME full enrichment Hawks get
+    # in hawksData — historical pctiles (Traditional / Advanced / Hustle) via
+    # the pools already loaded above, plus current-season Traditional /
+    # Advanced / Hustle pulled from the per-team files via per-player lookups.
+    # This unblocks CareerPage working for every league player, not just the
+    # 14 Hawks. File size grows ~3-4× per player but still well under Vercel
+    # limits.
+    current_pctile_lookup, current_hustle_lookup = _load_current_season_lookups()
+    write_per_player_files(
+        raw_dir,
+        pools=pools,
+        adv_pools=adv_pools,
+        hustle_pools=hustle_pools,
+        current_pctile_lookup=current_pctile_lookup,
+        current_hustle_lookup=current_hustle_lookup,
+    )
 
     # Report what landed and (importantly) what didn't, so a missing historical
     # fetch doesn't fail silently.
