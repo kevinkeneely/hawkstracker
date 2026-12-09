@@ -6632,15 +6632,17 @@ header {
   border-collapse: collapse;
 }
 .rapm-table th {
+  /* Dec 8: aligned header styling with .player-stats th — same darker-beige
+     background, mixed-case dark text, 2px bottom border, density-token
+     padding. Was: 12px uppercase gray on transparent with 1px border, which
+     visibly differed from the Stats tab's header row. */
   text-align: left;
-  font-size: 12px;
+  font-size: var(--font-sm);
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--text-dim);
-  padding: 8px 10px;
-  border-bottom: 1px solid var(--border);
-  background: var(--bg-subtle, transparent);
+  color: var(--text-h);
+  padding: var(--pad-cell-y) var(--pad-cell-x);
+  border-bottom: 2px solid var(--border);
+  background: var(--code-bg);
 }
 .rapm-table th.rapm-col-val,
 .rapm-table th.rapm-col-poss {
