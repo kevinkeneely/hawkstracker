@@ -43,8 +43,30 @@
   --heading: 'General Sans', ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
+  /* === Density tokens — Dec 8 2026 (Phase 1 of compact-mode refactor) ===
+     Opt-in: components reference these explicitly rather than inheriting
+     from the 18px page base, so density changes stay contained to the
+     selectors we've updated. Values target Dunks & Threes-style density
+     (~13-14px type, ~44px rows). Same values in both themes. */
+  --font-xs: 11px;
+  --font-sm: 13px;
+  --font-base: 14px;
+  --font-md: 16px;
+  --font-lg: 20px;
+  --row-h: 44px;
+  --pad-cell-x: 10px;
+  --pad-cell-y: 3px;
+  --pad-section: 12px;
+  --pad-section-lg: 20px;
+
+  /* Dec 8: Global base lowered from 18px/16px → 14px/13px as part of the
+     compact-mode refactor (Phase 2). Everything that doesn't declare its
+     own font-size now inherits this. Headers, tab chrome, legend titles
+     etc. may need explicit --font-* overrides to not look undersized —
+     those get added in the second-pass cleanup. Letter-spacing nudged
+     down too; 0.18px was tuned for 18px type. */
+  font: 14px/1.4 var(--sans);
+  letter-spacing: 0.1px;
   color-scheme: light dark;
   color: var(--text);
   background: var(--bg);
@@ -54,7 +76,7 @@
   -moz-osx-font-smoothing: grayscale;
 
   @media (max-width: 1024px) {
-    font-size: 16px;
+    font-size: 13px;
   }
 }
 
@@ -193,7 +215,9 @@ code {
 
 .player-stats th,
 .player-stats td {
-  padding: 8px 12px;
+  padding: var(--pad-cell-y) var(--pad-cell-x);
+  font-size: var(--font-sm);
+  line-height: 1.3;
   border-bottom: 1px solid var(--border);
   white-space: nowrap;
   text-align: right;
@@ -265,6 +289,10 @@ code {
      it doesn't take vertical space in the flow — the row stays the same
      height it was before the badges existed. */
   position: relative;
+  /* Dec 8: reserved space below the white value so the absolutely-positioned
+     yellow pctile badge (bottom: 2px, ~9px tall) has guaranteed clearance
+     even when --pad-cell-y is tightened for density. */
+  padding-bottom: 13px;
 }
 .player-stats .pctile-cell-value {
   line-height: 1.2;
@@ -729,7 +757,13 @@ code {
   font-size: 14px;
   font-weight: 500;
   color: var(--text);
-  background: var(--bg);
+  /* Dec 8: use explicit background-color + background-image:none + box-shadow:none
+     to kill the subtle inner gradient/shadow macOS browsers add to <select>
+     elements even with appearance:none. Without these, Standings/More rendered
+     a shade lighter than the sibling .tab buttons. */
+  background-color: var(--bg);
+  background-image: none;
+  box-shadow: none;
   border: 1px solid var(--border);
   border-radius: 7px;
   padding: 8px 16px;
@@ -1128,8 +1162,11 @@ code {
 }
 
 .shot-chart-svg {
+  /* Dec 8: max-width tightened 700 → 500 as part of compact-mode refactor.
+     The chart was dominating the desktop viewport. Still responsive on
+     mobile (width: 100% wins when viewport is narrower than 500). */
   width: 100%;
-  max-width: 700px;
+  max-width: 500px;
   height: auto;
   display: block;
 }
@@ -2231,10 +2268,13 @@ header {
 }
 
 .shot-chart-stage {
+  /* Dec 8: max-width tightened 700 → 500 to match .shot-chart-svg. Heat map
+     uses this container (canvas + court SVG layered absolutely); the other
+     three chart modes use .shot-chart-svg which was shrunk separately. */
   position: relative;
   width: 100%;
   aspect-ratio: 500 / 470;
-  max-width: 700px;
+  max-width: 500px;
   margin: 0 auto;
 }
 
@@ -3059,10 +3099,14 @@ header {
   border-color: #C8102E;
 }
 
-/* Scatter plot stack — one card per plot, scrolled vertically. */
+/* Scatter plot grid — two per row on wide screens, one per row otherwise.
+   Dec 8: was display:flex / column (all stacked). Now a CSS grid with
+   auto-fit: when the viewport is wide enough to fit two 500px columns
+   plus the gap, we get two columns; otherwise one. No media query needed —
+   the layout falls back on its own on narrow laptops and mobile. */
 .advanced-scatter-stack {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
   gap: 24px;
 }
 .adv-scatter {
@@ -3094,8 +3138,13 @@ header {
   font-style: italic;
 }
 .adv-scatter-canvas-wrap {
+  /* Dec 8: max-width cap added so the scatter doesn't fill the entire
+     container width on desktop. Centered within its card. */
   position: relative;
   margin-top: 12px;
+  max-width: 650px;
+  margin-left: auto;
+  margin-right: auto;
 }
 .adv-scatter-svg {
   width: 100%;
@@ -4417,7 +4466,10 @@ header {
 }
 
 .lineups-td {
-  padding: 8px 10px;
+  /* Dec 8: padding + line-height switched to density tokens so Lineups rows
+     match .player-stats rows (both now ~30px tall). Previously 8px 10px. */
+  padding: var(--pad-cell-y) var(--pad-cell-x);
+  line-height: 1.3;
   border-bottom: 1px solid var(--border);
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
@@ -4425,12 +4477,14 @@ header {
 }
 
 .lineups-td-left {
+  /* Dec 8: dropped font-weight: 500 so the player-name text matches
+     .player-stats td's inherited default (400). Lineups player names were
+     rendering bolder than Player Stats player names. */
   text-align: left;
   font-family: inherit;
   /* Nov 30 PM: swapped hardcoded #000 + var(--code-bg) for shared player-column vars.
      Dec 1: color moved to --player-name (independent cobalt for both modes). */
   color: var(--player-name);
-  font-weight: 500;
   background: var(--name-col-bg);
 }
 .lineups-td-right  { text-align: right; }
@@ -5108,9 +5162,13 @@ header {
 }
 
 .mp-form-row-inner {
+  /* Dec 8: stacked vertically (was horizontal) so the Next Game box grows
+     tall enough to match the Rolling Power Rating box beside it. Record
+     on one line, avg diff on the next, both centered under the label. */
   display: flex;
-  align-items: baseline;
-  gap: 10px;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
 }
 
 .mp-form-record {
@@ -6564,10 +6622,14 @@ header {
 }
 
 .rapm-table {
+  /* Dec 8: aligned with .player-stats so column sizing behaves identically.
+     Was: border-collapse:separate + border-spacing:0 + min-width:540px, which
+     produced different column-width behavior than Player Stats. Sticky Player
+     column (lower in this file) still works with border-collapse:collapse on
+     modern browsers. If mobile horizontal scroll ever reveals a sticky bug,
+     revisit by re-adding min-width:540px for the .rapm-table-wrap only. */
   width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  min-width: 540px;  /* keeps 4 columns readable on narrow phones */
+  border-collapse: collapse;
 }
 .rapm-table th {
   text-align: left;
@@ -6585,6 +6647,40 @@ header {
   text-align: center;
 }
 
+/* Dec 8: # and Player columns shrink to their content via the `width: 1%` +
+   white-space:nowrap trick, so they hug the left edge of the table like the
+   Player Stats table does. With only 4 columns otherwise sharing the full
+   width evenly, the # column was getting ~25% and the "1"/"2"/"3" numbers
+   appeared centered in all that empty space. The RAPM value columns absorb
+   the freed width. */
+.rapm-table th.rapm-col-rank,
+.rapm-table td.rapm-col-rank {
+  /* Dec 8: shrink to content with width:1% + nowrap. Now that .rapm-table
+     uses border-collapse:collapse (matching .player-stats), this behaves
+     identically to how the Stats tab's # column sizes itself. */
+  width: 1%;
+  white-space: nowrap;
+  text-align: left;
+}
+.rapm-table th.rapm-col-name,
+.rapm-table td.rapm-col-name {
+  /* Dec 8: `width: auto` so Player absorbs all the slack. Combined with the
+     width:1% treatment on .rapm-col-val below, this makes the layout:
+     [#: content] [Player: fills remaining space] [1-Year: content] [3-Year: content].
+     text-align:left added explicitly as a safety net — a bad nth-child
+     rule elsewhere was centering this column in multi-player view. Belt
+     and suspenders. */
+  width: auto;
+  white-space: nowrap;
+  text-align: left;
+}
+.rapm-table th.rapm-col-val,
+.rapm-table td.rapm-col-val,
+.rapm-table .rapm-row td:not(.rapm-col-rank):not(.rapm-col-name) {
+  width: 1%;
+  white-space: nowrap;
+}
+
 .rapm-row {
   cursor: pointer;
   transition: background 0.1s;
@@ -6596,12 +6692,18 @@ header {
   background: var(--bg-hover, rgba(255,255,255,0.04));
 }
 .rapm-row td {
-  padding: 6px 10px;
+  /* Dec 8: padding + font-size + line-height switched to density tokens so
+     RAPM rows match .player-stats / .lineups-td rows (all ~30px tall,
+     13px text). Previously 6px 10px with inherited 14px. */
+  padding: var(--pad-cell-y) var(--pad-cell-x);
+  font-size: var(--font-sm);
+  line-height: 1.3;
   border-bottom: 1px solid var(--border);
   vertical-align: middle;
 }
 .rapm-row .rapm-col-name {
-  font-weight: 500;
+  /* Dec 8: dropped font-weight: 500 so the player-name text matches
+     .player-stats and .lineups-td-left (all now inherit default 400). */
   white-space: nowrap;
 }
 
@@ -6663,11 +6765,17 @@ body.light-mode .rapm-table th.rapm-col-name,
 }
 
 /* Value cells: whole <td> contains a .rapm-cell with the pctile bg.
- * Center the cell within the td so it reads as a chip. */
-.rapm-row td:nth-child(2),
-.rapm-row td:nth-child(3),
-.rapm-sub-row td:nth-child(2),
-.rapm-sub-row td:nth-child(3) {
+ * Center the cell within the td so it reads as a chip.
+ *
+ * Dec 8: switched from nth-child(2)/(3) to class-based exclusion. The
+ * nth-child version only worked in single-player view (where the rank
+ * column is hidden). In the multi-player view, nth-child(2) was the
+ * player-name column — so the player names were being centered in their
+ * (wide) column, which made the gap between "#" and the name look huge.
+ * Targeting by "not rank, not name/sub-label" correctly picks the value
+ * cells regardless of whether rank is present. */
+.rapm-row td:not(.rapm-col-rank):not(.rapm-col-name),
+.rapm-sub-row td:not(.rapm-col-rank):not(.rapm-sub-label) {
   text-align: center;
   padding: 4px 6px;
 }
@@ -6835,12 +6943,21 @@ body.light-mode .rapm-table th.rapm-col-name,
   display: inline-block;
 }
 .more-tab-button {
+  /* Dec 8: dropped `background: transparent` and `border: none` so the
+     sibling .tab class's background + border actually show through.
+     Without those overrides, Standings/More rendered as text only and
+     didn't match Team Stats / Player Stats / Lineups pills. */
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: transparent;
-  border: none;
+  /* font: inherit escapes the <button> default (Helvetica/Arial), then
+     size+weight are re-applied explicitly to match the sibling .tab class.
+     Without the re-application the shorthand resets font-weight to 400,
+     making Standings/More render thinner than Team Stats / Player Stats. */
   font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
   cursor: pointer;
   /* iOS: kill the 300ms tap delay and ensure the whole pill is the hit
      target rather than the text run inside it. */

@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react'
-import PlayerHeadshot from '../components/PlayerHeadshot'
 import { Link } from 'react-router-dom'
 import TrendSparkline, { formatValue } from '../components/TrendSparkline'
 import { useActiveTeam } from '../contexts/TeamContext'
@@ -364,10 +363,7 @@ export function PlayerTrendRow({ player, windowSize, onoffEntry }) {
   return (
     <div className="trends-player-row">
       <div className="trends-player-name">
-        <div className="player-name-cell">
-          <PlayerHeadshot playerId={player.id} name={player.name} size={28} />
-          <Link to={`/players/${player.id}`} className="leader-player-link">{player.name}</Link>
-        </div>
+        <Link to={`/players/${player.id}`} className="leader-player-link">{player.name}</Link>
       </div>
       {PLAYER_STATS.map((stat) => {
         // Sparkline series: for percentage stats, null out games where the
