@@ -1,4 +1,4 @@
-import { Fragment } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
 import Tabs from '../components/Tabs'
 
@@ -15,6 +15,14 @@ import Tabs from '../components/Tabs'
  *
  * Hustle tab is planned as a third tab once historical hustle data is
  * backfilled — see post-launch-followups.md #29 part 2.
+ *
+ * Dec 9: hybrid data source. Hawks players still render from
+ * hawksData.players (unchanged Hawks path, zero regression). Non-Hawks
+ * players fall through to a fetch of /careers/<playerId>-<season>.json,
+ * which (as of today's transform_player_career.py enrichment expansion)
+ * carries the same full shape — Traditional + Advanced + Hustle pctiles
+ * for historical seasons, plus current-season stats from per-team files.
+ * Both paths feed the same rendering code below.
  */
 
 // Traditional stats — the Nov 26 V1 ship. Context + counting + shooting.
@@ -205,14 +213,81 @@ function CareerStatsTable({ seasons, stats, gridCols, naChecker }) {
   )
 }
 
-export default function CareerPage({ playerData }) {
+export default function CareerPage({ playerData, season }) {
   const { playerId } = useParams()
-  const player = playerData?.players?.find(
+
+  // Hawks path (unchanged): look up in the loaded hawksData players list.
+  // This keeps the existing color/pctile behavior for Hawks byte-identical.
+  const hawksPlayer = playerData?.players?.find(
     (p) => String(p.id) === String(playerId)
   )
 
-  // Unknown player id → bounce to the players list
-  if (!player) return <Navigate to="/players" replace />
+  // Non-Hawks path: fetch the per-player career file written by
+  // transform_player_career.py. As of Dec 9, those files carry the same
+  // full enrichment Hawks have in hawksData, so the renderer below works
+  // against either shape. We only fire the fetch when the player isn't
+  // in hawksData — Hawks never hit the network for CareerPage.
+  const [fetched, setFetched] = useState(null)
+  const [status, setStatus] = useState(hawksPlayer ? 'ready' : 'loading')
+
+  useEffect(() => {
+    if (hawksPlayer) {
+      setStatus('ready')
+      setFetched(null)
+      return
+    }
+    if (!playerId || !season) return
+    let cancelled = false
+    setStatus('loading')
+    setFetched(null)
+    fetch(`${import.meta.env.BASE_URL}careers/${playerId}-${season}.json`)
+      .then((r) => {
+        if (r.status === 404) {
+          if (!cancelled) setStatus('notfound')
+          return null
+        }
+        if (!r.ok) throw new Error(`Failed to load career file (${r.status})`)
+        return r.json()
+      })
+      .then((data) => {
+        if (cancelled || !data) return
+        setFetched(data)
+        setStatus('ready')
+      })
+      .catch((err) => {
+        if (cancelled) return
+        console.error('[CareerPage] fetch failed:', err)
+        setStatus('error')
+      })
+    return () => { cancelled = true }
+  }, [playerId, season, hawksPlayer])
+
+  // Non-Hawks: unknown player id → bounce to the players list. Only fire
+  // this once the fetch has resolved; a loading state shouldn't redirect.
+  if (!hawksPlayer && status === 'notfound') return <Navigate to="/players" replace />
+
+  if (!hawksPlayer && status === 'loading') {
+    return <div className="career-page"><p className="career-empty">Loading career…</p></div>
+  }
+
+  if (!hawksPlayer && status === 'error') {
+    return (
+      <div className="career-page">
+        <p className="career-empty">
+          Something went wrong loading career data. Try refreshing.
+        </p>
+      </div>
+    )
+  }
+
+  // Normalize: Hawks path uses the live player object directly; non-Hawks
+  // path synthesizes an equivalent {id, name, career} from the fetched file.
+  // Everything below renders identically for both.
+  const player = hawksPlayer || {
+    id: playerId,
+    name: fetched?.player_name || 'Player',
+    career: fetched?.career,
+  }
 
   const seasons = player.career?.seasons || []
 
