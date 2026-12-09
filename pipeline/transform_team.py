@@ -149,7 +149,7 @@ def rows_as_dicts(raw):
 
 
 def parse_shot_locations(raw, prefix=""):
-    """Extract FG% at Rim, Paint non-RA, and Mid-Range from shot_locations endpoint.
+    """Extract FG% at Rim and combined Mid-Range from shot_locations endpoint.
 
     The endpoint's resultSets is a dict (not a list) with nested shot-zone columns.
     Column layout per team row:
@@ -164,17 +164,26 @@ def parse_shot_locations(raw, prefix=""):
       [20..22] Backcourt
       [23..25] Corner 3 (aggregated)
 
-    Returns {team_id: {<prefix>rim_fg_pct, <prefix>paint_fg_pct, <prefix>mid_fg_pct}}.
+    Mid% convention (team level): we follow Dunks & Threes / CleaningTheGlass by
+    combining Paint non-RA + Mid-Range into a single "Mid%". This is the FGA-weighted
+    combined accuracy on all non-rim 2PT attempts (floaters, short jumpers, long 2s).
+    Player-profile Shot Zones keep the 5-zone breakdown separately.
+
+    Returns {team_id: {<prefix>rim_fg_pct, <prefix>mid_fg_pct}}.
     Pass prefix="opp_" for defensive FG% allowed by zone.
     """
     rows = raw["resultSets"]["rowSet"]
     out = {}
     for row in rows:
         team_id = row[0]
+        # Combine Paint non-RA (5..7) + Mid-Range (8..10) weighted by FGA
+        paint_fgm, paint_fga = row[5], row[6]
+        mid_fgm,   mid_fga   = row[8], row[9]
+        combined_fga = paint_fga + mid_fga
+        combined_pct = ((paint_fgm + mid_fgm) / combined_fga) if combined_fga else None
         out[team_id] = {
             f"{prefix}rim_fg_pct": row[4],
-            f"{prefix}paint_fg_pct": row[7],
-            f"{prefix}mid_fg_pct": row[10],
+            f"{prefix}mid_fg_pct": combined_pct,
         }
     return out
 
