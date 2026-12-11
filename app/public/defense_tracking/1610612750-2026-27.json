@@ -2,35 +2,122 @@
   "season": "2026-27",
   "team_id": 1610612750,
   "team_abbr": "MIN",
-  "generated_at": "2026-12-11T09:34:09Z",
+  "generated_at": "2026-12-11T19:51:48Z",
   "min_gp": 10,
   "players": [
     {
       "id": 1630245,
       "name": "Ayo Dosunmu",
       "pos": "G",
-      "gp": 24,
+      "gp": 25,
       "mpg": 32.5,
       "defense_tracking": {
         "d_fgm": {
-          "value": 4.33,
-          "pctile": 0.6466
+          "value": 4.2,
+          "pctile": 0.6154
         },
         "d_fga": {
-          "value": 9.29,
-          "pctile": 0.6379
+          "value": 9.44,
+          "pctile": 0.661
         },
         "d_fg_pct": {
-          "value": 0.466,
-          "pctile": 0.5115
+          "value": 0.445,
+          "pctile": 0.3504
+        },
+        "normal_fg_pct": {
+          "value": 0.449,
+          "pctile": 0.2906
+        },
+        "pct_plusminus": {
+          "value": -0.004,
+          "pctile": 0.4359
+        }
+      }
+    },
+    {
+      "id": 1626168,
+      "name": "Trey Lyles",
+      "pos": "F",
+      "gp": 25,
+      "mpg": 20.4,
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 4.0,
+          "pctile": 0.5755
+        },
+        "d_fga": {
+          "value": 8.32,
+          "pctile": 0.5356
+        },
+        "d_fg_pct": {
+          "value": 0.481,
+          "pctile": 0.6553
         },
         "normal_fg_pct": {
           "value": 0.452,
-          "pctile": 0.3793
+          "pctile": 0.3761
         },
         "pct_plusminus": {
-          "value": 0.014,
-          "pctile": 0.5833
+          "value": 0.028,
+          "pctile": 0.6866
+        }
+      }
+    },
+    {
+      "id": 1630538,
+      "name": "Bones Hyland",
+      "pos": "G",
+      "gp": 24,
+      "mpg": 16.9,
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 2.38,
+          "pctile": 0.188
+        },
+        "d_fga": {
+          "value": 5.83,
+          "pctile": 0.245
+        },
+        "d_fg_pct": {
+          "value": 0.407,
+          "pctile": 0.1311
+        },
+        "normal_fg_pct": {
+          "value": 0.427,
+          "pctile": 0.0085
+        },
+        "pct_plusminus": {
+          "value": -0.02,
+          "pctile": 0.3048
+        }
+      }
+    },
+    {
+      "id": 1630183,
+      "name": "Jaden McDaniels",
+      "pos": "F",
+      "gp": 24,
+      "mpg": 33.9,
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 6.54,
+          "pctile": 0.9715
+        },
+        "d_fga": {
+          "value": 14.42,
+          "pctile": 0.9658
+        },
+        "d_fg_pct": {
+          "value": 0.454,
+          "pctile": 0.4302
+        },
+        "normal_fg_pct": {
+          "value": 0.457,
+          "pctile": 0.5413
+        },
+        "pct_plusminus": {
+          "value": -0.003,
+          "pctile": 0.4473
         }
       }
     },
@@ -43,110 +130,23 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 4.63,
-          "pctile": 0.7126
+          "pctile": 0.7123
         },
         "d_fga": {
           "value": 10.71,
-          "pctile": 0.7787
+          "pctile": 0.7749
         },
         "d_fg_pct": {
           "value": 0.432,
-          "pctile": 0.25
+          "pctile": 0.2479
         },
         "normal_fg_pct": {
           "value": 0.475,
-          "pctile": 0.8391
+          "pctile": 0.8376
         },
         "pct_plusminus": {
           "value": -0.043,
-          "pctile": 0.1695
-        }
-      }
-    },
-    {
-      "id": 1626168,
-      "name": "Trey Lyles",
-      "pos": "F",
-      "gp": 24,
-      "mpg": 20.4,
-      "defense_tracking": {
-        "d_fgm": {
-          "value": 3.88,
-          "pctile": 0.5517
-        },
-        "d_fga": {
-          "value": 8.17,
-          "pctile": 0.5316
-        },
-        "d_fg_pct": {
-          "value": 0.474,
-          "pctile": 0.6092
-        },
-        "normal_fg_pct": {
-          "value": 0.452,
-          "pctile": 0.3793
-        },
-        "pct_plusminus": {
-          "value": 0.023,
-          "pctile": 0.6494
-        }
-      }
-    },
-    {
-      "id": 1630538,
-      "name": "Bones Hyland",
-      "pos": "G",
-      "gp": 23,
-      "mpg": 16.9,
-      "defense_tracking": {
-        "d_fgm": {
-          "value": 2.39,
-          "pctile": 0.1782
-        },
-        "d_fga": {
-          "value": 5.87,
-          "pctile": 0.2443
-        },
-        "d_fg_pct": {
-          "value": 0.407,
-          "pctile": 0.1264
-        },
-        "normal_fg_pct": {
-          "value": 0.429,
-          "pctile": 0.0172
-        },
-        "pct_plusminus": {
-          "value": -0.022,
-          "pctile": 0.3017
-        }
-      }
-    },
-    {
-      "id": 1630183,
-      "name": "Jaden McDaniels",
-      "pos": "F",
-      "gp": 23,
-      "mpg": 33.9,
-      "defense_tracking": {
-        "d_fgm": {
-          "value": 6.61,
-          "pctile": 0.9713
-        },
-        "d_fga": {
-          "value": 14.35,
-          "pctile": 0.9655
-        },
-        "d_fg_pct": {
-          "value": 0.461,
-          "pctile": 0.4626
-        },
-        "normal_fg_pct": {
-          "value": 0.458,
-          "pctile": 0.5718
-        },
-        "pct_plusminus": {
-          "value": 0.002,
-          "pctile": 0.454
+          "pctile": 0.1766
         }
       }
     },
@@ -154,28 +154,28 @@
       "id": 1630228,
       "name": "Jonathan Kuminga",
       "pos": "F",
-      "gp": 23,
+      "gp": 24,
       "mpg": 31.9,
       "defense_tracking": {
         "d_fgm": {
-          "value": 4.3,
-          "pctile": 0.6379
+          "value": 4.29,
+          "pctile": 0.6353
         },
         "d_fga": {
-          "value": 10.43,
-          "pctile": 0.7471
+          "value": 10.29,
+          "pctile": 0.7236
         },
         "d_fg_pct": {
-          "value": 0.413,
-          "pctile": 0.158
+          "value": 0.417,
+          "pctile": 0.1823
         },
         "normal_fg_pct": {
-          "value": 0.467,
-          "pctile": 0.7529
+          "value": 0.466,
+          "pctile": 0.7322
         },
         "pct_plusminus": {
-          "value": -0.054,
-          "pctile": 0.1293
+          "value": -0.049,
+          "pctile": 0.151
         }
       }
     },
@@ -183,28 +183,28 @@
       "id": 203497,
       "name": "Rudy Gobert",
       "pos": "C",
-      "gp": 22,
+      "gp": 23,
       "mpg": 29.9,
       "defense_tracking": {
         "d_fgm": {
-          "value": 4.73,
-          "pctile": 0.7356
+          "value": 4.91,
+          "pctile": 0.7635
         },
         "d_fga": {
-          "value": 12.59,
-          "pctile": 0.931
+          "value": 12.83,
+          "pctile": 0.9373
         },
         "d_fg_pct": {
-          "value": 0.375,
-          "pctile": 0.0546
+          "value": 0.383,
+          "pctile": 0.057
         },
         "normal_fg_pct": {
           "value": 0.48,
-          "pctile": 0.8937
+          "pctile": 0.886
         },
         "pct_plusminus": {
-          "value": -0.105,
-          "pctile": 0.023
+          "value": -0.097,
+          "pctile": 0.0285
         }
       }
     },
@@ -212,28 +212,28 @@
       "id": 1630545,
       "name": "Terrence Shannon Jr",
       "pos": "G-F",
-      "gp": 21,
+      "gp": 22,
       "mpg": 24.8,
       "defense_tracking": {
         "d_fgm": {
-          "value": 2.9,
-          "pctile": 0.2931
+          "value": 2.95,
+          "pctile": 0.3048
         },
         "d_fga": {
-          "value": 7.1,
-          "pctile": 0.4109
+          "value": 7.05,
+          "pctile": 0.4103
         },
         "d_fg_pct": {
-          "value": 0.409,
-          "pctile": 0.1408
+          "value": 0.419,
+          "pctile": 0.1937
         },
         "normal_fg_pct": {
-          "value": 0.436,
-          "pctile": 0.0489
+          "value": 0.435,
+          "pctile": 0.0399
         },
         "pct_plusminus": {
-          "value": -0.027,
-          "pctile": 0.2615
+          "value": -0.015,
+          "pctile": 0.3561
         }
       }
     },
@@ -246,23 +246,23 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 3.28,
-          "pctile": 0.3994
+          "pctile": 0.416
         },
         "d_fga": {
           "value": 7.28,
-          "pctile": 0.4368
+          "pctile": 0.4359
         },
         "d_fg_pct": {
           "value": 0.45,
-          "pctile": 0.4023
+          "pctile": 0.396
         },
         "normal_fg_pct": {
-          "value": 0.444,
-          "pctile": 0.1638
+          "value": 0.443,
+          "pctile": 0.1339
         },
         "pct_plusminus": {
-          "value": 0.006,
-          "pctile": 0.5172
+          "value": 0.007,
+          "pctile": 0.5328
         }
       }
     },
@@ -275,23 +275,52 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 2.27,
-          "pctile": 0.1351
+          "pctile": 0.1567
         },
         "d_fga": {
           "value": 4.91,
-          "pctile": 0.1236
+          "pctile": 0.1339
         },
         "d_fg_pct": {
           "value": 0.463,
-          "pctile": 0.4856
+          "pctile": 0.4929
         },
         "normal_fg_pct": {
-          "value": 0.461,
-          "pctile": 0.6437
+          "value": 0.463,
+          "pctile": 0.6724
         },
         "pct_plusminus": {
-          "value": 0.002,
-          "pctile": 0.454
+          "value": 0.0,
+          "pctile": 0.4701
+        }
+      }
+    },
+    {
+      "id": 1642389,
+      "name": "Zyon Pullin",
+      "pos": "G",
+      "gp": 9,
+      "mpg": 9.1,
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 1.78,
+          "pctile": 0.0513
+        },
+        "d_fga": {
+          "value": 3.78,
+          "pctile": 0.0399
+        },
+        "d_fg_pct": {
+          "value": 0.471,
+          "pctile": 0.5983
+        },
+        "normal_fg_pct": {
+          "value": 0.408,
+          "pctile": 0.0
+        },
+        "pct_plusminus": {
+          "value": 0.063,
+          "pctile": 0.8746
         }
       }
     },
@@ -304,52 +333,23 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 1.38,
-          "pctile": 0.0201
+          "pctile": 0.0256
         },
         "d_fga": {
           "value": 3.0,
-          "pctile": 0.0144
+          "pctile": 0.0171
         },
         "d_fg_pct": {
           "value": 0.458,
-          "pctile": 0.4454
+          "pctile": 0.4615
         },
         "normal_fg_pct": {
-          "value": 0.446,
-          "pctile": 0.2213
+          "value": 0.443,
+          "pctile": 0.1339
         },
         "pct_plusminus": {
-          "value": 0.013,
-          "pctile": 0.5718
-        }
-      }
-    },
-    {
-      "id": 1642389,
-      "name": "Zyon Pullin",
-      "pos": "G",
-      "gp": 8,
-      "mpg": 9.1,
-      "defense_tracking": {
-        "d_fgm": {
-          "value": 1.88,
-          "pctile": 0.0632
-        },
-        "d_fga": {
-          "value": 3.5,
-          "pctile": 0.023
-        },
-        "d_fg_pct": {
-          "value": 0.536,
-          "pctile": 0.9339
-        },
-        "normal_fg_pct": {
-          "value": 0.413,
-          "pctile": 0.0
-        },
-        "pct_plusminus": {
-          "value": 0.123,
-          "pctile": 0.9799
+          "value": 0.016,
+          "pctile": 0.6068
         }
       }
     },
@@ -362,23 +362,23 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 3.0,
-          "pctile": 0.319
+          "pctile": 0.3134
         },
         "d_fga": {
           "value": 9.75,
-          "pctile": 0.6782
+          "pctile": 0.6752
         },
         "d_fg_pct": {
           "value": 0.308,
-          "pctile": 0.0029
+          "pctile": 0.0028
         },
         "normal_fg_pct": {
-          "value": 0.448,
-          "pctile": 0.2586
+          "value": 0.446,
+          "pctile": 0.2165
         },
         "pct_plusminus": {
-          "value": -0.14,
-          "pctile": 0.0029
+          "value": -0.138,
+          "pctile": 0.0028
         }
       }
     },
@@ -391,7 +391,7 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 1.0,
-          "pctile": 0.0029
+          "pctile": 0.0028
         },
         "d_fga": {
           "value": 1.25,
@@ -402,12 +402,41 @@
           "pctile": 1.0
         },
         "normal_fg_pct": {
-          "value": 0.426,
-          "pctile": 0.0115
+          "value": 0.422,
+          "pctile": 0.0
         },
         "pct_plusminus": {
-          "value": 0.374,
+          "value": 0.378,
           "pctile": 1.0
+        }
+      }
+    },
+    {
+      "id": 1641780,
+      "name": "Johni Broome",
+      "pos": "F",
+      "gp": 1,
+      "mpg": 7.2,
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 4.0,
+          "pctile": 0.5755
+        },
+        "d_fga": {
+          "value": 6.0,
+          "pctile": 0.2621
+        },
+        "d_fg_pct": {
+          "value": 0.667,
+          "pctile": 1.0
+        },
+        "normal_fg_pct": {
+          "value": 0.508,
+          "pctile": 0.9972
+        },
+        "pct_plusminus": {
+          "value": 0.159,
+          "pctile": 0.9972
         }
       }
     },
@@ -431,11 +460,11 @@
           "pctile": 0.0
         },
         "normal_fg_pct": {
-          "value": 0.449,
-          "pctile": 0.2902
+          "value": 0.457,
+          "pctile": 0.5413
         },
         "pct_plusminus": {
-          "value": -0.449,
+          "value": -0.457,
           "pctile": 0.0
         }
       }

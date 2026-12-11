@@ -2,35 +2,35 @@
   "season": "2026-27",
   "team_id": 1610612754,
   "team_abbr": "IND",
-  "generated_at": "2026-12-11T09:34:09Z",
+  "generated_at": "2026-12-11T19:51:48Z",
   "min_gp": 10,
   "players": [
     {
       "id": 1627783,
       "name": "Pascal Siakam",
       "pos": "F",
-      "gp": 22,
+      "gp": 23,
       "mpg": 31.5,
       "defense_tracking": {
         "d_fgm": {
-          "value": 4.95,
-          "pctile": 0.7701
+          "value": 4.91,
+          "pctile": 0.7635
         },
         "d_fga": {
-          "value": 10.05,
-          "pctile": 0.6983
+          "value": 10.17,
+          "pctile": 0.7123
         },
         "d_fg_pct": {
-          "value": 0.493,
-          "pctile": 0.7299
+          "value": 0.483,
+          "pctile": 0.6724
         },
         "normal_fg_pct": {
           "value": 0.46,
-          "pctile": 0.6207
+          "pctile": 0.6296
         },
         "pct_plusminus": {
-          "value": 0.033,
-          "pctile": 0.7069
+          "value": 0.023,
+          "pctile": 0.6467
         }
       }
     },
@@ -38,28 +38,115 @@
       "id": 1626162,
       "name": "Kelly Oubre Jr.",
       "pos": "F-G",
-      "gp": 21,
+      "gp": 22,
       "mpg": 25.8,
       "defense_tracking": {
         "d_fgm": {
-          "value": 4.14,
-          "pctile": 0.6063
+          "value": 4.23,
+          "pctile": 0.6239
         },
         "d_fga": {
-          "value": 8.67,
-          "pctile": 0.5862
+          "value": 8.68,
+          "pctile": 0.5869
         },
         "d_fg_pct": {
-          "value": 0.478,
-          "pctile": 0.6351
+          "value": 0.487,
+          "pctile": 0.6952
         },
         "normal_fg_pct": {
           "value": 0.455,
-          "pctile": 0.4828
+          "pctile": 0.4843
         },
         "pct_plusminus": {
-          "value": 0.023,
-          "pctile": 0.6494
+          "value": 0.031,
+          "pctile": 0.7037
+        }
+      }
+    },
+    {
+      "id": 1630174,
+      "name": "Aaron Nesmith",
+      "pos": "G-F",
+      "gp": 21,
+      "mpg": 28.5,
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 5.43,
+          "pctile": 0.8689
+        },
+        "d_fga": {
+          "value": 11.48,
+          "pctile": 0.8462
+        },
+        "d_fg_pct": {
+          "value": 0.473,
+          "pctile": 0.6068
+        },
+        "normal_fg_pct": {
+          "value": 0.461,
+          "pctile": 0.6524
+        },
+        "pct_plusminus": {
+          "value": 0.012,
+          "pctile": 0.5726
+        }
+      }
+    },
+    {
+      "id": 1641771,
+      "name": "Jalen Slawson",
+      "pos": "F",
+      "gp": 21,
+      "mpg": 13.8,
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 2.76,
+          "pctile": 0.2764
+        },
+        "d_fga": {
+          "value": 6.52,
+          "pctile": 0.3305
+        },
+        "d_fg_pct": {
+          "value": 0.423,
+          "pctile": 0.2137
+        },
+        "normal_fg_pct": {
+          "value": 0.471,
+          "pctile": 0.7949
+        },
+        "pct_plusminus": {
+          "value": -0.048,
+          "pctile": 0.1538
+        }
+      }
+    },
+    {
+      "id": 1630167,
+      "name": "Obi Toppin",
+      "pos": "F",
+      "gp": 21,
+      "mpg": 20.3,
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 2.38,
+          "pctile": 0.188
+        },
+        "d_fga": {
+          "value": 5.29,
+          "pctile": 0.1795
+        },
+        "d_fg_pct": {
+          "value": 0.45,
+          "pctile": 0.396
+        },
+        "normal_fg_pct": {
+          "value": 0.442,
+          "pctile": 0.1168
+        },
+        "pct_plusminus": {
+          "value": 0.009,
+          "pctile": 0.5527
         }
       }
     },
@@ -72,110 +159,23 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 3.48,
-          "pctile": 0.4569
+          "pctile": 0.453
         },
         "d_fga": {
           "value": 8.43,
-          "pctile": 0.5575
+          "pctile": 0.5584
         },
         "d_fg_pct": {
           "value": 0.412,
-          "pctile": 0.1523
+          "pctile": 0.1624
         },
         "normal_fg_pct": {
           "value": 0.446,
-          "pctile": 0.2213
+          "pctile": 0.2165
         },
         "pct_plusminus": {
           "value": -0.034,
-          "pctile": 0.2155
-        }
-      }
-    },
-    {
-      "id": 1630174,
-      "name": "Aaron Nesmith",
-      "pos": "G-F",
-      "gp": 20,
-      "mpg": 28.5,
-      "defense_tracking": {
-        "d_fgm": {
-          "value": 5.5,
-          "pctile": 0.8851
-        },
-        "d_fga": {
-          "value": 11.65,
-          "pctile": 0.8707
-        },
-        "d_fg_pct": {
-          "value": 0.472,
-          "pctile": 0.5833
-        },
-        "normal_fg_pct": {
-          "value": 0.46,
-          "pctile": 0.6207
-        },
-        "pct_plusminus": {
-          "value": 0.012,
-          "pctile": 0.5603
-        }
-      }
-    },
-    {
-      "id": 1641771,
-      "name": "Jalen Slawson",
-      "pos": "F",
-      "gp": 20,
-      "mpg": 13.8,
-      "defense_tracking": {
-        "d_fgm": {
-          "value": 2.85,
-          "pctile": 0.2845
-        },
-        "d_fga": {
-          "value": 6.75,
-          "pctile": 0.3534
-        },
-        "d_fg_pct": {
-          "value": 0.422,
-          "pctile": 0.2098
-        },
-        "normal_fg_pct": {
-          "value": 0.472,
-          "pctile": 0.8046
-        },
-        "pct_plusminus": {
-          "value": -0.05,
-          "pctile": 0.1494
-        }
-      }
-    },
-    {
-      "id": 1630167,
-      "name": "Obi Toppin",
-      "pos": "F",
-      "gp": 20,
-      "mpg": 20.3,
-      "defense_tracking": {
-        "d_fgm": {
-          "value": 2.4,
-          "pctile": 0.1839
-        },
-        "d_fga": {
-          "value": 5.35,
-          "pctile": 0.1782
-        },
-        "d_fg_pct": {
-          "value": 0.449,
-          "pctile": 0.3937
-        },
-        "normal_fg_pct": {
-          "value": 0.441,
-          "pctile": 0.1034
-        },
-        "pct_plusminus": {
-          "value": 0.007,
-          "pctile": 0.523
+          "pctile": 0.2137
         }
       }
     },
@@ -183,28 +183,57 @@
       "id": 1629614,
       "name": "Andrew Nembhard",
       "pos": "G-F",
-      "gp": 19,
+      "gp": 20,
       "mpg": 32.2,
       "defense_tracking": {
         "d_fgm": {
-          "value": 4.47,
-          "pctile": 0.6782
+          "value": 4.4,
+          "pctile": 0.6581
         },
         "d_fga": {
-          "value": 10.47,
-          "pctile": 0.7529
+          "value": 10.45,
+          "pctile": 0.7493
         },
         "d_fg_pct": {
-          "value": 0.427,
-          "pctile": 0.2241
+          "value": 0.421,
+          "pctile": 0.2051
         },
         "normal_fg_pct": {
-          "value": 0.452,
-          "pctile": 0.3793
+          "value": 0.451,
+          "pctile": 0.3504
         },
         "pct_plusminus": {
-          "value": -0.025,
-          "pctile": 0.2759
+          "value": -0.03,
+          "pctile": 0.2336
+        }
+      }
+    },
+    {
+      "id": 1627826,
+      "name": "Ivica Zubac",
+      "pos": "C",
+      "gp": 19,
+      "mpg": 25.2,
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 5.11,
+          "pctile": 0.8177
+        },
+        "d_fga": {
+          "value": 11.26,
+          "pctile": 0.8262
+        },
+        "d_fg_pct": {
+          "value": 0.453,
+          "pctile": 0.4188
+        },
+        "normal_fg_pct": {
+          "value": 0.495,
+          "pctile": 0.9744
+        },
+        "pct_plusminus": {
+          "value": -0.042,
+          "pctile": 0.1823
         }
       }
     },
@@ -217,23 +246,23 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 3.16,
-          "pctile": 0.3649
+          "pctile": 0.3618
         },
         "d_fga": {
           "value": 6.26,
-          "pctile": 0.2902
+          "pctile": 0.302
         },
         "d_fg_pct": {
           "value": 0.504,
-          "pctile": 0.8218
+          "pctile": 0.8091
         },
         "normal_fg_pct": {
-          "value": 0.453,
-          "pctile": 0.4282
+          "value": 0.454,
+          "pctile": 0.4501
         },
         "pct_plusminus": {
-          "value": 0.051,
-          "pctile": 0.8247
+          "value": 0.05,
+          "pctile": 0.8148
         }
       }
     },
@@ -246,52 +275,23 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 2.68,
-          "pctile": 0.2471
+          "pctile": 0.2507
         },
         "d_fga": {
           "value": 5.63,
-          "pctile": 0.2098
+          "pctile": 0.2051
         },
         "d_fg_pct": {
           "value": 0.477,
-          "pctile": 0.6236
+          "pctile": 0.6296
         },
         "normal_fg_pct": {
-          "value": 0.472,
-          "pctile": 0.8046
+          "value": 0.473,
+          "pctile": 0.8148
         },
         "pct_plusminus": {
           "value": 0.004,
-          "pctile": 0.4914
-        }
-      }
-    },
-    {
-      "id": 1627826,
-      "name": "Ivica Zubac",
-      "pos": "C",
-      "gp": 18,
-      "mpg": 25.2,
-      "defense_tracking": {
-        "d_fgm": {
-          "value": 5.0,
-          "pctile": 0.7874
-        },
-        "d_fga": {
-          "value": 10.94,
-          "pctile": 0.796
-        },
-        "d_fg_pct": {
-          "value": 0.457,
-          "pctile": 0.4397
-        },
-        "normal_fg_pct": {
-          "value": 0.495,
-          "pctile": 0.977
-        },
-        "pct_plusminus": {
-          "value": -0.038,
-          "pctile": 0.1925
+          "pctile": 0.5014
         }
       }
     },
@@ -299,28 +299,28 @@
       "id": 1630643,
       "name": "Jay Huff",
       "pos": "C",
-      "gp": 17,
+      "gp": 18,
       "mpg": 14.7,
       "defense_tracking": {
         "d_fgm": {
-          "value": 3.59,
-          "pctile": 0.4885
+          "value": 3.83,
+          "pctile": 0.5442
         },
         "d_fga": {
-          "value": 8.06,
-          "pctile": 0.5201
+          "value": 8.39,
+          "pctile": 0.5499
         },
         "d_fg_pct": {
-          "value": 0.445,
-          "pctile": 0.3621
+          "value": 0.457,
+          "pctile": 0.4587
         },
         "normal_fg_pct": {
           "value": 0.479,
-          "pctile": 0.8851
+          "pctile": 0.8803
         },
         "pct_plusminus": {
-          "value": -0.034,
-          "pctile": 0.2155
+          "value": -0.022,
+          "pctile": 0.2877
         }
       }
     },
@@ -333,23 +333,23 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 3.69,
-          "pctile": 0.5201
+          "pctile": 0.5185
         },
         "d_fga": {
           "value": 6.77,
-          "pctile": 0.3678
+          "pctile": 0.3675
         },
         "d_fg_pct": {
           "value": 0.545,
-          "pctile": 0.9511
+          "pctile": 0.9544
         },
         "normal_fg_pct": {
-          "value": 0.439,
-          "pctile": 0.0747
+          "value": 0.441,
+          "pctile": 0.094
         },
         "pct_plusminus": {
-          "value": 0.106,
-          "pctile": 0.9713
+          "value": 0.105,
+          "pctile": 0.9687
         }
       }
     },
@@ -357,28 +357,28 @@
       "id": 204456,
       "name": "T.J. McConnell",
       "pos": "G",
-      "gp": 10,
+      "gp": 11,
       "mpg": 14.5,
       "defense_tracking": {
         "d_fgm": {
-          "value": 1.9,
-          "pctile": 0.0661
+          "value": 2.0,
+          "pctile": 0.0741
         },
         "d_fga": {
-          "value": 4.1,
-          "pctile": 0.0489
+          "value": 4.09,
+          "pctile": 0.0598
         },
         "d_fg_pct": {
-          "value": 0.463,
-          "pctile": 0.4856
+          "value": 0.489,
+          "pctile": 0.7179
         },
         "normal_fg_pct": {
-          "value": 0.443,
-          "pctile": 0.1408
+          "value": 0.442,
+          "pctile": 0.1168
         },
         "pct_plusminus": {
-          "value": 0.02,
-          "pctile": 0.6379
+          "value": 0.046,
+          "pctile": 0.8006
         }
       }
     },
@@ -391,23 +391,23 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 1.71,
-          "pctile": 0.0374
+          "pctile": 0.0456
         },
         "d_fga": {
           "value": 4.14,
-          "pctile": 0.0546
+          "pctile": 0.0712
         },
         "d_fg_pct": {
           "value": 0.414,
-          "pctile": 0.1638
+          "pctile": 0.1709
         },
         "normal_fg_pct": {
-          "value": 0.475,
-          "pctile": 0.8391
+          "value": 0.476,
+          "pctile": 0.8519
         },
         "pct_plusminus": {
-          "value": -0.061,
-          "pctile": 0.1178
+          "value": -0.062,
+          "pctile": 0.114
         }
       }
     },
@@ -415,28 +415,28 @@
       "id": 1630169,
       "name": "Tyrese Haliburton",
       "pos": "G",
-      "gp": 6,
+      "gp": 7,
       "mpg": 27.8,
       "defense_tracking": {
         "d_fgm": {
-          "value": 3.83,
-          "pctile": 0.546
+          "value": 3.71,
+          "pctile": 0.5271
         },
         "d_fga": {
-          "value": 8.17,
-          "pctile": 0.5316
+          "value": 7.71,
+          "pctile": 0.4957
         },
         "d_fg_pct": {
-          "value": 0.469,
-          "pctile": 0.5402
+          "value": 0.481,
+          "pctile": 0.6553
         },
         "normal_fg_pct": {
-          "value": 0.426,
-          "pctile": 0.0115
+          "value": 0.43,
+          "pctile": 0.0199
         },
         "pct_plusminus": {
-          "value": 0.043,
-          "pctile": 0.7701
+          "value": 0.052,
+          "pctile": 0.8291
         }
       }
     },
@@ -453,18 +453,18 @@
         },
         "d_fga": {
           "value": 4.0,
-          "pctile": 0.046
+          "pctile": 0.0541
         },
         "d_fg_pct": {
           "value": 0.0,
           "pctile": 0.0
         },
         "normal_fg_pct": {
-          "value": 0.377,
+          "value": 0.375,
           "pctile": 0.0
         },
         "pct_plusminus": {
-          "value": -0.377,
+          "value": -0.375,
           "pctile": 0.0
         }
       }
