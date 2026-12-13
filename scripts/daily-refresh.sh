@@ -100,6 +100,10 @@ run_step fetch_league_team_stats      python3 -m pipeline.fetch_league_team_stat
 run_step fetch_league_team_games      python3 -m pipeline.fetch_league_team_games
 run_step transform_league_team_stats  python3 -m pipeline.transform_league_team_stats
 run_step transform_league_team_games  python3 -m pipeline.transform_league_team_games
+# Team ELO ratings (Dec 12, 2026 — league-home-dashboard-plan). Reads the
+# league_team_games-<SEASON>.json produced by the step above; recomputes
+# full season every run (idempotent). Writes team_elo_history-<SEASON>.json.
+run_step compute_team_elo            python3 -m pipeline.compute_team_elo
 run_step fetch_shots                  python3 -m pipeline.fetch_shots
 run_step transform_shots              python3 -m pipeline.transform_shots
 run_step transform_shot_zones         python3 -m pipeline.transform_shot_zones
