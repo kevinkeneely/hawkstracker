@@ -262,32 +262,22 @@ function App() {
               <NavLink
                 to={`/${activeTricode}`}
                 className={() => {
-                  const p = location.pathname
-                  const segments = p.split('/').filter(Boolean)
+                  // Active only on the bare team home /:tricode —
+                  // /:tricode/players is Player Stats, etc. The league home
+                  // / is not a team page and does not highlight Team Stats.
+                  const segments = location.pathname.split('/').filter(Boolean)
                   const firstIsTricode = segments[0] && TRICODE_TO_TEAM_ID[segments[0].toUpperCase()]
-                  // Only "bare team" or "team home" counts as the Team Stats tab —
-                  // /:tricode/players is the Player Stats tab, etc.
-                  const onTeamStats =
-                    p === '/' ||
-                    p.startsWith('/teams/') ||
-                    (firstIsTricode && segments.length === 1)
+                  const onTeamStats = firstIsTricode && segments.length === 1
                   return `tab${onTeamStats ? ' active' : ''}`
                 }}
               >Team Stats</NavLink>
               <NavLink
                 to={`/${activeTricode}/players`}
-                className={({ isActive }) => {
-                  // Flat /players still works this commit; match both until step 8.
-                  const flatActive = location.pathname === '/players'
-                  return `tab${isActive || flatActive ? ' active' : ''}`
-                }}
+                className={({ isActive }) => `tab${isActive ? ' active' : ''}`}
               >Player Stats</NavLink>
               <NavLink
                 to={`/${activeTricode}/lineups`}
-                className={({ isActive }) => {
-                  const flatActive = location.pathname === '/lineups'
-                  return `tab${isActive || flatActive ? ' active' : ''}`
-                }}
+                className={({ isActive }) => `tab${isActive ? ' active' : ''}`}
               >Lineups</NavLink>
             </>
           )}
@@ -301,23 +291,19 @@ function App() {
         {loaded && (
           <Routes>
             <Route path="/" element={<LeagueHomePage />} />
-            <Route path="/players" element={<PlayerStatsPage playerData={playerData} />} />
             <Route path="/insights" element={<InsightsPage leagueLeaderboards={leaderboards} season={season} />} />
             <Route path="/standings" element={<StandingsPage standingsData={standingsData} season={season} />} />
             <Route path="/results" element={<ResultsPage season={season} />} />
             <Route path="/leaders" element={<LeadersPage leaderboards={leaderboards} playerData={playerData} />} />
-            <Route path="/trends" element={<TrendsPage teamData={teamData} season={season} />} />
-            <Route path="/lineups" element={<LineupsPage season={season} />} />
             <Route path="/players/:id" element={<PlayerProfilePage playerData={playerData} season={season} leagueBaseline={leagueBaseline} gameLogs={gameLogs} onoff={onoff} />} />
             <Route path="/compare/:ids" element={<ComparePage playerData={playerData} />} />
             <Route path="/career/:playerId" element={<CareerPage playerData={playerData} season={season} />} />
             <Route path="/games/:id" element={<BoxScorePage season={season} playerData={playerData} />} />
             <Route path="/teams/:tricode/*" element={<TricodeRedirect />} />
-            {/* Session 3 step 2 — new /:tricode/... team-scoped routes added
-                alongside the existing flat routes. Both work this commit; the
-                flat routes get removed in a later step after internal links
-                are updated. ValidTricode guards unknown tricodes so
-                /xyz/players falls through to / rather than rendering ATL. */}
+            {/* Session 3 — team-scoped routes under /:tricode/... Flat
+                equivalents (/players, /lineups, etc.) removed in step 9.
+                ValidTricode guards unknown tricodes so /xyz/players falls
+                through to / rather than rendering ATL. */}
             <Route path="/:tricode" element={<ValidTricode><TeamHomePage teamData={teamData} standingsData={standingsData} season={season} isCurrentSeason={season === CURRENT_SEASON} /></ValidTricode>} />
             <Route path="/:tricode/players"    element={<ValidTricode><PlayerStatsPage playerData={playerData} /></ValidTricode>} />
             <Route path="/:tricode/lineups"    element={<ValidTricode><LineupsPage season={season} /></ValidTricode>} />
@@ -326,10 +312,6 @@ function App() {
             <Route path="/:tricode/defense"    element={<ValidTricode><DefensePage    playerData={playerData} season={season} /></ValidTricode>} />
             <Route path="/:tricode/playmaking" element={<ValidTricode><PlaymakingPage playerData={playerData} season={season} /></ValidTricode>} />
             <Route path="/:tricode/hustle"     element={<ValidTricode><HustlePage     playerData={playerData} season={season} /></ValidTricode>} />
-            <Route path="/shooting"   element={<ShootingPage   playerData={playerData} season={season} />} />
-            <Route path="/defense"    element={<DefensePage    playerData={playerData} season={season} />} />
-            <Route path="/playmaking" element={<PlaymakingPage playerData={playerData} season={season} />} />
-            <Route path="/hustle"     element={<HustlePage     playerData={playerData} season={season} />} />
           </Routes>
         )}
       </section>
@@ -511,12 +493,10 @@ function MoreTab() {
     { to: '/insights', label: 'Insights',    match: (p) => p === '/insights' },
     ...(activeTricode ? [
       { to: `/${activeTricode}/trends`, label: 'Trends', match: (p) => {
-          if (p === '/trends') return true
           const seg = p.split('/').filter(Boolean)
           return seg.length === 2 && seg[1] === 'trends' && TRICODE_TO_TEAM_ID[seg[0].toUpperCase()]
         } },
       { to: `/${activeTricode}/shooting`, label: 'Scatterplots', match: (p) => {
-          if (['/shooting', '/defense', '/playmaking', '/hustle'].includes(p)) return true
           const seg = p.split('/').filter(Boolean)
           return seg.length === 2 && advancedPaths.has(seg[1]) && TRICODE_TO_TEAM_ID[seg[0].toUpperCase()]
         } },
