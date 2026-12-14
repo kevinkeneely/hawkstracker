@@ -193,9 +193,14 @@ function App() {
   // "Trail Blazers Tracker") until the site itself is renamed — see Phase 7
   // of the league-wide pivot plan. Applies to the visible <h1> below and
   // the browser tab <title> via the effect further down.
-  // Session 3 step 5+6+7 — on the league home / any flat route without a
-  // team in the URL, activeTricode is null and the brand reads "Hoops Tracker".
-  const siteTitle = activeTricode ? `${nicknameFor(activeTricode)} Tracker` : 'Hoops Tracker'
+  // Session 3 step 10b — the league home at `/` always shows "Hoops Tracker"
+  // chrome regardless of what's in localStorage. activeTricode may still be
+  // set from a last-selected team (so the picker shows it as a breadcrumb),
+  // but the title / subtitle / team-scoped tabs stay league-themed on `/`.
+  // On /:tricode/*, activeTricode drives the title as before.
+  const isLeagueHome = location.pathname === '/'
+  const showTeamChrome = !isLeagueHome && !!activeTricode
+  const siteTitle = showTeamChrome ? `${nicknameFor(activeTricode)} Tracker` : 'Hoops Tracker'
 
   useEffect(() => {
     document.title = siteTitle
@@ -240,18 +245,18 @@ function App() {
         </div>
         </div>
         <Link to="/" style={{ color: "inherit", textDecoration: "none" }}><h1 className="site-title">{siteTitle}</h1></Link>
-        <p>{activeTricode
+        <p>{showTeamChrome
             ? `${fullNameFor(activeTricode)} ${playerData?.season ?? season ?? '2025–26'} season dashboard`
             : `NBA ${playerData?.season ?? season ?? '2025–26'} season dashboard`}</p>
         {leaderboards?.generated_at && (
           <p className="last-updated">Updated {formatUpdatedAt(leaderboards.generated_at)}</p>
         )}
         <nav className="tabs">
-          {/* Session 3 step 5+6+7 — Team Stats / Player Stats / Lineups are
-              team-scoped and hidden when no team is active (league home,
-              any flat route without a stored team). The MoreTab below also
-              drops its team-scoped items in that state. */}
-          {activeTricode && (
+          {/* Session 3 step 5+6+7 + 10b — Team Stats / Player Stats / Lineups
+              are team-scoped and hidden on the league home (even when a team
+              is stored in localStorage) or any route without an active team.
+              The MoreTab below also drops its team-scoped items. */}
+          {showTeamChrome && (
             <>
               <NavLink
                 to={`/${activeTricode}`}
@@ -476,6 +481,9 @@ function MoreTab() {
   const location = useLocation()
   const navigate = useNavigate()
   const { activeTricode } = useActiveTeam()
+  // Step 10b — mirror the App chrome gate: on the league home, drop the
+  // team-scoped items even if a team is stored in localStorage.
+  const showTeamItems = location.pathname !== '/' && !!activeTricode
   const [open, setOpen] = useState(false)
   const containerRef = useRef(null)
 
@@ -485,7 +493,7 @@ function MoreTab() {
   const advancedPaths = new Set(['shooting', 'defense', 'playmaking', 'hustle'])
   const items = [
     { to: '/insights', label: 'Insights',    match: (p) => p === '/insights' },
-    ...(activeTricode ? [
+    ...(showTeamItems ? [
       { to: `/${activeTricode}/trends`, label: 'Trends', match: (p) => {
           const seg = p.split('/').filter(Boolean)
           return seg.length === 2 && seg[1] === 'trends' && TRICODE_TO_TEAM_ID[seg[0].toUpperCase()]
