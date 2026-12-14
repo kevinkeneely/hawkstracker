@@ -153,10 +153,10 @@ export default function AdvancedScatterPlot({
               type="button"
               className={`adv-scatter-hawks-toggle ${highlightHawks ? 'active' : ''}`}
               onClick={() => setHighlightHawks(v => !v)}
-              title={highlightHawks ? 'Show all players normally' : `Highlight ${activeTricode} players`}
+              title={highlightHawks ? 'Show all players normally' : `Highlight ${activeTricode || 'team'} players`}
               aria-pressed={highlightHawks}
             >
-              {activeTricode}
+              {activeTricode || 'Team'}
             </button>
             <button
               type="button"

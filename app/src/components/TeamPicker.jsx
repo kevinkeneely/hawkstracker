@@ -100,7 +100,7 @@ export default function TeamPicker() {
         aria-expanded={open}
       >
         <TeamLogo tricode={activeTricode} size={18} />
-        <span className="team-picker-label">{activeTricode}</span>
+        <span className="team-picker-label">{activeTricode || 'Select team'}</span>
         <span className="team-picker-caret" aria-hidden="true">▾</span>
       </button>
       {open && (

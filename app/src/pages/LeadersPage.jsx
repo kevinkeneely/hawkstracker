@@ -184,9 +184,10 @@ export default function LeadersPage({ leaderboards, playerData }) {
   const { activeTricode } = useActiveTeam()
   // Dec 4 (Phase 2): the former "Hawks" button is now the active-team
   // button — label and data source both follow activeTricode. 'team' is
-  // the new state key for that slot; 'hawks' was kept as the state value
-  // through the migration but renaming makes the code self-documenting.
-  const [source, setSource] = useState('team')
+  // the new state key for that slot.
+  // Dec 14 (Session 3 step 5+6+7): with no active team selected, default
+  // to league view — the team button is hidden (see toggle render below).
+  const [source, setSource] = useState(activeTricode ? 'team' : 'league')
   const [activeSection, setActiveSection] = useState('offense')
   // Hustle-only Per Game / Per 36 toggle. Keeping it per-section (not
   // global) so the Shooting + Defense sections stay single-mode and don't
@@ -206,15 +207,18 @@ export default function LeadersPage({ leaderboards, playerData }) {
   // tricode — the shape adapter handles both via `player.overall ?? player`.
   const isHawks = activeTricode === 'ATL'
   const players =
-    source === 'league'
+    (activeTricode ? source : 'league') === 'league'
       ? leaderboards.players
       : isHawks
         ? (playerData?.players || [])
         : (leaderboards.players || []).filter((p) => p.team === activeTricode)
 
-  const title = source === 'league' ? 'League Leaders' : `${activeTricode} Leaders`
+  // When no team is active, force the title/sub to the league view even
+  // if source somehow landed on 'team' (shouldn't, per the init above).
+  const effectiveSource = activeTricode ? source : 'league'
+  const title = effectiveSource === 'league' ? 'League Leaders' : `${activeTricode} Leaders`
   const sub =
-    source === 'league'
+    effectiveSource === 'league'
       ? `Top ${TOP_N} · minimum ${leaderboards.min_gp} GP`
       : `Top ${TOP_N} ${activeTricode}`
 
@@ -226,16 +230,18 @@ export default function LeadersPage({ leaderboards, playerData }) {
           follows the active team (ATL / DEN / ...), driven by the global
           TeamPicker in the nav. */}
       <div className="leaders-toggle">
+        {activeTricode && (
+          <button
+            type="button"
+            className={`leaders-toggle-btn ${source === 'team' ? 'active' : ''}`}
+            onClick={() => setSource('team')}
+          >
+            {activeTricode}
+          </button>
+        )}
         <button
           type="button"
-          className={`leaders-toggle-btn ${source === 'team' ? 'active' : ''}`}
-          onClick={() => setSource('team')}
-        >
-          {activeTricode}
-        </button>
-        <button
-          type="button"
-          className={`leaders-toggle-btn ${source === 'league' ? 'active' : ''}`}
+          className={`leaders-toggle-btn ${source === 'league' || !activeTricode ? 'active' : ''}`}
           onClick={() => setSource('league')}
         >
           League

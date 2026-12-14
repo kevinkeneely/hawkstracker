@@ -9,8 +9,8 @@
  *     1. URL path tricode  (e.g. /ATL/..., legacy /teams/ATL/...)
  *     2. URL ?team= query  (legacy fallback; killed in a later step)
  *     3. localStorage       (last picker selection)
- *     4. DEFAULT_TRICODE    (ATL) — fallback until useActiveTeam consumers
- *                                   are null-hardened a few steps later.
+ *     4. null               (no implicit default — consumers render a
+ *                            team-agnostic state on the league home).
  *
  * Why the path wins:
  *   The league-home refactor moves team-scoped routes under /:tricode/...
@@ -22,8 +22,8 @@
  *   - The ?team= query-param plumbing (Case C in setActiveTeam, step 2 of
  *     resolveInitialTricode / the pathname sync effect). Removed in a later
  *     step of this refactor once no route still relies on it.
- *   - The DEFAULT_TRICODE='ATL' fallback. Becomes null once every
- *     useActiveTeam() consumer handles a no-team state (league home page).
+ *   (DEFAULT_TRICODE removed in step 5+6+7 — no implicit team default
+ *   anywhere now; LeagueHomePage renders on /.)
  *
  * Why a context and not just useParams() everywhere:
  *   - Single source of truth for cross-tab persistence (localStorage).
@@ -42,10 +42,11 @@ import { TRICODE_TO_TEAM_ID, teamIdFor, tricodeFor } from '../lib/teamIds'
 // the same vercel.app subdomain (unlikely but polite).
 const STORAGE_KEY = 'hawkstracker.activeTeamTricode'
 
-// Fallback for routes with no team in the URL (today's flat /players,
-// /standings, etc.). Becomes null in a later Session 3 step once every
-// useActiveTeam() consumer handles a no-team render path.
-const DEFAULT_TRICODE = 'ATL'
+// No implicit default. On routes that don't carry a tricode in the URL
+// (today's flat /players, /standings, and the league home at /),
+// activeTricode is null and consumers render a team-agnostic state.
+// localStorage is the only "last selected" memory — honored when nothing
+// is in the URL, but we don't fall back to Hawks when storage is empty.
 
 const TeamContext = createContext(null)
 
@@ -94,7 +95,7 @@ function resolveInitialTricode(pathname, searchParams) {
   } catch {
     // localStorage disabled (private browsing on some browsers) — ignore
   }
-  return DEFAULT_TRICODE
+  return null
 }
 
 export function TeamProvider({ children }) {

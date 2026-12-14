@@ -22,6 +22,7 @@ import HustlePage from './pages/advanced/HustlePage'
 import ComparePage from './pages/ComparePage'
 import CareerPage from './pages/CareerPage'
 import HomePage from './pages/HomePage'
+import LeagueHomePage from './pages/LeagueHomePage'
 import InsightsPage from './pages/InsightsPage'
 import { Analytics } from '@vercel/analytics/react'
 
@@ -193,7 +194,9 @@ function App() {
   // "Trail Blazers Tracker") until the site itself is renamed — see Phase 7
   // of the league-wide pivot plan. Applies to the visible <h1> below and
   // the browser tab <title> via the effect further down.
-  const siteTitle = `${nicknameFor(activeTricode)} Tracker`
+  // Session 3 step 5+6+7 — on the league home / any flat route without a
+  // team in the URL, activeTricode is null and the brand reads "Hoops Tracker".
+  const siteTitle = activeTricode ? `${nicknameFor(activeTricode)} Tracker` : 'Hoops Tracker'
 
   useEffect(() => {
     document.title = siteTitle
@@ -243,45 +246,51 @@ function App() {
         </div>
         </div>
         <Link to="/" style={{ color: "inherit", textDecoration: "none" }}><h1 className="site-title">{siteTitle}</h1></Link>
-        <p>{fullNameFor(activeTricode)} {playerData?.season ?? season ?? '2025–26'} season dashboard</p>
+        <p>{activeTricode
+            ? `${fullNameFor(activeTricode)} ${playerData?.season ?? season ?? '2025–26'} season dashboard`
+            : `NBA ${playerData?.season ?? season ?? '2025–26'} season dashboard`}</p>
         {leaderboards?.generated_at && (
           <p className="last-updated">Updated {formatUpdatedAt(leaderboards.generated_at)}</p>
         )}
         <nav className="tabs">
-          <NavLink
-            to={`/${activeTricode}`}
-            className={() => {
-              // Active when the URL carries a tricode as its first segment
-              // (new /:tricode[/sub] scheme), or sits at the legacy /teams/XX
-              // path, or at `/` which HomeRedirect bounces to a team page.
-              // The legacy conditions go away in later Session 3 steps.
-              const p = location.pathname
-              const segments = p.split('/').filter(Boolean)
-              const firstIsTricode = segments[0] && TRICODE_TO_TEAM_ID[segments[0].toUpperCase()]
-              // Only "bare team" or "team home" counts as the Team Stats tab —
-              // /:tricode/players is the Player Stats tab, etc.
-              const onTeamStats =
-                p === '/' ||
-                p.startsWith('/teams/') ||
-                (firstIsTricode && segments.length === 1)
-              return `tab${onTeamStats ? ' active' : ''}`
-            }}
-          >Team Stats</NavLink>
-          <NavLink
-            to={`/${activeTricode}/players`}
-            className={({ isActive }) => {
-              // Flat /players still works this commit; match both until step 8.
-              const flatActive = location.pathname === '/players'
-              return `tab${isActive || flatActive ? ' active' : ''}`
-            }}
-          >Player Stats</NavLink>
-          <NavLink
-            to={`/${activeTricode}/lineups`}
-            className={({ isActive }) => {
-              const flatActive = location.pathname === '/lineups'
-              return `tab${isActive || flatActive ? ' active' : ''}`
-            }}
-          >Lineups</NavLink>
+          {/* Session 3 step 5+6+7 — Team Stats / Player Stats / Lineups are
+              team-scoped and hidden when no team is active (league home,
+              any flat route without a stored team). The MoreTab below also
+              drops its team-scoped items in that state. */}
+          {activeTricode && (
+            <>
+              <NavLink
+                to={`/${activeTricode}`}
+                className={() => {
+                  const p = location.pathname
+                  const segments = p.split('/').filter(Boolean)
+                  const firstIsTricode = segments[0] && TRICODE_TO_TEAM_ID[segments[0].toUpperCase()]
+                  // Only "bare team" or "team home" counts as the Team Stats tab —
+                  // /:tricode/players is the Player Stats tab, etc.
+                  const onTeamStats =
+                    p === '/' ||
+                    p.startsWith('/teams/') ||
+                    (firstIsTricode && segments.length === 1)
+                  return `tab${onTeamStats ? ' active' : ''}`
+                }}
+              >Team Stats</NavLink>
+              <NavLink
+                to={`/${activeTricode}/players`}
+                className={({ isActive }) => {
+                  // Flat /players still works this commit; match both until step 8.
+                  const flatActive = location.pathname === '/players'
+                  return `tab${isActive || flatActive ? ' active' : ''}`
+                }}
+              >Player Stats</NavLink>
+              <NavLink
+                to={`/${activeTricode}/lineups`}
+                className={({ isActive }) => {
+                  const flatActive = location.pathname === '/lineups'
+                  return `tab${isActive || flatActive ? ' active' : ''}`
+                }}
+              >Lineups</NavLink>
+            </>
+          )}
           <StandingsTab />
           <MoreTab />
         </nav>
@@ -291,7 +300,7 @@ function App() {
         {!error && !loaded && <p>Loading…</p>}
         {loaded && (
           <Routes>
-            <Route path="/" element={<HomeRedirect />} />
+            <Route path="/" element={<LeagueHomePage />} />
             <Route path="/players" element={<PlayerStatsPage playerData={playerData} />} />
             <Route path="/insights" element={<InsightsPage leagueLeaderboards={leaderboards} season={season} />} />
             <Route path="/standings" element={<StandingsPage standingsData={standingsData} season={season} />} />
@@ -331,15 +340,6 @@ function App() {
 }
 
 export default App
-
-// Redirect `/` to the user's active team page. Phase 2 of the league-wide
-// pivot — the Team Stats tab now always lands on /teams/<activeTricode>
-// rather than a Hawks-hardcoded home. HomePage.jsx is kept (unused) as a
-// starting point for the Phase 3 rebuild of `/` into a league-wide dashboard.
-function HomeRedirect() {
-  const { activeTricode } = useActiveTeam()
-  return <Navigate to={`/teams/${activeTricode}`} replace />
-}
 
 // ValidTricode — gate for the new /:tricode/* routes added in Session 3 step 2.
 // React Router's /:tricode pattern matches any single segment, so without a
@@ -483,23 +483,24 @@ function MoreTab() {
   const [open, setOpen] = useState(false)
   const containerRef = useRef(null)
 
-  // Insights + Leaders are league-wide and stay flat. Trends + the four
-  // Scatterplots pages are team-scoped — the `to` uses the current active
-  // tricode, and the `match` accepts BOTH the new /:tricode/<tab> URL and
-  // the legacy flat URL (removed in step 8). Session 3 step 3.
+  // Insights + Leaders are league-wide and always present. Trends + the
+  // four Scatterplots pages are team-scoped and only appear when a team
+  // is active (step 5+6+7).
   const advancedPaths = new Set(['shooting', 'defense', 'playmaking', 'hustle'])
   const items = [
     { to: '/insights', label: 'Insights',    match: (p) => p === '/insights' },
-    { to: `/${activeTricode}/trends`, label: 'Trends', match: (p) => {
-        if (p === '/trends') return true
-        const seg = p.split('/').filter(Boolean)
-        return seg.length === 2 && seg[1] === 'trends' && TRICODE_TO_TEAM_ID[seg[0].toUpperCase()]
-      } },
-    { to: `/${activeTricode}/shooting`, label: 'Scatterplots', match: (p) => {
-        if (['/shooting', '/defense', '/playmaking', '/hustle'].includes(p)) return true
-        const seg = p.split('/').filter(Boolean)
-        return seg.length === 2 && advancedPaths.has(seg[1]) && TRICODE_TO_TEAM_ID[seg[0].toUpperCase()]
-      } },
+    ...(activeTricode ? [
+      { to: `/${activeTricode}/trends`, label: 'Trends', match: (p) => {
+          if (p === '/trends') return true
+          const seg = p.split('/').filter(Boolean)
+          return seg.length === 2 && seg[1] === 'trends' && TRICODE_TO_TEAM_ID[seg[0].toUpperCase()]
+        } },
+      { to: `/${activeTricode}/shooting`, label: 'Scatterplots', match: (p) => {
+          if (['/shooting', '/defense', '/playmaking', '/hustle'].includes(p)) return true
+          const seg = p.split('/').filter(Boolean)
+          return seg.length === 2 && advancedPaths.has(seg[1]) && TRICODE_TO_TEAM_ID[seg[0].toUpperCase()]
+        } },
+    ] : []),
     { to: '/leaders',  label: 'Leaders',     match: (p) => p === '/leaders' },
   ]
   const isActive = items.some((it) => it.match(location.pathname))
