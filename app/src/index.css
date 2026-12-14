@@ -7813,16 +7813,19 @@ body.light-mode .more-tab-menu,
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-width: 0;
 }
 .league-main {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-width: 0;
 }
 .league-top-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
+  min-width: 0;
 }
 .league-bottom-row {
   display: flex;
@@ -7977,6 +7980,8 @@ body.light-mode .more-tab-menu,
   background: var(--code-bg);
   border: 1px solid var(--border);
   min-height: 420px;
+  min-width: 0;
+  overflow: hidden;
 }
 .widget-title {
   margin: 0;
@@ -8061,6 +8066,8 @@ body.light-mode .more-tab-menu,
   background: var(--code-bg);
   border: 1px solid var(--border);
   min-height: 420px;
+  min-width: 0;
+  overflow: hidden;
 }
 .team-power-ratings-chart {
   position: relative;
@@ -8081,12 +8088,15 @@ body.light-mode .more-tab-menu,
   border-radius: 8px;
   background: var(--code-bg);
   border: 1px solid var(--border);
+  min-width: 0;
+  overflow: hidden;
 }
 .tonights-games-scroll {
   display: flex;
   gap: 24px;
   overflow-x: auto;
   padding: 8px 2px 10px 2px;
+  max-width: 100%;
   /* Thin scrollbar — keeps the strip feeling clean. */
   scrollbar-width: thin;
 }
