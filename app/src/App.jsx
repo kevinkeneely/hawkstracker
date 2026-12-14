@@ -1,11 +1,11 @@
 import { useEffect, useLayoutEffect, useState, useRef } from 'react'
 import CustomDropdown from './components/CustomDropdown.jsx'
-import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { createPortal } from 'react-dom'
 import PlayerStatsPage from './pages/PlayerStatsPage'
 import TeamPicker from './components/TeamPicker'
 import { useActiveTeam } from './contexts/TeamContext'
-import { nicknameFor, fullNameFor } from './lib/teamIds'
+import { nicknameFor, fullNameFor, TRICODE_TO_TEAM_ID } from './lib/teamIds'
 import StandingsPage from './pages/StandingsPage'
 import ResultsPage from './pages/ResultsPage'
 import PlayerProfilePage from './pages/PlayerProfilePage'
@@ -283,6 +283,19 @@ function App() {
             <Route path="/career/:playerId" element={<CareerPage playerData={playerData} season={season} />} />
             <Route path="/games/:id" element={<BoxScorePage season={season} playerData={playerData} />} />
             <Route path="/teams/:tricode" element={<TeamHomePage teamData={teamData} standingsData={standingsData} season={season} isCurrentSeason={season === CURRENT_SEASON} />} />
+            {/* Session 3 step 2 — new /:tricode/... team-scoped routes added
+                alongside the existing flat routes. Both work this commit; the
+                flat routes get removed in a later step after internal links
+                are updated. ValidTricode guards unknown tricodes so
+                /xyz/players falls through to / rather than rendering ATL. */}
+            <Route path="/:tricode" element={<ValidTricode><TeamHomePage teamData={teamData} standingsData={standingsData} season={season} isCurrentSeason={season === CURRENT_SEASON} /></ValidTricode>} />
+            <Route path="/:tricode/players"    element={<ValidTricode><PlayerStatsPage playerData={playerData} /></ValidTricode>} />
+            <Route path="/:tricode/lineups"    element={<ValidTricode><LineupsPage season={season} /></ValidTricode>} />
+            <Route path="/:tricode/trends"     element={<ValidTricode><TrendsPage teamData={teamData} season={season} /></ValidTricode>} />
+            <Route path="/:tricode/shooting"   element={<ValidTricode><ShootingPage   playerData={playerData} season={season} /></ValidTricode>} />
+            <Route path="/:tricode/defense"    element={<ValidTricode><DefensePage    playerData={playerData} season={season} /></ValidTricode>} />
+            <Route path="/:tricode/playmaking" element={<ValidTricode><PlaymakingPage playerData={playerData} season={season} /></ValidTricode>} />
+            <Route path="/:tricode/hustle"     element={<ValidTricode><HustlePage     playerData={playerData} season={season} /></ValidTricode>} />
             <Route path="/shooting"   element={<ShootingPage   playerData={playerData} season={season} />} />
             <Route path="/defense"    element={<DefensePage    playerData={playerData} season={season} />} />
             <Route path="/playmaking" element={<PlaymakingPage playerData={playerData} season={season} />} />
@@ -305,6 +318,22 @@ export default App
 function HomeRedirect() {
   const { activeTricode } = useActiveTeam()
   return <Navigate to={`/teams/${activeTricode}`} replace />
+}
+
+// ValidTricode — gate for the new /:tricode/* routes added in Session 3 step 2.
+// React Router's /:tricode pattern matches any single segment, so without a
+// guard an unknown tricode like /xyz/players would render TeamHomePage with
+// whatever team the context defaulted to. This wrapper reads the param,
+// case-normalizes it, and either renders children (known team) or redirects
+// to / (unknown). Case-insensitive match so /atl/players and /ATL/players
+// both work; URL stays as the user typed it (no canonicalization churn).
+function ValidTricode({ children }) {
+  const { tricode } = useParams()
+  const upper = tricode?.toUpperCase()
+  if (!upper || !TRICODE_TO_TEAM_ID[upper]) {
+    return <Navigate to="/" replace />
+  }
+  return children
 }
 
 
