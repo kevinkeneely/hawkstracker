@@ -8046,3 +8046,23 @@ body.light-mode .more-tab-menu,
   font-variant-numeric: tabular-nums;
   color: var(--text-dim);
 }
+
+/* ─── Team Power Ratings widget (Session 4 widget 3) ─────────────
+ * Multi-line ELO chart, 30 teams in their own colors, logos at each
+ * line's right end as a built-in legend. Hover highlights one team.
+ * Click a line or its end-logo → /:tricode. Theme-aware colors from
+ * the start (no retrofit this time). */
+.team-power-ratings {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px 10px 16px;
+  border-radius: 8px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  min-height: 420px;
+}
+.team-power-ratings-chart {
+  position: relative;
+  flex: 1;
+}

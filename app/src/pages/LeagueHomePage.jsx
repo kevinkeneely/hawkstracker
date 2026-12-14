@@ -21,8 +21,9 @@
 
 import LeagueStandingsWidget from '../components/LeagueStandingsWidget'
 import TeamEfficiencyMap from '../components/TeamEfficiencyMap'
+import TeamPowerRatingsChart from '../components/TeamPowerRatingsChart'
 
-export default function LeagueHomePage({ standingsData, teamData }) {
+export default function LeagueHomePage({ standingsData, teamData, season }) {
   return (
     <div className="league-home">
       <aside className="league-sidebar">
@@ -31,7 +32,7 @@ export default function LeagueHomePage({ standingsData, teamData }) {
       <div className="league-main">
         <div className="league-top-row">
           <TeamEfficiencyMap teamData={teamData} />
-          <WidgetPlaceholder title="Team Power Ratings" note="ELO over the season — Session 4" />
+          <TeamPowerRatingsChart season={season} />
         </div>
         <div className="league-bottom-row">
           <WidgetPlaceholder title="Tonight's Games" note="Upcoming-week cards — Session 4" />
