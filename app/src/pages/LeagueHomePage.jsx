@@ -19,11 +19,13 @@
  * from App.jsx stays consistent across both.
  */
 
-export default function LeagueHomePage() {
+import LeagueStandingsWidget from '../components/LeagueStandingsWidget'
+
+export default function LeagueHomePage({ standingsData }) {
   return (
     <div className="league-home">
       <aside className="league-sidebar">
-        <WidgetPlaceholder title="Standings" note="East & West — Session 4" />
+        <LeagueStandingsWidget standingsData={standingsData} />
       </aside>
       <div className="league-main">
         <div className="league-top-row">

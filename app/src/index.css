@@ -7860,3 +7860,85 @@ body.light-mode .more-tab-menu,
     grid-template-columns: 1fr;
   }
 }
+
+/* ─── League Standings sidebar widget (Session 4 widget 1) ───────
+ * Compact mini-standings: East stacked above West, both always visible.
+ * Columns: rank | logo | tricode | W-L | GB. Row click → /:tricode.
+ * Denser than the main /standings table to fit the 260px sidebar. */
+.league-standings-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.league-standings-widget-title {
+  margin: 0 0 2px 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.league-standings-conf {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.league-standings-conf-name {
+  margin: 0;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.55;
+  font-weight: 600;
+}
+.league-standings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+.league-standings-table tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+.league-standings-table tr:last-child {
+  border-bottom: none;
+}
+.league-standings-table td {
+  padding: 4px 2px;
+  vertical-align: middle;
+}
+.lsw-rank {
+  width: 18px;
+  text-align: right;
+  opacity: 0.5;
+  font-variant-numeric: tabular-nums;
+}
+.lsw-team {
+  padding-left: 6px !important;
+}
+.lsw-team .team-row-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+.lsw-team .team-row-link:hover {
+  text-decoration: underline;
+}
+.lsw-logo {
+  display: block;
+}
+.lsw-tricode {
+  font-weight: 600;
+}
+.lsw-wl, .lsw-gb {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+.lsw-gb {
+  padding-right: 4px !important;
+  min-width: 28px;
+}
