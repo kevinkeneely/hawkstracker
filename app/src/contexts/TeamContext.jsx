@@ -1,49 +1,87 @@
 /**
  * TeamContext — holds the user's "active team" across the whole app.
  *
- * Phase 2 of the league-wide pivot (Dec 3, 2026). See
- * claude/league-wide-pivot-plan.md.
+ * Session 3 of the league-home-dashboard project (Dec 14, 2026). See
+ * claude/handoff-dec13-session3-routing-refactor.md.
  *
- * Current behavior (Synthesis 1 — bootstrap):
- *   On first visit, defaults to Hawks (ATL). Any explicit selection is
- *   remembered in localStorage and synced to the URL as ?team=XXX. On
- *   subsequent visits (same browser), the last-selected team persists.
+ * Current behavior (step 1 of the Session 3 commit sequence):
+ *   Resolution priority on every navigation —
+ *     1. URL path tricode  (e.g. /ATL/..., legacy /teams/ATL/...)
+ *     2. URL ?team= query  (legacy fallback; killed in a later step)
+ *     3. localStorage       (last picker selection)
+ *     4. DEFAULT_TRICODE    (ATL) — fallback until useActiveTeam consumers
+ *                                   are null-hardened a few steps later.
  *
- * TODO Synthesis 2 (Kevin's strong preference for later):
- *   Replace the Hawks-default fallback with a "no team selected" state.
- *   Tabs would show an empty state prompting the user to pick a team on
- *   the Phase 3 home page. See the pivot plan's open questions.
+ * Why the path wins:
+ *   The league-home refactor moves team-scoped routes under /:tricode/...
+ *   so the URL is now the authoritative source of "which team am I looking
+ *   at" on those pages. The context's job is to read that signal and expose
+ *   it to consumers that haven't yet migrated to useParams().
  *
- * Why a context and not just useSearchParams everywhere:
+ * What's temporary:
+ *   - The ?team= query-param plumbing (Case C in setActiveTeam, step 2 of
+ *     resolveInitialTricode / the pathname sync effect). Removed in a later
+ *     step of this refactor once no route still relies on it.
+ *   - The DEFAULT_TRICODE='ATL' fallback. Becomes null once every
+ *     useActiveTeam() consumer handles a no-team state (league home page).
+ *
+ * Why a context and not just useParams() everywhere:
  *   - Single source of truth for cross-tab persistence (localStorage).
- *   - Lets us swap the data source later without touching every component.
- *     In particular: if we migrate from query-param URLs to path-based
- *     (`/teams/ATL/stats`), only this file changes. Components keep
- *     reading `useActiveTeam()` and never see the URL shape.
- *   - Lets us add an "all teams" mode (Synthesis 2 / Option C) later as
- *     a special activeTeam value (e.g. null or 'ALL') without re-plumbing.
+ *   - Lets consumers that aren't inside a <Route path="/:tricode/..."> tree
+ *     (header, team picker, components reused on both flat and team-scoped
+ *     pages) still read the active team without plumbing it through props.
+ *   - Lets us add an "all teams" mode later as a special activeTeam value
+ *     without re-plumbing every consumer.
  */
 
 import { createContext, useContext, useEffect, useMemo, useState, useCallback } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { TRICODE_TO_TEAM_ID, teamIdFor, tricodeFor } from '../lib/teamIds'
 
-// The storage key — namespaced so we don't collide with other apps on
+// Storage key — namespaced so we don't collide with other apps on
 // the same vercel.app subdomain (unlikely but polite).
 const STORAGE_KEY = 'hawkstracker.activeTeamTricode'
 
-// Synthesis 1 default. When we move to Synthesis 2 this becomes null and
-// components opt in to a sensible "no team" rendering.
+// Fallback for routes with no team in the URL (today's flat /players,
+// /standings, etc.). Becomes null in a later Session 3 step once every
+// useActiveTeam() consumer handles a no-team render path.
 const DEFAULT_TRICODE = 'ATL'
 
 const TeamContext = createContext(null)
 
 /**
- * Resolve the initial active team at mount time.
- * Priority: URL ?team= param > localStorage > DEFAULT_TRICODE.
- * Invalid tricodes (unknown team) fall through to the next option.
+ * Parse an active tricode out of the URL path, if the route carries one.
+ *
+ * Accepts two shapes:
+ *   - /:tricode[/...]          — new scheme (added in step 2 of Session 3)
+ *   - /teams/:tricode[/...]    — legacy scheme (kept during the one-release
+ *                                redirect window; see post-launch-followups #38)
+ *
+ * Returns the uppercase tricode if the first/second segment resolves to a
+ * known team, otherwise null. Guarding on TRICODE_TO_TEAM_ID is what keeps
+ * `/standings`, `/players`, `/leaders`, etc. from being mis-read as tricode
+ * routes.
  */
-function resolveInitialTricode(searchParams) {
+function tricodeFromPath(pathname) {
+  const segments = pathname.split('/').filter(Boolean)
+  if (segments.length === 0) return null
+  const first = segments[0].toUpperCase()
+  if (TRICODE_TO_TEAM_ID[first]) return first
+  if (first === 'TEAMS' && segments.length >= 2) {
+    const second = segments[1].toUpperCase()
+    if (TRICODE_TO_TEAM_ID[second]) return second
+  }
+  return null
+}
+
+/**
+ * Resolve the initial active team at mount time.
+ * Priority: URL path tricode > URL ?team= query > localStorage > DEFAULT_TRICODE.
+ * Invalid tricodes fall through to the next option.
+ */
+function resolveInitialTricode(pathname, searchParams) {
+  const fromPath = tricodeFromPath(pathname)
+  if (fromPath) return fromPath
   const fromUrl = searchParams.get('team')?.toUpperCase()
   if (fromUrl && TRICODE_TO_TEAM_ID[fromUrl]) {
     return fromUrl
@@ -64,20 +102,27 @@ export function TeamProvider({ children }) {
   const navigate = useNavigate()
 
   // Compute initial value once. Subsequent URL changes are handled by the
-  // effect below (back/forward button support).
+  // effect below (back/forward button support, direct links).
   const [activeTricode, setActiveTricodeState] = useState(() => {
     const params = new URLSearchParams(location.search)
-    return resolveInitialTricode(params)
+    return resolveInitialTricode(location.pathname, params)
   })
 
-  // Keep state in sync with URL (back/forward buttons, direct link navigation).
+  // Keep state in sync with the URL on every navigation. Path tricode wins
+  // over the ?team= fallback — if a user lands on /BKN/players directly, we
+  // must reflect BKN immediately, even if ?team=ATL was previously stored.
   useEffect(() => {
+    const fromPath = tricodeFromPath(location.pathname)
+    if (fromPath) {
+      if (fromPath !== activeTricode) setActiveTricodeState(fromPath)
+      return
+    }
     const params = new URLSearchParams(location.search)
     const fromUrl = params.get('team')?.toUpperCase()
     if (fromUrl && TRICODE_TO_TEAM_ID[fromUrl] && fromUrl !== activeTricode) {
       setActiveTricodeState(fromUrl)
     }
-  }, [location.search, activeTricode])
+  }, [location.pathname, location.search, activeTricode])
 
   // setActiveTeam: writes state, persists to localStorage, syncs URL.
   // Accepts tricode (preferred) or team_id.
@@ -95,27 +140,47 @@ export function TeamProvider({ children }) {
     } catch {
       // localStorage disabled — state still updates in-memory
     }
-    // URL sync — two cases.
-    //   A) On a `/teams/<tricode>[/...]` page the team identity lives in the
-    //      path, not the query string. Swap the tricode segment in-place
-    //      and drop any redundant ?team= query param. This makes the picker
-    //      update the visible page immediately on team dashboards.
-    //   B) Everywhere else: set ?team= on the current path (unchanged
-    //      behavior — Trends, Lineups, Leaders, etc. read it via the hook).
-    // Both cases use `replace` so we don't flood the history stack on every
-    // switch (user expects back-button to leave the previous page, not the
-    // previous team on the same page).
-    const teamsMatch = location.pathname.match(/^\/teams\/[^/]+(\/.*)?$/)
+
+    // URL sync — three cases:
+    //   A) On a /:tricode[/...] page (new scheme): swap the first segment.
+    //      Dead code until step 2 adds these routes; included now so this
+    //      file doesn't need a second edit when they land.
+    //   B) On a /teams/:tricode[/...] page (legacy): swap the second
+    //      segment. Matches today's behavior exactly.
+    //   C) Elsewhere: set ?team= on the current path (flat-route behavior).
+    //      Removed in a later Session 3 step when the query-param plumbing
+    //      goes away.
+    // All cases use `replace` so we don't flood the history stack on every
+    // picker click.
+    const segments = location.pathname.split('/').filter(Boolean)
+    const first = segments[0]?.toUpperCase()
     const params = new URLSearchParams(location.search)
-    if (teamsMatch) {
-      const rest = teamsMatch[1] || ''
+
+    if (first && TRICODE_TO_TEAM_ID[first]) {
+      // Case A — /:tricode[/...]
+      const rest = segments.slice(1).join('/')
       params.delete('team')
       const q = params.toString()
-      navigate(`/teams/${tricode}${rest}${q ? `?${q}` : ''}`, { replace: true })
-    } else {
-      params.set('team', tricode)
-      navigate(`${location.pathname}?${params.toString()}`, { replace: true })
+      navigate(
+        `/${tricode}${rest ? '/' + rest : ''}${q ? `?${q}` : ''}`,
+        { replace: true },
+      )
+      return
     }
+    if (first === 'TEAMS' && segments.length >= 2 && TRICODE_TO_TEAM_ID[segments[1].toUpperCase()]) {
+      // Case B — /teams/:tricode[/...]
+      const rest = segments.slice(2).join('/')
+      params.delete('team')
+      const q = params.toString()
+      navigate(
+        `/teams/${tricode}${rest ? '/' + rest : ''}${q ? `?${q}` : ''}`,
+        { replace: true },
+      )
+      return
+    }
+    // Case C — flat route
+    params.set('team', tricode)
+    navigate(`${location.pathname}?${params.toString()}`, { replace: true })
   }, [location.pathname, location.search, navigate])
 
   const value = useMemo(() => ({
@@ -130,9 +195,9 @@ export function TeamProvider({ children }) {
 /**
  * useActiveTeam — the hook every component should use to read the team.
  *
- * This is deliberately a thin shim over the context. If we migrate from
- * query-param URLs to path-based `/teams/:tricode/...` routes, this hook
- * changes (to read from useParams()) but components do not.
+ * Thin shim over the context. Components inside a /:tricode/... route tree
+ * can also read useParams().tricode directly; both will agree because the
+ * provider's effect keeps context in sync with the path.
  */
 export function useActiveTeam() {
   const ctx = useContext(TeamContext)
