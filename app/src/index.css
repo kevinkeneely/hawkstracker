@@ -7858,6 +7858,15 @@ body.light-mode .more-tab-menu,
   .league-top-row {
     grid-template-columns: 1fr;
   }
+  /* On phone, push Standings sidebar to the bottom — it's the least
+     time-sensitive of the four widgets, so it shouldn't push the
+     scatter / power ratings / tonight's games below the fold. */
+  .league-main {
+    order: 1;
+  }
+  .league-sidebar {
+    order: 2;
+  }
 }
 
 /* ─── League Standings sidebar widget (Session 4 widget 1) ───────
