@@ -97,17 +97,17 @@ export default function TeamEfficiencyMap({ teamData }) {
       <div className="team-efficiency-map-chart">
         <ResponsiveContainer width="100%" height={340}>
           <ScatterChart margin={{ top: 24, right: 32, bottom: 40, left: 32 }}>
-            <CartesianGrid stroke="rgba(255,255,255,0.05)" />
+            <CartesianGrid stroke="var(--border)" strokeOpacity={0.6} />
             <XAxis
               type="number"
               dataKey="off"
               domain={xDomain}
-              tick={{ fill: 'rgba(255,255,255,0.6)', fontSize: 11 }}
+              tick={{ fill: 'var(--text-dim)', fontSize: 11 }}
               label={{
                 value: 'Offensive Rating →',
                 position: 'insideBottom',
                 offset: -24,
-                fill: 'rgba(255,255,255,0.65)',
+                fill: 'var(--text-dim)',
                 fontSize: 12,
               }}
             />
@@ -116,31 +116,31 @@ export default function TeamEfficiencyMap({ teamData }) {
               dataKey="def"
               domain={yDomain}
               reversed
-              tick={{ fill: 'rgba(255,255,255,0.6)', fontSize: 11 }}
+              tick={{ fill: 'var(--text-dim)', fontSize: 11 }}
               label={{
                 value: '← Defensive Rating',
                 angle: -90,
                 position: 'insideLeft',
                 offset: 10,
-                fill: 'rgba(255,255,255,0.65)',
+                fill: 'var(--text-dim)',
                 fontSize: 12,
               }}
             />
             {/* League-average reference lines carve the chart into four quadrants. */}
             <ReferenceLine
               x={avgOff}
-              stroke="rgba(255,255,255,0.22)"
+              stroke="var(--text)" strokeOpacity={0.35}
               strokeDasharray="4 4"
               ifOverflow="extendDomain"
             />
             <ReferenceLine
               y={avgDef}
-              stroke="rgba(255,255,255,0.22)"
+              stroke="var(--text)" strokeOpacity={0.35}
               strokeDasharray="4 4"
               ifOverflow="extendDomain"
             />
             <Tooltip
-              cursor={{ strokeDasharray: '3 3', stroke: 'rgba(255,255,255,0.3)' }}
+              cursor={{ strokeDasharray: '3 3', stroke: 'var(--border)' }}
               content={<EfficiencyTooltip />}
             />
             <Scatter data={data} shape={LogoDot} isAnimationActive={false} />

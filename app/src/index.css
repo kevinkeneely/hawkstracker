@@ -7829,11 +7829,11 @@ body.light-mode .more-tab-menu,
   flex-direction: column;
 }
 .league-widget-placeholder {
-  border: 1px dashed rgba(255, 255, 255, 0.18);
+  border: 1px dashed var(--border);
   border-radius: 8px;
   padding: 24px;
   min-height: 180px;
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--code-bg);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -7844,12 +7844,11 @@ body.light-mode .more-tab-menu,
   margin: 0;
   font-size: 1.05rem;
   font-weight: 600;
-  opacity: 0.85;
 }
 .league-widget-placeholder-note {
   margin: 0;
   font-size: 0.85rem;
-  opacity: 0.55;
+  color: var(--text-dim);
   font-style: italic;
 }
 @media (max-width: 768px) {
@@ -7871,8 +7870,8 @@ body.light-mode .more-tab-menu,
   gap: 12px;
   padding: 12px 10px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--code-bg);
+  border: 1px solid var(--border);
 }
 .league-standings-widget-title {
   margin: 0 0 2px 0;
@@ -7890,7 +7889,7 @@ body.light-mode .more-tab-menu,
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  opacity: 0.55;
+  color: var(--text-dim);
   font-weight: 600;
 }
 .league-standings-table {
@@ -7899,7 +7898,7 @@ body.light-mode .more-tab-menu,
   font-size: 0.8rem;
 }
 .league-standings-table tr {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid var(--border);
 }
 .league-standings-table tr:last-child {
   border-bottom: none;
@@ -7911,7 +7910,7 @@ body.light-mode .more-tab-menu,
 .lsw-rank {
   width: 18px;
   text-align: right;
-  opacity: 0.5;
+  color: var(--text-dim);
   font-variant-numeric: tabular-nums;
 }
 .lsw-team {
@@ -7936,7 +7935,6 @@ body.light-mode .more-tab-menu,
 .lsw-wl, .lsw-gb {
   text-align: right;
   font-variant-numeric: tabular-nums;
-  opacity: 0.85;
 }
 .lsw-gb {
   padding-right: 4px !important;
@@ -7948,8 +7946,8 @@ body.light-mode .more-tab-menu,
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  opacity: 0.5;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--border);
   vertical-align: middle;
 }
 .lsw-head-row .lsw-team {
@@ -7967,8 +7965,8 @@ body.light-mode .more-tab-menu,
   gap: 4px;
   padding: 14px 16px 10px 16px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--code-bg);
+  border: 1px solid var(--border);
   min-height: 420px;
 }
 .widget-title {
@@ -7979,12 +7977,12 @@ body.light-mode .more-tab-menu,
 .widget-sub {
   margin: 0 0 4px 0;
   font-size: 0.75rem;
-  opacity: 0.55;
+  color: var(--text-dim);
 }
 .widget-empty {
   margin: 20px 0;
   font-size: 0.85rem;
-  opacity: 0.55;
+  color: var(--text-dim);
   text-align: center;
 }
 .team-efficiency-map-chart {
@@ -7997,11 +7995,12 @@ body.light-mode .more-tab-menu,
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  opacity: 0.45;
+  color: var(--text-dim);
   pointer-events: none;
   padding: 2px 6px;
   border-radius: 4px;
-  background: rgba(255,255,255,0.05);
+  background: var(--bg);
+  border: 1px solid var(--border);
 }
 .tem-corner-tr {
   top: 32px;
@@ -8012,12 +8011,14 @@ body.light-mode .more-tab-menu,
   left: 44px;
 }
 .tem-tooltip {
-  background: rgba(20,20,20,0.95);
-  border: 1px solid rgba(255,255,255,0.1);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
   border-radius: 6px;
   padding: 8px 10px;
   font-size: 0.78rem;
   min-width: 170px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
 .tem-tooltip-title {
   font-weight: 600;
@@ -8034,5 +8035,5 @@ body.light-mode .more-tab-menu,
   justify-content: space-between;
   gap: 16px;
   font-variant-numeric: tabular-nums;
-  opacity: 0.85;
+  color: var(--text-dim);
 }
