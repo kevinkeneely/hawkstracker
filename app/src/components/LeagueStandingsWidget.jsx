@@ -34,6 +34,14 @@ function ConferenceMini({ name, teams, activeTeamId }) {
     <div className="league-standings-conf">
       <h4 className="league-standings-conf-name">{name}</h4>
       <table className="league-standings-table">
+        <thead>
+          <tr className="lsw-head-row">
+            <th className="lsw-rank">#</th>
+            <th className="lsw-team">Team</th>
+            <th className="lsw-wl">W-L</th>
+            <th className="lsw-gb">GB</th>
+          </tr>
+        </thead>
         <tbody>
           {teams.map((t) => (
             <tr
