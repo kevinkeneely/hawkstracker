@@ -8066,3 +8066,91 @@ body.light-mode .more-tab-menu,
   position: relative;
   flex: 1;
 }
+
+/* ─── Tonight's Games widget (Session 4 widget 4) ────────────────
+ * Full-width bottom strip. Groups upcoming games in the next 7 days
+ * under day headers (Today / Tomorrow / Wed Dec 17), horizontal
+ * scroll if there are too many games to fit. Each card shows
+ * away@home logos + tipoff time; click → /games/<id>. Active-team
+ * games get a subtle accent outline. Theme-aware colors. */
+.tonights-games {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+}
+.tonights-games-scroll {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  padding: 8px 2px 10px 2px;
+  /* Thin scrollbar — keeps the strip feeling clean. */
+  scrollbar-width: thin;
+}
+.tg-day {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.tg-day-label {
+  margin: 0;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+.tg-day-cards {
+  display: flex;
+  gap: 8px;
+}
+.tg-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 128px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.1s ease, border-color 0.1s ease;
+}
+.tg-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent-border);
+}
+.tg-card-active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent) inset;
+}
+.tg-card-matchup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.tg-card-team {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.tg-card-tri {
+  font-variant-numeric: tabular-nums;
+}
+.tg-card-at {
+  opacity: 0.55;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+.tg-card-time {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}

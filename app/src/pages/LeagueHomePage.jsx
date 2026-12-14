@@ -22,6 +22,7 @@
 import LeagueStandingsWidget from '../components/LeagueStandingsWidget'
 import TeamEfficiencyMap from '../components/TeamEfficiencyMap'
 import TeamPowerRatingsChart from '../components/TeamPowerRatingsChart'
+import TonightsGames from '../components/TonightsGames'
 
 export default function LeagueHomePage({ standingsData, teamData, season }) {
   return (
@@ -35,18 +36,9 @@ export default function LeagueHomePage({ standingsData, teamData, season }) {
           <TeamPowerRatingsChart season={season} />
         </div>
         <div className="league-bottom-row">
-          <WidgetPlaceholder title="Tonight's Games" note="Upcoming-week cards — Session 4" />
+          <TonightsGames season={season} />
         </div>
       </div>
-    </div>
-  )
-}
-
-function WidgetPlaceholder({ title, note }) {
-  return (
-    <div className="league-widget-placeholder">
-      <h3 className="league-widget-placeholder-title">{title}</h3>
-      <p className="league-widget-placeholder-note">{note}</p>
     </div>
   )
 }
