@@ -264,7 +264,10 @@ export default function CareerPage({ playerData, season }) {
 
   // Non-Hawks: unknown player id → bounce to the players list. Only fire
   // this once the fetch has resolved; a loading state shouldn't redirect.
-  if (!hawksPlayer && status === 'notfound') return <Navigate to="/players" replace />
+  // Dec 14: /players removed in Session 3 step 9 (no league-wide player
+  // list to land on). League home / is the honest fallback — user picks a
+  // team from there.
+  if (!hawksPlayer && status === 'notfound') return <Navigate to="/" replace />
 
   if (!hawksPlayer && status === 'loading') {
     return <div className="career-page"><p className="career-empty">Loading career…</p></div>

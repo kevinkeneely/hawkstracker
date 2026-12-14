@@ -21,7 +21,6 @@ import PlaymakingPage from './pages/advanced/PlaymakingPage'
 import HustlePage from './pages/advanced/HustlePage'
 import ComparePage from './pages/ComparePage'
 import CareerPage from './pages/CareerPage'
-import HomePage from './pages/HomePage'
 import LeagueHomePage from './pages/LeagueHomePage'
 import InsightsPage from './pages/InsightsPage'
 import { Analytics } from '@vercel/analytics/react'
@@ -201,11 +200,6 @@ function App() {
   useEffect(() => {
     document.title = siteTitle
   }, [siteTitle])
-  const hawks = teamData?.teams.find((t) => t.id === HAWKS_TEAM_ID)
-  // `hawks` is now only used by the legacy HomePage (which `/` no longer
-  // routes to — it redirects to /teams/<activeTricode> instead, see
-  // HomeRedirect below). Kept as a prop in case any Phase 3 rebuild of
-  // `/` wants it; empty-state handling lives in HomePage itself.
   const loaded = season && playerData && teamData && standingsData
 
   return (
