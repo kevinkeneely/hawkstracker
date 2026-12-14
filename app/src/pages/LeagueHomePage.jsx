@@ -20,8 +20,9 @@
  */
 
 import LeagueStandingsWidget from '../components/LeagueStandingsWidget'
+import TeamEfficiencyMap from '../components/TeamEfficiencyMap'
 
-export default function LeagueHomePage({ standingsData }) {
+export default function LeagueHomePage({ standingsData, teamData }) {
   return (
     <div className="league-home">
       <aside className="league-sidebar">
@@ -29,7 +30,7 @@ export default function LeagueHomePage({ standingsData }) {
       </aside>
       <div className="league-main">
         <div className="league-top-row">
-          <WidgetPlaceholder title="Team Efficiency Map" note="Off Rtg vs Def Rtg scatter — Session 4" />
+          <TeamEfficiencyMap teamData={teamData} />
           <WidgetPlaceholder title="Team Power Ratings" note="ELO over the season — Session 4" />
         </div>
         <div className="league-bottom-row">

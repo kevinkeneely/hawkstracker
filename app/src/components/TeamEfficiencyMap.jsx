@@ -1,0 +1,169 @@
+/**
+ * TeamEfficiencyMap — scatter of Off Rtg (x) vs Def Rtg (y) for all 30 teams.
+ *
+ * Opened Dec 14, 2026 as the second of Session 4's four widgets (see
+ * claude/handoff-dec14-session4-widgets.md).
+ *
+ * Reading the chart:
+ *   - X-axis: Off Rtg. Right = scores more efficiently.
+ *   - Y-axis: Def Rtg, REVERSED. Up = allows fewer points per 100 possessions.
+ *   - Faint dashed reference lines at league-average Off/Def divide the
+ *     chart into four quadrants. Upper-right (good O + good D) is labeled
+ *     "Elite"; lower-left (bad O + bad D) is labeled "Rough". The other
+ *     two quadrants read naturally from position without labels.
+ *   - Each dot is the team's primary logo. Hover shows a tooltip with the
+ *     team name and all three ratings. Click navigates to /:tricode.
+ *   - Active team (from localStorage, picker breadcrumb) gets a slightly
+ *     larger logo for visual anchoring.
+ */
+import { useMemo } from 'react'
+import { useNavigate } from 'react-router-dom'
+import {
+  ScatterChart, Scatter, XAxis, YAxis, CartesianGrid, Tooltip,
+  ReferenceLine, ReferenceArea, ResponsiveContainer,
+} from 'recharts'
+import { useActiveTeam } from '../contexts/TeamContext'
+
+const LOGO_BASE = 'https://cdn.nba.com/logos/nba/'
+const logoUrl = (teamId) => `${LOGO_BASE}${teamId}/primary/L/logo.svg`
+
+export default function TeamEfficiencyMap({ teamData }) {
+  const navigate = useNavigate()
+  const { activeTricode } = useActiveTeam()
+
+  // Build chart data + league averages from the 30 teams.
+  const { data, avgOff, avgDef, xDomain, yDomain } = useMemo(() => {
+    const teams = teamData?.teams || []
+    if (teams.length === 0) {
+      return { data: [], avgOff: 0, avgDef: 0, xDomain: [100, 125], yDomain: [100, 125] }
+    }
+    const rows = teams.map((t) => ({
+      team_id: t.id,
+      tricode: t.abbr,
+      name: t.name,
+      off: t.off_rating,
+      def: t.def_rating,
+      net: t.net_rating,
+      w: t.w,
+      l: t.l,
+    }))
+    const avgOff = rows.reduce((s, r) => s + r.off, 0) / rows.length
+    const avgDef = rows.reduce((s, r) => s + r.def, 0) / rows.length
+    // Give the axes a bit of padding past the data extremes so logos don't clip.
+    const pad = 2
+    const xs = rows.map((r) => r.off)
+    const ys = rows.map((r) => r.def)
+    return {
+      data: rows,
+      avgOff,
+      avgDef,
+      xDomain: [Math.floor(Math.min(...xs) - pad), Math.ceil(Math.max(...xs) + pad)],
+      yDomain: [Math.floor(Math.min(...ys) - pad), Math.ceil(Math.max(...ys) + pad)],
+    }
+  }, [teamData])
+
+  if (data.length === 0) {
+    return (
+      <div className="team-efficiency-map">
+        <h3 className="widget-title">Team Efficiency Map</h3>
+        <p className="widget-empty">Loading team data…</p>
+      </div>
+    )
+  }
+
+  // Custom dot shape — SVG <image> renders the logo inside the recharts canvas.
+  // Active team gets a bigger logo for breadcrumb emphasis.
+  const LogoDot = (props) => {
+    const { cx, cy, payload } = props
+    const isActive = payload.tricode === activeTricode
+    const size = isActive ? 32 : 24
+    return (
+      <image
+        href={logoUrl(payload.team_id)}
+        x={cx - size / 2}
+        y={cy - size / 2}
+        width={size}
+        height={size}
+        style={{ cursor: 'pointer' }}
+        onClick={() => navigate(`/${payload.tricode}`)}
+      />
+    )
+  }
+
+  return (
+    <div className="team-efficiency-map">
+      <h3 className="widget-title">Team Efficiency Map</h3>
+      <p className="widget-sub">Off Rtg vs Def Rtg · all 30 teams</p>
+      <div className="team-efficiency-map-chart">
+        <ResponsiveContainer width="100%" height={340}>
+          <ScatterChart margin={{ top: 24, right: 32, bottom: 40, left: 32 }}>
+            <CartesianGrid stroke="rgba(255,255,255,0.05)" />
+            <XAxis
+              type="number"
+              dataKey="off"
+              domain={xDomain}
+              tick={{ fill: 'rgba(255,255,255,0.6)', fontSize: 11 }}
+              label={{
+                value: 'Offensive Rating →',
+                position: 'insideBottom',
+                offset: -24,
+                fill: 'rgba(255,255,255,0.65)',
+                fontSize: 12,
+              }}
+            />
+            <YAxis
+              type="number"
+              dataKey="def"
+              domain={yDomain}
+              reversed
+              tick={{ fill: 'rgba(255,255,255,0.6)', fontSize: 11 }}
+              label={{
+                value: '← Defensive Rating',
+                angle: -90,
+                position: 'insideLeft',
+                offset: 10,
+                fill: 'rgba(255,255,255,0.65)',
+                fontSize: 12,
+              }}
+            />
+            {/* League-average reference lines carve the chart into four quadrants. */}
+            <ReferenceLine
+              x={avgOff}
+              stroke="rgba(255,255,255,0.22)"
+              strokeDasharray="4 4"
+              ifOverflow="extendDomain"
+            />
+            <ReferenceLine
+              y={avgDef}
+              stroke="rgba(255,255,255,0.22)"
+              strokeDasharray="4 4"
+              ifOverflow="extendDomain"
+            />
+            <Tooltip
+              cursor={{ strokeDasharray: '3 3', stroke: 'rgba(255,255,255,0.3)' }}
+              content={<EfficiencyTooltip />}
+            />
+            <Scatter data={data} shape={LogoDot} isAnimationActive={false} />
+          </ScatterChart>
+        </ResponsiveContainer>
+        {/* Quadrant corner labels — positioned absolutely over the chart container.
+            Only two labeled per Kevin's call: upper-right Elite, lower-left Rough. */}
+        <div className="tem-corner tem-corner-tr">Elite</div>
+        <div className="tem-corner tem-corner-bl">Rough</div>
+      </div>
+    </div>
+  )
+}
+
+function EfficiencyTooltip({ active, payload }) {
+  if (!active || !payload || payload.length === 0) return null
+  const r = payload[0].payload
+  return (
+    <div className="tem-tooltip">
+      <div className="tem-tooltip-title">{r.name} <span className="tem-tooltip-record">({r.w}-{r.l})</span></div>
+      <div className="tem-tooltip-row"><span>Off Rtg</span><span>{r.off.toFixed(1)}</span></div>
+      <div className="tem-tooltip-row"><span>Def Rtg</span><span>{r.def.toFixed(1)}</span></div>
+      <div className="tem-tooltip-row"><span>Net Rtg</span><span>{r.net > 0 ? '+' : ''}{r.net.toFixed(1)}</span></div>
+    </div>
+  )
+}

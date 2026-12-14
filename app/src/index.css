@@ -7956,3 +7956,83 @@ body.light-mode .more-tab-menu,
   text-align: center;
   padding-left: 0 !important;
 }
+
+/* ─── Team Efficiency Map widget (Session 4 widget 2) ────────────
+ * Scatter of Off Rtg (x) vs Def Rtg (y, reversed) for all 30 teams.
+ * Logos as dots, faint dashed reference lines at league averages,
+ * corner labels only at upper-right (Elite) and lower-left (Rough). */
+.team-efficiency-map {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px 10px 16px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  min-height: 420px;
+}
+.widget-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.widget-sub {
+  margin: 0 0 4px 0;
+  font-size: 0.75rem;
+  opacity: 0.55;
+}
+.widget-empty {
+  margin: 20px 0;
+  font-size: 0.85rem;
+  opacity: 0.55;
+  text-align: center;
+}
+.team-efficiency-map-chart {
+  position: relative;
+  flex: 1;
+}
+.tem-corner {
+  position: absolute;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.45;
+  pointer-events: none;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.05);
+}
+.tem-corner-tr {
+  top: 32px;
+  right: 40px;
+}
+.tem-corner-bl {
+  bottom: 52px;
+  left: 44px;
+}
+.tem-tooltip {
+  background: rgba(20,20,20,0.95);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.78rem;
+  min-width: 170px;
+}
+.tem-tooltip-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.tem-tooltip-record {
+  font-weight: 400;
+  opacity: 0.6;
+  font-size: 0.72rem;
+  margin-left: 2px;
+}
+.tem-tooltip-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
