@@ -249,18 +249,39 @@ function App() {
         )}
         <nav className="tabs">
           <NavLink
-            to={`/teams/${activeTricode}`}
+            to={`/${activeTricode}`}
             className={() => {
-              // Active for any team page (including the legacy `/` route
-              // which redirects there) — so switching teams from a `/teams/XXX`
-              // page keeps the tab highlighted.
+              // Active when the URL carries a tricode as its first segment
+              // (new /:tricode[/sub] scheme), or sits at the legacy /teams/XX
+              // path, or at `/` which HomeRedirect bounces to a team page.
+              // The legacy conditions go away in later Session 3 steps.
               const p = location.pathname
-              const onTeamStats = p === '/' || p.startsWith('/teams/')
+              const segments = p.split('/').filter(Boolean)
+              const firstIsTricode = segments[0] && TRICODE_TO_TEAM_ID[segments[0].toUpperCase()]
+              // Only "bare team" or "team home" counts as the Team Stats tab —
+              // /:tricode/players is the Player Stats tab, etc.
+              const onTeamStats =
+                p === '/' ||
+                p.startsWith('/teams/') ||
+                (firstIsTricode && segments.length === 1)
               return `tab${onTeamStats ? ' active' : ''}`
             }}
           >Team Stats</NavLink>
-          <NavLink to="/players" className="tab">Player Stats</NavLink>
-          <NavLink to="/lineups" className="tab">Lineups</NavLink>
+          <NavLink
+            to={`/${activeTricode}/players`}
+            className={({ isActive }) => {
+              // Flat /players still works this commit; match both until step 8.
+              const flatActive = location.pathname === '/players'
+              return `tab${isActive || flatActive ? ' active' : ''}`
+            }}
+          >Player Stats</NavLink>
+          <NavLink
+            to={`/${activeTricode}/lineups`}
+            className={({ isActive }) => {
+              const flatActive = location.pathname === '/lineups'
+              return `tab${isActive || flatActive ? ' active' : ''}`
+            }}
+          >Lineups</NavLink>
           <StandingsTab />
           <MoreTab />
         </nav>
@@ -458,16 +479,27 @@ function _AdvancedDropdown_OLD() {
 function MoreTab() {
   const location = useLocation()
   const navigate = useNavigate()
+  const { activeTricode } = useActiveTeam()
   const [open, setOpen] = useState(false)
   const containerRef = useRef(null)
 
+  // Insights + Leaders are league-wide and stay flat. Trends + the four
+  // Scatterplots pages are team-scoped — the `to` uses the current active
+  // tricode, and the `match` accepts BOTH the new /:tricode/<tab> URL and
+  // the legacy flat URL (removed in step 8). Session 3 step 3.
+  const advancedPaths = new Set(['shooting', 'defense', 'playmaking', 'hustle'])
   const items = [
-    // Dec 1: Insights moved from top-level nav into More dropdown
-    // per Kevin — top row is now Team Stats / Player Stats /
-    // Lineups / Standings / More, matching the site's growing nav.
     { to: '/insights', label: 'Insights',    match: (p) => p === '/insights' },
-    { to: '/trends',   label: 'Trends',      match: (p) => p === '/trends' },
-    { to: '/shooting', label: 'Scatterplots', match: (p) => ['/shooting', '/defense', '/playmaking', '/hustle'].includes(p) },
+    { to: `/${activeTricode}/trends`, label: 'Trends', match: (p) => {
+        if (p === '/trends') return true
+        const seg = p.split('/').filter(Boolean)
+        return seg.length === 2 && seg[1] === 'trends' && TRICODE_TO_TEAM_ID[seg[0].toUpperCase()]
+      } },
+    { to: `/${activeTricode}/shooting`, label: 'Scatterplots', match: (p) => {
+        if (['/shooting', '/defense', '/playmaking', '/hustle'].includes(p)) return true
+        const seg = p.split('/').filter(Boolean)
+        return seg.length === 2 && advancedPaths.has(seg[1]) && TRICODE_TO_TEAM_ID[seg[0].toUpperCase()]
+      } },
     { to: '/leaders',  label: 'Leaders',     match: (p) => p === '/leaders' },
   ]
   const isActive = items.some((it) => it.match(location.pathname))

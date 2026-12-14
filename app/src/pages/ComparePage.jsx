@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import CustomDropdown from '../components/CustomDropdown.jsx'
 import { useParams, Link, useNavigate } from 'react-router-dom'
+import { useActiveTeam } from '../contexts/TeamContext'
 import Tabs from '../components/Tabs'
 import { downloadNodeAsPng } from '../utils/downloadImage'
 
@@ -308,6 +309,7 @@ function AddPlayerSlot({ playerData, currentIds, onAdd }) {
 }
 
 export default function ComparePage({ playerData }) {
+  const { activeTricode } = useActiveTeam()
   const { ids } = useParams()
   const navigate = useNavigate()
 
@@ -341,7 +343,7 @@ export default function ComparePage({ playerData }) {
     return (
       <div className="profile-missing">
         <p>Need at least {MIN_PLAYERS} valid players to compare.</p>
-        <Link to="/players">← Back to all players</Link>
+        <Link to={`/${activeTricode}/players`}>← Back to all players</Link>
       </div>
     )
   }

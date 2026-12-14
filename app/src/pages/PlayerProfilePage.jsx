@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import CustomDropdown from '../components/CustomDropdown.jsx'
 import { useParams, Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { useActiveTeam } from '../contexts/TeamContext'
 import ShotChart from '../components/ShotChart'
 import Tabs from '../components/Tabs'
 import RapmTab from '../components/RapmTab'
@@ -14,6 +15,7 @@ import {
 import { ADVANCED_GLOSSARY } from '../lib/advancedGlossary'
 
 export default function PlayerProfilePage({ playerData, season, leagueBaseline, gameLogs, onoff }) {
+  const { activeTricode } = useActiveTeam()
   const { id } = useParams()
   const [searchParams] = useSearchParams()
   const initialTab = searchParams.get('tab') || undefined
@@ -51,7 +53,7 @@ export default function PlayerProfilePage({ playerData, season, leagueBaseline, 
 
   return (
     <div className="player-profile">
-      <Link to="/players" className="profile-back">← All players</Link>
+      <Link to={`/${activeTricode}/players`} className="profile-back">← All players</Link>
 
       <header className="profile-header">
         {/* Nov 20: width/height attrs below are the image's INTRINSIC
@@ -1355,7 +1357,7 @@ function GameLogRow({ g }) {
   return (
     <tr>
       <td><Link to={`/games/${g.game_id}`} className="player-link">{g.date}</Link></td>
-      <td><Link to={`/teams/${g.opp_tricode}`} className="player-link">{oppDisplay}</Link></td>
+      <td><Link to={`/${g.opp_tricode}`} className="player-link">{oppDisplay}</Link></td>
       <td>{resultStr}</td>
       <td>{gl_int(g.min)}</td>
       <td>{gl_int(g.fgm)}</td><td>{gl_int(g.fga)}</td><td>{gl_pct(g.fg_pct)}</td>

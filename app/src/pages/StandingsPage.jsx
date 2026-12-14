@@ -46,7 +46,7 @@ function ConferenceTable({ name, teams, activeTeamId }) {
               <td>{t.conf_rank}</td>
               <td>
                 <Link
-                  to={`/teams/${t.abbr}`}
+                  to={`/${t.abbr}`}
                   className={t.team_id === activeTeamId ? 'active-team-row-link team-row-link' : 'team-row-link'}
                 >
                   <TeamLogo teamId={t.team_id} size={20} className="team-row-logo" />
