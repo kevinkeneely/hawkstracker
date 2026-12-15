@@ -253,7 +253,7 @@ function App() {
         {leaderboards?.generated_at && (
           <p className="last-updated">Updated {formatUpdatedAt(leaderboards.generated_at)}</p>
         )}
-        <nav className="tabs">
+        <nav className={`tabs${showTeamChrome ? '' : ' tabs--league-home'}`}>
           {/* Session 3 step 5+6+7 + 10b — Team Stats / Player Stats / Lineups
               are team-scoped and hidden on the league home (even when a team
               is stored in localStorage) or any route without an active team.

@@ -8178,3 +8178,16 @@ body.light-mode .more-tab-menu,
   background: var(--accent-bg);
   border-color: var(--accent-border);
 }
+
+/* ─── League home nav tabs — stay centered on mobile (Session 4 polish) ─
+ * On team pages, .tabs scrolls horizontally with left-alignment because
+ * 5 tabs don't fit on a phone. On the league home only Standings + More
+ * are visible, so they fit — center them so their dropdown menus open
+ * with room on both sides instead of clipping off the left edge. */
+@media (max-width: 640px) {
+  .tabs--league-home {
+    justify-content: center;
+    overflow-x: visible;
+    flex-wrap: wrap;
+  }
+}
