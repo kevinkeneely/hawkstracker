@@ -9,7 +9,44 @@ import {
 } from '../data/boxScoreGlossary'
 import UpcomingGamePrediction from '../components/UpcomingGamePrediction'
 import UpcomingGamePlayerProjections from '../components/UpcomingGamePlayerProjections'
-import { HAWKS_TEAM_ID, TRICODE_TO_TEAM_ID } from '../lib/teamIds'
+import { HAWKS_TEAM_ID, TRICODE_TO_TEAM_ID, tricodeFor } from '../lib/teamIds'
+
+/**
+ * findLeagueGame — look up a game by id across the whole league schedule.
+ * Returns a canonical shape with explicit home/away tricodes and team_ids,
+ * or null if the game isn't scheduled (or the schedule isn't loaded yet).
+ *
+ * The league_schedule file stores each game twice (once under the home
+ * team, once under the away team), each entry with `home_away` describing
+ * that team's perspective. We take the first matching entry we find and
+ * derive the canonical home/away from it.
+ */
+function findLeagueGame(scheduleData, gameId) {
+  if (!scheduleData?.schedules_by_team || !gameId) return null
+  for (const [teamIdStr, teamsched] of Object.entries(scheduleData.schedules_by_team)) {
+    const teamId = Number(teamIdStr)
+    const ownTricode = tricodeFor(teamId)
+    if (!ownTricode) continue  // non-team keys in the file (e.g. 50015)
+    const games = teamsched?.games || []
+    const g = games.find((game) => game.game_id === gameId)
+    if (!g) continue
+    const isHome = g.home_away === 'home'
+    const homeTricode = isHome ? ownTricode : g.opp_tricode
+    const awayTricode = isHome ? g.opp_tricode : ownTricode
+    return {
+      game_id: g.game_id,
+      date: g.date,
+      status: g.status,
+      status_code: g.status_code,
+      home_tricode: homeTricode,
+      away_tricode: awayTricode,
+      home_team_id: TRICODE_TO_TEAM_ID[homeTricode],
+      away_team_id: TRICODE_TO_TEAM_ID[awayTricode],
+    }
+  }
+  return null
+}
+
 import TeamLogo from '../components/TeamLogo'
 import { BLOB_BOXSCORE_BASE } from '../lib/blob'
 import { useActiveTeam } from '../contexts/TeamContext'
@@ -183,45 +220,50 @@ export default function BoxScorePage({ season, playerData }) {
 
   useEffect(() => {
     setLoaded(false)
+    // Always fetch the league schedule — any game clicked from Tonight's Games
+    // or an opponent page may not be on the active team's schedule. Dropped
+    // the ATL fast-path (perf delta negligible, simpler to reason about).
     Promise.all([
       fetch(`${BLOB_BOXSCORE_BASE}/${id}.json`)
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null),
       season
-        ? (activeTricode === 'ATL'
-            ? fetch(`/schedule-${season}.json`)
-                .then((r) => (r.ok ? r.json() : null))
-                .catch(() => null)
-            : fetch(`/league_schedule-${season}.json`)
-                .then((r) => (r.ok ? r.json() : null))
-                .catch(() => null)
-                .then((ls) =>
-                  ls
-                    ? { games: ls.schedules_by_team?.[activeTeamId]?.games || [] }
-                    : null
-                ))
+        ? fetch(`/league_schedule-${season}.json`)
+            .then((r) => (r.ok ? r.json() : null))
+            .catch(() => null)
         : Promise.resolve(null),
     ]).then(([b, s]) => {
       setBox(b)
       setSchedule(s)
       setLoaded(true)
     })
-  }, [id, season, activeTricode, activeTeamId])
+  }, [id, season])
 
   if (!loaded) return <p>Loading…</p>
 
-  const game = schedule?.games?.find((g) => g.game_id === id)
+  // Find the game across the whole league schedule, not just one team's
+  // slice — the user may have clicked a game card for a matchup that
+  // doesn't involve the active team (e.g. from Tonight's Games on the
+  // league home). Returns a canonical shape with explicit home/away
+  // tricodes + team_ids, so downstream can pick the display perspective
+  // without re-interrogating `home_away`.
+  const game = findLeagueGame(schedule, id)
 
-  // Upcoming game — no box score yet. Generalized Dec 8, 2026 (#41):
-  // previously gated on activeTricode === 'ATL' so non-Hawks team pages
-  // fell through to "Box score unavailable" when clicking an upcoming
-  // game chip. Now uses activeTeamId/activeTricode throughout so the
-  // preview renders for any active team on any scheduled game.
-  // `game.home_away` is from the active team's perspective (per
-  // league_schedule's schedules_by_team shape), so activeTeamId is
-  // always the "team" slot and game.opp_tricode the "opp" slot.
+  // Which team drives the preview header + projections. If the active
+  // team is one of the two participants, use the active team (keeps the
+  // existing team-page experience unchanged). Otherwise default to the
+  // home team — standard sports convention is "AWAY @ HOME".
+  const displayTeamId = game
+    ? (activeTeamId === game.home_team_id || activeTeamId === game.away_team_id
+        ? activeTeamId
+        : game.home_team_id)
+    : null
+  const displayIsHome = game && displayTeamId === game.home_team_id
+  const displayTricode = displayIsHome ? game?.home_tricode : game?.away_tricode
+  const oppTricode = displayIsHome ? game?.away_tricode : game?.home_tricode
+  const oppTeamId = TRICODE_TO_TEAM_ID[oppTricode]
   if (!box && game && game.status_code !== 3) {
-    const vsAt = game.home_away === 'home' ? 'vs' : '@'
+    const vsAt = displayIsHome ? 'vs' : '@'
     return (
       <div className="boxscore">
         <Link to="/standings" className="boxscore-back">
@@ -230,9 +272,9 @@ export default function BoxScorePage({ season, playerData }) {
         <header className="boxscore-header">
           <div className="boxscore-date">{formatGameDate(game.date)}</div>
           <h1>
-            <Link to={`/${activeTricode}`} className="boxscore-team-name" title={`Open ${activeTricode} team page`}><TeamLogo tricode={activeTricode} size={28} />{activeTricode}</Link>{' '}
+            <Link to={`/${displayTricode}`} className="boxscore-team-name" title={`Open ${displayTricode} team page`}><TeamLogo tricode={displayTricode} size={28} />{displayTricode}</Link>{' '}
             <span className="boxscore-vs">{vsAt}</span>{' '}
-            <Link to={`/${game.opp_tricode}`} className="boxscore-team-name" title={`Open ${game.opp_tricode} team page`}><TeamLogo tricode={game.opp_tricode} size={28} />{game.opp_tricode}</Link>
+            <Link to={`/${oppTricode}`} className="boxscore-team-name" title={`Open ${oppTricode} team page`}><TeamLogo tricode={oppTricode} size={28} />{oppTricode}</Link>
           </h1>
           <p className="boxscore-upcoming-note">Scheduled: {game.status || 'TBD'}</p>
           <p className="boxscore-upcoming-sub">
@@ -240,23 +282,23 @@ export default function BoxScorePage({ season, playerData }) {
           </p>
         </header>
         <UpcomingGamePrediction
-          teamId={activeTeamId}
-          oppTricode={game.opp_tricode}
-          teamIsHome={game.home_away === 'home'}
+          teamId={displayTeamId}
+          oppTricode={oppTricode}
+          teamIsHome={displayIsHome}
           gameDate={game.date}
         />
         <UpcomingGamePlayerProjections
-          teamId={activeTeamId}
-          oppTricode={game.opp_tricode}
+          teamId={displayTeamId}
+          oppTricode={oppTricode}
           gameDate={game.date}
-          teamIsHome={game.home_away === 'home'}
+          teamIsHome={displayIsHome}
         />
-        {TRICODE_TO_TEAM_ID[game.opp_tricode] && (
+        {oppTeamId && (
           <UpcomingGamePlayerProjections
-            teamId={TRICODE_TO_TEAM_ID[game.opp_tricode]}
-            oppTricode={activeTricode}
+            teamId={oppTeamId}
+            oppTricode={displayTricode}
             gameDate={game.date}
-            teamIsHome={game.home_away === 'away'}
+            teamIsHome={!displayIsHome}
           />
         )}
       </div>
