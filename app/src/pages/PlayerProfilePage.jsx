@@ -1165,7 +1165,9 @@ function NonHawksProfile({ playerId, season, leagueBaseline }) {
             {injury && <InjuryBadge status={injury.status} reason={injury.reason} />}
           </h1>
           <p className="profile-meta">
-            {position ?? '—'} · {teamName}
+            {position ?? '—'}
+            {playerStats?.age != null && ` · Age ${Math.round(playerStats.age)}`}
+            {' · '}{teamName}
           </p>
         </div>
       </header>
