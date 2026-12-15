@@ -48,6 +48,7 @@ function findLeagueGame(scheduleData, gameId) {
 }
 
 import TeamLogo from '../components/TeamLogo'
+import BackLink from '../components/BackLink'
 import { BLOB_BOXSCORE_BASE } from '../lib/blob'
 import { useActiveTeam } from '../contexts/TeamContext'
 
@@ -266,9 +267,7 @@ export default function BoxScorePage({ season, playerData }) {
     const vsAt = displayIsHome ? 'vs' : '@'
     return (
       <div className="boxscore">
-        <Link to="/standings" className="boxscore-back">
-          ← Back to Standings
-        </Link>
+<BackLink className="boxscore-back" />
         <header className="boxscore-header">
           <div className="boxscore-date">{formatGameDate(game.date)}</div>
           <h1>
@@ -308,7 +307,7 @@ export default function BoxScorePage({ season, playerData }) {
   if (!box) {
     return (
       <div className="boxscore-missing">
-        <Link to="/standings">← Back to Standings</Link>
+        <BackLink />
         <p>Box score unavailable.</p>
       </div>
     )
@@ -368,9 +367,7 @@ export default function BoxScorePage({ season, playerData }) {
   return (
     <HawksIdsContext.Provider value={hawksIds}>
     <div className="boxscore">
-      <Link to="/standings" className="boxscore-back">
-        ← Back to Standings
-      </Link>
+<BackLink className="boxscore-back" />
 
       <header className="boxscore-header">
         {game && <div className="boxscore-date">{formatGameDate(game.date)}</div>}

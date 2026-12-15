@@ -1,4 +1,5 @@
-import { useParams, Link } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
+import BackLink from '../components/BackLink'
 import TeamLogo from '../components/TeamLogo'
 import HeaderStats from '../components/HeaderStats'
 import TeamStats from '../components/TeamStats'
@@ -41,7 +42,7 @@ export default function TeamHomePage({ teamData, standingsData, season, isCurren
     return (
       <div className="empty-state">
         <p>Unknown team: <code>{tricode}</code>.</p>
-        <p><Link to="/standings">← Back to Standings</Link></p>
+        <p><BackLink /></p>
       </div>
     )
   }
@@ -51,7 +52,7 @@ export default function TeamHomePage({ teamData, standingsData, season, isCurren
     return (
       <div className="empty-state">
         <p>Stats not available yet for {standingsRow.name}.</p>
-        <p><Link to="/standings">← Back to Standings</Link></p>
+        <p><BackLink /></p>
       </div>
     )
   }
@@ -59,7 +60,7 @@ export default function TeamHomePage({ teamData, standingsData, season, isCurren
   return (
     <>
       <div className="team-home-header">
-        <Link to="/standings" className="team-home-back">← Back to Standings</Link>
+        <BackLink className="team-home-back" />
         <h2 className="team-home-name"><TeamLogo teamId={standingsRow.team_id} size={32} />{standingsRow.name}</h2>
       </div>
 

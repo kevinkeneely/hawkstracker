@@ -8191,3 +8191,22 @@ body.light-mode .rapm-table th.rapm-col-name,
     flex-wrap: wrap;
   }
 }
+
+/* ─── BackLink (shared back button) ─────────────────────────────
+ * Resets <button> defaults to look like a link. Page-specific classes
+ * (.boxscore-back, .team-home-back) layer on top for their own styling.
+ * See components/BackLink.jsx. */
+.back-link {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+  text-decoration: none;
+}
+.back-link:hover {
+  text-decoration: underline;
+}
