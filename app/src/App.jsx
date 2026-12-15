@@ -380,6 +380,25 @@ function ValidTricode({ children }) {
  * button into the menu keeps it open). Uses a short close-timer so brief
  * gaps between button and menu don't dismiss.
  */
+/**
+ * clampMenuRight — keep a portaled dropdown on-screen on narrow viewports.
+ * Input: the natural `right` value (viewport-width − button-right) that the
+ * caller wants to use. Output: clamped so the menu's left edge stays
+ * ≥ GUTTER from the viewport's left edge, and its right edge stays
+ * ≥ GUTTER from the viewport's right edge.
+ *
+ * Uses a fixed EST_MENU_WIDTH upper bound (200 — safely above the
+ * .more-tab-menu min-width of 160 plus padding) to avoid a second render
+ * tick just to measure the menu precisely.
+ */
+function clampMenuRight(rawRight) {
+  const GUTTER = 8
+  const EST_MENU_WIDTH = 200
+  if (typeof window === 'undefined') return rawRight
+  const maxRight = Math.max(GUTTER, window.innerWidth - EST_MENU_WIDTH - GUTTER)
+  return Math.max(GUTTER, Math.min(rawRight, maxRight))
+}
+
 function useHoverOpen(setOpen) {
   const supportsHover = useRef(
     typeof window !== 'undefined'
@@ -443,7 +462,7 @@ function StandingsTab() {
   useEffect(() => {
     if (!open || !buttonRef.current) { setMenuPos(null); return }
     const r = buttonRef.current.getBoundingClientRect()
-    setMenuPos({ top: Math.round(r.bottom + 4), right: Math.round(window.innerWidth - r.right) })
+    setMenuPos({ top: Math.round(r.bottom + 4), right: Math.round(clampMenuRight(window.innerWidth - r.right)) })
   }, [open])
 
   return (
@@ -587,8 +606,9 @@ function MoreTab() {
   useEffect(() => {
     if (!open || !buttonRef.current) { setMenuPos(null); return }
     const r = buttonRef.current.getBoundingClientRect()
-    // Anchor the menu's right edge to the button's right edge, just below it.
-    setMenuPos({ top: Math.round(r.bottom + 4), right: Math.round(window.innerWidth - r.right) })
+    // Anchor the menu's right edge to the button's right edge, just below it,
+    // then clamp so it stays on-screen on narrow viewports.
+    setMenuPos({ top: Math.round(r.bottom + 4), right: Math.round(clampMenuRight(window.innerWidth - r.right)) })
   }, [open])
 
   return (
