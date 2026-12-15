@@ -7831,29 +7831,6 @@ body.light-mode .rapm-table th.rapm-col-name,
   display: flex;
   flex-direction: column;
 }
-.league-widget-placeholder {
-  border: 1px dashed var(--border);
-  border-radius: 8px;
-  padding: 24px;
-  min-height: 180px;
-  background: var(--code-bg);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-}
-.league-widget-placeholder-title {
-  margin: 0;
-  font-size: 1.05rem;
-  font-weight: 600;
-}
-.league-widget-placeholder-note {
-  margin: 0;
-  font-size: 0.85rem;
-  color: var(--text-dim);
-  font-style: italic;
-}
 @media (max-width: 768px) {
   .league-home {
     grid-template-columns: 1fr;
