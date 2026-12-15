@@ -6,7 +6,7 @@
  *
  * Current behavior (step 1 of the Session 3 commit sequence):
  *   Resolution priority on every navigation —
- *     1. URL path tricode  (e.g. /ATL/..., legacy /teams/ATL/...)
+ *     1. URL path tricode  (e.g. /ATL/...)
  *     2. localStorage       (last picker selection)
  *     3. null               (no implicit default — consumers render a
  *                            team-agnostic state on the league home).
@@ -50,25 +50,16 @@ const TeamContext = createContext(null)
 /**
  * Parse an active tricode out of the URL path, if the route carries one.
  *
- * Accepts two shapes:
- *   - /:tricode[/...]          — new scheme (added in step 2 of Session 3)
- *   - /teams/:tricode[/...]    — legacy scheme (kept during the one-release
- *                                redirect window; see post-launch-followups #38)
- *
- * Returns the uppercase tricode if the first/second segment resolves to a
- * known team, otherwise null. Guarding on TRICODE_TO_TEAM_ID is what keeps
- * `/standings`, `/players`, `/leaders`, etc. from being mis-read as tricode
- * routes.
+ * Shape: /:tricode[/...]. Returns the uppercase tricode if the first
+ * segment resolves to a known team, otherwise null. Guarding on
+ * TRICODE_TO_TEAM_ID is what keeps `/standings`, `/players`, `/leaders`,
+ * etc. from being mis-read as tricode routes.
  */
 function tricodeFromPath(pathname) {
   const segments = pathname.split('/').filter(Boolean)
   if (segments.length === 0) return null
   const first = segments[0].toUpperCase()
   if (TRICODE_TO_TEAM_ID[first]) return first
-  if (first === 'TEAMS' && segments.length >= 2) {
-    const second = segments[1].toUpperCase()
-    if (TRICODE_TO_TEAM_ID[second]) return second
-  }
   return null
 }
 
@@ -129,17 +120,14 @@ export function TeamProvider({ children }) {
       // localStorage disabled — state still updates in-memory
     }
 
-    // URL sync — three cases:
+    // URL sync — two cases:
     //   A) On a /:tricode[/...] page: swap the first segment in place so
     //      the user stays on the same sub-tab (/ATL/players → /BKN/players).
-    //   B) On a legacy /teams/:tricode[/...] page (handled by TricodeRedirect
-    //      but kept here defensively): swap the second segment. Removed when
-    //      post-launch-followups #38 lands.
-    //   C) Elsewhere — league-wide flat routes (/standings, /leaders, /),
+    //   B) Elsewhere — league-wide flat routes (/standings, /leaders, /),
     //      player profile, compare, career, box score: navigate to the bare
     //      team home /:tricode. Picking a team always lands you on that
     //      team's main page from a non-team context, per the step 9 decision.
-    // All cases use `replace` so we don't flood the history stack on every
+    // Both cases use `replace` so we don't flood the history stack on every
     // picker click.
     const segments = location.pathname.split('/').filter(Boolean)
     const first = segments[0]?.toUpperCase()
@@ -153,16 +141,7 @@ export function TeamProvider({ children }) {
       )
       return
     }
-    if (first === 'TEAMS' && segments.length >= 2 && TRICODE_TO_TEAM_ID[segments[1].toUpperCase()]) {
-      // Case B — legacy /teams/:tricode[/...]
-      const rest = segments.slice(2).join('/')
-      navigate(
-        `/teams/${tricode}${rest ? '/' + rest : ''}${location.search}`,
-        { replace: true },
-      )
-      return
-    }
-    // Case C — league-wide flat route or any other non-team URL
+    // Case B — league-wide flat route or any other non-team URL
     navigate(`/${tricode}`, { replace: true })
   }, [location.pathname, location.search, navigate])
 

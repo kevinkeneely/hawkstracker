@@ -300,7 +300,6 @@ function App() {
             <Route path="/compare/:ids" element={<ComparePage playerData={playerData} />} />
             <Route path="/career/:playerId" element={<CareerPage playerData={playerData} season={season} />} />
             <Route path="/games/:id" element={<BoxScorePage season={season} playerData={playerData} />} />
-            <Route path="/teams/:tricode/*" element={<TricodeRedirect />} />
             {/* Session 3 — team-scoped routes under /:tricode/... Flat
                 equivalents (/players, /lineups, etc.) removed in step 9.
                 ValidTricode guards unknown tricodes so /xyz/players falls
@@ -323,26 +322,6 @@ function App() {
 }
 
 export default App
-
-// TricodeRedirect — one-release-cycle compatibility shim for the legacy
-// /teams/:tricode[/sub] URL shape. Redirects to /:tricode[/sub] so inbound
-// bookmarks, browser history, and links Kevin posted on social from the
-// pre-Dec-14 site all keep working. Remove this (and the Route that uses
-// it) after one release cycle — see post-launch-followups.md #38.
-function TricodeRedirect() {
-  const { tricode, '*': rest } = useParams()
-  const location = useLocation()
-  const upper = tricode?.toUpperCase()
-  // Unknown tricode in the legacy URL → send to the league home, same as
-  // the new-scheme ValidTricode gate does.
-  if (!upper || !TRICODE_TO_TEAM_ID[upper]) {
-    return <Navigate to="/" replace />
-  }
-  const sub = rest ? `/${rest}` : ''
-  // Preserve any query string on the inbound URL.
-  const target = `/${upper}${sub}${location.search}`
-  return <Navigate to={target} replace />
-}
 
 // ValidTricode — gate for the new /:tricode/* routes added in Session 3 step 2.
 // React Router's /:tricode pattern matches any single segment, so without a
