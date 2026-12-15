@@ -181,7 +181,12 @@ function CompareBar({ pctile, value, invert, format }) {
  * column template is set inline so it adapts to how many players we're
  * comparing — "120px repeat(N, 1fr)" scales cleanly for 2 through 5. */
 function CompareBarRow({ row, players }) {
-  const tpl = { gridTemplateColumns: `120px repeat(${players.length}, 1fr)` }
+  const tpl = {
+    gridTemplateColumns: `120px repeat(${players.length}, 1fr)`,
+    // Exposed for the mobile @media override so its shrunk grid tracks
+    // the real player count (2–5) instead of being hard-coded.
+    '--compare-n': players.length,
+  }
   return (
     <div className="compare-bar-row" style={tpl}>
       <div className="compare-bar-row-label">{row.label}</div>
@@ -468,7 +473,10 @@ export default function ComparePage({ playerData }) {
         renderBetween={(
           <header
             className="compare-header compare-header-multi"
-            style={{ gridTemplateColumns: `120px repeat(${players.length}, 1fr)` }}
+            style={{
+              gridTemplateColumns: `120px repeat(${players.length}, 1fr)`,
+              '--compare-n': players.length,
+            }}
           >
             <div className="compare-header-label-cell" />
             {players.map(p => (
