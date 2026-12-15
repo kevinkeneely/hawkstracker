@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import RegressionCandidates from '../components/RegressionCandidates'
 import FormWatchRow from '../components/FormWatchRow'
+import CalibrationDiagram from '../components/CalibrationDiagram'
 import { useActiveTeam } from '../contexts/TeamContext'
 import { TRICODE_TO_TEAM_ID, nicknameFor } from '../lib/teamIds'
 
@@ -132,6 +133,16 @@ export default function InsightsPage({ leagueLeaderboards, season }) {
             <FormWatchRow gameLogs={gameLogs} />
           )}
         </div>
+      </div>
+
+      {/* Dec 15 PM — #21 Calibration (reliability diagram). Reads
+          /scored_predictions-<season>.jsonl written by #22 Phase 4.
+          Kevin flagged the alternative placement: this could move to a
+          Player Projections sub-tab if that fits the forecasting story
+          better than being here at the bottom of Insights. Revisit
+          once we see how often it's actually read. */}
+      <div className="insights-calibration-row">
+        <CalibrationDiagram season={season} />
       </div>
     </div>
   )

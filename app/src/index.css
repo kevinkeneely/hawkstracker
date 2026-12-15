@@ -8257,3 +8257,74 @@ body.light-mode .rapm-table th.rapm-col-name,
     right: 8px;
   }
 }
+
+
+/* ───────── #21 Calibration (reliability diagram) ───────── */
+.insights-calibration-row {
+  margin-top: 20px;
+}
+
+.calibration-widget {
+  background: var(--social-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.calibration-header {
+  margin-bottom: 16px;
+}
+
+.calibration-header h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: var(--text-h);
+}
+
+.calibration-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+.calibration-meta {
+  font-size: 12px;
+  color: var(--text-dim);
+  opacity: 0.8;
+}
+
+.calibration-chart-wrap {
+  width: 100%;
+  /* Give the chart space; aspect preserved by ResponsiveContainer height. */
+}
+
+.calibration-empty {
+  color: var(--text-dim);
+  font-style: italic;
+  padding: 20px 0;
+}
+
+.calibration-tooltip {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: var(--text);
+}
+.calibration-tt-row {
+  line-height: 1.4;
+}
+.calibration-tt-n {
+  color: var(--text-dim);
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.calibration-footnote {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
