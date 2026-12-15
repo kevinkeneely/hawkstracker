@@ -274,9 +274,9 @@ function PlayerCard({ player, canRemove, onRemove }) {
 /** "+" button → opens an inline select to add another player (up to
  * MAX_PLAYERS). Filters out players already in the comparison. Hidden when
  * at MAX_PLAYERS. */
-function AddPlayerSlot({ playerData, currentIds, onAdd }) {
+function AddPlayerSlot({ options, currentIds, onAdd }) {
   const [picking, setPicking] = useState(false)
-  const available = (playerData?.players ?? []).filter(p => !currentIds.includes(p.id))
+  const available = (options ?? []).filter(p => !currentIds.includes(p.id))
   if (available.length === 0) return null
 
   if (!picking) {
@@ -328,6 +328,11 @@ export default function ComparePage({ playerData }) {
   // parity is spec'd separately; see post-launch-followups.md.
   const [nonHawksPlayers, setNonHawksPlayers] = useState({})  // {id: playerObj}
   const [fetchError, setFetchError] = useState(null)
+  // Full league players list (id + name + team) for the "+" picker so
+  // users can add any player, not just Hawks. Fetched once on mount
+  // regardless of URL contents. Same file the lazy-fetch below reads
+  // for id → team mapping.
+  const [leaguePlayers, setLeaguePlayers] = useState([])
 
   // Hawks hits come from the already-loaded prop.
   const hawksHits = idList
@@ -336,6 +341,22 @@ export default function ComparePage({ playerData }) {
   const hawksIdSet = new Set(hawksHits.map(p => p.id))
   const nonHawksIds = idList.filter(id => !hawksIdSet.has(id))
 
+  // Fetch the full league players list once on mount so the "+" picker
+  // can show every player, not just Hawks. Also feeds the id → team
+  // lookup in the nonHawks useEffect below.
+  useEffect(() => {
+    let cancelled = false
+    const season = playerData?.season || '2026-27'
+    fetch(`/league_leaderboards-${season}.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (cancelled || !d?.players) return
+        setLeaguePlayers(d.players)
+      })
+      .catch(() => {})
+    return () => { cancelled = true }
+  }, [playerData?.season])
+
   // Fetch non-Hawks player stats. Uses league_leaderboards to map id → team
   // tricode, then team_player_stats-<team_id>-<season>.json for full stats.
   // Hawks that happen to also appear via this path (shouldn't, but defensive)
@@ -343,16 +364,11 @@ export default function ComparePage({ playerData }) {
   useEffect(() => {
     const missing = nonHawksIds.filter(id => !(id in nonHawksPlayers))
     if (missing.length === 0) return
+    if (leaguePlayers.length === 0) return  // wait for the league fetch to land
     let cancelled = false
-    // Infer season from any Hawks player on the page (the current season
-    // used by App); fall back to 2026-27 if nothing yet.
     const season = playerData?.season || '2026-27'
-    fetch(`/league_leaderboards-${season}.json`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then(async (lb) => {
-        if (cancelled) return
-        if (!lb?.players) { setFetchError('league index unavailable'); return }
-        const byId = new Map(lb.players.map((p) => [p.id, p]))
+    const run = async () => {
+      const byId = new Map(leaguePlayers.map((p) => [p.id, p]))
         // Group missing ids by team_id so each team file is fetched once.
         const teamToIds = new Map()
         for (const id of missing) {
@@ -363,25 +379,36 @@ export default function ComparePage({ playerData }) {
           if (!teamToIds.has(teamId)) teamToIds.set(teamId, [])
           teamToIds.get(teamId).push(id)
         }
-        const additions = {}
-        await Promise.all([...teamToIds.entries()].map(async ([teamId, wantedIds]) => {
-          const tf = await fetch(`/team_player_stats-${teamId}-${season}.json`)
-            .then((r) => (r.ok ? r.json() : null))
-            .catch(() => null)
-          if (!tf?.players) return
-          for (const id of wantedIds) {
-            const entry = tf.players.find((p) => p.id === id)
-            if (entry) additions[id] = entry
-          }
-        }))
-        if (cancelled) return
-        if (Object.keys(additions).length > 0) {
-          setNonHawksPlayers((prev) => ({ ...prev, ...additions }))
+      const additions = {}
+      await Promise.all([...teamToIds.entries()].map(async ([teamId, wantedIds]) => {
+        // Fetch stats + hustle in parallel. team_player_stats has
+        // shooting_tracking + defense_tracking blocks already; hustle lives
+        // in its own per-team file (same pattern NonHawksProfile uses).
+        // Merging hustle onto the player entry lets Compare's Hustle tab
+        // render for non-Hawks.
+        const [tf, hf] = await Promise.all([
+          fetch(`/team_player_stats-${teamId}-${season}.json`)
+            .then((r) => (r.ok ? r.json() : null)).catch(() => null),
+          fetch(`/hustle/${teamId}-${season}.json`)
+            .then((r) => (r.ok ? r.json() : null)).catch(() => null),
+        ])
+        if (!tf?.players) return
+        const hustleById = new Map((hf?.players || []).map((p) => [p.id, p.hustle]))
+        for (const id of wantedIds) {
+          const entry = tf.players.find((p) => p.id === id)
+          if (!entry) continue
+          const hustleBlock = hustleById.get(id)
+          additions[id] = hustleBlock ? { ...entry, hustle: hustleBlock } : entry
         }
-      })
-      .catch(() => { if (!cancelled) setFetchError('fetch failed') })
+      }))
+      if (cancelled) return
+      if (Object.keys(additions).length > 0) {
+        setNonHawksPlayers((prev) => ({ ...prev, ...additions }))
+      }
+    }
+    run().catch(() => { if (!cancelled) setFetchError('fetch failed') })
     return () => { cancelled = true }
-  }, [nonHawksIds.join(','), playerData?.season])
+  }, [nonHawksIds.join(','), leaguePlayers, playerData?.season])
 
   // Final players list — preserve the URL's id order so column order
   // matches what the user typed.
@@ -454,7 +481,7 @@ export default function ComparePage({ playerData }) {
             .compare-add-picker in index.css). */}
         {players.length < MAX_PLAYERS && (
           <AddPlayerSlot
-            playerData={playerData}
+            options={leaguePlayers.length > 0 ? leaguePlayers : (playerData?.players || [])}
             currentIds={players.map(p => p.id)}
             onAdd={addPlayer}
           />
