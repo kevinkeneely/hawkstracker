@@ -8123,10 +8123,27 @@ body.light-mode .rapm-table th.rapm-col-name,
   font-size: 0.75rem;
   font-weight: 400;
 }
+.tg-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
 .tg-card-time {
   font-size: 0.72rem;
   color: var(--text-dim);
   font-variant-numeric: tabular-nums;
+}
+.tg-card-broadcast {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: var(--border);
+  padding: 1px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
 }
 .league-standings-toggle {
   display: flex;

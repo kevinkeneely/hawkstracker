@@ -22,7 +22,8 @@ Writes: app/public/league_schedule-<SEASON>.json  with shape:
                         "status":    "7:30 pm ET",
                         "status_code": 1,     # 1=scheduled, 2=live, 3=Final
                         "team_score": 0,
-                        "opp_score":  0
+                        "opp_score":  0,
+                        "broadcasts": ["TNT"]  # national TV only; [] if local-only (added Dec 14, 2026)
                     },
                     ...
                 ]
@@ -72,6 +73,30 @@ def format_status(game: dict) -> tuple[str, int]:
     return text or ("TBD" if code == 1 else "Final"), code
 
 
+def extract_national_tv(game: dict) -> list[str]:
+    """Return a list of national TV broadcaster abbreviations for a game,
+    e.g. ["TNT"], ["ESPN"], ["NBA TV"], or [] when nothing national is set.
+
+    Local RSN broadcasters (home/away TV), radio, and OTT are intentionally
+    dropped — the Tonight's Games card wants the "what channel is this on
+    nationally?" answer, which a casual fan cares about. Local RSN varies
+    by market and would clutter the strip.
+
+    Added Dec 14, 2026. See `claude/handoff-dec14-session4-widgets.md`
+    and the Tonight's Games v1 plan doc entry on broadcasters.
+    """
+    broadcasters = (game.get("broadcasters") or {})
+    national = broadcasters.get("nationalBroadcasters") or []
+    out = []
+    for b in national:
+        if (b.get("broadcasterMedia") or "").lower() != "tv":
+            continue
+        abbrev = (b.get("broadcasterAbbreviation") or "").strip()
+        if abbrev and abbrev not in out:
+            out.append(abbrev)
+    return out
+
+
 def run():
     raw_path = latest_upcoming_file()
     if raw_path is None:
@@ -101,6 +126,7 @@ def run():
             game_id = g.get("gameId") or ""
             home_score = home.get("score") or 0
             away_score = away.get("score") or 0
+            broadcasts = extract_national_tv(g)  # e.g. ["TNT"]; [] if local-only
 
             # Home team's entry: opp is the away team
             schedules.setdefault(home_id, {
@@ -117,6 +143,7 @@ def run():
                 "status_code": status_code,
                 "team_score": home_score,
                 "opp_score":  away_score,
+                "broadcasts": broadcasts,
             })
 
             # Away team's entry: opp is the home team
@@ -134,6 +161,7 @@ def run():
                 "status_code": status_code,
                 "team_score": away_score,
                 "opp_score":  home_score,
+                "broadcasts": broadcasts,
             })
 
     # Sort each team's games by date so "next game" = first non-Final entry

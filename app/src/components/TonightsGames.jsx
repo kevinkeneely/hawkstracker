@@ -110,7 +110,12 @@ function GameCard({ game, activeTricode }) {
           <span className="tg-card-tri">{game.home_tricode}</span>
         </div>
       </div>
-      <div className="tg-card-time">{game.tipoff}</div>
+      <div className="tg-card-footer">
+        <span className="tg-card-time">{game.tipoff}</span>
+        {game.broadcasts && game.broadcasts.length > 0 && game.broadcasts.map((b) => (
+          <span key={b} className="tg-card-broadcast">{b}</span>
+        ))}
+      </div>
     </Link>
   )
 }
@@ -139,7 +144,12 @@ function buildUpcomingByDate(scheduleData, windowDays) {
       const d = parseLocalDate(g.date)
       if (!d || d < today || d >= horizon) continue  // in window only
 
-      const existing = seen.get(g.game_id) || { game_id: g.game_id, date: g.date, tipoff: g.status }
+      const existing = seen.get(g.game_id) || {
+        game_id: g.game_id,
+        date: g.date,
+        tipoff: g.status,
+        broadcasts: g.broadcasts || [],
+      }
       // Fill home/away from whichever perspective we're currently reading.
       if (g.home_away === 'home') {
         existing.home_tricode = ownTricode
