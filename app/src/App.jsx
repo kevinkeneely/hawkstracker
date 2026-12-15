@@ -368,11 +368,50 @@ function ValidTricode({ children }) {
  * Active for both /standings and /results. Opened Dec 8, 2026 as part
  * of the v1 Results-view build (post-launch-followups-part2.md).
  */
+
+/**
+ * useHoverOpen — shared hover-to-open behavior for the StandingsTab +
+ * MoreTab dropdowns. Only active on devices that report (hover: hover)
+ * and (pointer: fine) — i.e. desktop with a mouse. On touch devices the
+ * returned handlers are no-ops so the existing click-to-open still works.
+ *
+ * Call with a setter for the `open` state. Returns handlers to spread onto
+ * the wrapper and the portaled menu (both — so moving the cursor from the
+ * button into the menu keeps it open). Uses a short close-timer so brief
+ * gaps between button and menu don't dismiss.
+ */
+function useHoverOpen(setOpen) {
+  const supportsHover = useRef(
+    typeof window !== 'undefined'
+      && window.matchMedia
+      && window.matchMedia('(hover: hover) and (pointer: fine)').matches
+  )
+  const closeTimerRef = useRef(null)
+  useEffect(() => () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current)
+  }, [])
+
+  const onEnter = () => {
+    if (!supportsHover.current) return
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current)
+      closeTimerRef.current = null
+    }
+    setOpen(true)
+  }
+  const onLeave = () => {
+    if (!supportsHover.current) return
+    closeTimerRef.current = setTimeout(() => setOpen(false), 150)
+  }
+  return { onMouseEnter: onEnter, onMouseLeave: onLeave }
+}
+
 function StandingsTab() {
   const location = useLocation()
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
   const containerRef = useRef(null)
+  const hoverHandlers = useHoverOpen(setOpen)
 
   const items = [
     { to: '/standings', label: 'Standings', match: (p) => p === '/standings' },
@@ -408,7 +447,7 @@ function StandingsTab() {
   }, [open])
 
   return (
-    <div className="more-tab-wrap" ref={containerRef}>
+    <div className="more-tab-wrap" ref={containerRef} {...hoverHandlers}>
       <button
         ref={buttonRef}
         type="button"
@@ -425,6 +464,7 @@ function StandingsTab() {
           className="more-tab-menu"
           role="menu"
           style={{ position: 'fixed', top: `${menuPos.top}px`, right: `${menuPos.right}px`, zIndex: 9999 }}
+          {...hoverHandlers}
         >
           {items.map((it) => (
             <button
@@ -488,6 +528,7 @@ function MoreTab() {
   const showTeamItems = location.pathname !== '/' && !!activeTricode
   const [open, setOpen] = useState(false)
   const containerRef = useRef(null)
+  const hoverHandlers = useHoverOpen(setOpen)
 
   // Insights + Leaders are league-wide and always present. Trends + the
   // four Scatterplots pages are team-scoped and only appear when a team
@@ -551,7 +592,7 @@ function MoreTab() {
   }, [open])
 
   return (
-    <div className="more-tab-wrap" ref={containerRef}>
+    <div className="more-tab-wrap" ref={containerRef} {...hoverHandlers}>
       <button
         ref={buttonRef}
         type="button"
@@ -568,6 +609,7 @@ function MoreTab() {
           className="more-tab-menu"
           role="menu"
           style={{ position: 'fixed', top: `${menuPos.top}px`, right: `${menuPos.right}px`, zIndex: 9999 }}
+          {...hoverHandlers}
         >
           {items.map((it) => (
             <button

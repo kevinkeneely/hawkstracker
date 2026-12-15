@@ -7013,10 +7013,9 @@ body.light-mode .rapm-table th.rapm-col-name,
   top: calc(100% + 4px);
   right: 0;
   min-width: 160px;
-  /* Explicit opaque backgrounds so the menu is never see-through regardless
-     of how --bg resolves in the current theme. Separate values per color
-     scheme via the :root dark/light setup elsewhere in the sheet. */
-  background: #141414;
+  /* Theme-aware: matches the team-picker dropdown. --bg is opaque in both
+     modes so the menu never reads as see-through. */
+  background: var(--bg);
   color: #fff;
   border: 1px solid var(--border, #333);
   border-radius: 6px;
@@ -7029,10 +7028,7 @@ body.light-mode .rapm-table th.rapm-col-name,
 }
 /* Light-mode variant: opaque white instead of near-black. */
 @media (prefers-color-scheme: light) {
-  .more-tab-menu { background: #ffffff; color: #111; }
 }
-body.light-mode .more-tab-menu,
-[data-theme="light"] .more-tab-menu { background: #ffffff; color: #111; }
 .more-tab-item {
   background: transparent;
   border: none;
@@ -7045,11 +7041,15 @@ body.light-mode .more-tab-menu,
   transition: background 0.1s;
 }
 .more-tab-item:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--border);
 }
 .more-tab-item.active {
-  color: #e03a3e;
+  background: var(--accent);
+  color: white;
   font-weight: 600;
+}
+.more-tab-item.active:hover {
+  background: var(--accent);
 }
 
 /* ─── Dec 1: Dark-mode table surround ─────────────────────────────────
