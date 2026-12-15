@@ -292,6 +292,18 @@ export default function CareerPage({ playerData, season }) {
     career: fetched?.career,
   }
 
+  // "As of" freshness label — only available on the non-Hawks fetched-file
+  // path (per-player career files include a generated_at ISO timestamp
+  // written by transform_player_career.py). Hawks live inside hawksData
+  // which doesn't carry a per-player timestamp; the daily cron refreshes
+  // it so it's effectively today-fresh anyway.
+  const generatedAt = fetched?.generated_at
+  const generatedAtDisplay = generatedAt
+    ? new Date(generatedAt).toLocaleDateString(undefined, {
+        year: 'numeric', month: 'short', day: 'numeric',
+      })
+    : null
+
   const seasons = player.career?.seasons || []
 
   if (seasons.length === 0) {
@@ -334,6 +346,7 @@ export default function CareerPage({ playerData, season }) {
           {seasons.length} {seasons.length === 1 ? 'season' : 'seasons'} ·
           per-game averages ·
           regular season
+          {generatedAtDisplay && ` · as of ${generatedAtDisplay}`}
         </p>
       </div>
 

@@ -1142,6 +1142,20 @@ def run():
     # 13 past seasons × 2 pool types = 364 reads vs 26 with preloading).
     # A missing pool file (fetch not run yet for that season) just means we
     # skip pctiles for that season — the frontend treats absence as "no color".
+    #
+    # Dec 15 PM: broaden the preload set to include EVERY historical season
+    # available on disk, not just seasons current Hawks have played.
+    # Reason: non-Hawks players (LeBron since 2003-04, Chris Paul since
+    # 2005-06, etc.) have career entries stretching back further than any
+    # Hawks player. Without this broadening, their pre-Hawks-minimum
+    # seasons rendered as uncolored rows even though the historical pool
+    # existed on disk. Union in every `data/raw/historical/<season>/`
+    # directory so the per-player write pass can attach pctiles for the
+    # full span.
+    for hist_season_dir in HISTORICAL_POOL_DIR.iterdir() if HISTORICAL_POOL_DIR.exists() else []:
+        if hist_season_dir.is_dir() and (hist_season_dir / "league_base.json").exists():
+            all_past_seasons.add(hist_season_dir.name)
+
     pools = {}
     pools_missing = []
     for sid in sorted(all_past_seasons):

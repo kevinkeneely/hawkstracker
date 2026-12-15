@@ -1176,6 +1176,15 @@ function NonHawksProfile({ playerId, season, leagueBaseline }) {
             {' · '}{teamName}
           </p>
           <CompareSelector currentPlayerId={playerId} options={leaguePlayers} ariaLabel="Compare with another player" />
+          {/* Career Comparison button — mirrors the Hawks profile. Non-Hawks
+              career files live at /careers/<playerId>-<season>.json (built
+              daily by transform_player_career.py since Dec 9, extended to
+              all 498 league players). Historical pctile coverage goes back
+              to 2000-01 as of Dec 15 PM; players with older seasons will
+              show those rows without pctile shading. */}
+          <Link to={`/career/${playerId}`} className="compare-career-btn">
+            Career Comparison →
+          </Link>
         </div>
       </header>
 
