@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import CustomDropdown from '../components/CustomDropdown.jsx'
 import { useParams, Link, useNavigate, useSearchParams } from 'react-router-dom'
 import BackLink from '../components/BackLink'
+import CompareSelector from '../components/CompareSelector'
 import ShotChart from '../components/ShotChart'
 import Tabs from '../components/Tabs'
 import RapmTab from '../components/RapmTab'
@@ -79,7 +80,7 @@ export default function PlayerProfilePage({ playerData, season, leagueBaseline, 
           <p className="profile-meta">
             {player.pos ?? '—'} · Age {player.age} · Atlanta Hawks
           </p>
-          <CompareSelector currentPlayerId={player.id} playerData={playerData} />
+          <CompareSelector currentPlayerId={player.id} options={playerData?.players} ariaLabel="Compare with another Hawks player" />
           <Link to={`/career/${player.id}`} className="compare-career-btn">
             Career Comparison →
           </Link>
@@ -872,25 +873,6 @@ function pct(value) {
 }
 
 
-function CompareSelector({ currentPlayerId, playerData }) {
-  const navigate = useNavigate()
-  const others = (playerData?.players || [])
-    .filter((p) => p.id !== currentPlayerId)
-    .slice()
-    .sort((a, b) => (b.mpg ?? 0) - (a.mpg ?? 0))
-  if (others.length === 0) return null
-  return (
-    <CustomDropdown
-      className="compare-select"
-      value=""
-      placeholder="Compare with…"
-      onChange={(otherId) => { if (otherId) navigate(`/compare/${currentPlayerId},${otherId}`) }}
-      options={[{ value: '', label: 'Compare with…' }, ...others.map((p) => ({ value: String(p.id), label: p.name }))]}
-      ariaLabel="Compare with another Hawks player"
-    />
-  )
-}
-
 
 /**
  * Trend tab — shows this player's row from the Trends page (their 12 stat
@@ -929,6 +911,10 @@ function NonHawksProfile({ playerId, season, leagueBaseline }) {
   const [shootingTracking, setShootingTracking] = useState(null)
   const [defenseTracking, setDefenseTracking] = useState(null)
   const [playmakingTracking, setPlaymakingTracking] = useState(null)
+  // All league players with id + name — fuels the CompareSelector dropdown.
+  // Sourced from league_leaderboards.players, same file the zones useEffect
+  // reads below for this player's zone block. Added Dec 15, 2026.
+  const [leaguePlayers, setLeaguePlayers] = useState(null)
   // Per-team stats block (Traditional + Advanced tabs — Dec 6 PM 2026).
   // Holds the single team_player_stats row for this player, which carries
   // all the counting/pct stats + their pctiles that TraditionalTab's
@@ -1071,6 +1057,8 @@ function NonHawksProfile({ playerId, season, leagueBaseline }) {
         if (cancelled || !d?.players) return
         const entry = d.players.find((p) => p.id === playerId)
         setZones(entry?.zones || null)
+        // Also stash the full players array for the compare picker.
+        setLeaguePlayers(d.players)
       })
       .catch(() => {})
     return () => { cancelled = true }
@@ -1164,6 +1152,7 @@ function NonHawksProfile({ playerId, season, leagueBaseline }) {
             {playerStats?.age != null && ` · Age ${Math.round(playerStats.age)}`}
             {' · '}{teamName}
           </p>
+          <CompareSelector currentPlayerId={playerId} options={leaguePlayers} ariaLabel="Compare with another player" />
         </div>
       </header>
 

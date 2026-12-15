@@ -1,7 +1,8 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import CustomDropdown from '../components/CustomDropdown.jsx'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { useActiveTeam } from '../contexts/TeamContext'
+import { TRICODE_TO_TEAM_ID } from '../lib/teamIds'
 import Tabs from '../components/Tabs'
 import { downloadNodeAsPng } from '../utils/downloadImage'
 
@@ -313,11 +314,79 @@ export default function ComparePage({ playerData }) {
   const { ids } = useParams()
   const navigate = useNavigate()
 
-  // Parse the comma-separated :ids segment into an array of ints, then
-  // look each one up in playerData. Invalid or missing ids drop out.
+  // Parse the comma-separated :ids segment into an array of ints.
   const idList = (ids || '').split(',').map(s => Number(s)).filter(n => Number.isFinite(n) && n > 0)
-  const players = idList
+
+  // Hawks players come from playerData (richer — carries RAPM, career, every
+  // nested block). Non-Hawks players come from their team's team_player_stats
+  // file, lazy-fetched here. Lookup chain for a non-Hawks id:
+  //   league_leaderboards (gives player → tricode) → TRICODE_TO_TEAM_ID →
+  //   team_player_stats-<team_id>-<season>.json → the player entry.
+  // Nested blocks the Hawks file carries but team_player_stats doesn't
+  // (career, zones in some cases) just render as em-dashes via the Compare
+  // tabs' existing missing-data handling. Phase 1 — pipeline-side data
+  // parity is spec'd separately; see post-launch-followups.md.
+  const [nonHawksPlayers, setNonHawksPlayers] = useState({})  // {id: playerObj}
+  const [fetchError, setFetchError] = useState(null)
+
+  // Hawks hits come from the already-loaded prop.
+  const hawksHits = idList
     .map(id => playerData?.players.find(p => p.id === id))
+    .filter(Boolean)
+  const hawksIdSet = new Set(hawksHits.map(p => p.id))
+  const nonHawksIds = idList.filter(id => !hawksIdSet.has(id))
+
+  // Fetch non-Hawks player stats. Uses league_leaderboards to map id → team
+  // tricode, then team_player_stats-<team_id>-<season>.json for full stats.
+  // Hawks that happen to also appear via this path (shouldn't, but defensive)
+  // are ignored since hawksHits already has them.
+  useEffect(() => {
+    const missing = nonHawksIds.filter(id => !(id in nonHawksPlayers))
+    if (missing.length === 0) return
+    let cancelled = false
+    // Infer season from any Hawks player on the page (the current season
+    // used by App); fall back to 2026-27 if nothing yet.
+    const season = playerData?.season || '2026-27'
+    fetch(`/league_leaderboards-${season}.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then(async (lb) => {
+        if (cancelled) return
+        if (!lb?.players) { setFetchError('league index unavailable'); return }
+        const byId = new Map(lb.players.map((p) => [p.id, p]))
+        // Group missing ids by team_id so each team file is fetched once.
+        const teamToIds = new Map()
+        for (const id of missing) {
+          const lbRow = byId.get(id)
+          if (!lbRow?.team) continue
+          const teamId = TRICODE_TO_TEAM_ID[lbRow.team]
+          if (!teamId) continue
+          if (!teamToIds.has(teamId)) teamToIds.set(teamId, [])
+          teamToIds.get(teamId).push(id)
+        }
+        const additions = {}
+        await Promise.all([...teamToIds.entries()].map(async ([teamId, wantedIds]) => {
+          const tf = await fetch(`/team_player_stats-${teamId}-${season}.json`)
+            .then((r) => (r.ok ? r.json() : null))
+            .catch(() => null)
+          if (!tf?.players) return
+          for (const id of wantedIds) {
+            const entry = tf.players.find((p) => p.id === id)
+            if (entry) additions[id] = entry
+          }
+        }))
+        if (cancelled) return
+        if (Object.keys(additions).length > 0) {
+          setNonHawksPlayers((prev) => ({ ...prev, ...additions }))
+        }
+      })
+      .catch(() => { if (!cancelled) setFetchError('fetch failed') })
+    return () => { cancelled = true }
+  }, [nonHawksIds.join(','), playerData?.season])
+
+  // Final players list — preserve the URL's id order so column order
+  // matches what the user typed.
+  const players = idList
+    .map(id => hawksHits.find(p => p.id === id) || nonHawksPlayers[id])
     .filter(Boolean)
 
   const pageRef = useRef(null)
@@ -340,6 +409,13 @@ export default function ComparePage({ playerData }) {
   }
 
   if (players.length < MIN_PLAYERS) {
+    // If there are still ids waiting on their non-Hawks fetch, show a
+    // loading state instead of the "not found" fallback. Only render the
+    // fallback once all ids have had a chance to resolve.
+    const stillFetching = nonHawksIds.some((id) => !(id in nonHawksPlayers)) && !fetchError
+    if (stillFetching) {
+      return <div className="compare-loading"><p>Loading players…</p></div>
+    }
     return (
       <div className="profile-missing">
         <p>Need at least {MIN_PLAYERS} valid players to compare.</p>
