@@ -9,6 +9,7 @@ import {
 } from '../data/boxScoreGlossary'
 import UpcomingGamePrediction from '../components/UpcomingGamePrediction'
 import UpcomingGamePlayerProjections from '../components/UpcomingGamePlayerProjections'
+import CalibrationDiagram from '../components/CalibrationDiagram'
 import { HAWKS_TEAM_ID, TRICODE_TO_TEAM_ID, tricodeFor } from '../lib/teamIds'
 
 /**
@@ -300,6 +301,14 @@ export default function BoxScorePage({ season, playerData }) {
             teamIsHome={!displayIsHome}
           />
         )}
+        {/* #21 full reliability diagram — collapsed by default. Callout
+            under the game projection tiles (UpcomingGamePrediction) carries
+            the game-specific honesty line; this is the season-wide context
+            for curious users. */}
+        <details className="boxscore-calibration-details">
+          <summary>How well-calibrated are our forecasts this season?</summary>
+          <CalibrationDiagram season={season} compact />
+        </details>
       </div>
     )
   }

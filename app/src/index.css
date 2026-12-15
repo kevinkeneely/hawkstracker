@@ -8328,3 +8328,52 @@ body.light-mode .rapm-table th.rapm-col-name,
   color: var(--text-dim);
   line-height: 1.5;
 }
+
+
+/* ───────── #21 Calibration — game-specific callout (under game projection) ───────── */
+.calibration-callout {
+  background: var(--accent-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  padding: 10px 12px;
+  margin: 12px 0 0;
+}
+.calibration-callout p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+/* ───────── #21 Collapsible full diagram on BoxScorePage ───────── */
+.boxscore-calibration-details {
+  margin-top: 20px;
+  background: var(--social-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0 16px;
+}
+.boxscore-calibration-details > summary {
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-h);
+  padding: 14px 0;
+  list-style: none;
+  user-select: none;
+}
+.boxscore-calibration-details > summary::before {
+  content: '▸ ';
+  display: inline-block;
+  transition: transform 0.15s;
+}
+.boxscore-calibration-details[open] > summary::before {
+  content: '▾ ';
+}
+.boxscore-calibration-details[open] {
+  padding-bottom: 16px;
+}
+.boxscore-calibration-details .calibration-widget {
+  background: transparent;
+  border: none;
+  padding: 0;
+}

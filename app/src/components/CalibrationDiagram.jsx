@@ -1,180 +1,127 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
   ScatterChart, Scatter, XAxis, YAxis, CartesianGrid, Tooltip,
-  ReferenceLine, ResponsiveContainer, ZAxis, Cell,
+  ReferenceLine, ResponsiveContainer, ZAxis,
 } from 'recharts'
 
 /**
  * Reliability diagram — #21 of post-launch-followups.
  *
- * Reads scored_predictions-<season>.jsonl (produced daily by #22 Phase 4
- * score_predictions.mjs) and plots predicted win-probability vs. actual
- * observed win rate. A perfectly-calibrated model lands exactly on the
- * diagonal: "when we said 70%, home teams actually won 70% of those games."
- * Above the line = under-confident. Below = over-confident.
+ * Reads the pre-aggregated calibration-<season>.json (produced daily by
+ * pipeline/aggregate_calibration.mjs). That summary is ~1KB vs. the
+ * 3.8MB raw scored_predictions JSONL, which matters because this widget
+ * now renders on every upcoming-game BoxScorePage view.
  *
- * Design decisions (settled Dec 15 PM — see post-launch-followups.md #21):
+ * Design decisions (settled Dec 15 PM — see post-launch-followups #21):
  *
  *   Q1 Snapshot selection: "official" prediction per game picked via a
- *       cascade (pre_tipoff > pm > am). Reflects what the dashboard
- *       actually showed users most recently before tip. Flagged as a v2
- *       enhancement: toggle to switch between pre_tipoff / pm / am
- *       slices once we have more pre_tipoff samples (~14 as of ship).
- *
- *   Q2 Bucket granularity: 10% bins (10 buckets). Classic default at the
- *       ~300-500 sample size. One-line swap to 5% bins later in the
- *       season once each bucket can carry 50+ games reliably.
- *
- *   Q3 Minimum games per bucket: 5. Below that, suppress the dot — a
- *       3-of-4-games bucket would read as hugely miscalibrated when
- *       it's really just tiny-sample noise.
- *
- *   Q4 Location: Insights tab (this file). Flagged as potentially
- *       movable to a Player Projections sub-tab if that fits better.
- *
- *   Q5 Metric: win probability only for v1. Spread/total calibration
- *       could become separate scatter plots in v2.
+ *       cascade (pre_tipoff > pm > am). The cascade happens in the
+ *       pipeline aggregator, not here — frontend consumes buckets as-is.
+ *   Q2 Bucket granularity: 10% bins (10 buckets). Pipeline constant.
+ *   Q3 Minimum games per bucket: 5. Rendered as suppressed-with-footnote.
+ *   Q4 Location: BoxScorePage (upcoming games only, Option B of the
+ *       placement choice). Was briefly on Insights tab Dec 15 PM before
+ *       Kevin moved it here — the prediction + calibration pairing reads
+ *       better than an Insights-tab standalone.
+ *   Q5 Metric: win probability only for v1.
  */
 
-const BUCKET_WIDTH = 0.10   // 10% bins
-const MIN_SAMPLES = 5        // suppress dots for buckets smaller than this
-const RUN_PRIORITY = { pre_tipoff: 3, pm: 2, am: 1 }  // higher wins the cascade
+const MIN_SAMPLES = 5  // hide buckets smaller than this
 
-export default function CalibrationDiagram({ season }) {
-  const [rows, setRows] = useState(null)
+// Site-accent hex. Recharts SVG fills don't resolve CSS vars at paint
+// time — a `fill="var(--accent)"` falls through to Recharts' default blue.
+// Hardcoded here; matches the `--accent` value in index.css. If the site
+// accent ever changes, update this + the index.css var together.
+const ACCENT = '#C8102E'
+
+export default function CalibrationDiagram({ season, compact = false }) {
+  const [summary, setSummary] = useState(null)
   const [loadErr, setLoadErr] = useState(null)
 
   useEffect(() => {
     let cancelled = false
-    fetch(`/scored_predictions-${season}.jsonl`)
-      .then((r) => (r.ok ? r.text() : null))
-      .then((text) => {
+    fetch(`/calibration-${season}.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
         if (cancelled) return
-        if (!text) { setLoadErr('file not found'); return }
-        // Parse JSONL (one object per line, some lines may be blank).
-        const parsed = []
-        for (const line of text.split('\n')) {
-          const trimmed = line.trim()
-          if (!trimmed) continue
-          try { parsed.push(JSON.parse(trimmed)) } catch { /* skip malformed */ }
-        }
-        setRows(parsed)
+        if (!d) { setLoadErr('summary not available yet'); return }
+        setSummary(d)
       })
       .catch((e) => { if (!cancelled) setLoadErr(e.message || 'fetch failed') })
     return () => { cancelled = true }
   }, [season])
 
-  // Aggregate: pick the "official" prediction per game (pre_tipoff > pm > am),
-  // bucket by 10% predicted win-prob, compute actual win rate per bucket.
-  const { buckets, totalGames, officialCounts } = useMemo(() => {
-    if (!rows) return { buckets: [], totalGames: 0, officialCounts: {} }
-
-    // Step 1: group scored rows by game_id, pick the one with highest-priority run.
-    const byGame = new Map()
-    for (const r of rows) {
-      // Skip replayed snapshots (inputs_as_of present means re-derived from
-      // historical state, not an actual live prediction we showed users).
-      if (r.replayed) continue
-      // Skip rows missing a run tag entirely (shouldn't happen for live snapshots).
-      const runPriority = RUN_PRIORITY[r.run] || 0
-      if (runPriority === 0) continue
-      const prior = byGame.get(r.game_id)
-      if (!prior || runPriority > (RUN_PRIORITY[prior.run] || 0)) {
-        byGame.set(r.game_id, r)
+  // Shape for recharts — only buckets meeting the sample floor get dots.
+  const { chartData, suppressedBins, meta } = useMemo(() => {
+    if (!summary?.buckets) return { chartData: [], suppressedBins: 0, meta: null }
+    const data = []
+    let suppressed = 0
+    for (const b of summary.buckets) {
+      if (b.n >= MIN_SAMPLES) {
+        data.push({
+          x: b.avg_pred,
+          y: b.actual_rate,
+          n: b.n,
+          range: `${Math.round(b.lo * 100)}–${Math.round(b.hi * 100)}%`,
+        })
+      } else if (b.n > 0) {
+        suppressed++
       }
     }
-
-    const official = Array.from(byGame.values())
-
-    // Step 2: count by `run` tag so we can show the mix (helps debug "where's
-    // the pre_tipoff coverage?" when the viz looks weird).
-    const counts = { pre_tipoff: 0, pm: 0, am: 0 }
-    for (const r of official) counts[r.run] = (counts[r.run] || 0) + 1
-
-    // Step 3: bucket by predicted win_prob_home. Include EVERY bin (even empty)
-    // for a consistent x-axis; filter dots by MIN_SAMPLES at render time.
-    const bins = []
-    for (let i = 0; i < 1 / BUCKET_WIDTH; i++) {
-      const lo = i * BUCKET_WIDTH
-      const hi = lo + BUCKET_WIDTH
-      bins.push({ lo, hi, mid: (lo + hi) / 2, games: [], wins: 0 })
+    return {
+      chartData: data,
+      suppressedBins: suppressed,
+      meta: {
+        total: summary.total_games,
+        by_run: summary.by_run,
+        generated_at: summary.generated_at,
+      },
     }
-    for (const r of official) {
-      const p = r.predicted?.win_prob_home
-      const won = r.actual?.home_won
-      if (p == null || won == null) continue
-      // Edge case: p === 1.0 would land past the last bin. Clamp to the last bin.
-      const idx = Math.min(Math.floor(p / BUCKET_WIDTH), bins.length - 1)
-      bins[idx].games.push({ p, won })
-      if (won) bins[idx].wins++
-    }
-
-    // Step 4: compute actual win rate per bin.
-    for (const b of bins) {
-      b.n = b.games.length
-      b.actual_rate = b.n > 0 ? b.wins / b.n : null
-      // Average predicted prob in the bin (more honest than using the midpoint
-      // when the distribution inside a bin is skewed — e.g. a bin of 50-60%
-      // with all values at 51% should plot at x=0.51, not x=0.55).
-      b.avg_pred = b.n > 0 ? b.games.reduce((s, g) => s + g.p, 0) / b.n : null
-    }
-
-    return { buckets: bins, totalGames: official.length, officialCounts: counts }
-  }, [rows])
+  }, [summary])
 
   if (loadErr) {
     return (
       <div className="calibration-widget">
-        <h3>Calibration</h3>
-        <p className="calibration-empty">Couldn't load scored predictions ({loadErr}).</p>
+        <p className="calibration-empty">Couldn't load calibration summary ({loadErr}).</p>
       </div>
     )
   }
-  if (rows === null) {
+  if (summary === null) {
     return (
       <div className="calibration-widget">
-        <h3>Calibration</h3>
         <p className="calibration-empty">Loading…</p>
       </div>
     )
   }
-  if (totalGames === 0) {
+  if (meta?.total === 0) {
     return (
       <div className="calibration-widget">
-        <h3>Calibration</h3>
         <p className="calibration-empty">
-          No official (am / pm / pre_tipoff) predictions scored yet this season.
+          No scored predictions yet this season — the calibration chart needs a few
+          games to settle before it says anything useful.
         </p>
       </div>
     )
   }
 
-  // Build the chart data — only bins with enough samples.
-  const chartData = buckets
-    .filter((b) => b.n >= MIN_SAMPLES)
-    .map((b) => ({
-      x: b.avg_pred,          // average predicted win prob in this bin
-      y: b.actual_rate,       // observed win rate
-      n: b.n,                 // sample size (scales the dot)
-      range: `${Math.round(b.lo * 100)}–${Math.round(b.hi * 100)}%`,
-    }))
-
-  const suppressedBins = buckets.filter((b) => b.n > 0 && b.n < MIN_SAMPLES).length
+  const chartHeight = compact ? 260 : 340
 
   return (
     <div className="calibration-widget">
-      <div className="calibration-header">
-        <h3>Forecast calibration</h3>
-        <p className="calibration-subtitle">
-          Reliability diagram — how often each predicted win-probability bucket actually came true.
-          <br/>
-          <span className="calibration-meta">
-            {totalGames} games scored · pre-tipoff {officialCounts.pre_tipoff ?? 0} · pm {officialCounts.pm ?? 0} · am {officialCounts.am ?? 0}
-          </span>
-        </p>
-      </div>
+      {!compact && (
+        <div className="calibration-header">
+          <h3>Forecast calibration</h3>
+          <p className="calibration-subtitle">
+            Reliability diagram — how often each predicted win-probability bucket actually came true.
+            <br/>
+            <span className="calibration-meta">
+              {meta.total} games scored · pre-tipoff {meta.by_run.pre_tipoff ?? 0} · pm {meta.by_run.pm ?? 0} · am {meta.by_run.am ?? 0}
+            </span>
+          </p>
+        </div>
+      )}
       <div className="calibration-chart-wrap">
-        <ResponsiveContainer width="100%" height={340}>
+        <ResponsiveContainer width="100%" height={chartHeight}>
           <ScatterChart margin={{ top: 10, right: 20, left: 10, bottom: 30 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
             <XAxis
@@ -211,14 +158,13 @@ export default function CalibrationDiagram({ season }) {
                 )
               }}
             />
-            {/* Perfect-calibration diagonal reference line */}
             <ReferenceLine
               segment={[{ x: 0, y: 0 }, { x: 1, y: 1 }]}
               stroke="var(--text-dim)"
               strokeDasharray="4 4"
               ifOverflow="extendDomain"
             />
-            <Scatter data={chartData} fill="var(--accent)" />
+            <Scatter data={chartData} fill={ACCENT} />
           </ScatterChart>
         </ResponsiveContainer>
       </div>
@@ -229,6 +175,56 @@ export default function CalibrationDiagram({ season }) {
         {suppressedBins > 0 && (
           <> {suppressedBins} bucket{suppressedBins === 1 ? '' : 's'} hidden (fewer than {MIN_SAMPLES} games).</>
         )}
+      </p>
+    </div>
+  )
+}
+
+/**
+ * Compact game-specific callout — "We said 65%. Historically when we've
+ * predicted 60-70%, home teams actually won X%."
+ *
+ * Standalone component so BoxScorePage can render it directly under the
+ * prediction, with the full diagram collapsed below it.
+ */
+export function CalibrationCallout({ season, predictedWinProbHome }) {
+  const [summary, setSummary] = useState(null)
+
+  useEffect(() => {
+    let cancelled = false
+    fetch(`/calibration-${season}.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (!cancelled && d) setSummary(d) })
+      .catch(() => {})
+    return () => { cancelled = true }
+  }, [season])
+
+  if (!summary || predictedWinProbHome == null) return null
+
+  // Find the bucket this prediction lands in.
+  const p = predictedWinProbHome
+  const bucket = summary.buckets.find((b) => p >= b.lo && p < b.hi)
+    || summary.buckets[summary.buckets.length - 1]  // p === 1.0 clamps to last bucket
+  if (!bucket || bucket.n < MIN_SAMPLES) {
+    // Not enough history at this confidence level to say anything useful.
+    return null
+  }
+
+  const predPct = Math.round(p * 100)
+  const actualPct = Math.round(bucket.actual_rate * 100)
+  const rangePct = `${Math.round(bucket.lo * 100)}–${Math.round(bucket.hi * 100)}%`
+  const delta = actualPct - predPct
+  const direction =
+    Math.abs(delta) < 5 ? 'close to calibrated'
+      : delta > 0 ? 'under-confident at this level'
+      : 'over-confident at this level'
+
+  return (
+    <div className="calibration-callout">
+      <p>
+        <strong>Model says {predPct}%.</strong> Historically when we've predicted
+        in the <strong>{rangePct}</strong> range this season, home teams actually
+        won <strong>{actualPct}%</strong> of the time ({bucket.n} games) — {direction}.
       </p>
     </div>
   )

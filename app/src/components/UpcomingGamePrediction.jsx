@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { uniqueGames, runSeason, carryOver, ratingHistoryByDate } from '../lib/elo'
 import { predictGame } from '../lib/predictions'
+import { CalibrationCallout } from './CalibrationDiagram'
 import { projectRoster, computeLeagueAverages } from '../lib/playerProjections'
 import { isOnB2B } from '../lib/schedule'
 import { HAWKS_TEAM_ID, TRICODE_TO_TEAM_ID, TEAM_ID_TO_TRICODE } from '../lib/teamIds'
@@ -304,6 +305,13 @@ export default function UpcomingGamePrediction({
         From our ELO + pace-adjusted team ratings + per-player projections.
         Not a betting line.
       </p>
+      {/* #21 callout — game-specific honesty line sourced from the
+          season's reliability data. Returns null when the confidence
+          level has fewer than MIN_SAMPLES games of history behind it. */}
+      <CalibrationCallout
+        season={CURRENT_SEASON}
+        predictedWinProbHome={resolvedTeamIsHome ? winProb : 1 - winProb}
+      />
     </section>
   )
 }

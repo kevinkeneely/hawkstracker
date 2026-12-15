@@ -301,6 +301,12 @@ run_step snapshot_predictions             node pipeline/snapshot_predictions.mjs
 # + snapshot_predictions having run first, hence placement here.
 run_step score_predictions                node pipeline/score_predictions.mjs
 
+# #21 (Dec 15 PM): aggregate the scored predictions into a tiny
+# per-bucket summary the frontend can fetch cheaply on every upcoming
+# BoxScorePage view (full JSONL is ~3.8MB, summary is ~1KB). Depends
+# on score_predictions having just updated.
+run_step aggregate_calibration            node pipeline/aggregate_calibration.mjs
+
 # ---- Commit whatever changed ----------------------------------------------
 echo ""
 echo "=========================================="
