@@ -8204,3 +8204,55 @@ body.light-mode .rapm-table th.rapm-col-name,
 .back-link:hover {
   text-decoration: underline;
 }
+
+
+/* ───────── Mobile: stack player cards vertically in Compare header ─────────
+ * Desktop uses `grid-template-columns: 120px repeat(N, 1fr)` so each
+ * headshot sits above its stat column. On mobile (<640px) the stat
+ * rows below collapse to 1-column with player bars stacking in order
+ * (see .compare-bar-row override above). Mirror that same order up in
+ * the header: a vertical stack of full-width horizontal player cards.
+ * This way "top card = top bar in every row" and the mapping is obvious.
+ */
+@media (max-width: 640px) {
+  .compare-header-multi {
+    /* !important needed to beat the inline `gridTemplateColumns` style
+       that JSX sets on the <header>; CSS can't remove an inline prop
+       without this. */
+    grid-template-columns: 1fr !important;
+    gap: 10px;
+    padding: 12px;
+  }
+  /* Spacer cell exists only to align with the 120px label column on
+     desktop. Rows stack on mobile, so the spacer leaves a dead gap. */
+  .compare-header-multi .compare-header-label-cell {
+    display: none;
+  }
+  /* Full-width player rows instead of 110px centered portraits. */
+  .compare-header-multi .compare-player-card-wrap {
+    width: 100%;
+    justify-self: stretch;
+  }
+  /* Horizontal card: headshot on the left, name/pos/age on the right. */
+  .compare-header-multi .compare-player-card {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    gap: 12px;
+    padding: 4px 2px;
+  }
+  .compare-header-multi .compare-player-card .profile-headshot {
+    width: 54px;
+    height: auto;
+    flex-shrink: 0;
+    margin-bottom: 0;
+  }
+  .compare-header-multi .compare-player-card h2 {
+    font-size: 15px;
+    margin: 0;
+  }
+  .compare-header-multi .compare-player-card p {
+    font-size: 12px;
+    margin: 2px 0 0;
+  }
+}
