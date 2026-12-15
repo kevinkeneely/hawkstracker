@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import CustomDropdown from '../components/CustomDropdown.jsx'
 import { useParams, Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { useActiveTeam } from '../contexts/TeamContext'
 import ShotChart from '../components/ShotChart'
 import Tabs from '../components/Tabs'
 import RapmTab from '../components/RapmTab'
@@ -15,7 +14,6 @@ import {
 import { ADVANCED_GLOSSARY } from '../lib/advancedGlossary'
 
 export default function PlayerProfilePage({ playerData, season, leagueBaseline, gameLogs, onoff }) {
-  const { activeTricode } = useActiveTeam()
   const { id } = useParams()
   const [searchParams] = useSearchParams()
   const initialTab = searchParams.get('tab') || undefined
@@ -53,7 +51,8 @@ export default function PlayerProfilePage({ playerData, season, leagueBaseline, 
 
   return (
     <div className="player-profile">
-      <Link to={`/${activeTricode}/players`} className="profile-back">← All players</Link>
+      {/* Hawks data is Hawks-only by construction, so the link target is always /ATL/players. */}
+      <Link to="/ATL/players" className="profile-back">← All players</Link>
 
       <header className="profile-header">
         {/* Nov 20: width/height attrs below are the image's INTRINSIC
@@ -1144,11 +1143,17 @@ function NonHawksProfile({ playerId, season, leagueBaseline }) {
 
   return (
     <div className="player-profile">
-      <button type="button" onClick={() => navigate(-1)} className="profile-back"
-              style={{ background: 'none', border: 'none', cursor: 'pointer',
-                       padding: 0, font: 'inherit', color: 'inherit' }}>
-        ← Back
-      </button>
+      {roster.team?.team_tricode ? (
+        <Link to={`/${roster.team.team_tricode}/players`} className="profile-back">← All players</Link>
+      ) : (
+        // Roster lookup missed (traded away, G-League, waived) — no team
+        // to link "All players" to. Fall back to browser history instead.
+        <button type="button" onClick={() => navigate(-1)} className="profile-back"
+                style={{ background: 'none', border: 'none', cursor: 'pointer',
+                         padding: 0, font: 'inherit', color: 'inherit' }}>
+          ← Back
+        </button>
+      )}
 
       <header className="profile-header">
         <img
