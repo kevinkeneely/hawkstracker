@@ -15,7 +15,7 @@ import { useState, useRef, useEffect } from 'react'
  * user landing on a deep-linked tab like `tracking` could find the row
  * scrolled to the start and the actual active tab out of sight.
  */
-export default function Tabs({ tabs, initialTab }) {
+export default function Tabs({ tabs, initialTab, renderBetween }) {
   const [active, setActive] = useState(initialTab ?? tabs[0]?.key)
   const current = tabs.find((t) => t.key === active)
 
@@ -48,6 +48,7 @@ export default function Tabs({ tabs, initialTab }) {
           </button>
         ))}
       </div>
+      {renderBetween}
       <div className="profile-tabs-content">{current?.content}</div>
     </div>
   )
