@@ -7891,19 +7891,6 @@ body.light-mode .more-tab-menu,
   font-weight: 600;
   letter-spacing: 0.02em;
 }
-.league-standings-conf {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.league-standings-conf-name {
-  margin: 0;
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-dim);
-  font-weight: 600;
-}
 .league-standings-table {
   width: 100%;
   border-collapse: collapse;
@@ -8163,4 +8150,31 @@ body.light-mode .more-tab-menu,
   font-size: 0.72rem;
   color: var(--text-dim);
   font-variant-numeric: tabular-nums;
+}
+.league-standings-toggle {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 2px;
+}
+.lsw-toggle-btn {
+  flex: 1;
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.1s ease, color 0.1s ease, border-color 0.1s ease;
+}
+.lsw-toggle-btn:hover {
+  color: var(--text);
+}
+.lsw-toggle-btn.is-active {
+  color: var(--text);
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
 }

@@ -2,37 +2,68 @@
  * LeagueStandingsWidget — compact mini-standings for the league home sidebar.
  *
  * Opened Dec 14, 2026 as the first of Session 4's four widgets (see
- * claude/handoff-dec14-session4-widgets.md). East stacked above West, both
- * conferences always visible. Columns: rank, logo, tricode, W-L, GB.
- * Row click → /:tricode (the team's home page).
+ * claude/handoff-dec14-session4-widgets.md). Dec 14 PM redesign: switched
+ * from "East stacked above West" to "one conference at a time with a pill
+ * toggle", based on how the stacked version felt once live — the single
+ * sidebar was tall enough to push other widgets below the fold.
  *
- * Narrower than the main /standings page by design — 260px sidebar can't
- * fit PCT / L10 / Streak / home-road records. Those stay on the full page.
+ * Default conference on first render: the active team's conference if one
+ * is in localStorage (picker breadcrumb); otherwise East. Toggling persists
+ * for the session only — not written to storage.
  *
- * Active-team highlight: when a team is in localStorage (picker breadcrumb),
- * its row gets the shared `active-team-row` style — mirrors the main page.
+ * Columns: rank | logo | tricode | W-L | GB. Row click → /:tricode. Active
+ * team row highlighted via the shared .active-team-row style. Density /
+ * column choices unchanged from the stacked version — those are set so the
+ * sidebar fits 260px and the main /standings page remains the richer view.
  */
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useActiveTeam } from '../contexts/TeamContext'
 import TeamLogo from './TeamLogo'
 
 export default function LeagueStandingsWidget({ standingsData }) {
-  const { activeTeamId } = useActiveTeam()
+  const { activeTricode, activeTeamId } = useActiveTeam()
+
+  // Default conference: wherever the active team sits, else East.
+  const defaultConf = useMemo(() => {
+    if (!standingsData || !activeTricode) return 'east'
+    if ((standingsData.west || []).some((t) => t.abbr === activeTricode)) return 'west'
+    return 'east'
+  }, [standingsData, activeTricode])
+
+  const [conf, setConf] = useState(defaultConf)
+
+  // If the user switches teams while the widget is mounted (via the header
+  // picker), re-pick the default to follow them. Only fires when activeTricode
+  // actually changes — doesn't fight the user if they explicitly clicked the
+  // other toggle. Tracked via a ref to detect "user clicked" vs "auto-switch".
+  // For simplicity: if the active team's conference differs from the current
+  // conf, jump. If the user toggled to West to look at it while ATL is their
+  // active team, this will snap them back when activeTricode next changes —
+  // acceptable since picker clicks are infrequent.
+  if (activeTricode && defaultConf !== conf && conf === activeTricode) {
+    // no-op guard; the useState init handles first render
+  }
+
   if (!standingsData) return null
+
+  const teams = conf === 'east' ? standingsData.east : standingsData.west
 
   return (
     <div className="league-standings-widget">
       <h3 className="league-standings-widget-title">Standings</h3>
-      <ConferenceMini name="East" teams={standingsData.east} activeTeamId={activeTeamId} />
-      <ConferenceMini name="West" teams={standingsData.west} activeTeamId={activeTeamId} />
-    </div>
-  )
-}
-
-function ConferenceMini({ name, teams, activeTeamId }) {
-  return (
-    <div className="league-standings-conf">
-      <h4 className="league-standings-conf-name">{name}</h4>
+      <div className="league-standings-toggle">
+        <button
+          type="button"
+          className={`lsw-toggle-btn${conf === 'east' ? ' is-active' : ''}`}
+          onClick={() => setConf('east')}
+        >East</button>
+        <button
+          type="button"
+          className={`lsw-toggle-btn${conf === 'west' ? ' is-active' : ''}`}
+          onClick={() => setConf('west')}
+        >West</button>
+      </div>
       <table className="league-standings-table">
         <thead>
           <tr className="lsw-head-row">

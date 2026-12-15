@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom'
 import PlayerStatsPage from './pages/PlayerStatsPage'
 import TeamPicker from './components/TeamPicker'
 import { useActiveTeam } from './contexts/TeamContext'
-import { nicknameFor, fullNameFor, TRICODE_TO_TEAM_ID } from './lib/teamIds'
+import { fullNameFor, TRICODE_TO_TEAM_ID } from './lib/teamIds'
 import StandingsPage from './pages/StandingsPage'
 import ResultsPage from './pages/ResultsPage'
 import PlayerProfilePage from './pages/PlayerProfilePage'
@@ -193,14 +193,16 @@ function App() {
   // "Trail Blazers Tracker") until the site itself is renamed — see Phase 7
   // of the league-wide pivot plan. Applies to the visible <h1> below and
   // the browser tab <title> via the effect further down.
-  // Session 3 step 10b — the league home at `/` always shows "Hoops Tracker"
-  // chrome regardless of what's in localStorage. activeTricode may still be
-  // set from a last-selected team (so the picker shows it as a breadcrumb),
-  // but the title / subtitle / team-scoped tabs stay league-themed on `/`.
-  // On /:tricode/*, activeTricode drives the title as before.
+  // Dec 14 PM: the site title is always "Hoops Tracker" everywhere — the
+  // unified brand reads better as the user clicks between the league home
+  // and team pages. The subtitle still flips to the team's name on
+  // /:tricode/* so there's a "where am I now" cue below the title.
+  // showTeamChrome still gates the team-scoped nav tabs (Team Stats, Player
+  // Stats, Lineups, Trends, Scatterplots) so the chrome on `/` stays
+  // league-only even with a team in localStorage.
   const isLeagueHome = location.pathname === '/'
   const showTeamChrome = !isLeagueHome && !!activeTricode
-  const siteTitle = showTeamChrome ? `${nicknameFor(activeTricode)} Tracker` : 'Hoops Tracker'
+  const siteTitle = 'Hoops Tracker'
 
   useEffect(() => {
     document.title = siteTitle
