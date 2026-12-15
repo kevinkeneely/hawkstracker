@@ -40,6 +40,25 @@ export default function PlayerProfilePage({ playerData, season, leagueBaseline, 
     return () => { cancelled = true }
   }, [player?.id, season])
 
+  // Full league players list for the Compare picker — so a Hawk's profile
+  // can compare against ANY NBA player, not just teammates. Pulled from
+  // league_leaderboards.players (id + name + team). Same file the
+  // NonHawksProfile and ComparePage lazy-fetch logic use for id lookups.
+  // Falls back to playerData.players (Hawks only) until the fetch lands,
+  // so the picker is never empty during load.
+  const [leaguePlayers, setLeaguePlayers] = useState(null)
+  useEffect(() => {
+    let cancelled = false
+    fetch(`/league_leaderboards-${season}.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (cancelled || !d?.players) return
+        setLeaguePlayers(d.players)
+      })
+      .catch(() => {}) // Optional — Hawks fallback keeps picker usable
+    return () => { cancelled = true }
+  }, [season])
+
   // Non-Hawks players: hawksData doesn't contain them, so the find()
   // above returns undefined. Instead of "Player not found", render a
   // pared-down profile with just the Game Logs tab (Phase 5 of #35).
@@ -80,7 +99,11 @@ export default function PlayerProfilePage({ playerData, season, leagueBaseline, 
           <p className="profile-meta">
             {player.pos ?? '—'} · Age {player.age} · Atlanta Hawks
           </p>
-          <CompareSelector currentPlayerId={player.id} options={playerData?.players} ariaLabel="Compare with another Hawks player" />
+          <CompareSelector
+            currentPlayerId={player.id}
+            options={leaguePlayers || playerData?.players}
+            ariaLabel="Compare with another player"
+          />
           <Link to={`/career/${player.id}`} className="compare-career-btn">
             Career Comparison →
           </Link>
