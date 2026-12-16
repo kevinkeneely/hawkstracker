@@ -8338,3 +8338,37 @@ body.light-mode .rapm-table th.rapm-col-name,
   padding: 12px;
   width: 100%;
 }
+
+
+/* ───────── CustomDropdown: searchable mode (Dec 16 2026) ─────────
+ * Opt-in search input at the top of the dropdown menu, used by
+ * CompareSelector (500+ league players would otherwise be a long
+ * scroll). Autofocuses on menu open; filters options live.
+ */
+.custom-dropdown-search {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-h);
+  border: none;
+  border-bottom: 1px solid var(--border);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+.custom-dropdown-search::placeholder {
+  color: var(--text-dim);
+}
+.custom-dropdown-search:focus {
+  background: var(--social-bg);
+}
+.custom-dropdown-empty {
+  padding: 10px 12px;
+  color: var(--text-dim);
+  font-size: 13px;
+  font-style: italic;
+  list-style: none;
+}

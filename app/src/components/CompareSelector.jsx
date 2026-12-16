@@ -29,6 +29,7 @@ export default function CompareSelector({ currentPlayerId, options, ariaLabel = 
       onChange={(otherId) => { if (otherId) navigate(`/compare/${currentPlayerId},${otherId}`) }}
       options={[{ value: '', label: 'Compare with…' }, ...others.map((p) => ({ value: String(p.id), label: p.name }))]}
       ariaLabel={ariaLabel}
+      searchable
     />
   )
 }

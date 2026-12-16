@@ -22,6 +22,12 @@
  *   onClose    — optional, called when the menu closes (used by compare
  *                pickers that unmount themselves on close)
  *   autoFocus  — opens the menu on mount (used by the "+ add player" pickers)
+ *   searchable — when true, renders a search <input> above the option list
+ *                that filters options by case-insensitive substring match on
+ *                label. Dec 16 2026 addition for the Compare-with dropdown
+ *                (500+ league players). Search input autofocuses when the
+ *                menu opens; typing filters live; Enter picks the first match.
+ *                Placeholder entries (value === "") are never filtered out.
  *   disabled   — same as native
  *
  * Accessibility:
@@ -31,7 +37,7 @@
  *     Escape closes; Tab closes and moves focus out (matches native <select>)
  *   - click-outside closes
  */
-import { useEffect, useRef, useState, useCallback } from 'react'
+import { useEffect, useRef, useState, useCallback, useMemo } from 'react'
 
 export default function CustomDropdown({
   value,
@@ -43,11 +49,23 @@ export default function CustomDropdown({
   onClose,
   autoFocus = false,
   disabled = false,
+  searchable = false,
 }) {
   const [open, setOpen] = useState(false)
   const [activeIdx, setActiveIdx] = useState(-1)
+  const [query, setQuery] = useState('')  // searchable mode: current filter text
   const triggerRef = useRef(null)
   const listRef = useRef(null)
+  const searchRef = useRef(null)  // searchable mode: search <input> ref for autofocus
+
+  // Filtered option list — used only when searchable. Placeholder entries
+  // (value === '') are never filtered out so the "Compare with…" prompt
+  // stays visible. Case-insensitive substring match on label.
+  const filteredOptions = useMemo(() => {
+    if (!searchable || !query.trim()) return options
+    const q = query.trim().toLowerCase()
+    return options.filter((o) => o.value === '' || o.label.toLowerCase().includes(q))
+  }, [options, query, searchable])
 
   // Pick the display label. Placeholder-mode (value === '' or unmatched)
   // shows the placeholder OR the first option whose value is '' (which
@@ -62,6 +80,7 @@ export default function CustomDropdown({
   const close = useCallback(() => {
     setOpen(false)
     setActiveIdx(-1)
+    setQuery('')
     if (onClose) onClose()
   }, [onClose])
 
@@ -76,6 +95,17 @@ export default function CustomDropdown({
   useEffect(() => {
     if (autoFocus && !disabled) setOpen(true)
   }, [autoFocus, disabled])
+
+  // Autofocus the search input the moment the menu opens in searchable mode,
+  // so the user can just type without an extra click. The ref is still
+  // click-to-focus-able too, matching Kevin's Dec 16 request wording.
+  useEffect(() => {
+    if (open && searchable) {
+      // setTimeout defers focus until after React paints the input element
+      const t = setTimeout(() => searchRef.current?.focus(), 0)
+      return () => clearTimeout(t)
+    }
+  }, [open, searchable])
 
   // Click-outside closes
   useEffect(() => {
@@ -107,13 +137,13 @@ export default function CustomDropdown({
   // Keyboard on the listbox
   function onListKey(e) {
     if (e.key === 'Escape') { e.preventDefault(); close(); triggerRef.current?.focus() }
-    else if (e.key === 'ArrowDown') { e.preventDefault(); setActiveIdx((i) => Math.min(options.length - 1, i + 1)) }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); setActiveIdx((i) => Math.min(filteredOptions.length - 1, i + 1)) }
     else if (e.key === 'ArrowUp') { e.preventDefault(); setActiveIdx((i) => Math.max(0, i - 1)) }
     else if (e.key === 'Home') { e.preventDefault(); setActiveIdx(0) }
-    else if (e.key === 'End') { e.preventDefault(); setActiveIdx(options.length - 1) }
+    else if (e.key === 'End') { e.preventDefault(); setActiveIdx(filteredOptions.length - 1) }
     else if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault()
-      if (activeIdx >= 0) pick(options[activeIdx])
+      if (activeIdx >= 0) pick(filteredOptions[activeIdx])
     } else if (e.key === 'Tab') {
       // Tab closes but doesn't prevent default — focus moves out naturally
       close()
@@ -137,29 +167,61 @@ export default function CustomDropdown({
         <span className="custom-dropdown-chevron" aria-hidden="true">▾</span>
       </button>
       {open && (
-        <ul
+        <div
           ref={listRef}
-          role="listbox"
           className="custom-dropdown-menu"
-          tabIndex={-1}
-          onKeyDown={onListKey}
-          // When the menu first renders, focus it so arrow keys work
-          // without the user having to click into it.
-          autoFocus
         >
-          {options.map((opt, i) => (
-            <li
-              key={opt.value || `__placeholder__${i}`}
-              role="option"
-              aria-selected={opt.value === value}
-              className={`custom-dropdown-option ${i === activeIdx ? 'active' : ''} ${opt.value === value ? 'selected' : ''}`.trim()}
-              onMouseEnter={() => setActiveIdx(i)}
-              onMouseDown={(e) => { e.preventDefault(); pick(opt) }}
-            >
-              {opt.label}
-            </li>
-          ))}
-        </ul>
+          {searchable && (
+            <input
+              ref={searchRef}
+              type="text"
+              className="custom-dropdown-search"
+              placeholder="Search…"
+              value={query}
+              onChange={(e) => { setQuery(e.target.value); setActiveIdx(-1) }}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') { e.preventDefault(); close(); triggerRef.current?.focus() }
+                else if (e.key === 'ArrowDown') {
+                  e.preventDefault()
+                  // Move focus into the listbox so arrow navigation works
+                  listRef.current?.querySelector('ul')?.focus()
+                  setActiveIdx(0)
+                }
+                else if (e.key === 'Enter') {
+                  // Pick the first non-placeholder filtered match
+                  e.preventDefault()
+                  const first = filteredOptions.find((o) => o.value !== '')
+                  if (first) pick(first)
+                }
+              }}
+              aria-label="Filter options"
+            />
+          )}
+          <ul
+            role="listbox"
+            tabIndex={-1}
+            onKeyDown={onListKey}
+            // When the menu first renders in non-searchable mode, focus it
+            // so arrow keys work without the user having to click into it.
+            // In searchable mode, the search input gets focus instead.
+            autoFocus={!searchable}
+          >
+            {filteredOptions.length === 0 ? (
+              <li className="custom-dropdown-empty" role="presentation">No matches.</li>
+            ) : filteredOptions.map((opt, i) => (
+              <li
+                key={opt.value || `__placeholder__${i}`}
+                role="option"
+                aria-selected={opt.value === value}
+                className={`custom-dropdown-option ${i === activeIdx ? 'active' : ''} ${opt.value === value ? 'selected' : ''}`.trim()}
+                onMouseEnter={() => setActiveIdx(i)}
+                onMouseDown={(e) => { e.preventDefault(); pick(opt) }}
+              >
+                {opt.label}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </div>
   )
