@@ -8377,3 +8377,56 @@ body.light-mode .rapm-table th.rapm-col-name,
   border: none;
   padding: 0;
 }
+
+
+/* ───────── Compare Shot Charts tab (Dec 15 PM — #39 Shot Charts v2) ─────────
+ * Responsive grid of 1-4 shot charts with a single shared view toggle above.
+ * Kevin's call Dec 15 PM: 4-wide on laptop for screenshot appeal; naturally
+ * degrades to 2-wide at mid widths and 1-wide on phones. ShotChart itself
+ * is width:100% / max-width:500px — fits any column width gracefully.
+ */
+.compare-shot-charts {
+  padding: 16px 0;
+}
+.compare-shot-charts-toggle {
+  margin-bottom: 20px;
+  justify-content: center;
+}
+.compare-shot-charts-grid {
+  display: grid;
+  gap: 24px;
+  /* Default (narrow / mobile): 1 column. */
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  /* Tablet + narrow laptop: 2 columns. */
+  .compare-shot-charts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1200px) {
+  /* Wide laptop / desktop: 4 columns so 4-player compares sit on one row.
+     Screenshot-worthy per Kevin's Dec 15 PM call. */
+  .compare-shot-charts-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.compare-shot-chart-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;  /* allow grid children to shrink below intrinsic size */
+}
+.compare-shot-chart-cell .compare-shot-chart-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+/* The individual ShotChart card (.shot-chart) already has padding + border;
+   inside a Compare cell, trim padding slightly so 4 charts fit without
+   overflowing a 1200px viewport. */
+.compare-shot-chart-cell .shot-chart {
+  padding: 12px;
+  width: 100%;
+}
