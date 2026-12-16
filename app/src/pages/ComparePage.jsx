@@ -4,6 +4,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom'
 import { useActiveTeam } from '../contexts/TeamContext'
 import { TRICODE_TO_TEAM_ID } from '../lib/teamIds'
 import Tabs from '../components/Tabs'
+import ShotChart from '../components/ShotChart'
 import { downloadNodeAsPng } from '../utils/downloadImage'
 
 // Multi-player compare page (Phase 1, Nov 24). Supports 2-5 players at once.
@@ -279,6 +280,73 @@ function PlayerCard({ player, canRemove, onRemove }) {
 /** "+" button → opens an inline select to add another player (up to
  * MAX_PLAYERS). Filters out players already in the comparison. Hidden when
  * at MAX_PLAYERS. */
+/** Shot Charts tab content — renders N ShotChart instances in a responsive
+ * grid (4 cols on wide laptops, 2 cols at mid widths, 1 col on mobile) with
+ * a single shared view toggle above so all charts switch together.
+ *
+ * Zones for the hex view come from either playerData.players[*].zones
+ * (Hawks, from hawksData) or leaguePlayers[*].zones (non-Hawks, from
+ * league_leaderboards). A player whose zones are missing just renders the
+ * hex view with no shading — same behavior as PlayerProfilePage.
+ *
+ * Future v2 (per Kevin Dec 15 PM): zone-splits chip row under each chart
+ * (Restricted Area / Paint / Mid-Range / Corner 3 / Above-break 3 FG%).
+ * Deferred — ship charts first, see if the chips get missed.
+ */
+function CompareShotCharts({ players, season, leagueBaseline, leaguePlayers }) {
+  const [view, setView] = useState('makes')  // shared across all N charts
+
+  // Resolve zones per player: Hawks have .zones on their playerData entry,
+  // non-Hawks need a lookup against leaguePlayers.
+  const zonesLookup = new Map((leaguePlayers || []).map(p => [p.id, p.zones]))
+  const chartsData = players.map(p => ({
+    id: p.id,
+    name: p.name,
+    zones: p.zones || zonesLookup.get(p.id) || null,
+  }))
+
+  return (
+    <div className="compare-shot-charts">
+      {/* Shared view toggle — all N charts switch together. Suppresses
+          the internal 4-button toggle on each chart via hideToggle. */}
+      <div className="shot-chart-toggle compare-shot-charts-toggle">
+        {[
+          ['makes', 'Shot Chart'],
+          ['heatmap', 'Heat Map'],
+          ['hex', 'Hex Chart'],
+          ['density', 'Shot Density'],
+        ].map(([key, label]) => (
+          <button
+            key={key}
+            type="button"
+            className={`shot-chart-toggle-btn ${view === key ? 'active' : ''}`}
+            onClick={() => setView(key)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <div className="compare-shot-charts-grid">
+        {chartsData.map(p => (
+          <div key={p.id} className="compare-shot-chart-cell">
+            <div className="compare-shot-chart-name">{p.name}</div>
+            <ShotChart
+              playerId={p.id}
+              season={season}
+              leagueBaseline={leagueBaseline}
+              zones={p.zones}
+              view={view}
+              onViewChange={setView}
+              hideToggle
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function AddPlayerSlot({ options, currentIds, onAdd }) {
   const [picking, setPicking] = useState(false)
   const available = (options ?? []).filter(p => !currentIds.includes(p.id))
@@ -314,7 +382,7 @@ function AddPlayerSlot({ options, currentIds, onAdd }) {
   )
 }
 
-export default function ComparePage({ playerData }) {
+export default function ComparePage({ playerData, season, leagueBaseline }) {
   const { activeTricode } = useActiveTeam()
   const { ids } = useParams()
   const navigate = useNavigate()
@@ -512,6 +580,18 @@ export default function ComparePage({ playerData }) {
             label: 'Hustle',
             content: <CompareBarsMaybeMissing rows={HUSTLE_ROWS} players={players}
                         block="hustle" missingLabel="hustle" />,
+          },
+          {
+            key: 'shot-charts',
+            label: 'Shot Charts',
+            content: (
+              <CompareShotCharts
+                players={players}
+                season={season}
+                leagueBaseline={leagueBaseline}
+                leaguePlayers={leaguePlayers}
+              />
+            ),
           },
         ]}
       />

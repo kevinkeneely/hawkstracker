@@ -297,7 +297,7 @@ function App() {
             <Route path="/results" element={<ResultsPage season={season} />} />
             <Route path="/leaders" element={<LeadersPage leaderboards={leaderboards} playerData={playerData} />} />
             <Route path="/players/:id" element={<PlayerProfilePage playerData={playerData} season={season} leagueBaseline={leagueBaseline} gameLogs={gameLogs} onoff={onoff} />} />
-            <Route path="/compare/:ids" element={<ComparePage playerData={playerData} />} />
+            <Route path="/compare/:ids" element={<ComparePage playerData={playerData} season={season} leagueBaseline={leagueBaseline} />} />
             <Route path="/career/:playerId" element={<CareerPage playerData={playerData} season={season} />} />
             <Route path="/games/:id" element={<BoxScorePage season={season} playerData={playerData} />} />
             {/* Session 3 — team-scoped routes under /:tricode/... Flat
