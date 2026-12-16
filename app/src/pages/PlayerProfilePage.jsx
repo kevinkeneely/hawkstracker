@@ -130,7 +130,7 @@ export default function PlayerProfilePage({ playerData, season, leagueBaseline, 
           {
             key: 'shot-charts',
             label: 'Shot Charts',
-            content: <ShotChartTab player={player} season={season} leagueBaseline={leagueBaseline} playerData={playerData} />,
+            content: <ShotChartTab player={player} season={season} leagueBaseline={leagueBaseline} />,
           },
           {
             key: 'game-logs',
@@ -412,164 +412,32 @@ function useIsMobile() {
   return isMobile
 }
 
-// Shot Charts tab with multi-player comparison.
+// Shot Charts tab — single player only.
 //
-// Dec 1 (Kevin's ask): add a "+ Compare with…" affordance next to the
-// "Shot Chart" heading so users can drop additional Hawks players'
-// shot charts beside the profile owner's for side-by-side comparison.
-// Up to 5 total players (matches ComparePage's MAX_PLAYERS).
+// Dec 16 2026 (Kevin's ask): the in-tab "+ Compare with…" picker
+// (Dec 1 ship) was removed. It was Hawks-only and inconsistent with
+// non-Hawks profiles, which never had it. The Compare page's
+// dedicated Shot Charts tab (shipped Dec 15 PM in commits 26c64ff7
+// + f4fce62a) now serves the multi-player shot comparison use case
+// league-wide, so the on-profile version was redundant.
 //
-// Design calls (Kevin):
-// - Placement: next to the h2 Shot Chart heading on this tab (not on
-//   the Compare view — Kevin wants it discoverable from the profile).
-// - Up to 5 players — matches ComparePage pattern (MAX_PLAYERS = 5).
-// - View toggle (Shot Chart / Heat Map / Shot Density) — synced across
-//   all compare charts. Parent owns the view state and renders its own
-//   toggle; ShotChart runs in controlled mode (hideToggle + view +
-//   onViewChange props).
-// - Hex Chart excluded from compare mode only. Single-player view still
-//   shows the 4-button toggle (Hex included), unchanged from before.
-// - Layout: responsive grid. 1 player = full width (unchanged). 2 = 2
-//   columns. 3+ = 2-col grid that wraps (so 4 → 2x2, 5 → 2x2 + 1 below).
-// - Mobile: all charts stack vertically.
-// - Future: zone-comparison table under the charts is a follow-up.
-//   Not in V1.
-const SHOT_COMPARE_MAX = 5
-
-function ShotChartTab({ player, season, leagueBaseline, playerData }) {
-  // compareIds: array of EXTRA player IDs (the profile owner is implicit,
-  // always first). Max is SHOT_COMPARE_MAX - 1 since owner counts.
-  const [compareIds, setCompareIds] = useState([])
-  const [view, setView] = useState('makes') // synced across all charts in compare mode
-
-  // Resolve ids to full player objects (we need .name for labels, .zones
-  // for the heatmap). Silently drops ids that aren't in playerData (edge
-  // case: traded player id left in URL after roster refresh).
-  const comparePlayers = compareIds
-    .map((id) => playerData?.players.find((pl) => pl.id === id))
-    .filter(Boolean)
-  const isComparing = comparePlayers.length > 0
-
-  // All players shown on-screen, owner first. Used for both the grid and
-  // for building the "available to add" picker list.
-  const allShown = [player, ...comparePlayers]
-  const totalShown = allShown.length
-
-  function addPlayer(id) {
-    if (allShown.length >= SHOT_COMPARE_MAX) return
-    if (id === player.id) return  // can't add the profile owner to themselves
-    if (compareIds.includes(id)) return
-    setCompareIds((prev) => [...prev, id])
-  }
-  function removePlayer(id) {
-    setCompareIds((prev) => prev.filter((x) => x !== id))
-  }
-
+// Removed from this file in the same change: the SHOT_COMPARE_MAX
+// constant, the compare-chip header, the shared view toggle, the
+// compare grid rendering, and the ShotCompareAddPicker component.
+// If on-profile compare is ever wanted back, the pattern lives in
+// git history (see commit this change belongs to) and CompareShotCharts
+// in ComparePage.jsx is a direct template.
+function ShotChartTab({ player, season, leagueBaseline }) {
   return (
     <section className="profile-shots">
-      <div className="shot-compare-header">
-        <h2>Shot Chart</h2>
-        <div className="shot-compare-chips">
-          {comparePlayers.map((cp) => (
-            <span key={cp.id} className="shot-compare-chip">
-              {cp.name}
-              <button
-                type="button"
-                className="shot-compare-chip-x"
-                onClick={() => removePlayer(cp.id)}
-                aria-label={`Remove ${cp.name} from comparison`}
-              >
-                ×
-              </button>
-            </span>
-          ))}
-          {allShown.length < SHOT_COMPARE_MAX && (
-            <ShotCompareAddPicker
-              playerData={playerData}
-              excludeIds={allShown.map((p) => p.id)}
-              onAdd={addPlayer}
-            />
-          )}
-        </div>
-      </div>
-
-      {/* When comparing, render our OWN 3-button toggle (no Hex) above the
-          grid. In single-player mode, ShotChart renders its own 4-button
-          toggle internally — unchanged from before. */}
-      {isComparing && (
-        <div className="shot-chart-toggle shot-compare-toggle">
-          <button type="button" className={`shot-chart-toggle-btn ${view === 'makes' ? 'active' : ''}`}
-                  onClick={() => setView('makes')}>Shot Chart</button>
-          <button type="button" className={`shot-chart-toggle-btn ${view === 'heatmap' ? 'active' : ''}`}
-                  onClick={() => setView('heatmap')}>Heat Map</button>
-          <button type="button" className={`shot-chart-toggle-btn ${view === 'density' ? 'active' : ''}`}
-                  onClick={() => setView('density')}>Shot Density</button>
-        </div>
-      )}
-
-      {!isComparing && (
-        /* Single-player: unchanged behavior — ShotChart owns its own view
-           state and renders its own full 4-button toggle including Hex. */
-        <ShotChart playerId={player.id} season={season} leagueBaseline={leagueBaseline} zones={player.zones} />
-      )}
-
-      {isComparing && (
-        <div className={`shot-compare-grid shot-compare-grid-${totalShown}`}>
-          {allShown.map((pl) => (
-            <div key={pl.id} className="shot-compare-cell">
-              <div className="shot-compare-cell-head">{pl.name}</div>
-              <ShotChart
-                playerId={pl.id}
-                season={season}
-                leagueBaseline={leagueBaseline}
-                zones={pl.zones}
-                view={view}
-                onViewChange={setView}
-                hideToggle
-              />
-            </div>
-          ))}
-        </div>
-      )}
+      <h2>Shot Chart</h2>
+      <ShotChart
+        playerId={player.id}
+        season={season}
+        leagueBaseline={leagueBaseline}
+        zones={player.zones}
+      />
     </section>
-  )
-}
-
-// "+ Compare with…" button → opens a <select> picker. Filters out players
-// already shown (profile owner + currently selected compare players).
-// Hawks-only for now (playerData is Hawks-only); Kevin's plan is to expand
-// to league-wide when non-Hawks player profiles mature (post-#35 Phase 5).
-function ShotCompareAddPicker({ playerData, excludeIds, onAdd }) {
-  const [picking, setPicking] = useState(false)
-  const available = (playerData?.players ?? []).filter((p) => !excludeIds.includes(p.id))
-  if (available.length === 0) return null
-
-  if (!picking) {
-    return (
-      <button
-        type="button"
-        className="shot-compare-add-btn"
-        onClick={() => setPicking(true)}
-        aria-label="Add another player's shot chart to compare"
-      >
-        + Compare with…
-      </button>
-    )
-  }
-  return (
-    <CustomDropdown
-      autoFocus
-      className="shot-compare-add-select"
-      value=""
-      placeholder="Pick a player…"
-      onChange={(v) => {
-        const id = Number(v)
-        if (id) onAdd(id)
-      }}
-      onClose={() => setPicking(false)}
-      options={available.map((p) => ({ value: String(p.id), label: p.name }))}
-      ariaLabel="Pick a player to compare"
-    />
   )
 }
 
@@ -1234,14 +1102,10 @@ function NonHawksProfile({ playerId, season, leagueBaseline }) {
           {
             key: 'shot-charts',
             label: 'Shot Charts',
-            // playerData={{players: []}} disables cross-player compare
-            // for now — Option C would wire this to league-wide so users
-            // can compare any player to any player.
             content: <ShotChartTab
               player={{ id: playerId, name, zones: zones || {} }}
               season={season}
               leagueBaseline={leagueBaseline}
-              playerData={{ players: [] }}
             />,
           },
           {
