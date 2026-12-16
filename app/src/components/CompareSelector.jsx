@@ -16,10 +16,20 @@ import CustomDropdown from './CustomDropdown.jsx'
 
 export default function CompareSelector({ currentPlayerId, options, ariaLabel = 'Compare with another player' }) {
   const navigate = useNavigate()
+  // Dec 16 PM (Kevin): alphabetical by last name. Standard family-name
+  // sort — strip Jr./Sr./II/III/IV suffixes before picking the last token
+  // so "Jaren Jackson Jr." sorts under Jackson, not Jr. localeCompare with
+  // sensitivity: 'base' ignores accents so "Dončić" slots in by "Doncic".
+  const SUFFIX_RE = /\s+(?:Jr\.?|Sr\.?|II|III|IV|V)$/i
+  const lastName = (fullName) => {
+    const stripped = (fullName || '').replace(SUFFIX_RE, '').trim()
+    const parts = stripped.split(/\s+/)
+    return parts[parts.length - 1] || ''
+  }
   const others = (options || [])
     .filter((p) => p.id !== currentPlayerId)
     .slice()
-    .sort((a, b) => (b.mpg ?? 0) - (a.mpg ?? 0))
+    .sort((a, b) => lastName(a.name).localeCompare(lastName(b.name), undefined, { sensitivity: 'base' }))
   if (others.length === 0) return null
   return (
     <CustomDropdown
