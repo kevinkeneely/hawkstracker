@@ -2,9 +2,38 @@
   "season": "2026-27",
   "team_id": 1610612743,
   "team_abbr": "DEN",
-  "generated_at": "2026-12-16T17:39:32Z",
+  "generated_at": "2026-12-17T10:36:11Z",
   "min_gp": 10,
   "players": [
+    {
+      "id": 1627739,
+      "name": "Kris Dunn",
+      "pos": "G",
+      "gp": 24,
+      "mpg": 23.7,
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 2.83,
+          "pctile": 0.2912
+        },
+        "d_fga": {
+          "value": 6.25,
+          "pctile": 0.3214
+        },
+        "d_fg_pct": {
+          "value": 0.453,
+          "pctile": 0.3874
+        },
+        "normal_fg_pct": {
+          "value": 0.467,
+          "pctile": 0.7473
+        },
+        "pct_plusminus": {
+          "value": -0.013,
+          "pctile": 0.3599
+        }
+      }
+    },
     {
       "id": 1628963,
       "name": "Marvin Bagley III",
@@ -89,35 +118,6 @@
         "pct_plusminus": {
           "value": -0.052,
           "pctile": 0.1401
-        }
-      }
-    },
-    {
-      "id": 203932,
-      "name": "Aaron Gordon",
-      "pos": "F",
-      "gp": 23,
-      "mpg": 28.2,
-      "defense_tracking": {
-        "d_fgm": {
-          "value": 4.78,
-          "pctile": 0.7555
-        },
-        "d_fga": {
-          "value": 11.09,
-          "pctile": 0.8159
-        },
-        "d_fg_pct": {
-          "value": 0.431,
-          "pctile": 0.2335
-        },
-        "normal_fg_pct": {
-          "value": 0.473,
-          "pctile": 0.8022
-        },
-        "pct_plusminus": {
-          "value": -0.042,
-          "pctile": 0.1786
         }
       }
     },
@@ -209,6 +209,35 @@
       }
     },
     {
+      "id": 1627884,
+      "name": "Derrick Jones Jr.",
+      "pos": "F",
+      "gp": 22,
+      "mpg": 27.8,
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 3.59,
+          "pctile": 0.5082
+        },
+        "d_fga": {
+          "value": 9.23,
+          "pctile": 0.6429
+        },
+        "d_fg_pct": {
+          "value": 0.389,
+          "pctile": 0.0632
+        },
+        "normal_fg_pct": {
+          "value": 0.465,
+          "pctile": 0.7033
+        },
+        "pct_plusminus": {
+          "value": -0.076,
+          "pctile": 0.0549
+        }
+      }
+    },
+    {
       "id": 1629661,
       "name": "Cameron Johnson",
       "pos": "F",
@@ -234,6 +263,35 @@
         "pct_plusminus": {
           "value": 0.056,
           "pctile": 0.8462
+        }
+      }
+    },
+    {
+      "id": 1629060,
+      "name": "Rui Hachimura",
+      "pos": "F",
+      "gp": 20,
+      "mpg": 29.7,
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 5.1,
+          "pctile": 0.8242
+        },
+        "d_fga": {
+          "value": 10.45,
+          "pctile": 0.7582
+        },
+        "d_fg_pct": {
+          "value": 0.488,
+          "pctile": 0.7033
+        },
+        "normal_fg_pct": {
+          "value": 0.473,
+          "pctile": 0.8022
+        },
+        "pct_plusminus": {
+          "value": 0.015,
+          "pctile": 0.5934
         }
       }
     },
@@ -437,35 +495,6 @@
         "pct_plusminus": {
           "value": -0.04,
           "pctile": 0.1868
-        }
-      }
-    },
-    {
-      "id": 1630192,
-      "name": "Zeke Nnaji",
-      "pos": "F-C",
-      "gp": 4,
-      "mpg": 3.6,
-      "defense_tracking": {
-        "d_fgm": {
-          "value": 1.25,
-          "pctile": 0.0137
-        },
-        "d_fga": {
-          "value": 2.25,
-          "pctile": 0.0055
-        },
-        "d_fg_pct": {
-          "value": 0.556,
-          "pctile": 0.9643
-        },
-        "normal_fg_pct": {
-          "value": 0.475,
-          "pctile": 0.8352
-        },
-        "pct_plusminus": {
-          "value": 0.081,
-          "pctile": 0.9286
         }
       }
     },

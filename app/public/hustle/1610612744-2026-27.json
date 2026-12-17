@@ -2,58 +2,220 @@
   "season": "2026-27",
   "team_id": 1610612744,
   "team_abbr": "GSW",
-  "generated_at": "2026-12-16T17:39:09Z",
+  "generated_at": "2026-12-17T10:21:49Z",
   "min_gp": 10,
   "players": [
     {
       "id": 1642865,
       "name": "Yaxel Lendeborg",
-      "gp": 25,
-      "mpg": 32.1,
+      "gp": 26,
+      "mpg": 31.9,
       "hustle": {
         "contested_shots": {
-          "value": 5.8,
-          "pctile": 0.8674
+          "value": 5.65,
+          "pctile": 0.8641
         },
         "contested_shots_2pt": {
-          "value": 3.28,
-          "pctile": 0.8149
+          "value": 3.19,
+          "pctile": 0.7935
         },
         "contested_shots_3pt": {
-          "value": 2.52,
-          "pctile": 0.9199
+          "value": 2.46,
+          "pctile": 0.9158
         },
         "deflections": {
-          "value": 1.68,
-          "pctile": 0.558
+          "value": 1.62,
+          "pctile": 0.5272
         },
         "charges_drawn": {
           "value": 0.0,
           "pctile": 0.0
         },
         "screen_assists": {
-          "value": 0.24,
-          "pctile": 0.3122
+          "value": 0.27,
+          "pctile": 0.3804
         },
         "screen_ast_pts": {
-          "value": 0.6,
-          "pctile": 0.3646
+          "value": 0.65,
+          "pctile": 0.3995
         },
         "loose_balls_recovered": {
-          "value": 0.8,
-          "pctile": 0.9751
+          "value": 0.77,
+          "pctile": 0.9755
         },
         "box_outs": {
-          "value": 0.56,
-          "pctile": 0.6105
+          "value": 0.54,
+          "pctile": 0.5897
         },
         "pct_box_outs_off": {
           "value": 0.286,
-          "pctile": 0.8122
+          "pctile": 0.8179
         },
         "pct_box_outs_def": {
           "value": 0.714,
-          "pctile": 0.1961
+          "pctile": 0.1929
+        }
+      },
+      "stl_p75": null,
+      "deflections_p75": null
+    },
+    {
+      "id": 1627777,
+      "name": "Georges Niang",
+      "gp": 25,
+      "mpg": 18.4,
+      "hustle": {
+        "contested_shots": {
+          "value": 2.24,
+          "pctile": 0.2663
+        },
+        "contested_shots_2pt": {
+          "value": 1.16,
+          "pctile": 0.231
+        },
+        "contested_shots_3pt": {
+          "value": 1.08,
+          "pctile": 0.3315
+        },
+        "deflections": {
+          "value": 0.88,
+          "pctile": 0.1549
+        },
+        "charges_drawn": {
+          "value": 0.08,
+          "pctile": 0.8397
+        },
+        "screen_assists": {
+          "value": 0.56,
+          "pctile": 0.644
+        },
+        "screen_ast_pts": {
+          "value": 1.48,
+          "pctile": 0.6957
+        },
+        "loose_balls_recovered": {
+          "value": 0.4,
+          "pctile": 0.6495
+        },
+        "box_outs": {
+          "value": 0.36,
+          "pctile": 0.4212
+        },
+        "pct_box_outs_off": {
+          "value": 0.222,
+          "pctile": 0.7092
+        },
+        "pct_box_outs_def": {
+          "value": 0.778,
+          "pctile": 0.2935
+        }
+      },
+      "stl_p75": null,
+      "deflections_p75": null
+    },
+    {
+      "id": 1641764,
+      "name": "Brandin Podziemski",
+      "gp": 24,
+      "mpg": 32.9,
+      "hustle": {
+        "contested_shots": {
+          "value": 3.17,
+          "pctile": 0.4674
+        },
+        "contested_shots_2pt": {
+          "value": 1.92,
+          "pctile": 0.5245
+        },
+        "contested_shots_3pt": {
+          "value": 1.25,
+          "pctile": 0.4375
+        },
+        "deflections": {
+          "value": 2.08,
+          "pctile": 0.7446
+        },
+        "charges_drawn": {
+          "value": 0.38,
+          "pctile": 0.9946
+        },
+        "screen_assists": {
+          "value": 0.54,
+          "pctile": 0.6304
+        },
+        "screen_ast_pts": {
+          "value": 1.29,
+          "pctile": 0.644
+        },
+        "loose_balls_recovered": {
+          "value": 0.5,
+          "pctile": 0.7935
+        },
+        "box_outs": {
+          "value": 0.42,
+          "pctile": 0.4701
+        },
+        "pct_box_outs_off": {
+          "value": 0.2,
+          "pctile": 0.6712
+        },
+        "pct_box_outs_def": {
+          "value": 0.8,
+          "pctile": 0.3207
+        }
+      },
+      "stl_p75": null,
+      "deflections_p75": null
+    },
+    {
+      "id": 1629646,
+      "name": "Charles Bassey",
+      "gp": 24,
+      "mpg": 17.5,
+      "hustle": {
+        "contested_shots": {
+          "value": 3.46,
+          "pctile": 0.5408
+        },
+        "contested_shots_2pt": {
+          "value": 2.71,
+          "pctile": 0.7337
+        },
+        "contested_shots_3pt": {
+          "value": 0.75,
+          "pctile": 0.1766
+        },
+        "deflections": {
+          "value": 1.0,
+          "pctile": 0.1984
+        },
+        "charges_drawn": {
+          "value": 0.0,
+          "pctile": 0.0
+        },
+        "screen_assists": {
+          "value": 1.79,
+          "pctile": 0.8696
+        },
+        "screen_ast_pts": {
+          "value": 4.33,
+          "pctile": 0.8804
+        },
+        "loose_balls_recovered": {
+          "value": 0.29,
+          "pctile": 0.4022
+        },
+        "box_outs": {
+          "value": 1.08,
+          "pctile": 0.8261
+        },
+        "pct_box_outs_off": {
+          "value": 0.269,
+          "pctile": 0.8071
+        },
+        "pct_box_outs_def": {
+          "value": 0.731,
+          "pctile": 0.212
         }
       },
       "stl_p75": null,
@@ -67,19 +229,19 @@
       "hustle": {
         "contested_shots": {
           "value": 2.17,
-          "pctile": 0.2376
+          "pctile": 0.2446
         },
         "contested_shots_2pt": {
           "value": 1.25,
-          "pctile": 0.2597
+          "pctile": 0.2663
         },
         "contested_shots_3pt": {
           "value": 0.92,
-          "pctile": 0.2431
+          "pctile": 0.25
         },
         "deflections": {
           "value": 2.75,
-          "pctile": 0.9006
+          "pctile": 0.9022
         },
         "charges_drawn": {
           "value": 0.0,
@@ -87,19 +249,19 @@
         },
         "screen_assists": {
           "value": 0.33,
-          "pctile": 0.453
+          "pctile": 0.4565
         },
         "screen_ast_pts": {
           "value": 0.71,
-          "pctile": 0.4199
+          "pctile": 0.4293
         },
         "loose_balls_recovered": {
           "value": 0.21,
-          "pctile": 0.2624
+          "pctile": 0.25
         },
         "box_outs": {
           "value": 0.21,
-          "pctile": 0.2155
+          "pctile": 0.2147
         },
         "pct_box_outs_off": {
           "value": 0.0,
@@ -107,169 +269,7 @@
         },
         "pct_box_outs_def": {
           "value": 1.0,
-          "pctile": 0.5691
-        }
-      },
-      "stl_p75": null,
-      "deflections_p75": null
-    },
-    {
-      "id": 1627777,
-      "name": "Georges Niang",
-      "gp": 24,
-      "mpg": 18.6,
-      "hustle": {
-        "contested_shots": {
-          "value": 2.21,
-          "pctile": 0.2597
-        },
-        "contested_shots_2pt": {
-          "value": 1.17,
-          "pctile": 0.2293
-        },
-        "contested_shots_3pt": {
-          "value": 1.04,
-          "pctile": 0.3122
-        },
-        "deflections": {
-          "value": 0.88,
-          "pctile": 0.1575
-        },
-        "charges_drawn": {
-          "value": 0.08,
-          "pctile": 0.8287
-        },
-        "screen_assists": {
-          "value": 0.58,
-          "pctile": 0.6685
-        },
-        "screen_ast_pts": {
-          "value": 1.54,
-          "pctile": 0.7017
-        },
-        "loose_balls_recovered": {
-          "value": 0.42,
-          "pctile": 0.6713
-        },
-        "box_outs": {
-          "value": 0.38,
-          "pctile": 0.4337
-        },
-        "pct_box_outs_off": {
-          "value": 0.222,
-          "pctile": 0.7127
-        },
-        "pct_box_outs_def": {
-          "value": 0.778,
-          "pctile": 0.2873
-        }
-      },
-      "stl_p75": null,
-      "deflections_p75": null
-    },
-    {
-      "id": 1641764,
-      "name": "Brandin Podziemski",
-      "gp": 23,
-      "mpg": 33.0,
-      "hustle": {
-        "contested_shots": {
-          "value": 3.13,
-          "pctile": 0.4558
-        },
-        "contested_shots_2pt": {
-          "value": 1.91,
-          "pctile": 0.5221
-        },
-        "contested_shots_3pt": {
-          "value": 1.22,
-          "pctile": 0.4171
-        },
-        "deflections": {
-          "value": 2.04,
-          "pctile": 0.7044
-        },
-        "charges_drawn": {
-          "value": 0.39,
-          "pctile": 0.9945
-        },
-        "screen_assists": {
-          "value": 0.57,
-          "pctile": 0.6575
-        },
-        "screen_ast_pts": {
-          "value": 1.35,
-          "pctile": 0.6602
-        },
-        "loose_balls_recovered": {
-          "value": 0.43,
-          "pctile": 0.7044
-        },
-        "box_outs": {
-          "value": 0.39,
-          "pctile": 0.4392
-        },
-        "pct_box_outs_off": {
-          "value": 0.222,
-          "pctile": 0.7127
-        },
-        "pct_box_outs_def": {
-          "value": 0.778,
-          "pctile": 0.2873
-        }
-      },
-      "stl_p75": null,
-      "deflections_p75": null
-    },
-    {
-      "id": 1629646,
-      "name": "Charles Bassey",
-      "gp": 23,
-      "mpg": 17.5,
-      "hustle": {
-        "contested_shots": {
-          "value": 3.48,
-          "pctile": 0.5414
-        },
-        "contested_shots_2pt": {
-          "value": 2.7,
-          "pctile": 0.7403
-        },
-        "contested_shots_3pt": {
-          "value": 0.78,
-          "pctile": 0.1878
-        },
-        "deflections": {
-          "value": 1.04,
-          "pctile": 0.2265
-        },
-        "charges_drawn": {
-          "value": 0.0,
-          "pctile": 0.0
-        },
-        "screen_assists": {
-          "value": 1.87,
-          "pctile": 0.8729
-        },
-        "screen_ast_pts": {
-          "value": 4.52,
-          "pctile": 0.8923
-        },
-        "loose_balls_recovered": {
-          "value": 0.3,
-          "pctile": 0.4365
-        },
-        "box_outs": {
-          "value": 1.04,
-          "pctile": 0.8177
-        },
-        "pct_box_outs_off": {
-          "value": 0.25,
-          "pctile": 0.7403
-        },
-        "pct_box_outs_def": {
-          "value": 0.75,
-          "pctile": 0.221
+          "pctile": 0.5842
         }
       },
       "stl_p75": null,
@@ -278,44 +278,44 @@
     {
       "id": 201143,
       "name": "Al Horford",
-      "gp": 22,
+      "gp": 23,
       "mpg": 16.3,
       "hustle": {
         "contested_shots": {
-          "value": 5.23,
-          "pctile": 0.8094
+          "value": 5.13,
+          "pctile": 0.8016
         },
         "contested_shots_2pt": {
-          "value": 3.64,
-          "pctile": 0.8564
+          "value": 3.57,
+          "pctile": 0.856
         },
         "contested_shots_3pt": {
-          "value": 1.59,
-          "pctile": 0.6436
+          "value": 1.57,
+          "pctile": 0.6332
         },
         "deflections": {
-          "value": 0.82,
-          "pctile": 0.1409
+          "value": 0.83,
+          "pctile": 0.144
         },
         "charges_drawn": {
           "value": 0.0,
           "pctile": 0.0
         },
         "screen_assists": {
-          "value": 1.09,
-          "pctile": 0.8094
+          "value": 1.04,
+          "pctile": 0.7935
         },
         "screen_ast_pts": {
-          "value": 2.55,
-          "pctile": 0.8122
+          "value": 2.43,
+          "pctile": 0.7989
         },
         "loose_balls_recovered": {
-          "value": 0.18,
-          "pctile": 0.2044
+          "value": 0.17,
+          "pctile": 0.1793
         },
         "box_outs": {
-          "value": 0.86,
-          "pctile": 0.768
+          "value": 0.83,
+          "pctile": 0.7609
         },
         "pct_box_outs_off": {
           "value": 0.0,
@@ -323,7 +323,7 @@
         },
         "pct_box_outs_def": {
           "value": 1.0,
-          "pctile": 0.5691
+          "pctile": 0.5842
         }
       },
       "stl_p75": null,
@@ -332,44 +332,44 @@
     {
       "id": 1627780,
       "name": "Gary Payton II",
-      "gp": 22,
-      "mpg": 13.8,
+      "gp": 23,
+      "mpg": 14.0,
       "hustle": {
         "contested_shots": {
-          "value": 1.23,
-          "pctile": 0.0387
+          "value": 1.22,
+          "pctile": 0.0435
         },
         "contested_shots_2pt": {
-          "value": 0.5,
-          "pctile": 0.0304
+          "value": 0.48,
+          "pctile": 0.0353
         },
         "contested_shots_3pt": {
-          "value": 0.73,
-          "pctile": 0.1464
+          "value": 0.74,
+          "pctile": 0.1658
         },
         "deflections": {
-          "value": 1.95,
-          "pctile": 0.6602
+          "value": 2.0,
+          "pctile": 0.6821
         },
         "charges_drawn": {
           "value": 0.0,
           "pctile": 0.0
         },
         "screen_assists": {
-          "value": 0.36,
-          "pctile": 0.4834
+          "value": 0.39,
+          "pctile": 0.519
         },
         "screen_ast_pts": {
-          "value": 0.91,
-          "pctile": 0.5166
+          "value": 1.0,
+          "pctile": 0.5353
         },
         "loose_balls_recovered": {
-          "value": 0.27,
-          "pctile": 0.3674
+          "value": 0.3,
+          "pctile": 0.4511
         },
         "box_outs": {
-          "value": 0.09,
-          "pctile": 0.0497
+          "value": 0.13,
+          "pctile": 0.0924
         },
         "pct_box_outs_off": {
           "value": 0.0,
@@ -377,7 +377,7 @@
         },
         "pct_box_outs_def": {
           "value": 1.0,
-          "pctile": 0.5691
+          "pctile": 0.5842
         }
       },
       "stl_p75": null,
@@ -386,44 +386,44 @@
     {
       "id": 1630611,
       "name": "Gui Santos",
-      "gp": 22,
-      "mpg": 19.8,
+      "gp": 23,
+      "mpg": 20.0,
       "hustle": {
         "contested_shots": {
-          "value": 3.36,
-          "pctile": 0.511
+          "value": 3.39,
+          "pctile": 0.5272
         },
         "contested_shots_2pt": {
-          "value": 1.68,
-          "pctile": 0.4365
+          "value": 1.7,
+          "pctile": 0.4375
         },
         "contested_shots_3pt": {
-          "value": 1.68,
-          "pctile": 0.6602
+          "value": 1.7,
+          "pctile": 0.6712
         },
         "deflections": {
-          "value": 1.32,
-          "pctile": 0.3398
+          "value": 1.26,
+          "pctile": 0.3261
         },
         "charges_drawn": {
           "value": 0.09,
-          "pctile": 0.8757
+          "pctile": 0.8777
         },
         "screen_assists": {
-          "value": 0.41,
-          "pctile": 0.5387
+          "value": 0.48,
+          "pctile": 0.5924
         },
         "screen_ast_pts": {
-          "value": 0.95,
-          "pctile": 0.5276
+          "value": 1.09,
+          "pctile": 0.5707
         },
         "loose_balls_recovered": {
-          "value": 0.59,
-          "pctile": 0.8923
+          "value": 0.57,
+          "pctile": 0.875
         },
         "box_outs": {
-          "value": 0.45,
-          "pctile": 0.4945
+          "value": 0.48,
+          "pctile": 0.538
         },
         "pct_box_outs_off": {
           "value": 0.0,
@@ -431,7 +431,7 @@
         },
         "pct_box_outs_def": {
           "value": 1.0,
-          "pctile": 0.5691
+          "pctile": 0.5842
         }
       },
       "stl_p75": null,
@@ -440,52 +440,52 @@
     {
       "id": 1642954,
       "name": "Will Richard",
-      "gp": 21,
-      "mpg": 19.0,
+      "gp": 22,
+      "mpg": 19.1,
       "hustle": {
         "contested_shots": {
-          "value": 2.29,
-          "pctile": 0.2762
+          "value": 2.41,
+          "pctile": 0.3016
         },
         "contested_shots_2pt": {
-          "value": 1.33,
-          "pctile": 0.3011
+          "value": 1.36,
+          "pctile": 0.3207
         },
         "contested_shots_3pt": {
-          "value": 0.95,
-          "pctile": 0.2514
+          "value": 1.05,
+          "pctile": 0.3152
         },
         "deflections": {
           "value": 2.14,
-          "pctile": 0.7597
+          "pctile": 0.7663
         },
         "charges_drawn": {
           "value": 0.0,
           "pctile": 0.0
         },
         "screen_assists": {
-          "value": 0.33,
-          "pctile": 0.453
+          "value": 0.32,
+          "pctile": 0.4538
         },
         "screen_ast_pts": {
-          "value": 0.81,
-          "pctile": 0.4807
+          "value": 0.77,
+          "pctile": 0.4674
         },
         "loose_balls_recovered": {
           "value": 0.14,
-          "pctile": 0.1298
+          "pctile": 0.1277
         },
         "box_outs": {
-          "value": 0.19,
-          "pctile": 0.1796
+          "value": 0.18,
+          "pctile": 0.1712
         },
         "pct_box_outs_off": {
           "value": 0.25,
-          "pctile": 0.7403
+          "pctile": 0.7337
         },
         "pct_box_outs_def": {
           "value": 0.75,
-          "pctile": 0.221
+          "pctile": 0.2228
         }
       },
       "stl_p75": null,
@@ -494,52 +494,52 @@
     {
       "id": 203110,
       "name": "Draymond Green",
-      "gp": 20,
-      "mpg": 26.0,
+      "gp": 21,
+      "mpg": 25.9,
       "hustle": {
         "contested_shots": {
-          "value": 6.55,
-          "pctile": 0.9227
+          "value": 6.38,
+          "pctile": 0.913
         },
         "contested_shots_2pt": {
-          "value": 3.95,
-          "pctile": 0.884
+          "value": 3.86,
+          "pctile": 0.8832
         },
         "contested_shots_3pt": {
-          "value": 2.6,
-          "pctile": 0.9309
+          "value": 2.52,
+          "pctile": 0.9266
         },
         "deflections": {
-          "value": 1.95,
-          "pctile": 0.6602
+          "value": 2.0,
+          "pctile": 0.6821
         },
         "charges_drawn": {
-          "value": 0.2,
-          "pctile": 0.9724
+          "value": 0.19,
+          "pctile": 0.9674
         },
         "screen_assists": {
-          "value": 2.35,
-          "pctile": 0.9392
+          "value": 2.29,
+          "pctile": 0.9293
         },
         "screen_ast_pts": {
-          "value": 6.4,
-          "pctile": 0.953
+          "value": 6.24,
+          "pctile": 0.9511
         },
         "loose_balls_recovered": {
-          "value": 0.25,
-          "pctile": 0.3287
+          "value": 0.29,
+          "pctile": 0.4022
         },
         "box_outs": {
           "value": 1.1,
-          "pctile": 0.8287
+          "pctile": 0.8288
         },
         "pct_box_outs_off": {
-          "value": 0.182,
-          "pctile": 0.6547
+          "value": 0.217,
+          "pctile": 0.7038
         },
         "pct_box_outs_def": {
-          "value": 0.818,
-          "pctile": 0.3425
+          "value": 0.783,
+          "pctile": 0.3098
         }
       },
       "stl_p75": null,
@@ -548,44 +548,44 @@
     {
       "id": 1630314,
       "name": "Brandon Williams",
-      "gp": 16,
+      "gp": 17,
       "mpg": 16.6,
       "hustle": {
         "contested_shots": {
-          "value": 2.31,
-          "pctile": 0.2873
+          "value": 2.29,
+          "pctile": 0.2745
         },
         "contested_shots_2pt": {
-          "value": 1.25,
-          "pctile": 0.2597
+          "value": 1.24,
+          "pctile": 0.2609
         },
         "contested_shots_3pt": {
           "value": 1.06,
-          "pctile": 0.326
+          "pctile": 0.3207
         },
         "deflections": {
-          "value": 1.19,
-          "pctile": 0.2928
+          "value": 1.24,
+          "pctile": 0.3179
         },
         "charges_drawn": {
           "value": 0.06,
-          "pctile": 0.7956
+          "pctile": 0.7989
         },
         "screen_assists": {
-          "value": 0.06,
-          "pctile": 0.0525
+          "value": 0.12,
+          "pctile": 0.1359
         },
         "screen_ast_pts": {
-          "value": 0.13,
-          "pctile": 0.0525
+          "value": 0.24,
+          "pctile": 0.1114
         },
         "loose_balls_recovered": {
-          "value": 0.56,
-          "pctile": 0.8536
+          "value": 0.53,
+          "pctile": 0.8397
         },
         "box_outs": {
           "value": 0.06,
-          "pctile": 0.0193
+          "pctile": 0.0245
         },
         "pct_box_outs_off": {
           "value": 0.0,
@@ -593,7 +593,61 @@
         },
         "pct_box_outs_def": {
           "value": 1.0,
-          "pctile": 0.5691
+          "pctile": 0.5842
+        }
+      },
+      "stl_p75": null,
+      "deflections_p75": null
+    },
+    {
+      "id": 1643633,
+      "name": "Graham Ike",
+      "gp": 14,
+      "mpg": 9.2,
+      "hustle": {
+        "contested_shots": {
+          "value": 2.71,
+          "pctile": 0.3696
+        },
+        "contested_shots_2pt": {
+          "value": 2.36,
+          "pctile": 0.6467
+        },
+        "contested_shots_3pt": {
+          "value": 0.36,
+          "pctile": 0.0299
+        },
+        "deflections": {
+          "value": 0.57,
+          "pctile": 0.0679
+        },
+        "charges_drawn": {
+          "value": 0.0,
+          "pctile": 0.0
+        },
+        "screen_assists": {
+          "value": 0.93,
+          "pctile": 0.7772
+        },
+        "screen_ast_pts": {
+          "value": 2.29,
+          "pctile": 0.7853
+        },
+        "loose_balls_recovered": {
+          "value": 0.14,
+          "pctile": 0.1277
+        },
+        "box_outs": {
+          "value": 0.36,
+          "pctile": 0.4212
+        },
+        "pct_box_outs_off": {
+          "value": 0.2,
+          "pctile": 0.6712
+        },
+        "pct_box_outs_def": {
+          "value": 0.8,
+          "pctile": 0.3207
         }
       },
       "stl_p75": null,
@@ -607,39 +661,39 @@
       "hustle": {
         "contested_shots": {
           "value": 2.57,
-          "pctile": 0.3398
+          "pctile": 0.3478
         },
         "contested_shots_2pt": {
           "value": 1.07,
-          "pctile": 0.1961
+          "pctile": 0.1984
         },
         "contested_shots_3pt": {
           "value": 1.5,
-          "pctile": 0.5746
+          "pctile": 0.5897
         },
         "deflections": {
           "value": 1.57,
-          "pctile": 0.489
+          "pctile": 0.4864
         },
         "charges_drawn": {
           "value": 0.14,
-          "pctile": 0.9475
+          "pctile": 0.9484
         },
         "screen_assists": {
           "value": 0.64,
-          "pctile": 0.6934
+          "pctile": 0.6957
         },
         "screen_ast_pts": {
           "value": 1.29,
-          "pctile": 0.6436
+          "pctile": 0.644
         },
         "loose_balls_recovered": {
           "value": 0.29,
-          "pctile": 0.4061
+          "pctile": 0.4022
         },
         "box_outs": {
           "value": 0.07,
-          "pctile": 0.0276
+          "pctile": 0.0299
         },
         "pct_box_outs_off": {
           "value": 0.0,
@@ -647,61 +701,61 @@
         },
         "pct_box_outs_def": {
           "value": 1.0,
-          "pctile": 0.5691
+          "pctile": 0.5842
         }
       },
       "stl_p75": null,
       "deflections_p75": null
     },
     {
-      "id": 1643633,
-      "name": "Graham Ike",
-      "gp": 13,
-      "mpg": 9.5,
+      "id": 1642502,
+      "name": "Malevy Leons",
+      "gp": 9,
+      "mpg": 6.8,
       "hustle": {
         "contested_shots": {
-          "value": 2.92,
-          "pctile": 0.4033
+          "value": 1.22,
+          "pctile": 0.0435
         },
         "contested_shots_2pt": {
-          "value": 2.54,
-          "pctile": 0.6989
+          "value": 1.22,
+          "pctile": 0.2554
         },
         "contested_shots_3pt": {
-          "value": 0.38,
-          "pctile": 0.0304
+          "value": 0.0,
+          "pctile": 0.0
         },
         "deflections": {
-          "value": 0.62,
-          "pctile": 0.0829
+          "value": 1.11,
+          "pctile": 0.2609
         },
         "charges_drawn": {
           "value": 0.0,
           "pctile": 0.0
         },
         "screen_assists": {
-          "value": 1.0,
-          "pctile": 0.7956
+          "value": 0.0,
+          "pctile": 0.0
         },
         "screen_ast_pts": {
-          "value": 2.46,
-          "pctile": 0.8011
+          "value": 0.0,
+          "pctile": 0.0
         },
         "loose_balls_recovered": {
-          "value": 0.15,
-          "pctile": 0.1464
+          "value": 0.11,
+          "pctile": 0.0951
         },
         "box_outs": {
-          "value": 0.31,
-          "pctile": 0.3729
+          "value": 0.0,
+          "pctile": 0.0
         },
         "pct_box_outs_off": {
           "value": 0.0,
           "pctile": 0.0
         },
         "pct_box_outs_def": {
-          "value": 1.0,
-          "pctile": 0.5691
+          "value": 0.0,
+          "pctile": 0.0
         }
       },
       "stl_p75": null,
@@ -723,7 +777,7 @@
         },
         "contested_shots_3pt": {
           "value": 0.38,
-          "pctile": 0.0304
+          "pctile": 0.0353
         },
         "deflections": {
           "value": 0.13,
@@ -735,19 +789,19 @@
         },
         "screen_assists": {
           "value": 0.25,
-          "pctile": 0.3343
+          "pctile": 0.3397
         },
         "screen_ast_pts": {
           "value": 0.63,
-          "pctile": 0.3785
+          "pctile": 0.3804
         },
         "loose_balls_recovered": {
           "value": 0.25,
-          "pctile": 0.3287
+          "pctile": 0.3207
         },
         "box_outs": {
           "value": 0.38,
-          "pctile": 0.4337
+          "pctile": 0.4375
         },
         "pct_box_outs_off": {
           "value": 0.0,
@@ -755,61 +809,7 @@
         },
         "pct_box_outs_def": {
           "value": 1.0,
-          "pctile": 0.5691
-        }
-      },
-      "stl_p75": null,
-      "deflections_p75": null
-    },
-    {
-      "id": 1642502,
-      "name": "Malevy Leons",
-      "gp": 8,
-      "mpg": 6.8,
-      "hustle": {
-        "contested_shots": {
-          "value": 1.13,
-          "pctile": 0.0359
-        },
-        "contested_shots_2pt": {
-          "value": 1.13,
-          "pctile": 0.2072
-        },
-        "contested_shots_3pt": {
-          "value": 0.0,
-          "pctile": 0.0
-        },
-        "deflections": {
-          "value": 0.88,
-          "pctile": 0.1575
-        },
-        "charges_drawn": {
-          "value": 0.0,
-          "pctile": 0.0
-        },
-        "screen_assists": {
-          "value": 0.0,
-          "pctile": 0.0
-        },
-        "screen_ast_pts": {
-          "value": 0.0,
-          "pctile": 0.0
-        },
-        "loose_balls_recovered": {
-          "value": 0.13,
-          "pctile": 0.105
-        },
-        "box_outs": {
-          "value": 0.0,
-          "pctile": 0.0
-        },
-        "pct_box_outs_off": {
-          "value": 0.0,
-          "pctile": 0.0
-        },
-        "pct_box_outs_def": {
-          "value": 0.0,
-          "pctile": 0.0
+          "pctile": 0.5842
         }
       },
       "stl_p75": null,
