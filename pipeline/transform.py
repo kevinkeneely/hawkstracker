@@ -185,7 +185,15 @@ PCTILE_STATS_ADV = {
 
 # Minimum total minutes played (mpg * gp) for a player to be "qualified".
 # Below this threshold, UI greys out the cells to signal small sample size.
-MIN_PLAYED_THRESHOLD = 150
+# Season-aware: current season gets a lower bar (early-season rosters are
+# still shaking out); completed seasons get a 1000-min floor (~12 min/game
+# across 82 games) so only real rotation players stay un-faded. Add an
+# entry to MIN_PLAYED_BY_SEASON when a season closes out.
+MIN_PLAYED_DEFAULT = 250
+MIN_PLAYED_BY_SEASON = {
+    '2025-26': 1000,
+}
+MIN_PLAYED_THRESHOLD = MIN_PLAYED_BY_SEASON.get(SEASON, MIN_PLAYED_DEFAULT)
 
 # Counting stats that convert meaningfully to Per 36. Percentages don't change.
 PER_36_STATS = ["ppg", "rpg", "orpg", "drpg", "apg", "spg", "bpg", "tov"]
