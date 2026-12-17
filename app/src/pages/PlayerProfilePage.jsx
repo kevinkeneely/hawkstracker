@@ -1019,7 +1019,8 @@ function NonHawksProfile({ playerId, season, leagueBaseline }) {
       safeJsonFetch(`/playmaking_tracking/${teamId}-${season}.json`),
       safeJsonFetch(`/hustle/${teamId}-${season}.json`),
       safeJsonFetch(`/team_player_stats-${teamId}-${season}.json`),
-    ]).then(([shoot, def, play, hust, stats]) => {
+      safeJsonFetch(`/hawksData-${season}.json`),
+    ]).then(([shoot, def, play, hust, stats, hawksData]) => {
       if (cancelled) return
       setShootingTracking(pick(shoot, 'shooting_tracking'))
       setDefenseTracking(pick(def, 'defense_tracking'))
@@ -1028,9 +1029,26 @@ function NonHawksProfile({ playerId, season, leagueBaseline }) {
       // Per-team stats file keys players by `.id` (same as league_leaderboards),
       // and each row IS the full trad+adv stats block — no sub-key pick like
       // the tracking files. Grab the whole row for this player.
+      // hawksData fallback for Hawks-custom metrics that may be null in
+      // team_player_stats when the player's current-team sample is too
+      // small (e.g., mid-season-traded Hawks players: their WAS/other-team
+      // file has null for FFOS/PIS pctiles because of threshold-gated
+      // computation on a 5-game sample). If the player was on the Hawks
+      // at any point this season (they appear in hawksData), use the
+      // hawksData values to fill in nulls on their team_player_stats
+      // entry. Does NOT overwrite non-null values from team_player_stats.
+      const hawksEntry = hawksData?.players?.find((p) => p.id === playerId)
+      const mergeHawksNulls = (base) => {
+        if (!hawksEntry || !base) return base
+        const out = { ...base }
+        for (const [k, v] of Object.entries(hawksEntry)) {
+          if (out[k] == null && v != null) out[k] = v
+        }
+        return out
+      }
       const primaryEntry = stats?.players?.find((p) => p.id === playerId)
       if (primaryEntry) {
-        setPlayerStats(primaryEntry)
+        setPlayerStats(mergeHawksNulls(primaryEntry))
         return
       }
       // Fallback for mid-season trades: when the roster says a player is on
@@ -1053,7 +1071,7 @@ function NonHawksProfile({ playerId, season, leagueBaseline }) {
         for (const file of files) {
           const entry = file?.players?.find((p) => p.id === playerId)
           if (entry) {
-            setPlayerStats(entry)
+            setPlayerStats(mergeHawksNulls(entry))
             return
           }
         }
