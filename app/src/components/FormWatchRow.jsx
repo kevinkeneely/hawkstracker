@@ -36,12 +36,20 @@ const WINDOW = 5
 const MIN_GAMES = 3        // need this many games played to be eligible
 const MIN_WINDOW_GAMES = 3 // need this many of the last 5 to have real attempts
 
-// Season-games qualifier. 250 min ≈ ~12-13 games of rotation play early in
-// the season; keeps 1-of-1 shooters off the board without benching the deep
-// bench. REVISIT as the season progresses — bump to 500 around the ~30-game
-// mark, then 1000 by the all-star break, so the floor tracks "qualified
-// rotation player" rather than a fixed count.
-const MIN_MINUTES = 250
+// Season-games qualifier. The floor scales with how far along the season
+// is, so we don't give a 1-of-1 shooter the hot spot. For the current
+// season we start at 250 min (~12-13 rotation games) and REVISIT as the
+// season progresses — bump to 500 around the ~30-game mark, then 1000
+// by the all-star break. Completed seasons get a 1000-min floor (~12
+// min/game across 82 games = real rotation player). Add an entry to
+// MIN_MINUTES_BY_SEASON when a season closes out.
+const MIN_MINUTES_DEFAULT = 250
+const MIN_MINUTES_BY_SEASON = {
+  '2025-26': 1000,
+}
+function minMinutesFor(season) {
+  return MIN_MINUTES_BY_SEASON[season] ?? MIN_MINUTES_DEFAULT
+}
 
 function mean(xs) {
   if (!xs.length) return null
@@ -59,13 +67,13 @@ function sumMinutes(games) {
  * delta }. Returns an array sorted descending by delta (hot first,
  * cold last).
  */
-function computeForStat(players, stat) {
+function computeForStat(players, stat, minMinutes) {
   const agg = AGG_BY_KEY[stat.key]
   const out = []
   for (const p of players) {
     const games = p.games || []
     if (games.length < MIN_GAMES) continue
-    if (sumMinutes(games) < MIN_MINUTES) continue
+    if (sumMinutes(games) < minMinutes) continue
 
     const window = games.slice(-WINDOW)
 
@@ -151,14 +159,15 @@ function FormWatchCard({ callout }) {
   )
 }
 
-export default function FormWatchRow({ gameLogs, teamTricodes, picked, onPick, nicknameFor }) {
+export default function FormWatchRow({ gameLogs, teamTricodes, picked, onPick, nicknameFor, season }) {
   const [activeKey, setActiveKey] = useState(WATCH_STATS[0].key)
   const activeStat = WATCH_STATS.find((s) => s.key === activeKey) || WATCH_STATS[0]
 
   const players = gameLogs?.players || []
+  const minMinutes = minMinutesFor(season)
   const ranked = useMemo(
-    () => computeForStat(players, activeStat),
-    [players, activeStat],
+    () => computeForStat(players, activeStat, minMinutes),
+    [players, activeStat, minMinutes],
   )
 
   // Top 3 hot (positive deltas) and bottom 3 cold (negative deltas). If a
@@ -215,7 +224,7 @@ export default function FormWatchRow({ gameLogs, teamTricodes, picked, onPick, n
       </div>
       {hot.length === 0 && cold.length === 0 ? (
         <p className="form-watch-empty">
-          Not enough qualifying players yet (min {MIN_MINUTES} minutes). Check back after a few more games.
+          Not enough qualifying players yet (min {minMinutes} minutes). Check back after a few more games.
         </p>
       ) : (
         <div className="form-watch-grid">

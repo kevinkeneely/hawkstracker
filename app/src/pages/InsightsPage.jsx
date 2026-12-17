@@ -120,6 +120,7 @@ export default function InsightsPage({ leagueLeaderboards, season }) {
               picked={picked}
               onPick={setPicked}
               nicknameFor={nicknameFor}
+              season={season}
             />
           )}
         </div>
