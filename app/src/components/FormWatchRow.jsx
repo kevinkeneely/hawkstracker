@@ -1,129 +1,93 @@
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import TrendSparkline from './TrendSparkline'
+import InfoTip from './InfoTip'
 import { PLAYER_STATS } from '../pages/TrendsPage'
 
 // Look up the Trends tab's attempt-weighted aggregator for a given stat key,
-// so Form Watch's season + last-5 numbers match the Trends tab and the
-// rest of the site exactly. Percentages like TS% / eFG% / 3P% must sum
-// makes and attempts across games, NOT average per-game percentages —
-// the simple-mean approach reads 0/0 shooting nights as 0% and drags the
-// season number down (previously surfaced Kingston Flemings TS% as 52.6%
-// when the real season value is 59.7%). For raw per-game counts (pts,
-// reb, ast, stl, blk) a simple mean is correct, which is what the
-// fallback below does.
+// so Hot & Cold's season + last-5 numbers match the Trends tab exactly.
+// Percentages (FG% / 3P% / eFG% / TS%) must sum makes and attempts across
+// games, NOT average per-game percentages — a simple mean reads 0/0 nights
+// as 0% and drags the season number down.
 const AGG_BY_KEY = Object.fromEntries(
   PLAYER_STATS.map((s) => [s.key, s.aggregate]),
 )
 
 /**
- * Form Watch — a short row of "who's trending up/down right now" cards.
+ * Hot & Cold — top 3 hottest + bottom 3 coldest players on one shooting
+ * stat, by Last-5-games avg vs season avg. Team-scoped (reads the team
+ * game-logs file passed in from InsightsPage).
  *
- * For each player on the passed-in `gameLogs.players`, computes their
- * Last-5-game average minus their season average for each tracked stat.
- * Ranks by magnitude relative to a per-stat threshold ("exceedance").
- * Picks the top 3 hot + top 2 cold and renders as linked cards with a
- * mini sparkline.
- *
- * Data source: a `gameLogs` prop shaped like /game_logs-<season>.json OR
- * /team_game_logs/<team_id>-<season>.json (same shape by design). As of
- * Dec 5, 2026 the Insights tab passes per-team game logs so the widget
- * is team-aware; the caller controls which team by picking the right file.
+ * V2 (Dec 16, 2026 — Kevin's restructure): switched from 8-stat cross-stat
+ * ranking to 4 toggleable shooting stats (FG% / 3P% / eFG% / TS%), with
+ * each toggle showing a dedicated 3-hot + 3-cold view. League-wide
+ * leaderboard version parked for the forthcoming home page.
  */
 
-// The eight stats we watch. `key` is the field name on each game entry;
-// `format` matches TrendSparkline's formatter; `label` is the chip text;
-// `threshold` is the deviation magnitude at which a streak becomes a
-// "callout" — expressed in the stat's natural units (points, pp, etc.).
-// All starting values — tune after we see what the widget surfaces.
+// Only shooting stats now — order matters, FG% is the default (leftmost).
 const WATCH_STATS = [
-  { key: 'pts',     label: 'PPG',  format: 'num', threshold: 3.0 },
-  { key: 'reb',     label: 'RPG',  format: 'num', threshold: 1.5 },
-  { key: 'ast',     label: 'APG',  format: 'num', threshold: 1.5 },
-  { key: 'stl',     label: 'SPG',  format: 'num', threshold: 0.7 },
-  { key: 'blk',     label: 'BPG',  format: 'num', threshold: 0.5 },
-  { key: 'ts_pct',  label: 'TS%',  format: 'pct', threshold: 0.04, skipKey: 'fga' },
-  { key: 'efg_pct', label: 'eFG%', format: 'pct', threshold: 0.04, skipKey: 'fga' },
-  { key: 'fg3_pct', label: '3P%',  format: 'pct', threshold: 0.06, skipKey: 'fg3a' },
+  { key: 'fg_pct',  label: 'FG%',  format: 'pct', skipKey: 'fga'  },
+  { key: 'fg3_pct', label: '3P%',  format: 'pct', skipKey: 'fg3a' },
+  { key: 'efg_pct', label: 'eFG%', format: 'pct', skipKey: 'fga'  },
+  { key: 'ts_pct',  label: 'TS%',  format: 'pct', skipKey: 'fga'  },
 ]
 
 const WINDOW = 5
-const MIN_GAMES = 3  // need at least this many games played to be eligible
+const MIN_GAMES = 3        // need this many games played to be eligible
+const MIN_WINDOW_GAMES = 3 // need this many of the last 5 to have real attempts
+
+// Season-games qualifier. 250 min ≈ ~12-13 games of rotation play early in
+// the season; keeps 1-of-1 shooters off the board without benching the deep
+// bench. REVISIT as the season progresses — bump to 500 around the ~30-game
+// mark, then 1000 by the all-star break, so the floor tracks "qualified
+// rotation player" rather than a fixed count.
+const MIN_MINUTES = 250
 
 function mean(xs) {
   if (!xs.length) return null
   return xs.reduce((a, b) => a + b, 0) / xs.length
 }
 
+function sumMinutes(games) {
+  let total = 0
+  for (const g of games) total += Number(g.min) || 0
+  return total
+}
+
 /**
- * Compute every eligible (player, stat) candidate and its deviation.
- * Returns an array of { player, stat, seasonAvg, windowAvg, delta,
- * exceedance } where exceedance = delta / threshold (so values > 1 mean
- * "beyond the trigger magnitude").
+ * For one stat, compute every eligible player's { seasonAvg, windowAvg,
+ * delta }. Returns an array sorted descending by delta (hot first,
+ * cold last).
  */
-function computeCandidates(players) {
+function computeForStat(players, stat) {
+  const agg = AGG_BY_KEY[stat.key]
   const out = []
   for (const p of players) {
     const games = p.games || []
     if (games.length < MIN_GAMES) continue
-    const window = games.slice(-WINDOW)
-    if (window.length < MIN_GAMES) continue
-    for (const stat of WATCH_STATS) {
-      // Use the Trends tab's attempt-weighted aggregator when one exists
-      // for this stat; otherwise fall back to a simple mean (correct for
-      // raw per-game counts like pts/reb/ast/stl/blk).
-      const agg = AGG_BY_KEY[stat.key]
-      // For min-sample checks, count games that contributed to the stat:
-      // percentages drop zero-attempt games; raw counts drop nulls only.
-      const eligibleSeason = games.filter(
-        (g) => g[stat.key] != null && (!stat.skipKey || g[stat.skipKey] > 0),
-      )
-      const eligibleWindow = window.filter(
-        (g) => g[stat.key] != null && (!stat.skipKey || g[stat.skipKey] > 0),
-      )
-      if (eligibleSeason.length < MIN_GAMES || eligibleWindow.length < MIN_GAMES) continue
-      const seasonAvg = agg
-        ? agg(games)
-        : mean(eligibleSeason.map((g) => g[stat.key]))
-      const windowAvg = agg
-        ? agg(window)
-        : mean(eligibleWindow.map((g) => g[stat.key]))
-      if (seasonAvg == null || windowAvg == null) continue
-      const delta = windowAvg - seasonAvg
-      const exceedance = delta / stat.threshold
-      if (Math.abs(exceedance) < 1) continue
-      out.push({ player: p, stat, seasonAvg, windowAvg, delta, exceedance })
-    }
-  }
-  return out
-}
+    if (sumMinutes(games) < MIN_MINUTES) continue
 
-/**
- * Pick 3 hottest + 2 coldest from the candidate pool, with a one-per-player
- * cap so a single streaky player doesn't take over the row.
- */
-function pickCallouts(candidates) {
-  const byPlayer = new Map()
-  for (const c of candidates) {
-    const cur = byPlayer.get(c.player.id)
-    // Keep the player's single most-extreme (by |exceedance|) candidate
-    if (!cur || Math.abs(c.exceedance) > Math.abs(cur.exceedance)) {
-      byPlayer.set(c.player.id, c)
-    }
+    const window = games.slice(-WINDOW)
+
+    const eligibleSeason = games.filter(
+      (g) => g[stat.key] != null && (!stat.skipKey || g[stat.skipKey] > 0),
+    )
+    const eligibleWindow = window.filter(
+      (g) => g[stat.key] != null && (!stat.skipKey || g[stat.skipKey] > 0),
+    )
+    if (eligibleSeason.length < MIN_GAMES) continue
+    if (eligibleWindow.length < MIN_WINDOW_GAMES) continue
+
+    const seasonAvg = agg ? agg(games) : mean(eligibleSeason.map((g) => g[stat.key]))
+    const windowAvg = agg ? agg(window) : mean(eligibleWindow.map((g) => g[stat.key]))
+    if (seasonAvg == null || windowAvg == null) continue
+
+    const delta = windowAvg - seasonAvg
+    out.push({ player: p, stat, seasonAvg, windowAvg, delta })
   }
-  const deduped = [...byPlayer.values()]
-  const hot = deduped.filter((c) => c.exceedance > 0).sort((a, b) => b.exceedance - a.exceedance)
-  const cold = deduped.filter((c) => c.exceedance < 0).sort((a, b) => a.exceedance - b.exceedance)
-  // Target: 3 hot + 2 cold, but backfill from the other side if we come up short.
-  const picked = []
-  picked.push(...hot.slice(0, 3))
-  picked.push(...cold.slice(0, 2))
-  if (picked.length < 5) {
-    const extra = picked.length < 5 ? (hot.slice(3).concat(cold.slice(2))).sort(
-      (a, b) => Math.abs(b.exceedance) - Math.abs(a.exceedance),
-    ) : []
-    picked.push(...extra.slice(0, 5 - picked.length))
-  }
-  return picked
+  // Sort hot → cold (largest positive delta first).
+  out.sort((a, b) => b.delta - a.delta)
+  return out
 }
 
 function formatValue(v, format) {
@@ -144,8 +108,6 @@ function FormWatchCard({ callout }) {
   const isHot = delta > 0
   const stateClass = isHot ? 'form-watch-hot' : 'form-watch-cold'
   const sparkColor = isHot ? 'var(--rank-good-text)' : 'var(--rank-bad-text)'
-  // Sparkline series: null out zero-attempt games on % stats so a non-shooting
-  // night doesn't dip the line to 0% (same pattern as PlayerTrendRow).
   const series = (player.games || []).map((g) => ({
     value: stat.skipKey && !(g[stat.skipKey] > 0) ? null : g[stat.key],
     date: g.date,
@@ -189,35 +151,96 @@ function FormWatchCard({ callout }) {
   )
 }
 
-export default function FormWatchRow({ gameLogs }) {
+export default function FormWatchRow({ gameLogs, teamTricodes, picked, onPick, nicknameFor }) {
+  const [activeKey, setActiveKey] = useState(WATCH_STATS[0].key)
+  const activeStat = WATCH_STATS.find((s) => s.key === activeKey) || WATCH_STATS[0]
+
+  const players = gameLogs?.players || []
+  const ranked = useMemo(
+    () => computeForStat(players, activeStat),
+    [players, activeStat],
+  )
+
+  // Top 3 hot (positive deltas) and bottom 3 cold (negative deltas). If a
+  // side has fewer than 3, render fewer — no backfill from the other side
+  // (that would misrepresent "coldest").
+  const hot = ranked.filter((c) => c.delta > 0).slice(0, 3)
+  const cold = ranked.filter((c) => c.delta < 0).slice(-3).reverse()
+
   if (!gameLogs?.players) return null
-  const players = gameLogs.players
-  const candidates = computeCandidates(players)
-  const callouts = pickCallouts(candidates)
-  if (!callouts.length) {
-    return (
-      <section className="form-watch-section">
-        <div className="form-watch-head">
-          <h2>Hot &amp; Cold</h2>
-          <span className="form-watch-sub">Last {WINDOW} games vs season</span>
-        </div>
-        <p className="form-watch-empty">
-          Not enough game data yet to surface notable streaks. Check back after a few more games.
-        </p>
-      </section>
-    )
-  }
+
   return (
     <section className="form-watch-section">
       <div className="form-watch-head">
-        <h2>Hot &amp; Cold</h2>
+        <h3 className="rc-title">
+          Hot &amp; Cold
+          <InfoTip label="About Hot & Cold">
+            Shows players whose shooting has most <strong>changed</strong> over
+            their last 5 games vs their season average — not the absolute best
+            or worst shooters. A player at 70% all year who shoots 70% in their
+            last 5 won't appear; this widget surfaces movement, not leaders.
+            Min 250 minutes on the season.
+          </InfoTip>
+        </h3>
         <span className="form-watch-sub">Last {WINDOW} games vs season</span>
       </div>
-      <div className="form-watch-row">
-        {callouts.map((c) => (
-          <FormWatchCard key={`${c.player.id}-${c.stat.key}`} callout={c} />
+      {teamTricodes && teamTricodes.length > 0 && (
+        <div className="insights-pill-row form-watch-pill-row" role="tablist" aria-label="Filter Hot & Cold by team">
+          {teamTricodes.map((tc) => (
+            <button
+              key={tc}
+              type="button"
+              role="tab"
+              aria-selected={tc === picked}
+              className={`insights-pill${tc === picked ? ' active' : ''}`}
+              onClick={() => onPick && onPick(tc)}
+              title={nicknameFor ? nicknameFor(tc) : tc}
+            >
+              {tc}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="league-standings-toggle form-watch-toggle">
+        {WATCH_STATS.map((s) => (
+          <button
+            key={s.key}
+            type="button"
+            className={`lsw-toggle-btn${s.key === activeKey ? ' is-active' : ''}`}
+            onClick={() => setActiveKey(s.key)}
+          >
+            {s.label}
+          </button>
         ))}
       </div>
+      {hot.length === 0 && cold.length === 0 ? (
+        <p className="form-watch-empty">
+          Not enough qualifying players yet (min {MIN_MINUTES} minutes). Check back after a few more games.
+        </p>
+      ) : (
+        <div className="form-watch-grid">
+          {hot.length > 0 && (
+            <div className="form-watch-col">
+              <div className="form-watch-subhead">Hottest</div>
+              <div className="form-watch-row">
+                {hot.map((c) => (
+                  <FormWatchCard key={`hot-${c.player.id}`} callout={c} />
+                ))}
+              </div>
+            </div>
+          )}
+          {cold.length > 0 && (
+            <div className="form-watch-col">
+              <div className="form-watch-subhead">Coldest</div>
+              <div className="form-watch-row">
+                {cold.map((c) => (
+                  <FormWatchCard key={`cold-${c.player.id}`} callout={c} />
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
     </section>
   )
 }

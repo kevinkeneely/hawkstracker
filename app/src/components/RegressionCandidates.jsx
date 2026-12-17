@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ScatterChart, Scatter, XAxis, YAxis, CartesianGrid, Tooltip, ReferenceLine, ReferenceDot, ResponsiveContainer, Cell, LabelList } from 'recharts'
+import InfoTip from './InfoTip'
 
 /**
  * Regression Candidates — flags players whose actual shooting is far from
@@ -250,13 +251,15 @@ export default function RegressionCandidates({ teamPlayers, leaguePlayers, teamT
     <section className="rc-section">
       <header className="rc-head">
         <div>
-          <h3 className="rc-title">Regression Candidates</h3>
-          <p className="rc-sub">
-            Actual eFG% vs expected eFG% from the player's shot distribution ×
-            league average per zone. Positive Δ = overperforming (likely to
-            cool off). Negative Δ = underperforming (likely to heat up).
-            Min {MIN_FGA} FGA on the season.
-          </p>
+          <h3 className="rc-title">
+            Regression Candidates
+            <InfoTip label="About Regression Candidates">
+              Actual eFG% vs expected eFG% from the player's shot distribution
+              × league average per zone. Positive Δ = overperforming (likely
+              to cool off). Negative Δ = underperforming (likely to heat up).
+              Min {MIN_FGA} FGA on the season.
+            </InfoTip>
+          </h3>
         </div>
         <div className="rc-tabs" role="tablist" aria-label="Regression candidates scope">
           <button

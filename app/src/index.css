@@ -4667,12 +4667,6 @@ header {
   margin-bottom: 12px;
 }
 
-.form-watch-head h2 {
-  margin: 0;
-  font-size: 18px;
-  color: var(--text-h);
-}
-
 .form-watch-sub {
   font-size: 12px;
   color: var(--text-dim);
@@ -4680,7 +4674,7 @@ header {
 
 .form-watch-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  grid-template-columns: 1fr;
   gap: 12px;
 }
 
@@ -8371,4 +8365,77 @@ body.light-mode .rapm-table th.rapm-col-name,
   font-size: 13px;
   font-style: italic;
   list-style: none;
+}
+
+/* Hot & Cold 2-column layout (Dec 16, 2026): Hottest left, Coldest right.
+ * Auto-fit falls back to one column under ~520px total widget width. */
+.form-watch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+.form-watch-col .form-watch-subhead {
+  margin-top: 10px;
+}
+
+/* ─── InfoTip — reusable ⓘ info-icon tooltip (Dec 16, 2026) ──────────────
+ * Tap-to-toggle on desktop + mobile. Used by Hot & Cold and Regression
+ * Candidates widget titles to replace / avoid inline methodology
+ * paragraphs. */
+.info-tip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.info-tip-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 0.95em;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.12s ease, color 0.12s ease;
+}
+.info-tip-btn:hover,
+.info-tip-btn[aria-expanded="true"] {
+  opacity: 1;
+  color: var(--text);
+}
+.info-tip-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 50;
+  width: min(320px, 90vw);
+  background: var(--card-bg, var(--bg));
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: normal;
+  text-transform: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Spacing for the team pill row now that it lives INSIDE FormWatchRow
+ * (Dec 16, 2026): small gap between the title block and the pills. */
+.form-watch-pill-row {
+  margin: 8px 0 10px;
+}
+
+/* CustomDropdown: the <ul> inside .custom-dropdown-menu was inheriting
+ * browser-default bullets because list-style:none was set on the wrapper
+ * div, not the ul itself. (Dec 16, 2026 catch.) */
+.custom-dropdown-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }

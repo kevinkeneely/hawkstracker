@@ -111,25 +111,16 @@ export default function InsightsPage({ leagueLeaderboards, season }) {
           )}
         </div>
         <div className="insights-formwatch-col">
-          <div className="insights-pill-row" role="tablist" aria-label="Filter Form Watch by team">
-            {TEAM_TRICODES.map((tc) => (
-              <button
-                key={tc}
-                type="button"
-                role="tab"
-                aria-selected={tc === picked}
-                className={`insights-pill${tc === picked ? ' active' : ''}`}
-                onClick={() => setPicked(tc)}
-                title={nicknameFor(tc)}
-              >
-                {tc}
-              </button>
-            ))}
-          </div>
           {!loaded ? (
             <p className="form-watch-empty">Loading…</p>
           ) : (
-            <FormWatchRow gameLogs={gameLogs} />
+            <FormWatchRow
+              gameLogs={gameLogs}
+              teamTricodes={TEAM_TRICODES}
+              picked={picked}
+              onPick={setPicked}
+              nicknameFor={nicknameFor}
+            />
           )}
         </div>
       </div>
