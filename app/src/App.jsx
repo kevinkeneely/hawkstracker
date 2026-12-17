@@ -291,7 +291,7 @@ function App() {
         {!error && !loaded && <p>Loading…</p>}
         {loaded && (
           <Routes>
-            <Route path="/" element={<LeagueHomePage standingsData={standingsData} teamData={teamData} season={season} />} />
+            <Route path="/" element={<LeagueHomePage standingsData={standingsData} teamData={teamData} season={season} currentSeason={CURRENT_SEASON} />} />
             <Route path="/insights" element={<InsightsPage leagueLeaderboards={leaderboards} season={season} />} />
             <Route path="/standings" element={<StandingsPage standingsData={standingsData} season={season} />} />
             <Route path="/results" element={<ResultsPage season={season} />} />

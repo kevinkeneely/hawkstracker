@@ -24,7 +24,11 @@ import TeamEfficiencyMap from '../components/TeamEfficiencyMap'
 import TeamPowerRatingsChart from '../components/TeamPowerRatingsChart'
 import TonightsGames from '../components/TonightsGames'
 
-export default function LeagueHomePage({ standingsData, teamData, season }) {
+export default function LeagueHomePage({ standingsData, teamData, season, currentSeason }) {
+  // Tonight's Games is live-schedule data — only meaningful on the current
+  // season. On historical seasons we hide the whole bottom row rather than
+  // show a "No games this week" empty state that reads as broken.
+  const isCurrentSeason = !currentSeason || season === currentSeason
   return (
     <div className="league-home">
       <aside className="league-sidebar">
@@ -35,9 +39,11 @@ export default function LeagueHomePage({ standingsData, teamData, season }) {
           <TeamEfficiencyMap teamData={teamData} />
           <TeamPowerRatingsChart season={season} />
         </div>
-        <div className="league-bottom-row">
-          <TonightsGames season={season} />
-        </div>
+        {isCurrentSeason && (
+          <div className="league-bottom-row">
+            <TonightsGames season={season} />
+          </div>
+        )}
       </div>
     </div>
   )
