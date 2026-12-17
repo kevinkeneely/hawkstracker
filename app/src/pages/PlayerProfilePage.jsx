@@ -12,6 +12,7 @@ import {
   WINDOW_OPTIONS,
   DEFAULT_WINDOW,
 } from './TrendsPage'
+import { TRICODE_TO_TEAM_ID } from '../lib/teamIds'
 
 import { ADVANCED_GLOSSARY } from '../lib/advancedGlossary'
 
@@ -115,7 +116,7 @@ export default function PlayerProfilePage({ playerData, season, leagueBaseline, 
           {
             key: 'traditional',
             label: 'Traditional',
-            content: <TraditionalTab player={player} leagueBaseline={leagueBaseline} />,
+            content: <TraditionalTab player={player} leagueBaseline={leagueBaseline} season={season} />,
           },
           {
             key: 'advanced',
@@ -159,11 +160,11 @@ export default function PlayerProfilePage({ playerData, season, leagueBaseline, 
   )
 }
 
-function TraditionalTab({ player, leagueBaseline }) {
+function TraditionalTab({ player, leagueBaseline, season }) {
   return (
     <>
       <section className="profile-stats">
-        <h2>2025–26 Season</h2>
+        <h2>{season ? `${season.replace('-', '\u2013')} Season` : 'Season'}</h2>
         <StatLine player={player} />
       </section>
 
@@ -990,10 +991,37 @@ function NonHawksProfile({ playerId, season, leagueBaseline }) {
       // Per-team stats file keys players by `.id` (same as league_leaderboards),
       // and each row IS the full trad+adv stats block — no sub-key pick like
       // the tracking files. Grab the whole row for this player.
-      if (stats?.players) {
-        const entry = stats.players.find((p) => p.id === playerId)
-        setPlayerStats(entry || null)
+      const primaryEntry = stats?.players?.find((p) => p.id === playerId)
+      if (primaryEntry) {
+        setPlayerStats(primaryEntry)
+        return
       }
+      // Fallback for mid-season trades: when the roster says a player is on
+      // Team B (their new team), but Team B's team_player_stats file hasn't
+      // been rebuilt to include them yet (or they were only recently
+      // acquired), their full-season aggregated stats still live under
+      // whichever team the NBA.com pipeline currently files them with —
+      // often their PREVIOUS team until the next full refresh. Scan every
+      // other team's file to find them and use that entry so the profile
+      // and compare views show full-season merged stats instead of blanks.
+      // (Dec 17, 2026: addresses the Aaron Gordon DEN→LAC trade case and
+      // every historical mid-season trade in older seasons.)
+      const otherTeamIds = Object.values(TRICODE_TO_TEAM_ID).filter((tid) => tid !== teamId)
+      Promise.all(
+        otherTeamIds.map((tid) =>
+          safeJsonFetch(`/team_player_stats-${tid}-${season}.json`),
+        ),
+      ).then((files) => {
+        if (cancelled) return
+        for (const file of files) {
+          const entry = file?.players?.find((p) => p.id === playerId)
+          if (entry) {
+            setPlayerStats(entry)
+            return
+          }
+        }
+        setPlayerStats(null)
+      })
     })
     return () => { cancelled = true }
   }, [playerId, season, teamId])
@@ -1077,6 +1105,7 @@ function NonHawksProfile({ playerId, season, leagueBaseline }) {
             content: <TraditionalTab
               player={{ ...(playerStats || {}), id: playerId, name, zones: zones || undefined }}
               leagueBaseline={leagueBaseline}
+              season={season}
             />,
           },
           {
