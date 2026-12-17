@@ -60,6 +60,33 @@ export default function PlayerProfilePage({ playerData, season, leagueBaseline, 
     return () => { cancelled = true }
   }, [season])
 
+  // Mid-season-trade detector (Dec 17, 2026). A Hawks player who was
+  // traded AWAY mid-season (e.g., Trae Young ATL→WAS in 2025-26) still
+  // appears in hawksData with only their ATL period of games —
+  // misleading when the profile displays "vs. League" and other
+  // season-wide stats. Signal: their per-player game log for the season
+  // has games on any non-ATL team. When that's true, route them to
+  // NonHawksProfile so its cross-team team_player_stats fallback scan
+  // picks up their full-season aggregated numbers from whichever team
+  // the NBA.com API currently files them with.
+  //
+  // tradedAway = null while checking (shows loading), true/false after.
+  const [tradedAway, setTradedAway] = useState(null)
+  useEffect(() => {
+    if (!player) { setTradedAway(false); return }  // non-Hawks: skip check
+    let cancelled = false
+    fetch(`${import.meta.env.BASE_URL}player_game_logs/${player.id}-${season}.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (cancelled) return
+        if (!d?.games) { setTradedAway(false); return }
+        const hasNonATL = d.games.some((g) => g.team_tricode && g.team_tricode !== 'ATL')
+        setTradedAway(hasNonATL)
+      })
+      .catch(() => { if (!cancelled) setTradedAway(false) })
+    return () => { cancelled = true }
+  }, [player?.id, season])
+
   // Non-Hawks players: hawksData doesn't contain them, so the find()
   // above returns undefined. Instead of "Player not found", render a
   // pared-down profile with just the Game Logs tab (Phase 5 of #35).
@@ -67,6 +94,16 @@ export default function PlayerProfilePage({ playerData, season, leagueBaseline, 
   // 404s gracefully to "Player not found" if we don't have one.
   if (!player) {
     return <NonHawksProfile playerId={playerId} season={season} leagueBaseline={leagueBaseline} />
+  }
+
+  // Wait for the trade-away check to resolve before deciding which
+  // profile to render. Keeps the UI from flickering HawksProfile →
+  // NonHawksProfile on a traded player.
+  if (tradedAway === null) {
+    return <div className="profile-missing"><p>Loading…</p></div>
+  }
+  if (tradedAway) {
+    return <NonHawksProfile playerId={player.id} season={season} leagueBaseline={leagueBaseline} />
   }
 
   const headshotUrl = `/nba-headshots/${player.id}.png`
