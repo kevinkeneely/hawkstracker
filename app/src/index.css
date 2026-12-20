@@ -3555,6 +3555,13 @@ header {
    so .site-title on the <h1> wins and the link still looks like the title. */
 .site-title {
   color: #C8102E;
+  /* Chakra Petch Bold — tech-angular sans picked Dec 18, 2026 for the
+     Hoops Tracker title. Scoped to .site-title only so page h1/h2 keep
+     General Sans via --heading. Font loaded via Google Fonts link in
+     index.html. */
+  font-family: 'Chakra Petch', var(--heading);
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
 /* ─── Team home page (per-team) + standings row links ─────────
