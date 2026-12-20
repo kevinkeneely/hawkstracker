@@ -2,9 +2,96 @@
   "season": "2026-27",
   "team_id": 1610612737,
   "team_abbr": "ATL",
-  "generated_at": "2026-12-20T09:15:14Z",
+  "generated_at": "2026-12-20T17:53:36Z",
   "min_gp": 10,
   "players": [
+    {
+      "id": 1630700,
+      "name": "Dyson Daniels",
+      "pos": "G",
+      "gp": 27,
+      "mpg": 32.4,
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 4.85,
+          "pctile": 0.7778
+        },
+        "d_fga": {
+          "value": 11.48,
+          "pctile": 0.8651
+        },
+        "d_fg_pct": {
+          "value": 0.423,
+          "pctile": 0.1878
+        },
+        "normal_fg_pct": {
+          "value": 0.464,
+          "pctile": 0.6958
+        },
+        "pct_plusminus": {
+          "value": -0.041,
+          "pctile": 0.1587
+        }
+      }
+    },
+    {
+      "id": 1629638,
+      "name": "Nickeil Alexander-Walker",
+      "pos": "G",
+      "gp": 27,
+      "mpg": 31.8,
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 4.52,
+          "pctile": 0.6852
+        },
+        "d_fga": {
+          "value": 9.11,
+          "pctile": 0.6508
+        },
+        "d_fg_pct": {
+          "value": 0.496,
+          "pctile": 0.7434
+        },
+        "normal_fg_pct": {
+          "value": 0.455,
+          "pctile": 0.4524
+        },
+        "pct_plusminus": {
+          "value": 0.041,
+          "pctile": 0.7487
+        }
+      }
+    },
+    {
+      "id": 1630168,
+      "name": "Onyeka Okongwu",
+      "pos": "F-C",
+      "gp": 27,
+      "mpg": 30.5,
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 6.07,
+          "pctile": 0.9603
+        },
+        "d_fga": {
+          "value": 13.0,
+          "pctile": 0.9497
+        },
+        "d_fg_pct": {
+          "value": 0.467,
+          "pctile": 0.5132
+        },
+        "normal_fg_pct": {
+          "value": 0.493,
+          "pctile": 0.9603
+        },
+        "pct_plusminus": {
+          "value": -0.026,
+          "pctile": 0.2751
+        }
+      }
+    },
     {
       "id": 1630598,
       "name": "Aaron Wiggins",
@@ -14,110 +101,23 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 4.42,
-          "pctile": 0.6649
+          "pctile": 0.6667
         },
         "d_fga": {
           "value": 9.92,
-          "pctile": 0.7048
+          "pctile": 0.7063
         },
         "d_fg_pct": {
           "value": 0.446,
-          "pctile": 0.367
+          "pctile": 0.3571
         },
         "normal_fg_pct": {
           "value": 0.45,
-          "pctile": 0.2793
+          "pctile": 0.2831
         },
         "pct_plusminus": {
           "value": -0.004,
-          "pctile": 0.4495
-        }
-      }
-    },
-    {
-      "id": 1630700,
-      "name": "Dyson Daniels",
-      "pos": "G",
-      "gp": 26,
-      "mpg": 32.4,
-      "defense_tracking": {
-        "d_fgm": {
-          "value": 4.85,
-          "pctile": 0.7766
-        },
-        "d_fga": {
-          "value": 11.38,
-          "pctile": 0.8511
-        },
-        "d_fg_pct": {
-          "value": 0.426,
-          "pctile": 0.1862
-        },
-        "normal_fg_pct": {
-          "value": 0.466,
-          "pctile": 0.7128
-        },
-        "pct_plusminus": {
-          "value": -0.041,
-          "pctile": 0.1569
-        }
-      }
-    },
-    {
-      "id": 1629638,
-      "name": "Nickeil Alexander-Walker",
-      "pos": "G",
-      "gp": 26,
-      "mpg": 31.8,
-      "defense_tracking": {
-        "d_fgm": {
-          "value": 4.62,
-          "pctile": 0.7207
-        },
-        "d_fga": {
-          "value": 9.08,
-          "pctile": 0.6463
-        },
-        "d_fg_pct": {
-          "value": 0.508,
-          "pctile": 0.8085
-        },
-        "normal_fg_pct": {
-          "value": 0.456,
-          "pctile": 0.4707
-        },
-        "pct_plusminus": {
-          "value": 0.052,
-          "pctile": 0.8191
-        }
-      }
-    },
-    {
-      "id": 1630168,
-      "name": "Onyeka Okongwu",
-      "pos": "F-C",
-      "gp": 26,
-      "mpg": 30.5,
-      "defense_tracking": {
-        "d_fgm": {
-          "value": 6.19,
-          "pctile": 0.9601
-        },
-        "d_fga": {
-          "value": 13.12,
-          "pctile": 0.9548
-        },
-        "d_fg_pct": {
-          "value": 0.472,
-          "pctile": 0.5878
-        },
-        "normal_fg_pct": {
-          "value": 0.494,
-          "pctile": 0.9654
-        },
-        "pct_plusminus": {
-          "value": -0.022,
-          "pctile": 0.2979
+          "pctile": 0.4471
         }
       }
     },
@@ -125,28 +125,28 @@
       "id": 1629652,
       "name": "Luguentz Dort",
       "pos": "G",
-      "gp": 24,
+      "gp": 25,
       "mpg": 25.2,
       "defense_tracking": {
         "d_fgm": {
-          "value": 4.04,
-          "pctile": 0.6064
+          "value": 3.96,
+          "pctile": 0.5952
         },
         "d_fga": {
-          "value": 8.17,
-          "pctile": 0.5426
+          "value": 8.16,
+          "pctile": 0.5423
         },
         "d_fg_pct": {
-          "value": 0.495,
-          "pctile": 0.7394
+          "value": 0.485,
+          "pctile": 0.6878
         },
         "normal_fg_pct": {
-          "value": 0.457,
-          "pctile": 0.516
+          "value": 0.456,
+          "pctile": 0.4815
         },
         "pct_plusminus": {
-          "value": 0.038,
-          "pctile": 0.7394
+          "value": 0.029,
+          "pctile": 0.6878
         }
       }
     },
@@ -154,28 +154,28 @@
       "id": 1643412,
       "name": "Kingston Flemings",
       "pos": "G",
-      "gp": 22,
+      "gp": 23,
       "mpg": 25.3,
       "defense_tracking": {
         "d_fgm": {
-          "value": 3.59,
-          "pctile": 0.5106
+          "value": 3.7,
+          "pctile": 0.5344
         },
         "d_fga": {
-          "value": 7.55,
-          "pctile": 0.4761
+          "value": 7.83,
+          "pctile": 0.5132
         },
         "d_fg_pct": {
-          "value": 0.476,
-          "pctile": 0.6277
+          "value": 0.472,
+          "pctile": 0.5926
         },
         "normal_fg_pct": {
-          "value": 0.451,
-          "pctile": 0.3032
+          "value": 0.45,
+          "pctile": 0.2831
         },
         "pct_plusminus": {
-          "value": 0.025,
-          "pctile": 0.6622
+          "value": 0.022,
+          "pctile": 0.6429
         }
       }
     },
@@ -188,23 +188,23 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 5.62,
-          "pctile": 0.9176
+          "pctile": 0.9074
         },
         "d_fga": {
           "value": 10.9,
-          "pctile": 0.8032
+          "pctile": 0.8042
         },
         "d_fg_pct": {
           "value": 0.515,
-          "pctile": 0.8537
+          "pctile": 0.8571
         },
         "normal_fg_pct": {
           "value": 0.472,
-          "pctile": 0.7979
+          "pctile": 0.7989
         },
         "pct_plusminus": {
           "value": 0.043,
-          "pctile": 0.7739
+          "pctile": 0.7672
         }
       }
     },
@@ -212,28 +212,28 @@
       "id": 1643544,
       "name": "Zuby Ejiofor",
       "pos": "F",
-      "gp": 19,
+      "gp": 20,
       "mpg": 15.0,
       "defense_tracking": {
         "d_fgm": {
-          "value": 3.58,
-          "pctile": 0.5027
+          "value": 3.55,
+          "pctile": 0.4921
         },
         "d_fga": {
-          "value": 7.63,
-          "pctile": 0.4947
+          "value": 7.7,
+          "pctile": 0.5026
         },
         "d_fg_pct": {
-          "value": 0.469,
-          "pctile": 0.5479
+          "value": 0.461,
+          "pctile": 0.4656
         },
         "normal_fg_pct": {
-          "value": 0.468,
-          "pctile": 0.7553
+          "value": 0.47,
+          "pctile": 0.7778
         },
         "pct_plusminus": {
-          "value": 0.001,
-          "pctile": 0.4867
+          "value": -0.009,
+          "pctile": 0.4048
         }
       }
     },
@@ -241,28 +241,28 @@
       "id": 1630557,
       "name": "Corey Kispert",
       "pos": "F",
-      "gp": 17,
+      "gp": 18,
       "mpg": 16.1,
       "defense_tracking": {
         "d_fgm": {
-          "value": 2.76,
-          "pctile": 0.2793
+          "value": 2.83,
+          "pctile": 0.3016
         },
         "d_fga": {
-          "value": 6.41,
-          "pctile": 0.3511
+          "value": 6.5,
+          "pctile": 0.3651
         },
         "d_fg_pct": {
-          "value": 0.431,
-          "pctile": 0.2207
+          "value": 0.436,
+          "pctile": 0.2672
         },
         "normal_fg_pct": {
-          "value": 0.442,
-          "pctile": 0.0957
+          "value": 0.443,
+          "pctile": 0.1138
         },
         "pct_plusminus": {
-          "value": -0.011,
-          "pctile": 0.3883
+          "value": -0.007,
+          "pctile": 0.4233
         }
       }
     },
@@ -275,23 +275,23 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 3.93,
-          "pctile": 0.5771
+          "pctile": 0.582
         },
         "d_fga": {
           "value": 9.0,
-          "pctile": 0.6356
+          "pctile": 0.6376
         },
         "d_fg_pct": {
           "value": 0.437,
-          "pctile": 0.2766
+          "pctile": 0.2831
         },
         "normal_fg_pct": {
-          "value": 0.434,
-          "pctile": 0.0239
+          "value": 0.433,
+          "pctile": 0.0212
         },
         "pct_plusminus": {
           "value": 0.003,
-          "pctile": 0.516
+          "pctile": 0.5026
         }
       }
     },
@@ -299,28 +299,28 @@
       "id": 1629111,
       "name": "Jock Landale",
       "pos": "C",
-      "gp": 12,
+      "gp": 13,
       "mpg": 15.6,
       "defense_tracking": {
         "d_fgm": {
-          "value": 3.75,
-          "pctile": 0.5479
+          "value": 3.85,
+          "pctile": 0.5688
         },
         "d_fga": {
-          "value": 7.33,
-          "pctile": 0.4495
+          "value": 7.46,
+          "pctile": 0.4683
         },
         "d_fg_pct": {
-          "value": 0.511,
-          "pctile": 0.8324
+          "value": 0.515,
+          "pctile": 0.8571
         },
         "normal_fg_pct": {
-          "value": 0.49,
-          "pctile": 0.9415
+          "value": 0.483,
+          "pctile": 0.8995
         },
         "pct_plusminus": {
-          "value": 0.022,
-          "pctile": 0.6436
+          "value": 0.032,
+          "pctile": 0.7037
         }
       }
     },
@@ -333,22 +333,22 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 0.67,
-          "pctile": 0.0027
+          "pctile": 0.0026
         },
         "d_fga": {
           "value": 2.17,
-          "pctile": 0.0027
+          "pctile": 0.0026
         },
         "d_fg_pct": {
           "value": 0.308,
           "pctile": 0.0053
         },
         "normal_fg_pct": {
-          "value": 0.438,
-          "pctile": 0.0638
+          "value": 0.44,
+          "pctile": 0.0767
         },
         "pct_plusminus": {
-          "value": -0.131,
+          "value": -0.132,
           "pctile": 0.0053
         }
       }
@@ -357,28 +357,28 @@
       "id": 1642484,
       "name": "RayJ Dennis",
       "pos": "G",
-      "gp": 5,
+      "gp": 6,
       "mpg": 8.0,
       "defense_tracking": {
         "d_fgm": {
-          "value": 0.8,
-          "pctile": 0.0027
+          "value": 1.0,
+          "pctile": 0.0026
         },
         "d_fga": {
-          "value": 2.0,
-          "pctile": 0.0027
+          "value": 2.33,
+          "pctile": 0.0053
         },
         "d_fg_pct": {
-          "value": 0.4,
-          "pctile": 0.0824
+          "value": 0.429,
+          "pctile": 0.2143
         },
         "normal_fg_pct": {
-          "value": 0.434,
-          "pctile": 0.0239
+          "value": 0.421,
+          "pctile": 0.0079
         },
         "pct_plusminus": {
-          "value": -0.034,
-          "pctile": 0.2101
+          "value": 0.007,
+          "pctile": 0.545
         }
       }
     },
@@ -391,19 +391,19 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 1.25,
-          "pctile": 0.0133
+          "pctile": 0.0132
         },
         "d_fga": {
           "value": 4.5,
-          "pctile": 0.1197
+          "pctile": 0.119
         },
         "d_fg_pct": {
           "value": 0.278,
-          "pctile": 0.0027
+          "pctile": 0.0026
         },
         "normal_fg_pct": {
-          "value": 0.407,
-          "pctile": 0.0027
+          "value": 0.408,
+          "pctile": 0.0026
         },
         "pct_plusminus": {
           "value": -0.13,
@@ -415,12 +415,12 @@
       "id": 1630592,
       "name": "Jalen Wilson",
       "pos": "F",
-      "gp": 1,
+      "gp": 2,
       "mpg": 4.2,
       "defense_tracking": {
         "d_fgm": {
           "value": 1.0,
-          "pctile": 0.0027
+          "pctile": 0.0026
         },
         "d_fga": {
           "value": 1.0,
@@ -431,8 +431,8 @@
           "pctile": 1.0
         },
         "normal_fg_pct": {
-          "value": 0.421,
-          "pctile": 0.008
+          "value": 0.422,
+          "pctile": 0.0106
         },
         "pct_plusminus": {
           "value": 0.579,
