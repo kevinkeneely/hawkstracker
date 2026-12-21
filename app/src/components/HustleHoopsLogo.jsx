@@ -6,31 +6,49 @@
  * color in both themes (near-black in light, near-white in dark).
  * Basketball stays red with dark seams in both modes.
  *
- * Height prop sets the rendered pixel height; width scales from the
- * 200x90 viewBox.
+ * Layout (Dec 21, 2026):
+ * - Both words at 22px for natural, matching typography
+ * - HOOPS is naturally narrower (4 letters + ball) so it's indented
+ *   on both sides to sit centered under HUSTLE
+ * - textLength + lengthAdjust="spacing" pins the horizontal span on
+ *   every device without stretching the letter shapes themselves
+ *   (only inter-letter gaps adjust; glyph widths stay natural)
+ *
+ * Geometry:
+ *   HUSTLE span: x=5 → x=90    (center ≈ x=47.5)
+ *   HOOPS span:  x=10 → x=86   (center = x=48)   ← centered under HUSTLE
+ *     HO:         x=10 → x=37
+ *     Basketball: x=38 → x=58  (center x=48, r=10)
+ *     PS:         x=59 → x=86
  */
 export default function HustleHoopsLogo() {
   const TEXT_FILL = 'var(--text-h)'
+  const TEXT_STYLE = {
+    fontFamily: "'Chakra Petch', sans-serif",
+    fontWeight: 700,
+    fontSize: '22px',
+    fill: TEXT_FILL,
+  }
   return (
     <svg
-      viewBox="0 0 96 72"
+      viewBox="0 0 95 72"
       role="img"
       aria-label="Hustle Hoops"
       preserveAspectRatio="xMidYMid meet"
       style={{ display: 'block', width: '100%', height: 'auto' }}
     >
-      <text x="5" y="38" textLength="86" lengthAdjust="spacing" style={{ fontFamily: "'Chakra Petch', sans-serif", fontWeight: 700, fontSize: '20px', fill: TEXT_FILL }}>
+      <text x="5" y="38" textLength="85" lengthAdjust="spacing" style={TEXT_STYLE}>
         HUSTLE
       </text>
-      <text x="5" y="64" style={{ fontFamily: "'Chakra Petch', sans-serif", fontWeight: 700, fontSize: '22px', fill: TEXT_FILL, letterSpacing: '0.08em' }}>
+      <text x="10" y="64" textLength="27" lengthAdjust="spacing" style={TEXT_STYLE}>
         HO
       </text>
-      <g transform="translate(52,56)">
+      <g transform="translate(48,56)">
         <circle r="10" fill="#C8102E" />
         <path d="M -10 0 L 10 0 M 0 -10 L 0 10" stroke="#0a0a0a" strokeWidth="1.4" fill="none" />
         <path d="M -8 -6 Q 0 -2 8 -6 M -8 6 Q 0 2 8 6" stroke="#0a0a0a" strokeWidth="1.4" fill="none" />
       </g>
-      <text x="65" y="64" style={{ fontFamily: "'Chakra Petch', sans-serif", fontWeight: 700, fontSize: '22px', fill: TEXT_FILL, letterSpacing: '0.08em' }}>
+      <text x="59" y="64" textLength="27" lengthAdjust="spacing" style={TEXT_STYLE}>
         PS
       </text>
     </svg>
