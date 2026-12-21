@@ -13,7 +13,7 @@ export default function HustleHoopsLogo() {
   const TEXT_FILL = 'var(--text-h)'
   return (
     <svg
-      viewBox="0 0 92 72"
+      viewBox="0 0 105 72"
       role="img"
       aria-label="Hustle Hoops"
       preserveAspectRatio="xMidYMid meet"
