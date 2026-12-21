@@ -19,7 +19,7 @@ export default function HustleHoopsLogo() {
       preserveAspectRatio="xMidYMid meet"
       style={{ display: 'block', width: '100%', height: 'auto' }}
     >
-      <text x="5" y="38" textLength="86" lengthAdjust="spacingAndGlyphs" style={{ fontFamily: "'Chakra Petch', sans-serif", fontWeight: 700, fontSize: '22px', fill: TEXT_FILL }}>
+      <text x="5" y="38" textLength="86" lengthAdjust="spacing" style={{ fontFamily: "'Chakra Petch', sans-serif", fontWeight: 700, fontSize: '18px', fill: TEXT_FILL }}>
         HUSTLE
       </text>
       <text x="5" y="64" style={{ fontFamily: "'Chakra Petch', sans-serif", fontWeight: 700, fontSize: '22px', fill: TEXT_FILL, letterSpacing: '0.08em' }}>
