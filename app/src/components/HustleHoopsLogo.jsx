@@ -43,7 +43,7 @@ export default function HustleHoopsLogo() {
       <text x="5" y="38" textLength="85" lengthAdjust="spacing" style={TEXT_STYLE}>
         HUSTLE
       </text>
-      <text x="7" y="64" textLength="29" lengthAdjust="spacing" style={TEXT_STYLE}>
+      <text x="7" y="64" textLength="29" lengthAdjust="spacingAndGlyphs" style={TEXT_STYLE}>
         HO
       </text>
       <g transform="translate(47,56)">
@@ -51,7 +51,7 @@ export default function HustleHoopsLogo() {
         <path d="M -10 0 L 10 0 M 0 -10 L 0 10" stroke="#0a0a0a" strokeWidth="1.4" fill="none" />
         <path d="M -8 -6 Q 0 -2 8 -6 M -8 6 Q 0 2 8 6" stroke="#0a0a0a" strokeWidth="1.4" fill="none" />
       </g>
-      <text x="58" y="64" textLength="29" lengthAdjust="spacing" style={TEXT_STYLE}>
+      <text x="58" y="64" textLength="29" lengthAdjust="spacingAndGlyphs" style={TEXT_STYLE}>
         PS
       </text>
     </svg>
