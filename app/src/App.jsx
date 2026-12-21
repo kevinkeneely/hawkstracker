@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useState, useRef } from 'react'
 import CustomDropdown from './components/CustomDropdown.jsx'
+import HustleHoopsLogo from './components/HustleHoopsLogo.jsx'
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { createPortal } from 'react-dom'
 import PlayerStatsPage from './pages/PlayerStatsPage'
@@ -202,7 +203,7 @@ function App() {
   // league-only even with a team in localStorage.
   const isLeagueHome = location.pathname === '/'
   const showTeamChrome = !isLeagueHome && !!activeTricode
-  const siteTitle = 'Hoops Tracker'
+  const siteTitle = 'Hustle Hoops'
 
   useEffect(() => {
     document.title = siteTitle
@@ -246,7 +247,7 @@ function App() {
           />
         </div>
         </div>
-        <Link to="/" style={{ color: "inherit", textDecoration: "none" }}><h1 className="site-title">{siteTitle}</h1></Link>
+        <Link to="/" style={{ color: "inherit", textDecoration: "none", display: "inline-block" }} aria-label={siteTitle}><h1 className="site-title" style={{ margin: 0 }}><HustleHoopsLogo height={90} /></h1></Link>
         <p>{showTeamChrome
             ? `${fullNameFor(activeTricode)} ${playerData?.season ?? season ?? '2025–26'} season dashboard`
             : `NBA ${playerData?.season ?? season ?? '2025–26'} season dashboard`}</p>
