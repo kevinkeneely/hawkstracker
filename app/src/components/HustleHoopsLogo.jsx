@@ -13,13 +13,13 @@ export default function HustleHoopsLogo() {
   const TEXT_FILL = 'var(--text-h)'
   return (
     <svg
-      viewBox="0 0 105 72"
+      viewBox="0 0 96 72"
       role="img"
       aria-label="Hustle Hoops"
       preserveAspectRatio="xMidYMid meet"
       style={{ display: 'block', width: '100%', height: 'auto' }}
     >
-      <text x="5" y="38" style={{ fontFamily: "'Chakra Petch', sans-serif", fontWeight: 700, fontSize: '24px', fill: TEXT_FILL, letterSpacing: '0.08em' }}>
+      <text x="5" y="38" textLength="86" lengthAdjust="spacingAndGlyphs" style={{ fontFamily: "'Chakra Petch', sans-serif", fontWeight: 700, fontSize: '22px', fill: TEXT_FILL }}>
         HUSTLE
       </text>
       <text x="5" y="64" style={{ fontFamily: "'Chakra Petch', sans-serif", fontWeight: 700, fontSize: '22px', fill: TEXT_FILL, letterSpacing: '0.08em' }}>
