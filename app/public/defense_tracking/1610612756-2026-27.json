@@ -2,35 +2,122 @@
   "season": "2026-27",
   "team_id": 1610612756,
   "team_abbr": "PHX",
-  "generated_at": "2026-12-21T07:41:56Z",
+  "generated_at": "2026-12-21T19:46:52Z",
   "min_gp": 10,
   "players": [
     {
       "id": 1626164,
       "name": "Devin Booker",
       "pos": "G",
-      "gp": 27,
+      "gp": 28,
       "mpg": 35.2,
       "defense_tracking": {
         "d_fgm": {
-          "value": 4.59,
-          "pctile": 0.7063
+          "value": 4.57,
+          "pctile": 0.6963
         },
         "d_fga": {
-          "value": 10.33,
+          "value": 10.39,
           "pctile": 0.7487
         },
         "d_fg_pct": {
-          "value": 0.444,
-          "pctile": 0.3307
+          "value": 0.44,
+          "pctile": 0.3037
         },
         "normal_fg_pct": {
-          "value": 0.46,
-          "pctile": 0.619
+          "value": 0.461,
+          "pctile": 0.6518
         },
         "pct_plusminus": {
-          "value": -0.016,
-          "pctile": 0.3413
+          "value": -0.021,
+          "pctile": 0.3063
+        }
+      }
+    },
+    {
+      "id": 1642863,
+      "name": "Khaman Maluach",
+      "pos": "C",
+      "gp": 28,
+      "mpg": 20.1,
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 4.89,
+          "pctile": 0.788
+        },
+        "d_fga": {
+          "value": 10.64,
+          "pctile": 0.7801
+        },
+        "d_fg_pct": {
+          "value": 0.46,
+          "pctile": 0.4476
+        },
+        "normal_fg_pct": {
+          "value": 0.49,
+          "pctile": 0.9424
+        },
+        "pct_plusminus": {
+          "value": -0.03,
+          "pctile": 0.2461
+        }
+      }
+    },
+    {
+      "id": 1628970,
+      "name": "Miles Bridges",
+      "pos": "F",
+      "gp": 28,
+      "mpg": 29.5,
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 4.25,
+          "pctile": 0.644
+        },
+        "d_fga": {
+          "value": 9.79,
+          "pctile": 0.6885
+        },
+        "d_fg_pct": {
+          "value": 0.434,
+          "pctile": 0.2461
+        },
+        "normal_fg_pct": {
+          "value": 0.469,
+          "pctile": 0.7723
+        },
+        "pct_plusminus": {
+          "value": -0.035,
+          "pctile": 0.2068
+        }
+      }
+    },
+    {
+      "id": 1642346,
+      "name": "Ryan Dunn",
+      "pos": "F",
+      "gp": 28,
+      "mpg": 16.2,
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 2.36,
+          "pctile": 0.1885
+        },
+        "d_fga": {
+          "value": 5.79,
+          "pctile": 0.2592
+        },
+        "d_fg_pct": {
+          "value": 0.407,
+          "pctile": 0.1073
+        },
+        "normal_fg_pct": {
+          "value": 0.455,
+          "pctile": 0.4634
+        },
+        "pct_plusminus": {
+          "value": -0.047,
+          "pctile": 0.1361
         }
       }
     },
@@ -43,110 +130,52 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 5.19,
-          "pctile": 0.8386
+          "pctile": 0.8455
         },
         "d_fga": {
           "value": 9.96,
-          "pctile": 0.7116
+          "pctile": 0.712
         },
         "d_fg_pct": {
           "value": 0.52,
-          "pctile": 0.8783
+          "pctile": 0.8796
         },
         "normal_fg_pct": {
-          "value": 0.458,
-          "pctile": 0.5503
+          "value": 0.459,
+          "pctile": 0.6099
         },
         "pct_plusminus": {
-          "value": 0.062,
-          "pctile": 0.8677
+          "value": 0.061,
+          "pctile": 0.8665
         }
       }
     },
     {
-      "id": 1642863,
-      "name": "Khaman Maluach",
-      "pos": "C",
-      "gp": 27,
-      "mpg": 20.1,
-      "defense_tracking": {
-        "d_fgm": {
-          "value": 5.04,
-          "pctile": 0.8095
-        },
-        "d_fga": {
-          "value": 10.85,
-          "pctile": 0.7937
-        },
-        "d_fg_pct": {
-          "value": 0.464,
-          "pctile": 0.5
-        },
-        "normal_fg_pct": {
-          "value": 0.489,
-          "pctile": 0.9365
-        },
-        "pct_plusminus": {
-          "value": -0.024,
-          "pctile": 0.291
-        }
-      }
-    },
-    {
-      "id": 1628970,
-      "name": "Miles Bridges",
+      "id": 1642345,
+      "name": "Oso Ighodaro",
       "pos": "F",
-      "gp": 27,
-      "mpg": 29.5,
+      "gp": 26,
+      "mpg": 22.7,
       "defense_tracking": {
         "d_fgm": {
-          "value": 4.07,
-          "pctile": 0.6138
+          "value": 4.69,
+          "pctile": 0.7382
         },
         "d_fga": {
-          "value": 9.52,
-          "pctile": 0.672
+          "value": 10.23,
+          "pctile": 0.7408
         },
         "d_fg_pct": {
-          "value": 0.428,
-          "pctile": 0.2063
+          "value": 0.459,
+          "pctile": 0.4424
         },
         "normal_fg_pct": {
-          "value": 0.467,
-          "pctile": 0.7434
+          "value": 0.49,
+          "pctile": 0.9424
         },
         "pct_plusminus": {
-          "value": -0.039,
-          "pctile": 0.172
-        }
-      }
-    },
-    {
-      "id": 1642346,
-      "name": "Ryan Dunn",
-      "pos": "F",
-      "gp": 27,
-      "mpg": 16.2,
-      "defense_tracking": {
-        "d_fgm": {
-          "value": 2.26,
-          "pctile": 0.1587
-        },
-        "d_fga": {
-          "value": 5.7,
-          "pctile": 0.2328
-        },
-        "d_fg_pct": {
-          "value": 0.396,
-          "pctile": 0.0714
-        },
-        "normal_fg_pct": {
-          "value": 0.451,
-          "pctile": 0.3069
-        },
-        "pct_plusminus": {
-          "value": -0.055,
-          "pctile": 0.1138
+          "value": -0.032,
+          "pctile": 0.233
         }
       }
     },
@@ -159,52 +188,23 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 4.6,
-          "pctile": 0.7116
+          "pctile": 0.7094
         },
         "d_fga": {
           "value": 8.76,
-          "pctile": 0.6058
+          "pctile": 0.6073
         },
         "d_fg_pct": {
           "value": 0.525,
-          "pctile": 0.9074
+          "pctile": 0.9005
         },
         "normal_fg_pct": {
-          "value": 0.458,
-          "pctile": 0.5503
+          "value": 0.457,
+          "pctile": 0.5524
         },
         "pct_plusminus": {
-          "value": 0.067,
-          "pctile": 0.8783
-        }
-      }
-    },
-    {
-      "id": 1642345,
-      "name": "Oso Ighodaro",
-      "pos": "F",
-      "gp": 25,
-      "mpg": 22.7,
-      "defense_tracking": {
-        "d_fgm": {
-          "value": 4.72,
-          "pctile": 0.7407
-        },
-        "d_fga": {
-          "value": 10.24,
-          "pctile": 0.7407
-        },
-        "d_fg_pct": {
-          "value": 0.461,
-          "pctile": 0.4656
-        },
-        "normal_fg_pct": {
-          "value": 0.49,
-          "pctile": 0.9444
-        },
-        "pct_plusminus": {
-          "value": -0.029,
-          "pctile": 0.2487
+          "value": 0.068,
+          "pctile": 0.8796
         }
       }
     },
@@ -212,28 +212,28 @@
       "id": 1630692,
       "name": "Jordan Goodwin",
       "pos": "G",
-      "gp": 23,
+      "gp": 24,
       "mpg": 21.1,
       "defense_tracking": {
         "d_fgm": {
-          "value": 3.3,
-          "pctile": 0.4286
+          "value": 3.25,
+          "pctile": 0.4215
         },
         "d_fga": {
-          "value": 6.78,
-          "pctile": 0.3968
+          "value": 6.75,
+          "pctile": 0.4005
         },
         "d_fg_pct": {
-          "value": 0.487,
-          "pctile": 0.6984
+          "value": 0.481,
+          "pctile": 0.6545
         },
         "normal_fg_pct": {
           "value": 0.453,
-          "pctile": 0.3783
+          "pctile": 0.4031
         },
         "pct_plusminus": {
-          "value": 0.035,
-          "pctile": 0.7249
+          "value": 0.029,
+          "pctile": 0.6885
         }
       }
     },
@@ -241,28 +241,28 @@
       "id": 1628379,
       "name": "Luke Kennard",
       "pos": "G",
-      "gp": 21,
+      "gp": 22,
       "mpg": 17.1,
       "defense_tracking": {
         "d_fgm": {
-          "value": 2.43,
-          "pctile": 0.2169
+          "value": 2.41,
+          "pctile": 0.2199
         },
         "d_fga": {
-          "value": 5.1,
-          "pctile": 0.1799
+          "value": 5.14,
+          "pctile": 0.1911
         },
         "d_fg_pct": {
-          "value": 0.477,
-          "pctile": 0.6376
+          "value": 0.469,
+          "pctile": 0.5497
         },
         "normal_fg_pct": {
-          "value": 0.445,
-          "pctile": 0.1508
+          "value": 0.444,
+          "pctile": 0.1309
         },
         "pct_plusminus": {
-          "value": 0.032,
-          "pctile": 0.7037
+          "value": 0.025,
+          "pctile": 0.6518
         }
       }
     },
@@ -270,28 +270,28 @@
       "id": 1627749,
       "name": "Dejounte Murray",
       "pos": "G",
-      "gp": 14,
+      "gp": 15,
       "mpg": 28.1,
       "defense_tracking": {
         "d_fgm": {
-          "value": 5.21,
-          "pctile": 0.8492
+          "value": 5.07,
+          "pctile": 0.8194
         },
         "d_fga": {
-          "value": 10.86,
-          "pctile": 0.7989
+          "value": 10.73,
+          "pctile": 0.7906
         },
         "d_fg_pct": {
-          "value": 0.48,
-          "pctile": 0.6481
+          "value": 0.472,
+          "pctile": 0.5916
         },
         "normal_fg_pct": {
-          "value": 0.47,
-          "pctile": 0.7778
+          "value": 0.471,
+          "pctile": 0.7906
         },
         "pct_plusminus": {
-          "value": 0.01,
-          "pctile": 0.5661
+          "value": 0.001,
+          "pctile": 0.4921
         }
       }
     },
@@ -299,28 +299,28 @@
       "id": 1631123,
       "name": "Jamaree Bouyea",
       "pos": "G",
-      "gp": 12,
+      "gp": 13,
       "mpg": 7.8,
       "defense_tracking": {
         "d_fgm": {
-          "value": 1.83,
-          "pctile": 0.0688
+          "value": 1.92,
+          "pctile": 0.0864
         },
         "d_fga": {
-          "value": 3.5,
-          "pctile": 0.0423
+          "value": 3.69,
+          "pctile": 0.0602
         },
         "d_fg_pct": {
-          "value": 0.524,
-          "pctile": 0.8968
+          "value": 0.521,
+          "pctile": 0.8901
         },
         "normal_fg_pct": {
-          "value": 0.421,
-          "pctile": 0.0079
+          "value": 0.429,
+          "pctile": 0.0157
         },
         "pct_plusminus": {
-          "value": 0.102,
-          "pctile": 0.9603
+          "value": 0.092,
+          "pctile": 0.9424
         }
       }
     },
@@ -328,27 +328,27 @@
       "id": 1642853,
       "name": "Rasheer Fleming",
       "pos": "F",
-      "gp": 11,
+      "gp": 12,
       "mpg": 6.5,
       "defense_tracking": {
         "d_fgm": {
-          "value": 0.64,
+          "value": 0.58,
           "pctile": 0.0
         },
         "d_fga": {
-          "value": 2.64,
-          "pctile": 0.0106
+          "value": 2.67,
+          "pctile": 0.0105
         },
         "d_fg_pct": {
-          "value": 0.241,
+          "value": 0.219,
           "pctile": 0.0
         },
         "normal_fg_pct": {
-          "value": 0.401,
+          "value": 0.404,
           "pctile": 0.0
         },
         "pct_plusminus": {
-          "value": -0.159,
+          "value": -0.185,
           "pctile": 0.0
         }
       }
@@ -362,23 +362,23 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 1.25,
-          "pctile": 0.0132
+          "pctile": 0.0131
         },
         "d_fga": {
           "value": 2.5,
-          "pctile": 0.0053
+          "pctile": 0.0052
         },
         "d_fg_pct": {
           "value": 0.5,
-          "pctile": 0.7593
+          "pctile": 0.7565
         },
         "normal_fg_pct": {
-          "value": 0.452,
-          "pctile": 0.3386
+          "value": 0.45,
+          "pctile": 0.288
         },
         "pct_plusminus": {
-          "value": 0.048,
-          "pctile": 0.8042
+          "value": 0.05,
+          "pctile": 0.8063
         }
       }
     },
@@ -391,23 +391,23 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 1.4,
-          "pctile": 0.0265
+          "pctile": 0.0262
         },
         "d_fga": {
           "value": 4.0,
-          "pctile": 0.0714
+          "pctile": 0.0759
         },
         "d_fg_pct": {
           "value": 0.35,
-          "pctile": 0.0185
+          "pctile": 0.0157
         },
         "normal_fg_pct": {
           "value": 0.416,
-          "pctile": 0.0053
+          "pctile": 0.0052
         },
         "pct_plusminus": {
           "value": -0.066,
-          "pctile": 0.0767
+          "pctile": 0.0733
         }
       }
     },
@@ -420,7 +420,7 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 1.2,
-          "pctile": 0.0132
+          "pctile": 0.0131
         },
         "d_fga": {
           "value": 2.0,
@@ -428,14 +428,14 @@
         },
         "d_fg_pct": {
           "value": 0.6,
-          "pctile": 0.9974
+          "pctile": 1.0
         },
         "normal_fg_pct": {
-          "value": 0.386,
+          "value": 0.385,
           "pctile": 0.0
         },
         "pct_plusminus": {
-          "value": 0.214,
+          "value": 0.215,
           "pctile": 1.0
         }
       }
