@@ -9,15 +9,15 @@
  * Height prop sets the rendered pixel height; width scales from the
  * 200x90 viewBox.
  */
-export default function HustleHoopsLogo({ height = 90 }) {
+export default function HustleHoopsLogo() {
   const TEXT_FILL = 'var(--text-h)'
   return (
     <svg
       viewBox="0 0 200 90"
-      height={height}
       role="img"
       aria-label="Hustle Hoops"
-      style={{ display: 'block' }}
+      preserveAspectRatio="xMidYMid meet"
+      style={{ display: 'block', width: '100%', height: 'auto' }}
     >
       <text x="5" y="38" style={{ fontFamily: "'Chakra Petch', sans-serif", fontWeight: 700, fontSize: '20px', fill: TEXT_FILL, letterSpacing: '0.08em' }}>
         HUSTLE

@@ -247,7 +247,7 @@ function App() {
           />
         </div>
         </div>
-        <Link to="/" style={{ color: "inherit", textDecoration: "none", display: "inline-block" }} aria-label={siteTitle}><h1 className="site-title" style={{ margin: 0 }}><HustleHoopsLogo height={150} /></h1></Link>
+        <Link to="/" style={{ color: "inherit", textDecoration: "none", display: "block" }} aria-label={siteTitle}><h1 className="site-title"><HustleHoopsLogo /></h1></Link>
         <p>{showTeamChrome
             ? `${fullNameFor(activeTricode)} ${playerData?.season ?? season ?? '2025–26'} season dashboard`
             : `NBA ${playerData?.season ?? season ?? '2025–26'} season dashboard`}</p>

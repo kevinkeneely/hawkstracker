@@ -3554,14 +3554,14 @@ header {
 /* Hawks Torch Red for the site title. The Link above sets color: inherit,
    so .site-title on the <h1> wins and the link still looks like the title. */
 .site-title {
-  color: #C8102E;
-  /* Chakra Petch Bold — tech-angular sans picked Dec 18, 2026 for the
-     Hoops Tracker title. Scoped to .site-title only so page h1/h2 keep
-     General Sans via --heading. Font loaded via Google Fonts link in
-     index.html. */
-  font-family: 'Chakra Petch', var(--heading);
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  /* Hustle Hoops header logo — inline SVG, scales responsively with
+     viewport. Dec 21, 2026 rebrand. Width clamps between 240px (narrow
+     mobile) and 500px (large desktop); grows with ~34vw in between. */
+  margin: 0 auto;
+  display: block;
+  width: 100%;
+  max-width: clamp(240px, 34vw, 500px);
+  text-align: center;
 }
 
 /* ─── Team home page (per-team) + standings row links ─────────
