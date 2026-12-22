@@ -92,11 +92,13 @@
       "bpg_p36_pctile": 0.6127744510978044,
       "tov_p36": 3.689750692520776,
       "tov_p36_pctile": 0.08183632734530938,
+      "per": 24.16,
+      "per_pctile": 0.965,
       "ffos": 63.18,
       "ffos_pctile": 0.7941,
-      "pis": 12.55,
+      "pis": 12.53,
       "pis_pctile": 0.9029,
-      "twi_plus": 162.05,
+      "twi_plus": 161.83,
       "twi_plus_pctile": 0.9,
       "stl_pct": 0.020233200577819355,
       "blk_pct": 0.01847449124261129,
@@ -105,145 +107,145 @@
       "shooting_tracking": {
         "cs": {
           "fgm": {
-            "value": 5.35,
+            "value": 5.3,
             "pctile": 0.99
           },
           "fga": {
-            "value": 10.38,
+            "value": 10.22,
             "pctile": 0.99
           },
           "fg_pct": {
-            "value": 0.515,
-            "pctile": 0.755
+            "value": 0.518,
+            "pctile": 0.7612
           },
           "efg_pct": {
-            "value": 0.561,
-            "pctile": 0.4475
+            "value": 0.565,
+            "pctile": 0.4677
           },
           "fg3m": {
             "value": 0.96,
-            "pctile": 0.545
+            "pctile": 0.5498
           },
           "fg3a": {
-            "value": 3.23,
-            "pctile": 0.6475
+            "value": 3.19,
+            "pctile": 0.6443
           },
           "fg3_pct": {
-            "value": 0.298,
-            "pctile": 0.2308
+            "value": 0.302,
+            "pctile": 0.2507
           }
         },
         "pullup": {
           "fgm": {
-            "value": 3.15,
-            "pctile": 0.9472
+            "value": 3.07,
+            "pctile": 0.9425
           },
           "fga": {
-            "value": 5.46,
-            "pctile": 0.8819
+            "value": 5.37,
+            "pctile": 0.88
           },
           "fg_pct": {
-            "value": 0.577,
-            "pctile": 0.897
+            "value": 0.572,
+            "pctile": 0.89
           },
           "efg_pct": {
-            "value": 0.606,
-            "pctile": 0.897
+            "value": 0.6,
+            "pctile": 0.875
           },
           "fg3m": {
-            "value": 0.31,
-            "pctile": 0.7915
+            "value": 0.3,
+            "pctile": 0.7825
           },
           "fg3a": {
-            "value": 0.65,
-            "pctile": 0.6935
+            "value": 0.63,
+            "pctile": 0.69
           },
           "fg3_pct": {
             "value": 0.471,
-            "pctile": 0.8328
+            "pctile": 0.8344
           }
         },
         "contested": {
           "fgm": {
-            "value": 6.31,
-            "pctile": 0.99
+            "value": 6.19,
+            "pctile": 0.9876
           },
           "fga": {
-            "value": 10.65,
-            "pctile": 0.965
+            "value": 10.44,
+            "pctile": 0.9677
           },
           "fg_pct": {
-            "value": 0.5925,
-            "pctile": 0.8425
+            "value": 0.5929,
+            "pctile": 0.8408
           },
           "efg_pct": {
-            "value": 0.5981,
-            "pctile": 0.81
+            "value": 0.5982,
+            "pctile": 0.8134
           },
           "fg3m": {
-            "value": 0.12,
-            "pctile": 0.6475
+            "value": 0.11,
+            "pctile": 0.6194
           },
           "fg3a": {
-            "value": 0.77,
-            "pctile": 0.8075
+            "value": 0.74,
+            "pctile": 0.801
           },
           "fg3_pct": {
-            "value": 0.1558,
-            "pctile": 0.2839
+            "value": 0.1486,
+            "pctile": 0.2897
           }
         },
         "uncontested": {
           "fgm": {
-            "value": 2.81,
-            "pctile": 0.825
+            "value": 2.82,
+            "pctile": 0.8209
           },
           "fga": {
-            "value": 6.39,
-            "pctile": 0.8075
+            "value": 6.34,
+            "pctile": 0.801
           },
           "fg_pct": {
-            "value": 0.4397,
-            "pctile": 0.5825
+            "value": 0.4448,
+            "pctile": 0.602
           },
           "efg_pct": {
-            "value": 0.5297,
-            "pctile": 0.3975
+            "value": 0.5355,
+            "pctile": 0.4328
           },
           "fg3m": {
             "value": 1.15,
-            "pctile": 0.6075
+            "pctile": 0.6119
           },
           "fg3a": {
-            "value": 3.19,
-            "pctile": 0.6025
+            "value": 3.14,
+            "pctile": 0.5945
           },
           "fg3_pct": {
-            "value": 0.3605,
-            "pctile": 0.5291
+            "value": 0.3662,
+            "pctile": 0.5789
           }
         }
       },
       "defense_tracking": {
         "d_fgm": {
-          "value": 7.81,
-          "pctile": 0.9974
+          "value": 7.67,
+          "pctile": 0.9948
         },
         "d_fga": {
-          "value": 14.69,
-          "pctile": 0.9712
+          "value": 14.44,
+          "pctile": 0.9688
         },
         "d_fg_pct": {
           "value": 0.531,
-          "pctile": 0.9241
+          "pctile": 0.9245
         },
         "normal_fg_pct": {
-          "value": 0.486,
-          "pctile": 0.9267
+          "value": 0.485,
+          "pctile": 0.9245
         },
         "pct_plusminus": {
-          "value": 0.045,
-          "pctile": 0.7749
+          "value": 0.046,
+          "pctile": 0.7865
         }
       }
     },
@@ -334,11 +336,13 @@
       "bpg_p36_pctile": 0.7504990019960079,
       "tov_p36": 2.4066852367688023,
       "tov_p36_pctile": 0.33532934131736525,
-      "ffos": 55.0,
-      "ffos_pctile": 0.6176,
-      "pis": 7.44,
-      "pis_pctile": 0.45,
-      "twi_plus": 100.6,
+      "per": 22.36,
+      "per_pctile": 0.956,
+      "ffos": 55.35,
+      "ffos_pctile": 0.6294,
+      "pis": 7.46,
+      "pis_pctile": 0.4471,
+      "twi_plus": 100.9,
       "twi_plus_pctile": 0.5853,
       "stl_pct": 0.017633130977104228,
       "blk_pct": 0.02653916171342092,
@@ -347,145 +351,145 @@
       "shooting_tracking": {
         "cs": {
           "fgm": {
-            "value": 2.76,
-            "pctile": 0.74
+            "value": 2.69,
+            "pctile": 0.7239
           },
           "fga": {
-            "value": 5.24,
-            "pctile": 0.6625
+            "value": 5.19,
+            "pctile": 0.6592
           },
           "fg_pct": {
-            "value": 0.527,
-            "pctile": 0.7825
+            "value": 0.519,
+            "pctile": 0.7637
           },
           "efg_pct": {
-            "value": 0.679,
-            "pctile": 0.9025
+            "value": 0.67,
+            "pctile": 0.8881
           },
           "fg3m": {
-            "value": 1.6,
-            "pctile": 0.8225
+            "value": 1.58,
+            "pctile": 0.8109
           },
           "fg3a": {
-            "value": 3.72,
-            "pctile": 0.73
+            "value": 3.73,
+            "pctile": 0.7363
           },
           "fg3_pct": {
-            "value": 0.43,
-            "pctile": 0.8488
+            "value": 0.423,
+            "pctile": 0.8285
           }
         },
         "pullup": {
           "fgm": {
-            "value": 3.68,
-            "pctile": 0.9799
+            "value": 3.69,
+            "pctile": 0.9775
           },
           "fga": {
-            "value": 7.64,
-            "pctile": 0.9724
+            "value": 7.65,
+            "pctile": 0.97
           },
           "fg_pct": {
             "value": 0.482,
-            "pctile": 0.6382
+            "pctile": 0.645
           },
           "efg_pct": {
-            "value": 0.542,
-            "pctile": 0.7462
+            "value": 0.54,
+            "pctile": 0.7425
           },
           "fg3m": {
-            "value": 0.92,
-            "pctile": 0.9849
+            "value": 0.88,
+            "pctile": 0.9775
           },
           "fg3a": {
-            "value": 2.12,
-            "pctile": 0.9648
+            "value": 2.08,
+            "pctile": 0.9625
           },
           "fg3_pct": {
-            "value": 0.434,
-            "pctile": 0.774
+            "value": 0.426,
+            "pctile": 0.7577
           }
         },
         "contested": {
           "fgm": {
-            "value": 4.28,
-            "pctile": 0.94
+            "value": 4.24,
+            "pctile": 0.9403
           },
           "fga": {
-            "value": 7.84,
-            "pctile": 0.92
+            "value": 7.77,
+            "pctile": 0.9129
           },
           "fg_pct": {
-            "value": 0.5459,
-            "pctile": 0.71
+            "value": 0.5457,
+            "pctile": 0.709
           },
           "efg_pct": {
-            "value": 0.5842,
-            "pctile": 0.76
+            "value": 0.5824,
+            "pctile": 0.7562
           },
           "fg3m": {
-            "value": 0.6,
-            "pctile": 0.94
+            "value": 0.57,
+            "pctile": 0.9353
           },
           "fg3a": {
-            "value": 1.32,
-            "pctile": 0.8975
+            "value": 1.31,
+            "pctile": 0.8955
           },
           "fg3_pct": {
-            "value": 0.4545,
-            "pctile": 0.8423
+            "value": 0.4351,
+            "pctile": 0.8287
           }
         },
         "uncontested": {
           "fgm": {
-            "value": 4.44,
-            "pctile": 0.9825
+            "value": 4.39,
+            "pctile": 0.9826
           },
           "fga": {
-            "value": 9.6,
-            "pctile": 0.98
+            "value": 9.53,
+            "pctile": 0.9801
           },
           "fg_pct": {
-            "value": 0.4625,
-            "pctile": 0.685
+            "value": 0.4607,
+            "pctile": 0.6791
           },
           "efg_pct": {
-            "value": 0.5938,
-            "pctile": 0.665
+            "value": 0.5897,
+            "pctile": 0.6567
           },
           "fg3m": {
-            "value": 2.52,
-            "pctile": 0.97
+            "value": 2.46,
+            "pctile": 0.9577
           },
           "fg3a": {
-            "value": 5.84,
-            "pctile": 0.9375
+            "value": 5.77,
+            "pctile": 0.9328
           },
           "fg3_pct": {
-            "value": 0.4315,
-            "pctile": 0.8519
+            "value": 0.4263,
+            "pctile": 0.8316
           }
         }
       },
       "defense_tracking": {
         "d_fgm": {
-          "value": 5.64,
-          "pctile": 0.9188
+          "value": 5.5,
+          "pctile": 0.9089
         },
         "d_fga": {
-          "value": 12.68,
-          "pctile": 0.945
+          "value": 12.46,
+          "pctile": 0.9323
         },
         "d_fg_pct": {
-          "value": 0.445,
-          "pctile": 0.3482
+          "value": 0.441,
+          "pctile": 0.3099
         },
         "normal_fg_pct": {
-          "value": 0.452,
-          "pctile": 0.3586
+          "value": 0.45,
+          "pctile": 0.2995
         },
         "pct_plusminus": {
-          "value": -0.008,
-          "pctile": 0.4058
+          "value": -0.009,
+          "pctile": 0.4036
         }
       }
     },
@@ -576,12 +580,14 @@
       "bpg_p36_pctile": 0.32934131736526945,
       "tov_p36": 1.329230769230769,
       "tov_p36_pctile": 0.7485029940119761,
-      "ffos": 59.87,
-      "ffos_pctile": 0.7471,
+      "per": 13.12,
+      "per_pctile": 0.394,
+      "ffos": 59.78,
+      "ffos_pctile": 0.75,
       "pis": 7.58,
       "pis_pctile": 0.4676,
-      "twi_plus": 96.76,
-      "twi_plus_pctile": 0.5441,
+      "twi_plus": 96.78,
+      "twi_plus_pctile": 0.5471,
       "stl_pct": 0.023972711084612228,
       "blk_pct": 0.008794669897032101,
       "stl_pct_pctile": 0.8473053892215568,
@@ -589,145 +595,145 @@
       "shooting_tracking": {
         "cs": {
           "fgm": {
-            "value": 3.72,
-            "pctile": 0.9
+            "value": 3.62,
+            "pctile": 0.8881
           },
           "fga": {
-            "value": 7.56,
-            "pctile": 0.92
+            "value": 7.38,
+            "pctile": 0.9055
           },
           "fg_pct": {
-            "value": 0.492,
-            "pctile": 0.67
+            "value": 0.49,
+            "pctile": 0.6741
           },
           "efg_pct": {
-            "value": 0.59,
-            "pctile": 0.5825
+            "value": 0.586,
+            "pctile": 0.5697
           },
           "fg3m": {
-            "value": 1.48,
-            "pctile": 0.765
+            "value": 1.42,
+            "pctile": 0.7612
           },
           "fg3a": {
-            "value": 4.08,
-            "pctile": 0.815
+            "value": 3.96,
+            "pctile": 0.796
           },
           "fg3_pct": {
-            "value": 0.363,
-            "pctile": 0.565
+            "value": 0.359,
+            "pctile": 0.562
           }
         },
         "pullup": {
           "fgm": {
             "value": 1.04,
-            "pctile": 0.6231
+            "pctile": 0.62
           },
           "fga": {
             "value": 1.92,
-            "pctile": 0.5678
+            "pctile": 0.5625
           },
           "fg_pct": {
-            "value": 0.542,
-            "pctile": 0.8342
+            "value": 0.54,
+            "pctile": 0.8275
           },
           "efg_pct": {
-            "value": 0.573,
-            "pctile": 0.8241
+            "value": 0.57,
+            "pctile": 0.815
           },
           "fg3m": {
             "value": 0.12,
-            "pctile": 0.5829
+            "pctile": 0.5775
           },
           "fg3a": {
-            "value": 0.28,
-            "pctile": 0.5025
+            "value": 0.27,
+            "pctile": 0.495
           },
           "fg3_pct": {
             "value": 0.429,
-            "pctile": 0.7492
+            "pctile": 0.7638
           }
         },
         "contested": {
           "fgm": {
-            "value": 2.12,
-            "pctile": 0.6875
+            "value": 2.08,
+            "pctile": 0.6816
           },
           "fga": {
-            "value": 3.64,
-            "pctile": 0.6175
+            "value": 3.58,
+            "pctile": 0.6144
           },
           "fg_pct": {
-            "value": 0.5824,
-            "pctile": 0.81
+            "value": 0.581,
+            "pctile": 0.801
           },
           "efg_pct": {
-            "value": 0.6044,
-            "pctile": 0.8425
+            "value": 0.6034,
+            "pctile": 0.8333
           },
           "fg3m": {
             "value": 0.16,
-            "pctile": 0.72
+            "pctile": 0.7139
           },
           "fg3a": {
-            "value": 0.36,
-            "pctile": 0.605
+            "value": 0.35,
+            "pctile": 0.6045
           },
           "fg3_pct": {
-            "value": 0.4444,
-            "pctile": 0.8297
+            "value": 0.4571,
+            "pctile": 0.8474
           }
         },
         "uncontested": {
           "fgm": {
-            "value": 2.72,
-            "pctile": 0.7875
+            "value": 2.66,
+            "pctile": 0.7637
           },
           "fga": {
-            "value": 5.88,
-            "pctile": 0.755
+            "value": 5.73,
+            "pctile": 0.7438
           },
           "fg_pct": {
-            "value": 0.4626,
-            "pctile": 0.6875
+            "value": 0.4642,
+            "pctile": 0.699
           },
           "efg_pct": {
-            "value": 0.585,
-            "pctile": 0.6325
+            "value": 0.5846,
+            "pctile": 0.6393
           },
           "fg3m": {
-            "value": 1.44,
-            "pctile": 0.7225
+            "value": 1.38,
+            "pctile": 0.694
           },
           "fg3a": {
-            "value": 4.0,
-            "pctile": 0.735
+            "value": 3.89,
+            "pctile": 0.7264
           },
           "fg3_pct": {
-            "value": 0.36,
-            "pctile": 0.5238
+            "value": 0.3548,
+            "pctile": 0.5026
           }
         }
       },
       "defense_tracking": {
         "d_fgm": {
-          "value": 4.92,
-          "pctile": 0.7958
+          "value": 4.85,
+          "pctile": 0.7812
         },
         "d_fga": {
-          "value": 10.92,
-          "pctile": 0.8089
+          "value": 10.81,
+          "pctile": 0.8021
         },
         "d_fg_pct": {
-          "value": 0.451,
-          "pctile": 0.3874
+          "value": 0.448,
+          "pctile": 0.3724
         },
         "normal_fg_pct": {
-          "value": 0.444,
-          "pctile": 0.1309
+          "value": 0.443,
+          "pctile": 0.1094
         },
         "pct_plusminus": {
-          "value": 0.007,
-          "pctile": 0.5445
+          "value": 0.006,
+          "pctile": 0.5417
         }
       }
     },
@@ -818,12 +824,14 @@
       "bpg_p36_pctile": 0.36327345309381237,
       "tov_p36": 1.5810810810810811,
       "tov_p36_pctile": 0.6646706586826348,
-      "ffos": 48.35,
-      "ffos_pctile": 0.4706,
-      "pis": 8.85,
-      "pis_pctile": 0.6353,
-      "twi_plus": 105.9,
-      "twi_plus_pctile": 0.6353,
+      "per": 13.4,
+      "per_pctile": 0.424,
+      "ffos": 48.0,
+      "ffos_pctile": 0.4529,
+      "pis": 8.82,
+      "pis_pctile": 0.6324,
+      "twi_plus": 105.57,
+      "twi_plus_pctile": 0.6324,
       "stl_pct": 0.013160694429896915,
       "blk_pct": 0.009656309853160246,
       "stl_pct_pctile": 0.31736526946107785,
@@ -831,145 +839,145 @@
       "shooting_tracking": {
         "cs": {
           "fgm": {
-            "value": 3.04,
-            "pctile": 0.7875
+            "value": 3.21,
+            "pctile": 0.8209
           },
           "fga": {
-            "value": 6.43,
-            "pctile": 0.815
+            "value": 6.67,
+            "pctile": 0.8408
           },
           "fg_pct": {
-            "value": 0.473,
-            "pctile": 0.595
+            "value": 0.481,
+            "pctile": 0.6443
           },
           "efg_pct": {
-            "value": 0.618,
-            "pctile": 0.7125
+            "value": 0.628,
+            "pctile": 0.7637
           },
           "fg3m": {
-            "value": 1.87,
-            "pctile": 0.9175
+            "value": 1.96,
+            "pctile": 0.9328
           },
           "fg3a": {
-            "value": 4.52,
-            "pctile": 0.865
+            "value": 4.63,
+            "pctile": 0.8831
           },
           "fg3_pct": {
-            "value": 0.413,
-            "pctile": 0.7878
+            "value": 0.423,
+            "pctile": 0.8285
           }
         },
         "pullup": {
           "fgm": {
-            "value": 1.83,
-            "pctile": 0.7915
+            "value": 1.79,
+            "pctile": 0.79
           },
           "fga": {
-            "value": 4.52,
-            "pctile": 0.8291
+            "value": 4.38,
+            "pctile": 0.8175
           },
           "fg_pct": {
-            "value": 0.404,
-            "pctile": 0.309
+            "value": 0.41,
+            "pctile": 0.3325
           },
           "efg_pct": {
-            "value": 0.442,
-            "pctile": 0.3442
+            "value": 0.448,
+            "pctile": 0.365
           },
           "fg3m": {
-            "value": 0.35,
-            "pctile": 0.8191
+            "value": 0.33,
+            "pctile": 0.8075
           },
           "fg3a": {
-            "value": 0.83,
-            "pctile": 0.7714
+            "value": 0.79,
+            "pctile": 0.75
           },
           "fg3_pct": {
             "value": 0.421,
-            "pctile": 0.743
+            "pctile": 0.7485
           }
         },
         "contested": {
           "fgm": {
-            "value": 2.22,
-            "pctile": 0.7075
+            "value": 2.21,
+            "pctile": 0.704
           },
           "fga": {
-            "value": 4.92,
-            "pctile": 0.76
+            "value": 4.91,
+            "pctile": 0.7587
           },
           "fg_pct": {
-            "value": 0.4512,
-            "pctile": 0.315
+            "value": 0.4501,
+            "pctile": 0.3234
           },
           "efg_pct": {
-            "value": 0.4909,
-            "pctile": 0.3725
+            "value": 0.4878,
+            "pctile": 0.3507
           },
           "fg3m": {
-            "value": 0.39,
-            "pctile": 0.8875
+            "value": 0.37,
+            "pctile": 0.8856
           },
           "fg3a": {
             "value": 0.87,
-            "pctile": 0.84
+            "pctile": 0.8383
           },
           "fg3_pct": {
-            "value": 0.4483,
-            "pctile": 0.836
+            "value": 0.4253,
+            "pctile": 0.8193
           }
         },
         "uncontested": {
           "fgm": {
-            "value": 2.73,
-            "pctile": 0.7975
+            "value": 2.88,
+            "pctile": 0.8333
           },
           "fga": {
-            "value": 6.04,
-            "pctile": 0.77
+            "value": 6.12,
+            "pctile": 0.7736
           },
           "fg_pct": {
-            "value": 0.452,
-            "pctile": 0.6325
+            "value": 0.4706,
+            "pctile": 0.7214
           },
           "efg_pct": {
-            "value": 0.5993,
-            "pctile": 0.6925
+            "value": 0.6242,
+            "pctile": 0.7836
           },
           "fg3m": {
-            "value": 1.78,
-            "pctile": 0.8225
+            "value": 1.88,
+            "pctile": 0.8607
           },
           "fg3a": {
-            "value": 4.26,
-            "pctile": 0.7675
+            "value": 4.33,
+            "pctile": 0.7786
           },
           "fg3_pct": {
-            "value": 0.4178,
-            "pctile": 0.8069
+            "value": 0.4342,
+            "pctile": 0.8658
           }
         }
       },
       "defense_tracking": {
         "d_fgm": {
-          "value": 4.91,
-          "pctile": 0.7932
+          "value": 4.74,
+          "pctile": 0.75
         },
         "d_fga": {
-          "value": 10.18,
-          "pctile": 0.733
+          "value": 10.04,
+          "pctile": 0.724
         },
         "d_fg_pct": {
-          "value": 0.482,
-          "pctile": 0.6623
+          "value": 0.472,
+          "pctile": 0.5938
         },
         "normal_fg_pct": {
-          "value": 0.474,
-          "pctile": 0.8351
+          "value": 0.471,
+          "pctile": 0.7995
         },
         "pct_plusminus": {
-          "value": 0.008,
-          "pctile": 0.5524
+          "value": 0.001,
+          "pctile": 0.5026
         }
       }
     },
@@ -1060,12 +1068,14 @@
       "bpg_p36_pctile": 0.2754491017964072,
       "tov_p36": 1.55956678700361,
       "tov_p36_pctile": 0.6746506986027944,
-      "ffos": 53.0,
-      "ffos_pctile": 0.5735,
-      "pis": 6.81,
-      "pis_pctile": 0.3471,
-      "twi_plus": 82.06,
-      "twi_plus_pctile": 0.3765,
+      "per": 13.21,
+      "per_pctile": 0.403,
+      "ffos": 52.69,
+      "ffos_pctile": 0.5706,
+      "pis": 6.77,
+      "pis_pctile": 0.3412,
+      "twi_plus": 81.6,
+      "twi_plus_pctile": 0.3735,
       "stl_pct": 0.0228530470064275,
       "blk_pct": 0.006879104010915604,
       "stl_pct_pctile": 0.8173652694610778,
@@ -1073,145 +1083,145 @@
       "shooting_tracking": {
         "cs": {
           "fgm": {
-            "value": 3.52,
-            "pctile": 0.865
+            "value": 3.46,
+            "pctile": 0.8582
           },
           "fga": {
-            "value": 7.7,
-            "pctile": 0.93
+            "value": 7.54,
+            "pctile": 0.9179
           },
           "fg_pct": {
-            "value": 0.458,
-            "pctile": 0.4975
+            "value": 0.459,
+            "pctile": 0.505
           },
           "efg_pct": {
-            "value": 0.585,
-            "pctile": 0.56
+            "value": 0.583,
+            "pctile": 0.5448
           },
           "fg3m": {
-            "value": 1.96,
-            "pctile": 0.9325
+            "value": 1.88,
+            "pctile": 0.9129
           },
           "fg3a": {
-            "value": 5.39,
-            "pctile": 0.9525
+            "value": 5.25,
+            "pctile": 0.9478
           },
           "fg3_pct": {
-            "value": 0.363,
-            "pctile": 0.565
+            "value": 0.357,
+            "pctile": 0.5435
           }
         },
         "pullup": {
           "fgm": {
-            "value": 0.74,
-            "pctile": 0.5276
+            "value": 0.83,
+            "pctile": 0.555
           },
           "fga": {
-            "value": 1.91,
-            "pctile": 0.5653
+            "value": 1.96,
+            "pctile": 0.5725
           },
           "fg_pct": {
-            "value": 0.386,
-            "pctile": 0.2613
+            "value": 0.426,
+            "pctile": 0.4
           },
           "efg_pct": {
-            "value": 0.398,
-            "pctile": 0.2261
+            "value": 0.457,
+            "pctile": 0.3825
           },
           "fg3m": {
-            "value": 0.04,
-            "pctile": 0.3869
+            "value": 0.13,
+            "pctile": 0.5975
           },
           "fg3a": {
-            "value": 0.3,
-            "pctile": 0.5201
+            "value": 0.38,
+            "pctile": 0.5825
           },
           "fg3_pct": {
-            "value": 0.143,
-            "pctile": 0.2724
+            "value": 0.333,
+            "pctile": 0.5245
           }
         },
         "contested": {
           "fgm": {
-            "value": 1.6,
-            "pctile": 0.5775
+            "value": 1.58,
+            "pctile": 0.5746
           },
           "fga": {
-            "value": 3.35,
-            "pctile": 0.585
+            "value": 3.25,
+            "pctile": 0.5821
           },
           "fg_pct": {
-            "value": 0.4776,
-            "pctile": 0.4375
+            "value": 0.4862,
+            "pctile": 0.4701
           },
           "efg_pct": {
-            "value": 0.509,
-            "pctile": 0.485
+            "value": 0.5185,
+            "pctile": 0.5299
           },
           "fg3m": {
             "value": 0.21,
-            "pctile": 0.7725
+            "pctile": 0.7687
           },
           "fg3a": {
-            "value": 0.65,
-            "pctile": 0.77
+            "value": 0.62,
+            "pctile": 0.7612
           },
           "fg3_pct": {
-            "value": 0.3231,
-            "pctile": 0.6215
+            "value": 0.3387,
+            "pctile": 0.6729
           }
         },
         "uncontested": {
           "fgm": {
-            "value": 2.69,
-            "pctile": 0.775
+            "value": 2.76,
+            "pctile": 0.801
           },
           "fga": {
-            "value": 6.44,
-            "pctile": 0.81
+            "value": 6.42,
+            "pctile": 0.8085
           },
           "fg_pct": {
-            "value": 0.4177,
-            "pctile": 0.45
+            "value": 0.4299,
+            "pctile": 0.5249
           },
           "efg_pct": {
-            "value": 0.5559,
-            "pctile": 0.5075
+            "value": 0.5693,
+            "pctile": 0.5672
           },
           "fg3m": {
-            "value": 1.78,
-            "pctile": 0.8225
+            "value": 1.79,
+            "pctile": 0.8234
           },
           "fg3a": {
-            "value": 5.05,
-            "pctile": 0.88
+            "value": 5.0,
+            "pctile": 0.8731
           },
           "fg3_pct": {
-            "value": 0.3525,
-            "pctile": 0.4868
+            "value": 0.358,
+            "pctile": 0.5342
           }
         }
       },
       "defense_tracking": {
         "d_fgm": {
-          "value": 5.13,
-          "pctile": 0.8351
+          "value": 5.04,
+          "pctile": 0.8151
         },
         "d_fga": {
-          "value": 10.09,
-          "pctile": 0.7251
+          "value": 10.0,
+          "pctile": 0.7188
         },
         "d_fg_pct": {
-          "value": 0.509,
-          "pctile": 0.8194
+          "value": 0.504,
+          "pctile": 0.8021
         },
         "normal_fg_pct": {
-          "value": 0.458,
-          "pctile": 0.5812
+          "value": 0.456,
+          "pctile": 0.5182
         },
         "pct_plusminus": {
-          "value": 0.05,
-          "pctile": 0.8063
+          "value": 0.048,
+          "pctile": 0.8021
         }
       }
     },
@@ -1302,11 +1312,13 @@
       "bpg_p36_pctile": 0.7724550898203593,
       "tov_p36": 1.4558823529411766,
       "tov_p36_pctile": 0.7125748502994012,
+      "per": 14.87,
+      "per_pctile": 0.576,
       "ffos": 72.25,
       "ffos_pctile": 0.9471,
       "pis": 8.44,
       "pis_pctile": 0.5853,
-      "twi_plus": 115.37,
+      "twi_plus": 115.4,
       "twi_plus_pctile": 0.7147,
       "stl_pct": 0.019692656738853107,
       "blk_pct": 0.028022232515053265,
@@ -1315,145 +1327,145 @@
       "shooting_tracking": {
         "cs": {
           "fgm": {
-            "value": 3.32,
-            "pctile": 0.8325
+            "value": 3.31,
+            "pctile": 0.8358
           },
           "fga": {
-            "value": 6.04,
-            "pctile": 0.775
+            "value": 5.92,
+            "pctile": 0.7687
           },
           "fg_pct": {
-            "value": 0.55,
-            "pctile": 0.815
+            "value": 0.558,
+            "pctile": 0.8308
           },
           "efg_pct": {
-            "value": 0.666,
-            "pctile": 0.8775
+            "value": 0.675,
+            "pctile": 0.893
           },
           "fg3m": {
-            "value": 1.4,
-            "pctile": 0.75
+            "value": 1.38,
+            "pctile": 0.7438
           },
           "fg3a": {
-            "value": 3.12,
-            "pctile": 0.63
+            "value": 3.04,
+            "pctile": 0.6095
           },
           "fg3_pct": {
-            "value": 0.449,
-            "pctile": 0.8992
+            "value": 0.456,
+            "pctile": 0.9024
           }
         },
         "pullup": {
           "fgm": {
-            "value": 0.64,
-            "pctile": 0.4673
+            "value": 0.62,
+            "pctile": 0.4625
           },
           "fga": {
-            "value": 1.36,
-            "pctile": 0.4548
+            "value": 1.38,
+            "pctile": 0.46
           },
           "fg_pct": {
-            "value": 0.471,
-            "pctile": 0.5905
+            "value": 0.444,
+            "pctile": 0.4825
           },
           "efg_pct": {
-            "value": 0.515,
-            "pctile": 0.6432
+            "value": 0.486,
+            "pctile": 0.4925
           },
           "fg3m": {
             "value": 0.12,
-            "pctile": 0.5829
+            "pctile": 0.5775
           },
           "fg3a": {
-            "value": 0.36,
-            "pctile": 0.5729
+            "value": 0.42,
+            "pctile": 0.605
           },
           "fg3_pct": {
-            "value": 0.333,
-            "pctile": 0.5201
+            "value": 0.273,
+            "pctile": 0.4264
           }
         },
         "contested": {
           "fgm": {
-            "value": 1.6,
-            "pctile": 0.5775
+            "value": 1.57,
+            "pctile": 0.5697
           },
           "fga": {
-            "value": 2.76,
+            "value": 2.77,
             "pctile": 0.505
           },
           "fg_pct": {
-            "value": 0.5797,
-            "pctile": 0.7975
+            "value": 0.5668,
+            "pctile": 0.7612
           },
           "efg_pct": {
-            "value": 0.5942,
-            "pctile": 0.8025
+            "value": 0.5812,
+            "pctile": 0.7512
           },
           "fg3m": {
             "value": 0.08,
-            "pctile": 0.555
+            "pctile": 0.5547
           },
           "fg3a": {
-            "value": 0.2,
-            "pctile": 0.475
+            "value": 0.27,
+            "pctile": 0.5498
           },
           "fg3_pct": {
-            "value": 0.4,
-            "pctile": 0.7792
+            "value": 0.2963,
+            "pctile": 0.5607
           }
         },
         "uncontested": {
           "fgm": {
-            "value": 2.16,
-            "pctile": 0.67
+            "value": 2.15,
+            "pctile": 0.6766
           },
           "fga": {
-            "value": 4.36,
-            "pctile": 0.595
+            "value": 4.27,
+            "pctile": 0.5871
           },
           "fg_pct": {
-            "value": 0.4954,
-            "pctile": 0.7925
+            "value": 0.5035,
+            "pctile": 0.8234
           },
           "efg_pct": {
-            "value": 0.6468,
-            "pctile": 0.845
+            "value": 0.6557,
+            "pctile": 0.8483
           },
           "fg3m": {
-            "value": 1.32,
-            "pctile": 0.675
+            "value": 1.3,
+            "pctile": 0.6692
           },
           "fg3a": {
-            "value": 3.16,
-            "pctile": 0.5975
+            "value": 3.08,
+            "pctile": 0.5771
           },
           "fg3_pct": {
-            "value": 0.4177,
-            "pctile": 0.8042
+            "value": 0.4221,
+            "pctile": 0.8211
           }
         }
       },
       "defense_tracking": {
         "d_fgm": {
-          "value": 3.42,
-          "pctile": 0.445
+          "value": 3.32,
+          "pctile": 0.4349
         },
         "d_fga": {
-          "value": 8.92,
-          "pctile": 0.6283
+          "value": 8.88,
+          "pctile": 0.6224
         },
         "d_fg_pct": {
-          "value": 0.383,
-          "pctile": 0.0419
+          "value": 0.374,
+          "pctile": 0.0312
         },
         "normal_fg_pct": {
-          "value": 0.461,
-          "pctile": 0.6518
+          "value": 0.46,
+          "pctile": 0.638
         },
         "pct_plusminus": {
-          "value": -0.078,
-          "pctile": 0.055
+          "value": -0.086,
+          "pctile": 0.0365
         }
       }
     },
@@ -1544,11 +1556,13 @@
       "bpg_p36_pctile": 0.5608782435129741,
       "tov_p36": 2.1630901287553645,
       "tov_p36_pctile": 0.41916167664670656,
+      "per": 12.9,
+      "per_pctile": 0.368,
       "ffos": 43.09,
       "ffos_pctile": 0.3088,
-      "pis": 9.08,
-      "pis_pctile": 0.6706,
-      "twi_plus": 101.2,
+      "pis": 9.1,
+      "pis_pctile": 0.6735,
+      "twi_plus": 101.45,
       "twi_plus_pctile": 0.5912,
       "stl_pct": 0.03761812227601436,
       "blk_pct": 0.01635632455814268,
@@ -1558,57 +1572,57 @@
         "cs": {
           "fgm": {
             "value": 1.04,
-            "pctile": 0.195
+            "pctile": 0.1915
           },
           "fga": {
-            "value": 2.69,
-            "pctile": 0.2475
+            "value": 2.67,
+            "pctile": 0.2488
           },
           "fg_pct": {
-            "value": 0.386,
-            "pctile": 0.185
+            "value": 0.389,
+            "pctile": 0.1891
           },
           "efg_pct": {
-            "value": 0.493,
-            "pctile": 0.185
+            "value": 0.5,
+            "pctile": 0.1915
           },
           "fg3m": {
-            "value": 0.58,
-            "pctile": 0.3475
+            "value": 0.59,
+            "pctile": 0.3507
           },
           "fg3a": {
             "value": 2.0,
-            "pctile": 0.375
+            "pctile": 0.3856
           },
           "fg3_pct": {
-            "value": 0.288,
-            "pctile": 0.2095
+            "value": 0.296,
+            "pctile": 0.2269
           }
         },
         "pullup": {
           "fgm": {
-            "value": 1.0,
-            "pctile": 0.6106
+            "value": 0.96,
+            "pctile": 0.5975
           },
           "fga": {
-            "value": 1.88,
-            "pctile": 0.5578
+            "value": 1.81,
+            "pctile": 0.545
           },
           "fg_pct": {
             "value": 0.531,
-            "pctile": 0.8116
+            "pctile": 0.8025
           },
           "efg_pct": {
             "value": 0.531,
-            "pctile": 0.701
+            "pctile": 0.7025
           },
           "fg3m": {
             "value": 0.0,
             "pctile": 0.0
           },
           "fg3a": {
-            "value": 0.12,
-            "pctile": 0.3643
+            "value": 0.11,
+            "pctile": 0.355
           },
           "fg3_pct": {
             "value": 0.0,
@@ -1617,20 +1631,20 @@
         },
         "contested": {
           "fgm": {
-            "value": 1.15,
-            "pctile": 0.4475
+            "value": 1.11,
+            "pctile": 0.4403
           },
           "fga": {
-            "value": 2.27,
-            "pctile": 0.4225
+            "value": 2.18,
+            "pctile": 0.403
           },
           "fg_pct": {
-            "value": 0.5066,
-            "pctile": 0.565
+            "value": 0.5092,
+            "pctile": 0.5821
           },
           "efg_pct": {
-            "value": 0.5066,
-            "pctile": 0.4675
+            "value": 0.5092,
+            "pctile": 0.4826
           },
           "fg3m": {
             "value": 0.0,
@@ -1647,55 +1661,55 @@
         },
         "uncontested": {
           "fgm": {
-            "value": 0.88,
-            "pctile": 0.245
+            "value": 0.89,
+            "pctile": 0.2562
           },
           "fga": {
-            "value": 2.65,
-            "pctile": 0.3675
+            "value": 2.63,
+            "pctile": 0.3657
           },
           "fg_pct": {
-            "value": 0.3321,
-            "pctile": 0.0975
+            "value": 0.3384,
+            "pctile": 0.102
           },
           "efg_pct": {
-            "value": 0.4264,
-            "pctile": 0.0925
+            "value": 0.4373,
+            "pctile": 0.1045
           },
           "fg3m": {
-            "value": 0.5,
-            "pctile": 0.2875
+            "value": 0.52,
+            "pctile": 0.3035
           },
           "fg3a": {
             "value": 2.0,
-            "pctile": 0.3625
+            "pctile": 0.3682
           },
           "fg3_pct": {
-            "value": 0.25,
-            "pctile": 0.1323
+            "value": 0.26,
+            "pctile": 0.1711
           }
         }
       },
       "defense_tracking": {
         "d_fgm": {
-          "value": 2.92,
-          "pctile": 0.322
+          "value": 2.89,
+          "pctile": 0.3099
         },
         "d_fga": {
-          "value": 6.23,
-          "pctile": 0.3325
+          "value": 6.37,
+          "pctile": 0.3516
         },
         "d_fg_pct": {
-          "value": 0.469,
-          "pctile": 0.5497
+          "value": 0.453,
+          "pctile": 0.4089
         },
         "normal_fg_pct": {
-          "value": 0.463,
-          "pctile": 0.6859
+          "value": 0.458,
+          "pctile": 0.5885
         },
         "pct_plusminus": {
-          "value": 0.006,
-          "pctile": 0.5366
+          "value": -0.004,
+          "pctile": 0.4375
         }
       }
     },
@@ -1786,12 +1800,14 @@
       "bpg_p36_pctile": 0.3313373253493014,
       "tov_p36": 1.6901408450704225,
       "tov_p36_pctile": 0.6147704590818364,
-      "ffos": 34.37,
-      "ffos_pctile": 0.1353,
-      "pis": 7.39,
-      "pis_pctile": 0.4412,
-      "twi_plus": 82.99,
-      "twi_plus_pctile": 0.3912,
+      "per": 12.71,
+      "per_pctile": 0.338,
+      "ffos": 34.01,
+      "ffos_pctile": 0.1265,
+      "pis": 7.38,
+      "pis_pctile": 0.4353,
+      "twi_plus": 82.9,
+      "twi_plus_pctile": 0.3882,
       "stl_pct": 0.016002910128372305,
       "blk_pct": 0.008946064840486488,
       "stl_pct_pctile": 0.5269461077844312,
@@ -1799,58 +1815,58 @@
       "shooting_tracking": {
         "cs": {
           "fgm": {
-            "value": 0.83,
-            "pctile": 0.1275
+            "value": 0.84,
+            "pctile": 0.1368
           },
           "fga": {
-            "value": 2.13,
-            "pctile": 0.15
+            "value": 2.16,
+            "pctile": 0.1542
           },
           "fg_pct": {
-            "value": 0.392,
-            "pctile": 0.215
+            "value": 0.389,
+            "pctile": 0.1891
           },
           "efg_pct": {
-            "value": 0.431,
-            "pctile": 0.075
+            "value": 0.426,
+            "pctile": 0.0672
           },
           "fg3m": {
-            "value": 0.17,
-            "pctile": 0.1425
+            "value": 0.16,
+            "pctile": 0.1443
           },
           "fg3a": {
             "value": 0.96,
-            "pctile": 0.21
+            "pctile": 0.2114
           },
           "fg3_pct": {
-            "value": 0.174,
-            "pctile": 0.0531
+            "value": 0.167,
+            "pctile": 0.0528
           }
         },
         "pullup": {
           "fgm": {
-            "value": 1.71,
-            "pctile": 0.7638
+            "value": 1.64,
+            "pctile": 0.75
           },
           "fga": {
             "value": 3.92,
-            "pctile": 0.7688
+            "pctile": 0.77
           },
           "fg_pct": {
-            "value": 0.436,
-            "pctile": 0.4347
+            "value": 0.418,
+            "pctile": 0.3525
           },
           "efg_pct": {
-            "value": 0.436,
-            "pctile": 0.3191
+            "value": 0.418,
+            "pctile": 0.2775
           },
           "fg3m": {
             "value": 0.0,
             "pctile": 0.0
           },
           "fg3a": {
-            "value": 0.08,
-            "pctile": 0.2889
+            "value": 0.12,
+            "pctile": 0.365
           },
           "fg3_pct": {
             "value": 0.0,
@@ -1859,85 +1875,85 @@
         },
         "contested": {
           "fgm": {
-            "value": 2.5,
-            "pctile": 0.75
+            "value": 2.48,
+            "pctile": 0.7488
           },
           "fga": {
-            "value": 5.42,
-            "pctile": 0.8125
+            "value": 5.4,
+            "pctile": 0.806
           },
           "fg_pct": {
-            "value": 0.4613,
-            "pctile": 0.3675
+            "value": 0.4593,
+            "pctile": 0.3632
           },
           "efg_pct": {
-            "value": 0.4649,
-            "pctile": 0.265
+            "value": 0.463,
+            "pctile": 0.2687
           },
           "fg3m": {
             "value": 0.04,
-            "pctile": 0.4025
+            "pctile": 0.4129
           },
           "fg3a": {
-            "value": 0.25,
-            "pctile": 0.53
+            "value": 0.24,
+            "pctile": 0.5199
           },
           "fg3_pct": {
-            "value": 0.16,
-            "pctile": 0.2871
+            "value": 0.1667,
+            "pctile": 0.3053
           }
         },
         "uncontested": {
           "fgm": {
-            "value": 0.75,
-            "pctile": 0.195
+            "value": 0.72,
+            "pctile": 0.194
           },
           "fga": {
-            "value": 2.21,
-            "pctile": 0.265
+            "value": 2.24,
+            "pctile": 0.2736
           },
           "fg_pct": {
-            "value": 0.3394,
-            "pctile": 0.11
+            "value": 0.3214,
+            "pctile": 0.0796
           },
           "efg_pct": {
-            "value": 0.3665,
-            "pctile": 0.0525
+            "value": 0.3482,
+            "pctile": 0.0448
           },
           "fg3m": {
             "value": 0.12,
-            "pctile": 0.1175
+            "pctile": 0.1269
           },
           "fg3a": {
-            "value": 0.79,
-            "pctile": 0.1675
+            "value": 0.84,
+            "pctile": 0.1766
           },
           "fg3_pct": {
-            "value": 0.1519,
-            "pctile": 0.0397
+            "value": 0.1429,
+            "pctile": 0.0474
           }
         }
       },
       "defense_tracking": {
         "d_fgm": {
-          "value": 2.71,
-          "pctile": 0.2827
+          "value": 2.6,
+          "pctile": 0.2604
         },
         "d_fga": {
-          "value": 4.96,
-          "pctile": 0.1754
+          "value": 5.04,
+          "pctile": 0.1901
         },
         "d_fg_pct": {
-          "value": 0.546,
-          "pctile": 0.9529
+          "value": 0.516,
+          "pctile": 0.8672
         },
         "normal_fg_pct": {
-          "value": 0.446,
-          "pctile": 0.1832
+          "value": 0.447,
+          "pctile": 0.2188
         },
         "pct_plusminus": {
-          "value": 0.1,
-          "pctile": 0.9581
+          "value": 0.069,
+          "pctile": 0.888
         }
       }
     },
@@ -2028,11 +2044,13 @@
       "bpg_p36_pctile": 0.812375249500998,
       "tov_p36": 1.0,
       "tov_p36_pctile": 0.8542914171656687,
-      "ffos": 70.82,
-      "ffos_pctile": 0.9294,
+      "per": 13.94,
+      "per_pctile": 0.468,
+      "ffos": 70.87,
+      "ffos_pctile": 0.9265,
       "pis": 10.44,
       "pis_pctile": 0.7941,
-      "twi_plus": 146.66,
+      "twi_plus": 146.7,
       "twi_plus_pctile": 0.8471,
       "stl_pct": 0.010821015420137465,
       "blk_pct": 0.031758530183727034,
@@ -2042,49 +2060,49 @@
         "cs": {
           "fgm": {
             "value": 2.2,
-            "pctile": 0.6125
+            "pctile": 0.6119
           },
           "fga": {
             "value": 3.76,
-            "pctile": 0.4125
+            "pctile": 0.4055
           },
           "fg_pct": {
             "value": 0.585,
-            "pctile": 0.8775
+            "pctile": 0.8806
           },
           "efg_pct": {
             "value": 0.681,
-            "pctile": 0.915
+            "pctile": 0.9104
           },
           "fg3m": {
             "value": 0.72,
-            "pctile": 0.4175
+            "pctile": 0.4204
           },
           "fg3a": {
             "value": 1.84,
-            "pctile": 0.3525
+            "pctile": 0.3483
           },
           "fg3_pct": {
             "value": 0.391,
-            "pctile": 0.6976
+            "pctile": 0.6966
           }
         },
         "pullup": {
           "fgm": {
             "value": 0.16,
-            "pctile": 0.1307
+            "pctile": 0.135
           },
           "fga": {
             "value": 0.32,
-            "pctile": 0.1055
+            "pctile": 0.105
           },
           "fg_pct": {
             "value": 0.5,
-            "pctile": 0.6859
+            "pctile": 0.695
           },
           "efg_pct": {
             "value": 0.5,
-            "pctile": 0.5251
+            "pctile": 0.5375
           },
           "fg3m": {
             "value": 0.0,
@@ -2102,19 +2120,19 @@
         "contested": {
           "fgm": {
             "value": 1.0,
-            "pctile": 0.375
+            "pctile": 0.3806
           },
           "fga": {
             "value": 1.52,
-            "pctile": 0.2775
+            "pctile": 0.2761
           },
           "fg_pct": {
             "value": 0.6579,
-            "pctile": 0.9525
+            "pctile": 0.9502
           },
           "efg_pct": {
             "value": 0.6579,
-            "pctile": 0.9475
+            "pctile": 0.9453
           },
           "fg3m": {
             "value": 0.0,
@@ -2122,7 +2140,7 @@
           },
           "fg3a": {
             "value": 0.04,
-            "pctile": 0.21
+            "pctile": 0.209
           },
           "fg3_pct": {
             "value": 0.0,
@@ -2132,54 +2150,54 @@
         "uncontested": {
           "fgm": {
             "value": 1.28,
-            "pctile": 0.405
+            "pctile": 0.408
           },
           "fga": {
             "value": 2.44,
-            "pctile": 0.3175
+            "pctile": 0.3259
           },
           "fg_pct": {
             "value": 0.5246,
-            "pctile": 0.8475
+            "pctile": 0.8532
           },
           "efg_pct": {
             "value": 0.6721,
-            "pctile": 0.8775
+            "pctile": 0.8806
           },
           "fg3m": {
             "value": 0.72,
-            "pctile": 0.4
+            "pctile": 0.408
           },
           "fg3a": {
             "value": 1.8,
-            "pctile": 0.325
+            "pctile": 0.3259
           },
           "fg3_pct": {
             "value": 0.4,
-            "pctile": 0.754
+            "pctile": 0.7526
           }
         }
       },
       "defense_tracking": {
         "d_fgm": {
           "value": 3.24,
-          "pctile": 0.4162
+          "pctile": 0.4115
         },
         "d_fga": {
           "value": 8.0,
-          "pctile": 0.534
+          "pctile": 0.5339
         },
         "d_fg_pct": {
           "value": 0.405,
-          "pctile": 0.1021
+          "pctile": 0.1094
         },
         "normal_fg_pct": {
           "value": 0.451,
-          "pctile": 0.322
+          "pctile": 0.3411
         },
         "pct_plusminus": {
           "value": -0.046,
-          "pctile": 0.1414
+          "pctile": 0.1458
         }
       }
     },
@@ -2270,12 +2288,14 @@
       "bpg_p36_pctile": 0.0,
       "tov_p36": 2.4827586206896552,
       "tov_p36_pctile": 0.3093812375249501,
-      "ffos": 37.66,
-      "ffos_pctile": 0.1912,
-      "pis": 6.93,
-      "pis_pctile": 0.3824,
-      "twi_plus": 85.25,
-      "twi_plus_pctile": 0.4088,
+      "per": 14.39,
+      "per_pctile": 0.521,
+      "ffos": 37.44,
+      "ffos_pctile": 0.1853,
+      "pis": 6.89,
+      "pis_pctile": 0.3765,
+      "twi_plus": 84.79,
+      "twi_plus_pctile": 0.4059,
       "stl_pct": 0.013992692353626032,
       "blk_pct": 0.0,
       "stl_pct_pctile": 0.38023952095808383,
@@ -2283,145 +2303,145 @@
       "shooting_tracking": {
         "cs": {
           "fgm": {
-            "value": 1.8,
-            "pctile": 0.4525
+            "value": 1.82,
+            "pctile": 0.4726
           },
           "fga": {
-            "value": 4.4,
-            "pctile": 0.5325
+            "value": 4.36,
+            "pctile": 0.5174
           },
           "fg_pct": {
-            "value": 0.409,
-            "pctile": 0.295
+            "value": 0.417,
+            "pctile": 0.3234
           },
           "efg_pct": {
-            "value": 0.545,
-            "pctile": 0.3825
+            "value": 0.552,
+            "pctile": 0.408
           },
           "fg3m": {
-            "value": 1.2,
-            "pctile": 0.675
+            "value": 1.18,
+            "pctile": 0.6741
           },
           "fg3a": {
-            "value": 3.7,
-            "pctile": 0.7225
+            "value": 3.64,
+            "pctile": 0.7214
           },
           "fg3_pct": {
-            "value": 0.324,
-            "pctile": 0.3475
+            "value": 0.325,
+            "pctile": 0.3615
           }
         },
         "pullup": {
           "fgm": {
-            "value": 1.4,
-            "pctile": 0.7085
+            "value": 1.64,
+            "pctile": 0.75
           },
           "fga": {
-            "value": 3.1,
-            "pctile": 0.7136
+            "value": 3.18,
+            "pctile": 0.7225
           },
           "fg_pct": {
-            "value": 0.452,
-            "pctile": 0.5251
+            "value": 0.514,
+            "pctile": 0.765
           },
           "efg_pct": {
-            "value": 0.5,
-            "pctile": 0.5251
+            "value": 0.557,
+            "pctile": 0.7725
           },
           "fg3m": {
-            "value": 0.3,
-            "pctile": 0.7714
+            "value": 0.27,
+            "pctile": 0.7575
           },
           "fg3a": {
-            "value": 0.9,
-            "pctile": 0.7864
+            "value": 0.82,
+            "pctile": 0.76
           },
           "fg3_pct": {
             "value": 0.333,
-            "pctile": 0.5201
+            "pctile": 0.5245
           }
         },
         "contested": {
           "fgm": {
-            "value": 1.5,
-            "pctile": 0.55
+            "value": 1.81,
+            "pctile": 0.6169
           },
           "fga": {
-            "value": 2.7,
-            "pctile": 0.4925
+            "value": 2.91,
+            "pctile": 0.5323
           },
           "fg_pct": {
-            "value": 0.5556,
-            "pctile": 0.7325
+            "value": 0.622,
+            "pctile": 0.9005
           },
           "efg_pct": {
-            "value": 0.5926,
-            "pctile": 0.8
+            "value": 0.6529,
+            "pctile": 0.9403
           },
           "fg3m": {
-            "value": 0.2,
-            "pctile": 0.7525
+            "value": 0.18,
+            "pctile": 0.7413
           },
           "fg3a": {
-            "value": 0.5,
-            "pctile": 0.6875
+            "value": 0.45,
+            "pctile": 0.6667
           },
           "fg3_pct": {
             "value": 0.4,
-            "pctile": 0.7792
+            "pctile": 0.785
           }
         },
         "uncontested": {
           "fgm": {
-            "value": 1.9,
-            "pctile": 0.6075
+            "value": 1.82,
+            "pctile": 0.592
           },
           "fga": {
-            "value": 5.1,
-            "pctile": 0.6825
+            "value": 5.0,
+            "pctile": 0.6716
           },
           "fg_pct": {
-            "value": 0.3725,
-            "pctile": 0.2125
+            "value": 0.364,
+            "pctile": 0.1866
           },
           "efg_pct": {
-            "value": 0.5,
-            "pctile": 0.26
+            "value": 0.491,
+            "pctile": 0.2512
           },
           "fg3m": {
-            "value": 1.3,
-            "pctile": 0.665
+            "value": 1.27,
+            "pctile": 0.6493
           },
           "fg3a": {
-            "value": 4.1,
-            "pctile": 0.75
+            "value": 4.09,
+            "pctile": 0.7463
           },
           "fg3_pct": {
-            "value": 0.3171,
-            "pctile": 0.3042
+            "value": 0.3105,
+            "pctile": 0.2947
           }
         }
       },
       "defense_tracking": {
         "d_fgm": {
-          "value": 3.3,
-          "pctile": 0.4346
+          "value": 3.18,
+          "pctile": 0.3958
         },
         "d_fga": {
-          "value": 6.6,
-          "pctile": 0.3901
+          "value": 6.45,
+          "pctile": 0.3594
         },
         "d_fg_pct": {
-          "value": 0.5,
-          "pctile": 0.7565
+          "value": 0.493,
+          "pctile": 0.7344
         },
         "normal_fg_pct": {
-          "value": 0.446,
-          "pctile": 0.1832
+          "value": 0.445,
+          "pctile": 0.1641
         },
         "pct_plusminus": {
-          "value": 0.054,
-          "pctile": 0.8272
+          "value": 0.048,
+          "pctile": 0.8021
         }
       }
     },
@@ -2512,11 +2532,13 @@
       "bpg_p36_pctile": 0.7724550898203593,
       "tov_p36": 1.4823529411764707,
       "tov_p36_pctile": 0.7005988023952096,
+      "per": 6.18,
+      "per_pctile": 0.024,
       "ffos": 32.88,
       "ffos_pctile": 0.1176,
       "pis": 4.52,
-      "pis_pctile": 0.0588,
-      "twi_plus": 58.46,
+      "pis_pctile": 0.0618,
+      "twi_plus": 58.47,
       "twi_plus_pctile": 0.1235,
       "stl_pct": 0.00572877286948454,
       "blk_pct": 0.02802223251505327,
@@ -2525,32 +2547,32 @@
       "shooting_tracking": {
         "cs": {
           "fgm": {
-            "value": 1.27,
-            "pctile": 0.27
+            "value": 1.33,
+            "pctile": 0.3109
           },
           "fga": {
-            "value": 2.73,
-            "pctile": 0.255
+            "value": 2.75,
+            "pctile": 0.2587
           },
           "fg_pct": {
-            "value": 0.467,
-            "pctile": 0.555
+            "value": 0.485,
+            "pctile": 0.6567
           },
           "efg_pct": {
-            "value": 0.583,
-            "pctile": 0.545
+            "value": 0.621,
+            "pctile": 0.7388
           },
           "fg3m": {
-            "value": 0.64,
-            "pctile": 0.3625
+            "value": 0.75,
+            "pctile": 0.4378
           },
           "fg3a": {
-            "value": 1.82,
-            "pctile": 0.345
+            "value": 1.92,
+            "pctile": 0.3682
           },
           "fg3_pct": {
-            "value": 0.35,
-            "pctile": 0.4854
+            "value": 0.391,
+            "pctile": 0.6966
           }
         },
         "pullup": {
@@ -2559,8 +2581,8 @@
             "pctile": 0.0
           },
           "fga": {
-            "value": 0.09,
-            "pctile": 0.0101
+            "value": 0.08,
+            "pctile": 0.0075
           },
           "fg_pct": {
             "value": 0.0,
@@ -2585,85 +2607,85 @@
         },
         "contested": {
           "fgm": {
-            "value": 0.27,
-            "pctile": 0.0475
+            "value": 0.33,
+            "pctile": 0.0572
           },
           "fga": {
-            "value": 0.73,
-            "pctile": 0.0575
+            "value": 0.75,
+            "pctile": 0.0572
           },
           "fg_pct": {
-            "value": 0.3699,
-            "pctile": 0.115
+            "value": 0.44,
+            "pctile": 0.2761
           },
           "efg_pct": {
-            "value": 0.3699,
-            "pctile": 0.0925
+            "value": 0.4933,
+            "pctile": 0.3731
           },
           "fg3m": {
-            "value": 0.0,
-            "pctile": 0.0
+            "value": 0.08,
+            "pctile": 0.5547
           },
           "fg3a": {
-            "value": 0.09,
-            "pctile": 0.325
+            "value": 0.17,
+            "pctile": 0.4378
           },
           "fg3_pct": {
-            "value": 0.0,
-            "pctile": 0.0
+            "value": 0.4706,
+            "pctile": 0.8692
           }
         },
         "uncontested": {
           "fgm": {
             "value": 1.0,
-            "pctile": 0.2975
+            "pctile": 0.2985
           },
           "fga": {
-            "value": 2.09,
-            "pctile": 0.2475
+            "value": 2.08,
+            "pctile": 0.2438
           },
           "fg_pct": {
-            "value": 0.4785,
-            "pctile": 0.75
+            "value": 0.4808,
+            "pctile": 0.7537
           },
           "efg_pct": {
-            "value": 0.6292,
-            "pctile": 0.8025
+            "value": 0.6418,
+            "pctile": 0.8159
           },
           "fg3m": {
-            "value": 0.63,
-            "pctile": 0.35
+            "value": 0.67,
+            "pctile": 0.3856
           },
           "fg3a": {
-            "value": 1.73,
-            "pctile": 0.3075
+            "value": 1.75,
+            "pctile": 0.3134
           },
           "fg3_pct": {
-            "value": 0.3642,
-            "pctile": 0.5556
+            "value": 0.3829,
+            "pctile": 0.6711
           }
         }
       },
       "defense_tracking": {
         "d_fgm": {
-          "value": 3.55,
-          "pctile": 0.4895
+          "value": 3.33,
+          "pctile": 0.4375
         },
         "d_fga": {
-          "value": 7.55,
-          "pctile": 0.4895
+          "value": 7.08,
+          "pctile": 0.4349
         },
         "d_fg_pct": {
-          "value": 0.47,
-          "pctile": 0.5681
+          "value": 0.471,
+          "pctile": 0.5833
         },
         "normal_fg_pct": {
-          "value": 0.46,
-          "pctile": 0.6283
+          "value": 0.462,
+          "pctile": 0.6849
         },
         "pct_plusminus": {
-          "value": 0.01,
-          "pctile": 0.5602
+          "value": 0.009,
+          "pctile": 0.5599
         }
       }
     },
@@ -2754,8 +2776,10 @@
       "bpg_p36_pctile": 0.0,
       "tov_p36": 1.894736842105263,
       "tov_p36_pctile": 0.5329341317365269,
+      "per": 8.31,
+      "per_pctile": 0.076,
       "pis": 6.32,
-      "twi_plus": 78.55,
+      "twi_plus": 78.57,
       "stl_pct": 0.007322491637687006,
       "blk_pct": 0.0,
       "stl_pct_pctile": 0.05089820359281437,
@@ -2764,49 +2788,49 @@
         "cs": {
           "fgm": {
             "value": 0.67,
-            "pctile": 0.09
+            "pctile": 0.097
           },
           "fga": {
             "value": 1.44,
-            "pctile": 0.085
+            "pctile": 0.0846
           },
           "fg_pct": {
             "value": 0.462,
-            "pctile": 0.52
+            "pctile": 0.5199
           },
           "efg_pct": {
             "value": 0.538,
-            "pctile": 0.34
+            "pctile": 0.3632
           },
           "fg3m": {
             "value": 0.22,
-            "pctile": 0.1675
+            "pctile": 0.1716
           },
           "fg3a": {
             "value": 0.67,
-            "pctile": 0.16
+            "pctile": 0.1592
           },
           "fg3_pct": {
             "value": 0.333,
-            "pctile": 0.374
+            "pctile": 0.3984
           }
         },
         "pullup": {
           "fgm": {
             "value": 0.89,
-            "pctile": 0.5829
+            "pctile": 0.5825
           },
           "fga": {
             "value": 1.67,
-            "pctile": 0.505
+            "pctile": 0.5125
           },
           "fg_pct": {
             "value": 0.533,
-            "pctile": 0.8166
+            "pctile": 0.81
           },
           "efg_pct": {
             "value": 0.533,
-            "pctile": 0.7111
+            "pctile": 0.7125
           },
           "fg3m": {
             "value": 0.0,
@@ -2824,19 +2848,19 @@
         "contested": {
           "fgm": {
             "value": 1.0,
-            "pctile": 0.375
+            "pctile": 0.3806
           },
           "fga": {
             "value": 1.78,
-            "pctile": 0.3175
+            "pctile": 0.3259
           },
           "fg_pct": {
             "value": 0.5618,
-            "pctile": 0.7475
+            "pctile": 0.7488
           },
           "efg_pct": {
             "value": 0.5618,
-            "pctile": 0.705
+            "pctile": 0.7065
           },
           "fg3m": {
             "value": 0.0,
@@ -2854,54 +2878,54 @@
         "uncontested": {
           "fgm": {
             "value": 0.66,
-            "pctile": 0.17
+            "pctile": 0.1791
           },
           "fga": {
             "value": 1.45,
-            "pctile": 0.165
+            "pctile": 0.1692
           },
           "fg_pct": {
             "value": 0.4552,
-            "pctile": 0.6475
+            "pctile": 0.6592
           },
           "efg_pct": {
             "value": 0.531,
-            "pctile": 0.4075
+            "pctile": 0.4179
           },
           "fg3m": {
             "value": 0.22,
-            "pctile": 0.1725
+            "pctile": 0.1791
           },
           "fg3a": {
             "value": 0.66,
-            "pctile": 0.155
+            "pctile": 0.1517
           },
           "fg3_pct": {
             "value": 0.3333,
-            "pctile": 0.3677
+            "pctile": 0.3842
           }
         }
       },
       "defense_tracking": {
         "d_fgm": {
           "value": 2.29,
-          "pctile": 0.1675
+          "pctile": 0.1797
         },
         "d_fga": {
           "value": 4.71,
-          "pctile": 0.1492
+          "pctile": 0.1562
         },
         "d_fg_pct": {
           "value": 0.485,
-          "pctile": 0.6806
+          "pctile": 0.6901
         },
         "normal_fg_pct": {
           "value": 0.466,
-          "pctile": 0.7356
+          "pctile": 0.7422
         },
         "pct_plusminus": {
           "value": 0.019,
-          "pctile": 0.6126
+          "pctile": 0.625
         }
       }
     },
@@ -2992,11 +3016,13 @@
       "bpg_p36_pctile": 0.7984031936127745,
       "tov_p36": 0.8372093023255813,
       "tov_p36_pctile": 0.8922155688622755,
-      "ffos": 73.63,
+      "per": 18.48,
+      "per_pctile": 0.85,
+      "ffos": 73.54,
       "ffos_pctile": 0.9647,
-      "pis": 11.73,
+      "pis": 11.71,
       "pis_pctile": 0.8559,
-      "twi_plus": 151.46,
+      "twi_plus": 151.24,
       "twi_plus_pctile": 0.8618,
       "stl_pct": 0.011324318462934557,
       "blk_pct": 0.029542818775560035,
@@ -3005,58 +3031,58 @@
       "shooting_tracking": {
         "cs": {
           "fgm": {
-            "value": 1.96,
-            "pctile": 0.5225
+            "value": 2.0,
+            "pctile": 0.5398
           },
           "fga": {
-            "value": 3.54,
-            "pctile": 0.3525
+            "value": 3.63,
+            "pctile": 0.3781
           },
           "fg_pct": {
-            "value": 0.554,
-            "pctile": 0.8225
+            "value": 0.551,
+            "pctile": 0.8209
           },
           "efg_pct": {
-            "value": 0.598,
-            "pctile": 0.615
+            "value": 0.592,
+            "pctile": 0.592
           },
           "fg3m": {
-            "value": 0.31,
-            "pctile": 0.21
+            "value": 0.3,
+            "pctile": 0.199
           },
           "fg3a": {
-            "value": 0.65,
-            "pctile": 0.1575
+            "value": 0.7,
+            "pctile": 0.1692
           },
           "fg3_pct": {
-            "value": 0.471,
-            "pctile": 0.9363
+            "value": 0.421,
+            "pctile": 0.8206
           }
         },
         "pullup": {
           "fgm": {
-            "value": 0.42,
-            "pctile": 0.3442
+            "value": 0.44,
+            "pctile": 0.365
           },
           "fga": {
-            "value": 0.77,
-            "pctile": 0.2739
+            "value": 0.78,
+            "pctile": 0.275
           },
           "fg_pct": {
-            "value": 0.55,
-            "pctile": 0.8543
+            "value": 0.571,
+            "pctile": 0.8775
           },
           "efg_pct": {
-            "value": 0.55,
-            "pctile": 0.7638
+            "value": 0.571,
+            "pctile": 0.82
           },
           "fg3m": {
             "value": 0.0,
             "pctile": 0.0
           },
           "fg3a": {
-            "value": 0.08,
-            "pctile": 0.2889
+            "value": 0.07,
+            "pctile": 0.27
           },
           "fg3_pct": {
             "value": 0.0,
@@ -3065,28 +3091,28 @@
         },
         "contested": {
           "fgm": {
-            "value": 1.54,
-            "pctile": 0.56
+            "value": 1.59,
+            "pctile": 0.5796
           },
           "fga": {
-            "value": 2.89,
-            "pctile": 0.5325
+            "value": 2.93,
+            "pctile": 0.5373
           },
           "fg_pct": {
-            "value": 0.5329,
-            "pctile": 0.675
+            "value": 0.5427,
+            "pctile": 0.6915
           },
           "efg_pct": {
-            "value": 0.5329,
-            "pctile": 0.585
+            "value": 0.5427,
+            "pctile": 0.6318
           },
           "fg3m": {
             "value": 0.0,
             "pctile": 0.0
           },
           "fg3a": {
-            "value": 0.12,
-            "pctile": 0.3725
+            "value": 0.11,
+            "pctile": 0.3582
           },
           "fg3_pct": {
             "value": 0.0,
@@ -3095,55 +3121,55 @@
         },
         "uncontested": {
           "fgm": {
-            "value": 0.88,
-            "pctile": 0.245
+            "value": 0.89,
+            "pctile": 0.2562
           },
           "fga": {
-            "value": 1.39,
-            "pctile": 0.1575
+            "value": 1.45,
+            "pctile": 0.1692
           },
           "fg_pct": {
-            "value": 0.6331,
-            "pctile": 0.93
+            "value": 0.6138,
+            "pctile": 0.9204
           },
           "efg_pct": {
-            "value": 0.7446,
-            "pctile": 0.9475
+            "value": 0.7172,
+            "pctile": 0.9353
           },
           "fg3m": {
-            "value": 0.31,
-            "pctile": 0.2125
+            "value": 0.3,
+            "pctile": 0.199
           },
           "fg3a": {
-            "value": 0.62,
-            "pctile": 0.1475
+            "value": 0.66,
+            "pctile": 0.1517
           },
           "fg3_pct": {
-            "value": 0.5,
-            "pctile": 0.9524
+            "value": 0.4545,
+            "pctile": 0.9105
           }
         }
       },
       "defense_tracking": {
         "d_fgm": {
-          "value": 2.77,
-          "pctile": 0.2958
+          "value": 2.93,
+          "pctile": 0.3333
         },
         "d_fga": {
-          "value": 6.08,
-          "pctile": 0.2984
+          "value": 6.22,
+          "pctile": 0.3333
         },
         "d_fg_pct": {
-          "value": 0.456,
-          "pctile": 0.4188
+          "value": 0.47,
+          "pctile": 0.5755
         },
         "normal_fg_pct": {
           "value": 0.481,
-          "pctile": 0.8848
+          "pctile": 0.8906
         },
         "pct_plusminus": {
-          "value": -0.025,
-          "pctile": 0.2723
+          "value": -0.01,
+          "pctile": 0.3828
         }
       }
     },
@@ -3234,8 +3260,10 @@
       "bpg_p36_pctile": 0.29740518962075846,
       "tov_p36": 2.9752066115702482,
       "tov_p36_pctile": 0.19161676646706588,
+      "per": 8.12,
+      "per_pctile": 0.074,
       "pis": 3.65,
-      "twi_plus": 34.46,
+      "twi_plus": 34.47,
       "stl_pct": 0.020121722888685366,
       "blk_pct": 0.007874015748031496,
       "stl_pct_pctile": 0.7395209580838323,
@@ -3243,80 +3271,80 @@
       "shooting_tracking": {
         "cs": {
           "fgm": {
-            "value": 0.67,
-            "pctile": 0.09
+            "value": 0.62,
+            "pctile": 0.0821
           },
           "fga": {
-            "value": 1.92,
-            "pctile": 0.1275
+            "value": 1.77,
+            "pctile": 0.1219
           },
           "fg_pct": {
             "value": 0.348,
-            "pctile": 0.0925
+            "pctile": 0.0995
           },
           "efg_pct": {
             "value": 0.413,
-            "pctile": 0.04
+            "pctile": 0.0423
           },
           "fg3m": {
-            "value": 0.25,
-            "pctile": 0.175
+            "value": 0.23,
+            "pctile": 0.1741
           },
           "fg3a": {
-            "value": 1.17,
-            "pctile": 0.2375
+            "value": 1.08,
+            "pctile": 0.2338
           },
           "fg3_pct": {
             "value": 0.214,
-            "pctile": 0.0849
+            "pctile": 0.095
           }
         },
         "pullup": {
           "fgm": {
-            "value": 0.5,
-            "pctile": 0.397
+            "value": 0.46,
+            "pctile": 0.3725
           },
           "fga": {
-            "value": 1.33,
-            "pctile": 0.4472
+            "value": 1.31,
+            "pctile": 0.445
           },
           "fg_pct": {
-            "value": 0.375,
-            "pctile": 0.2261
+            "value": 0.353,
+            "pctile": 0.205
           },
           "efg_pct": {
-            "value": 0.406,
-            "pctile": 0.2613
+            "value": 0.382,
+            "pctile": 0.2075
           },
           "fg3m": {
             "value": 0.08,
-            "pctile": 0.4975
+            "pctile": 0.5125
           },
           "fg3a": {
-            "value": 0.33,
-            "pctile": 0.5477
+            "value": 0.31,
+            "pctile": 0.535
           },
           "fg3_pct": {
             "value": 0.25,
-            "pctile": 0.3622
+            "pctile": 0.3742
           }
         },
         "contested": {
           "fgm": {
-            "value": 0.5,
-            "pctile": 0.135
+            "value": 0.46,
+            "pctile": 0.1244
           },
           "fga": {
-            "value": 1.16,
-            "pctile": 0.1625
+            "value": 1.08,
+            "pctile": 0.1542
           },
           "fg_pct": {
-            "value": 0.431,
-            "pctile": 0.245
+            "value": 0.4259,
+            "pctile": 0.2313
           },
           "efg_pct": {
-            "value": 0.431,
-            "pctile": 0.1675
+            "value": 0.4259,
+            "pctile": 0.1517
           },
           "fg3m": {
             "value": 0.0,
@@ -3333,55 +3361,55 @@
         },
         "uncontested": {
           "fgm": {
-            "value": 0.91,
-            "pctile": 0.26
+            "value": 0.85,
+            "pctile": 0.2363
           },
           "fga": {
-            "value": 2.75,
-            "pctile": 0.375
+            "value": 2.7,
+            "pctile": 0.3731
           },
           "fg_pct": {
-            "value": 0.3309,
-            "pctile": 0.09
+            "value": 0.3148,
+            "pctile": 0.0672
           },
           "efg_pct": {
-            "value": 0.3764,
-            "pctile": 0.0625
+            "value": 0.3574,
+            "pctile": 0.0522
           },
           "fg3m": {
-            "value": 0.25,
-            "pctile": 0.1775
+            "value": 0.23,
+            "pctile": 0.1791
           },
           "fg3a": {
-            "value": 1.42,
-            "pctile": 0.2625
+            "value": 1.31,
+            "pctile": 0.2512
           },
           "fg3_pct": {
-            "value": 0.1761,
-            "pctile": 0.0582
+            "value": 0.1756,
+            "pctile": 0.0605
           }
         }
       },
       "defense_tracking": {
         "d_fgm": {
-          "value": 1.4,
-          "pctile": 0.0262
+          "value": 1.45,
+          "pctile": 0.0339
         },
         "d_fga": {
-          "value": 4.6,
-          "pctile": 0.1387
+          "value": 4.55,
+          "pctile": 0.1354
         },
         "d_fg_pct": {
-          "value": 0.304,
+          "value": 0.32,
           "pctile": 0.0026
         },
         "normal_fg_pct": {
-          "value": 0.436,
-          "pctile": 0.0445
+          "value": 0.429,
+          "pctile": 0.0208
         },
         "pct_plusminus": {
-          "value": -0.132,
-          "pctile": 0.0026
+          "value": -0.109,
+          "pctile": 0.0182
         }
       }
     },
@@ -3472,11 +3500,13 @@
       "bpg_p36_pctile": 0.6327345309381237,
       "tov_p36": 2.25,
       "tov_p36_pctile": 0.37924151696606784,
-      "ffos": 16.09,
+      "per": 7.75,
+      "per_pctile": 0.065,
+      "ffos": 16.13,
       "ffos_pctile": 0.0029,
       "pis": 4.11,
       "pis_pctile": 0.0324,
-      "twi_plus": 34.05,
+      "twi_plus": 34.06,
       "twi_plus_pctile": 0.0088,
       "stl_pct": 0.020289403912757745,
       "blk_pct": 0.019849081364829397,
@@ -3485,58 +3515,58 @@
       "shooting_tracking": {
         "cs": {
           "fgm": {
-            "value": 0.42,
-            "pctile": 0.045
+            "value": 0.4,
+            "pctile": 0.0398
           },
           "fga": {
-            "value": 1.0,
-            "pctile": 0.045
+            "value": 0.95,
+            "pctile": 0.0423
           },
           "fg_pct": {
             "value": 0.421,
-            "pctile": 0.345
+            "pctile": 0.3532
           },
           "efg_pct": {
             "value": 0.526,
-            "pctile": 0.315
+            "pctile": 0.3209
           },
           "fg3m": {
-            "value": 0.21,
-            "pctile": 0.165
+            "value": 0.2,
+            "pctile": 0.1617
           },
           "fg3a": {
-            "value": 0.58,
-            "pctile": 0.145
+            "value": 0.55,
+            "pctile": 0.1468
           },
           "fg3_pct": {
             "value": 0.364,
-            "pctile": 0.5729
+            "pctile": 0.591
           }
         },
         "pullup": {
           "fgm": {
-            "value": 0.11,
-            "pctile": 0.0879
+            "value": 0.1,
+            "pctile": 0.075
           },
           "fga": {
-            "value": 0.68,
-            "pctile": 0.2286
+            "value": 0.7,
+            "pctile": 0.24
           },
           "fg_pct": {
-            "value": 0.154,
-            "pctile": 0.0302
+            "value": 0.143,
+            "pctile": 0.025
           },
           "efg_pct": {
-            "value": 0.154,
-            "pctile": 0.0276
+            "value": 0.143,
+            "pctile": 0.025
           },
           "fg3m": {
             "value": 0.0,
             "pctile": 0.0
           },
           "fg3a": {
-            "value": 0.32,
-            "pctile": 0.5377
+            "value": 0.3,
+            "pctile": 0.52
           },
           "fg3_pct": {
             "value": 0.0,
@@ -3545,28 +3575,28 @@
         },
         "contested": {
           "fgm": {
-            "value": 0.21,
-            "pctile": 0.0275
+            "value": 0.2,
+            "pctile": 0.0249
           },
           "fga": {
-            "value": 0.84,
-            "pctile": 0.085
+            "value": 0.85,
+            "pctile": 0.0945
           },
           "fg_pct": {
-            "value": 0.25,
-            "pctile": 0.0225
+            "value": 0.2353,
+            "pctile": 0.0199
           },
           "efg_pct": {
-            "value": 0.25,
-            "pctile": 0.02
+            "value": 0.2353,
+            "pctile": 0.0174
           },
           "fg3m": {
             "value": 0.0,
             "pctile": 0.0
           },
           "fg3a": {
-            "value": 0.11,
-            "pctile": 0.3575
+            "value": 0.1,
+            "pctile": 0.3333
           },
           "fg3_pct": {
             "value": 0.0,
@@ -3575,55 +3605,55 @@
         },
         "uncontested": {
           "fgm": {
-            "value": 0.48,
-            "pctile": 0.12
+            "value": 0.45,
+            "pctile": 0.1144
           },
           "fga": {
-            "value": 1.37,
-            "pctile": 0.155
+            "value": 1.3,
+            "pctile": 0.1443
           },
           "fg_pct": {
-            "value": 0.3504,
-            "pctile": 0.1325
+            "value": 0.3462,
+            "pctile": 0.1318
           },
           "efg_pct": {
-            "value": 0.427,
-            "pctile": 0.095
+            "value": 0.4231,
+            "pctile": 0.0896
           },
           "fg3m": {
-            "value": 0.21,
-            "pctile": 0.17
+            "value": 0.2,
+            "pctile": 0.1642
           },
           "fg3a": {
-            "value": 0.9,
-            "pctile": 0.185
+            "value": 0.85,
+            "pctile": 0.1816
           },
           "fg3_pct": {
-            "value": 0.2333,
-            "pctile": 0.1138
+            "value": 0.2353,
+            "pctile": 0.1184
           }
         }
       },
       "defense_tracking": {
         "d_fgm": {
-          "value": 1.63,
-          "pctile": 0.0602
+          "value": 1.65,
+          "pctile": 0.0625
         },
         "d_fga": {
-          "value": 2.94,
-          "pctile": 0.0236
+          "value": 2.88,
+          "pctile": 0.0182
         },
         "d_fg_pct": {
-          "value": 0.553,
-          "pctile": 0.9634
+          "value": 0.571,
+          "pctile": 0.9792
         },
         "normal_fg_pct": {
-          "value": 0.439,
-          "pctile": 0.0681
+          "value": 0.441,
+          "pctile": 0.0807
         },
         "pct_plusminus": {
-          "value": 0.114,
-          "pctile": 0.9712
+          "value": 0.13,
+          "pctile": 0.9792
         }
       }
     },
@@ -3722,19 +3752,19 @@
         "cs": {
           "fgm": {
             "value": 0.33,
-            "pctile": 0.035
+            "pctile": 0.0348
           },
           "fga": {
             "value": 1.0,
-            "pctile": 0.045
+            "pctile": 0.0498
           },
           "fg_pct": {
             "value": 0.333,
-            "pctile": 0.0625
+            "pctile": 0.0622
           },
           "efg_pct": {
             "value": 0.333,
-            "pctile": 0.02
+            "pctile": 0.0224
           },
           "fg3m": {
             "value": 0.0,
@@ -3742,7 +3772,7 @@
           },
           "fg3a": {
             "value": 0.67,
-            "pctile": 0.16
+            "pctile": 0.1592
           },
           "fg3_pct": {
             "value": 0.0,
@@ -3752,49 +3782,49 @@
         "pullup": {
           "fgm": {
             "value": 1.67,
-            "pctile": 0.7538
+            "pctile": 0.7575
           },
           "fga": {
             "value": 2.33,
-            "pctile": 0.6382
+            "pctile": 0.635
           },
           "fg_pct": {
             "value": 0.714,
-            "pctile": 0.9824
+            "pctile": 0.985
           },
           "efg_pct": {
             "value": 0.786,
-            "pctile": 0.9874
+            "pctile": 0.99
           },
           "fg3m": {
             "value": 0.33,
-            "pctile": 0.8065
+            "pctile": 0.8075
           },
           "fg3a": {
             "value": 0.67,
-            "pctile": 0.706
+            "pctile": 0.7125
           },
           "fg3_pct": {
             "value": 0.5,
-            "pctile": 0.8514
+            "pctile": 0.8497
           }
         },
         "contested": {
           "fgm": {
             "value": 0.67,
-            "pctile": 0.23
+            "pctile": 0.2264
           },
           "fga": {
             "value": 1.33,
-            "pctile": 0.2275
+            "pctile": 0.2164
           },
           "fg_pct": {
             "value": 0.5038,
-            "pctile": 0.555
+            "pctile": 0.5697
           },
           "efg_pct": {
             "value": 0.5038,
-            "pctile": 0.44
+            "pctile": 0.4552
           },
           "fg3m": {
             "value": 0.0,
@@ -3802,7 +3832,7 @@
           },
           "fg3a": {
             "value": 0.33,
-            "pctile": 0.595
+            "pctile": 0.592
           },
           "fg3_pct": {
             "value": 0.0,
@@ -3812,42 +3842,42 @@
         "uncontested": {
           "fgm": {
             "value": 1.33,
-            "pctile": 0.425
+            "pctile": 0.4303
           },
           "fga": {
             "value": 2.0,
-            "pctile": 0.23
+            "pctile": 0.2313
           },
           "fg_pct": {
             "value": 0.665,
-            "pctile": 0.9475
+            "pctile": 0.9502
           },
           "efg_pct": {
             "value": 0.7475,
-            "pctile": 0.955
+            "pctile": 0.9527
           },
           "fg3m": {
             "value": 0.33,
-            "pctile": 0.2225
+            "pctile": 0.2239
           },
           "fg3a": {
             "value": 1.0,
-            "pctile": 0.1975
+            "pctile": 0.199
           },
           "fg3_pct": {
             "value": 0.33,
-            "pctile": 0.3598
+            "pctile": 0.3737
           }
         }
       },
       "defense_tracking": {
         "d_fgm": {
           "value": 2.33,
-          "pctile": 0.1832
+          "pctile": 0.1927
         },
         "d_fga": {
           "value": 3.33,
-          "pctile": 0.0419
+          "pctile": 0.0417
         },
         "d_fg_pct": {
           "value": 0.7,
@@ -3855,10 +3885,10 @@
         },
         "normal_fg_pct": {
           "value": 0.439,
-          "pctile": 0.0681
+          "pctile": 0.0651
         },
         "pct_plusminus": {
-          "value": 0.262,
+          "value": 0.261,
           "pctile": 1.0
         }
       }
@@ -3950,8 +3980,10 @@
       "bpg_p36_pctile": 0.7624750499001997,
       "tov_p36": 2.5714285714285716,
       "tov_p36_pctile": 0.2774451097804391,
+      "per": 2.48,
+      "per_pctile": 0.0,
       "pis": 5.13,
-      "twi_plus": 39.81,
+      "twi_plus": 39.82,
       "stl_pct": 0.013912734111605311,
       "blk_pct": 0.02722159730033746,
       "stl_pct_pctile": 0.36826347305389223,
@@ -3959,50 +3991,50 @@
       "shooting_tracking": {
         "cs": {
           "fgm": {
-            "value": 0.56,
-            "pctile": 0.07
+            "value": 0.6,
+            "pctile": 0.0746
           },
           "fga": {
-            "value": 1.44,
-            "pctile": 0.085
+            "value": 1.4,
+            "pctile": 0.0821
           },
           "fg_pct": {
-            "value": 0.385,
-            "pctile": 0.1825
+            "value": 0.429,
+            "pctile": 0.3831
           },
           "efg_pct": {
-            "value": 0.385,
-            "pctile": 0.03
+            "value": 0.464,
+            "pctile": 0.1219
           },
           "fg3m": {
-            "value": 0.0,
-            "pctile": 0.0
+            "value": 0.1,
+            "pctile": 0.1219
           },
           "fg3a": {
-            "value": 0.78,
-            "pctile": 0.1825
+            "value": 0.8,
+            "pctile": 0.1841
           },
           "fg3_pct": {
-            "value": 0.0,
-            "pctile": 0.0
+            "value": 0.125,
+            "pctile": 0.0449
           }
         },
         "pullup": {
           "fgm": {
-            "value": 0.11,
-            "pctile": 0.0879
+            "value": 0.1,
+            "pctile": 0.075
           },
           "fga": {
-            "value": 0.33,
-            "pctile": 0.108
+            "value": 0.5,
+            "pctile": 0.16
           },
           "fg_pct": {
-            "value": 0.333,
-            "pctile": 0.1608
+            "value": 0.2,
+            "pctile": 0.0425
           },
           "efg_pct": {
-            "value": 0.333,
-            "pctile": 0.1357
+            "value": 0.2,
+            "pctile": 0.0375
           },
           "fg3m": {
             "value": 0.0,
@@ -4019,20 +4051,20 @@
         },
         "contested": {
           "fgm": {
-            "value": 0.55,
-            "pctile": 0.1725
+            "value": 0.5,
+            "pctile": 0.1418
           },
           "fga": {
-            "value": 0.66,
-            "pctile": 0.05
+            "value": 0.8,
+            "pctile": 0.0771
           },
           "fg_pct": {
-            "value": 0.8333,
-            "pctile": 1.0
+            "value": 0.625,
+            "pctile": 0.908
           },
           "efg_pct": {
-            "value": 0.8333,
-            "pctile": 1.0
+            "value": 0.625,
+            "pctile": 0.8856
           },
           "fg3m": {
             "value": 0.0,
@@ -4049,55 +4081,55 @@
         },
         "uncontested": {
           "fgm": {
-            "value": 0.11,
-            "pctile": 0.0225
+            "value": 0.2,
+            "pctile": 0.0373
           },
           "fga": {
-            "value": 1.12,
-            "pctile": 0.1225
+            "value": 1.1,
+            "pctile": 0.1169
           },
           "fg_pct": {
-            "value": 0.0982,
-            "pctile": 0.01
+            "value": 0.1818,
+            "pctile": 0.0149
           },
           "efg_pct": {
-            "value": 0.0982,
-            "pctile": 0.01
+            "value": 0.2273,
+            "pctile": 0.0124
           },
           "fg3m": {
-            "value": 0.0,
-            "pctile": 0.0
+            "value": 0.1,
+            "pctile": 0.1144
           },
           "fg3a": {
-            "value": 0.77,
-            "pctile": 0.165
+            "value": 0.8,
+            "pctile": 0.1667
           },
           "fg3_pct": {
-            "value": 0.0,
-            "pctile": 0.0
+            "value": 0.125,
+            "pctile": 0.0447
           }
         }
       },
       "defense_tracking": {
         "d_fgm": {
-          "value": 2.0,
-          "pctile": 0.0942
+          "value": 1.67,
+          "pctile": 0.0651
         },
         "d_fga": {
-          "value": 5.0,
-          "pctile": 0.1806
+          "value": 4.83,
+          "pctile": 0.1667
         },
         "d_fg_pct": {
-          "value": 0.4,
-          "pctile": 0.0759
+          "value": 0.345,
+          "pctile": 0.0156
         },
         "normal_fg_pct": {
-          "value": 0.414,
-          "pctile": 0.0026
+          "value": 0.411,
+          "pctile": 0.0
         },
         "pct_plusminus": {
-          "value": -0.014,
-          "pctile": 0.3534
+          "value": -0.066,
+          "pctile": 0.0781
         }
       }
     },
@@ -4188,8 +4220,10 @@
       "bpg_p36_pctile": 0.0,
       "tov_p36": 2.769230769230769,
       "tov_p36_pctile": 0.2315369261477046,
+      "per": 5.22,
+      "per_pctile": 0.015,
       "pis": 5.27,
-      "twi_plus": 33.25,
+      "twi_plus": 33.26,
       "stl_pct": 0.05618604160455991,
       "blk_pct": 0.0,
       "stl_pct_pctile": 1.0,
@@ -4198,11 +4232,11 @@
         "cs": {
           "fgm": {
             "value": 0.17,
-            "pctile": 0.005
+            "pctile": 0.0075
           },
           "fga": {
             "value": 0.83,
-            "pctile": 0.03
+            "pctile": 0.0299
           },
           "fg_pct": {
             "value": 0.2,
@@ -4210,19 +4244,19 @@
           },
           "efg_pct": {
             "value": 0.3,
-            "pctile": 0.0125
+            "pctile": 0.0124
           },
           "fg3m": {
             "value": 0.17,
-            "pctile": 0.1425
+            "pctile": 0.1517
           },
           "fg3a": {
             "value": 0.83,
-            "pctile": 0.1875
+            "pctile": 0.1866
           },
           "fg3_pct": {
             "value": 0.2,
-            "pctile": 0.0663
+            "pctile": 0.0712
           }
         },
         "pullup": {
@@ -4288,31 +4322,31 @@
         "uncontested": {
           "fgm": {
             "value": 0.17,
-            "pctile": 0.0375
+            "pctile": 0.0373
           },
           "fga": {
             "value": 0.83,
-            "pctile": 0.09
+            "pctile": 0.0871
           },
           "fg_pct": {
             "value": 0.2048,
-            "pctile": 0.02
+            "pctile": 0.0224
           },
           "efg_pct": {
             "value": 0.3072,
-            "pctile": 0.0275
+            "pctile": 0.0323
           },
           "fg3m": {
             "value": 0.17,
-            "pctile": 0.1475
+            "pctile": 0.1542
           },
           "fg3a": {
             "value": 0.83,
-            "pctile": 0.18
+            "pctile": 0.1766
           },
           "fg3_pct": {
             "value": 0.2048,
-            "pctile": 0.0873
+            "pctile": 0.0947
           }
         }
       },
@@ -4327,15 +4361,15 @@
         },
         "d_fg_pct": {
           "value": 0.444,
-          "pctile": 0.3351
+          "pctile": 0.3411
         },
         "normal_fg_pct": {
           "value": 0.478,
-          "pctile": 0.8743
+          "pctile": 0.8698
         },
         "pct_plusminus": {
           "value": -0.033,
-          "pctile": 0.2304
+          "pctile": 0.2188
         }
       }
     }

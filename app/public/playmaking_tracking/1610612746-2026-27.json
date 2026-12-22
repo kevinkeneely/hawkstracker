@@ -2,99 +2,193 @@
   "season": "2026-27",
   "team_id": 1610612746,
   "team_abbr": "LAC",
-  "generated_at": "2026-12-22T07:40:44Z",
+  "generated_at": "2026-12-22T17:41:10Z",
   "min_gp": 10,
   "players": [
     {
       "id": 201572,
       "name": "Brook Lopez",
-      "gp": 27,
-      "mpg": 24.1,
+      "gp": 28,
+      "mpg": 24.0,
       "playmaking_tracking": {
         "drives": {
           "drives": {
             "value": 1.5,
-            "pctile": 0.2925
+            "pctile": 0.2935
           },
           "drive_fgm": {
             "value": 0.5,
-            "pctile": 0.4375
+            "pctile": 0.4378
           },
           "drive_fga": {
             "value": 1.0,
-            "pctile": 0.435
+            "pctile": 0.4502
           },
           "drive_fg_pct": {
-            "value": 0.519,
-            "pctile": 0.645
+            "value": 0.5,
+            "pctile": 0.5373
           },
           "drive_pts": {
-            "value": 1.2,
-            "pctile": 0.44
+            "value": 1.1,
+            "pctile": 0.4229
           },
           "drive_ast": {
             "value": 0.1,
-            "pctile": 0.17
+            "pctile": 0.1692
           },
           "drive_tov": {
             "value": 0.1,
-            "pctile": 0.17
+            "pctile": 0.1716
           }
         },
         "passing": {
           "passes_made": {
-            "value": 19.1,
-            "pctile": 0.3875
+            "value": 19.0,
+            "pctile": 0.3781
           },
           "passes_received": {
-            "value": 21.7,
-            "pctile": 0.505
+            "value": 21.6,
+            "pctile": 0.5025
           },
           "potential_ast": {
             "value": 2.3,
-            "pctile": 0.34
+            "pctile": 0.3507
           },
           "ast_points_created": {
             "value": 4.3,
-            "pctile": 0.4675
+            "pctile": 0.4652
           },
           "ast_to_pass_pct": {
             "value": 0.087,
-            "pctile": 0.5925
+            "pctile": 0.5945
           }
         },
         "possessions": {
           "touches": {
-            "value": 30.3,
-            "pctile": 0.5175
+            "value": 30.0,
+            "pctile": 0.5174
           },
           "front_ct_touches": {
-            "value": 23.2,
-            "pctile": 0.6775
+            "value": 23.1,
+            "pctile": 0.6816
           },
           "time_of_poss": {
             "value": 0.8,
-            "pctile": 0.4575
+            "pctile": 0.4552
           },
           "avg_sec_per_touch": {
             "value": 1.55,
-            "pctile": 0.4
+            "pctile": 0.4005
           },
           "pts_per_touch": {
-            "value": 0.431,
-            "pctile": 0.9375
+            "value": 0.435,
+            "pctile": 0.9453
           },
           "elbow_touches": {
-            "value": 2.1,
-            "pctile": 0.9125
+            "value": 2.0,
+            "pctile": 0.908
           },
           "post_touches": {
             "value": 3.0,
-            "pctile": 0.97
+            "pctile": 0.9701
           },
           "paint_touches": {
+            "value": 3.5,
+            "pctile": 0.8134
+          }
+        }
+      }
+    },
+    {
+      "id": 1643413,
+      "name": "Keaton Wagler",
+      "gp": 28,
+      "mpg": 21.6,
+      "playmaking_tracking": {
+        "drives": {
+          "drives": {
+            "value": 7.0,
+            "pctile": 0.7512
+          },
+          "drive_fgm": {
+            "value": 0.9,
+            "pctile": 0.6418
+          },
+          "drive_fga": {
+            "value": 2.5,
+            "pctile": 0.7139
+          },
+          "drive_fg_pct": {
+            "value": 0.338,
+            "pctile": 0.1542
+          },
+          "drive_pts": {
             "value": 3.6,
-            "pctile": 0.8225
+            "pctile": 0.7413
+          },
+          "drive_ast": {
+            "value": 0.4,
+            "pctile": 0.5572
+          },
+          "drive_tov": {
+            "value": 0.3,
+            "pctile": 0.5622
+          }
+        },
+        "passing": {
+          "passes_made": {
+            "value": 27.0,
+            "pctile": 0.5995
+          },
+          "passes_received": {
+            "value": 32.9,
+            "pctile": 0.7164
+          },
+          "potential_ast": {
+            "value": 4.9,
+            "pctile": 0.6915
+          },
+          "ast_points_created": {
+            "value": 6.5,
+            "pctile": 0.6592
+          },
+          "ast_to_pass_pct": {
+            "value": 0.09,
+            "pctile": 0.6393
+          }
+        },
+        "possessions": {
+          "touches": {
+            "value": 39.4,
+            "pctile": 0.6766
+          },
+          "front_ct_touches": {
+            "value": 17.3,
+            "pctile": 0.5149
+          },
+          "time_of_poss": {
+            "value": 2.6,
+            "pctile": 0.8085
+          },
+          "avg_sec_per_touch": {
+            "value": 3.91,
+            "pctile": 0.8433
+          },
+          "pts_per_touch": {
+            "value": 0.285,
+            "pctile": 0.4776
+          },
+          "elbow_touches": {
+            "value": 0.1,
+            "pctile": 0.0224
+          },
+          "post_touches": {
+            "value": 0.2,
+            "pctile": 0.4577
+          },
+          "paint_touches": {
+            "value": 0.7,
+            "pctile": 0.199
           }
         }
       }
@@ -108,79 +202,79 @@
         "drives": {
           "drives": {
             "value": 12.6,
-            "pctile": 0.915
+            "pctile": 0.9154
           },
           "drive_fgm": {
             "value": 3.1,
-            "pctile": 0.945
+            "pctile": 0.9453
           },
           "drive_fga": {
             "value": 5.8,
-            "pctile": 0.935
+            "pctile": 0.9378
           },
           "drive_fg_pct": {
             "value": 0.535,
-            "pctile": 0.6975
+            "pctile": 0.699
           },
           "drive_pts": {
             "value": 7.3,
-            "pctile": 0.935
+            "pctile": 0.9353
           },
           "drive_ast": {
             "value": 1.3,
-            "pctile": 0.905
+            "pctile": 0.908
           },
           "drive_tov": {
             "value": 1.1,
-            "pctile": 0.97
+            "pctile": 0.9726
           }
         },
         "passing": {
           "passes_made": {
             "value": 47.4,
-            "pctile": 0.9
+            "pctile": 0.9005
           },
           "passes_received": {
             "value": 61.5,
-            "pctile": 0.9625
+            "pctile": 0.9652
           },
           "potential_ast": {
             "value": 12.2,
-            "pctile": 0.9625
+            "pctile": 0.9602
           },
           "ast_points_created": {
             "value": 18.0,
-            "pctile": 0.9675
+            "pctile": 0.9677
           },
           "ast_to_pass_pct": {
             "value": 0.147,
-            "pctile": 0.9725
+            "pctile": 0.9751
           }
         },
         "possessions": {
           "touches": {
             "value": 67.7,
-            "pctile": 0.9375
+            "pctile": 0.9403
           },
           "front_ct_touches": {
             "value": 24.7,
-            "pctile": 0.72
+            "pctile": 0.7239
           },
           "time_of_poss": {
             "value": 5.6,
-            "pctile": 0.9775
+            "pctile": 0.9776
           },
           "avg_sec_per_touch": {
             "value": 4.99,
-            "pctile": 0.98
+            "pctile": 0.9826
           },
           "pts_per_touch": {
             "value": 0.288,
-            "pctile": 0.48
+            "pctile": 0.4876
           },
           "elbow_touches": {
             "value": 0.3,
-            "pctile": 0.265
+            "pctile": 0.2662
           },
           "post_touches": {
             "value": 0.0,
@@ -188,101 +282,101 @@
           },
           "paint_touches": {
             "value": 0.7,
-            "pctile": 0.195
+            "pctile": 0.199
           }
         }
       }
     },
     {
-      "id": 1643413,
-      "name": "Keaton Wagler",
+      "id": 1642920,
+      "name": "Kobe Sanders",
       "gp": 27,
-      "mpg": 21.3,
+      "mpg": 19.2,
       "playmaking_tracking": {
         "drives": {
           "drives": {
-            "value": 6.9,
-            "pctile": 0.7475
+            "value": 2.8,
+            "pctile": 0.4677
           },
           "drive_fgm": {
-            "value": 0.9,
-            "pctile": 0.64
+            "value": 0.4,
+            "pctile": 0.3731
           },
           "drive_fga": {
-            "value": 2.4,
-            "pctile": 0.695
+            "value": 1.1,
+            "pctile": 0.4826
           },
           "drive_fg_pct": {
-            "value": 0.348,
-            "pctile": 0.1575
+            "value": 0.333,
+            "pctile": 0.1194
           },
           "drive_pts": {
-            "value": 3.7,
-            "pctile": 0.745
+            "value": 1.0,
+            "pctile": 0.403
           },
           "drive_ast": {
             "value": 0.4,
-            "pctile": 0.555
+            "pctile": 0.5572
           },
           "drive_tov": {
-            "value": 0.3,
-            "pctile": 0.5675
+            "value": 0.2,
+            "pctile": 0.4129
           }
         },
         "passing": {
           "passes_made": {
-            "value": 26.7,
-            "pctile": 0.585
+            "value": 20.5,
+            "pctile": 0.4129
           },
           "passes_received": {
-            "value": 32.4,
-            "pctile": 0.7
+            "value": 17.6,
+            "pctile": 0.3881
           },
           "potential_ast": {
-            "value": 4.9,
-            "pctile": 0.69
+            "value": 3.5,
+            "pctile": 0.5448
           },
           "ast_points_created": {
-            "value": 6.5,
-            "pctile": 0.6575
+            "value": 4.8,
+            "pctile": 0.5199
           },
           "ast_to_pass_pct": {
-            "value": 0.092,
-            "pctile": 0.6525
+            "value": 0.083,
+            "pctile": 0.5398
           }
         },
         "possessions": {
           "touches": {
-            "value": 38.8,
-            "pctile": 0.6625
+            "value": 23.3,
+            "pctile": 0.3806
           },
           "front_ct_touches": {
-            "value": 17.2,
-            "pctile": 0.5075
+            "value": 12.9,
+            "pctile": 0.3109
           },
           "time_of_poss": {
-            "value": 2.5,
-            "pctile": 0.8
+            "value": 0.9,
+            "pctile": 0.51
           },
           "avg_sec_per_touch": {
-            "value": 3.92,
-            "pctile": 0.845
+            "value": 2.31,
+            "pctile": 0.6294
           },
           "pts_per_touch": {
-            "value": 0.293,
-            "pctile": 0.4925
+            "value": 0.277,
+            "pctile": 0.4229
           },
           "elbow_touches": {
             "value": 0.1,
-            "pctile": 0.0175
+            "pctile": 0.0224
           },
           "post_touches": {
-            "value": 0.2,
-            "pctile": 0.46
+            "value": 0.1,
+            "pctile": 0.2114
           },
           "paint_touches": {
-            "value": 0.7,
-            "pctile": 0.195
+            "value": 0.8,
+            "pctile": 0.2438
           }
         }
       }
@@ -296,23 +390,23 @@
         "drives": {
           "drives": {
             "value": 0.7,
-            "pctile": 0.1325
+            "pctile": 0.1318
           },
           "drive_fgm": {
             "value": 0.2,
-            "pctile": 0.2
+            "pctile": 0.199
           },
           "drive_fga": {
             "value": 0.4,
-            "pctile": 0.1975
+            "pctile": 0.194
           },
           "drive_fg_pct": {
             "value": 0.4,
-            "pctile": 0.2275
+            "pctile": 0.2289
           },
           "drive_pts": {
             "value": 0.3,
-            "pctile": 0.1225
+            "pctile": 0.1244
           },
           "drive_ast": {
             "value": 0.0,
@@ -326,151 +420,57 @@
         "passing": {
           "passes_made": {
             "value": 17.0,
-            "pctile": 0.32
+            "pctile": 0.3184
           },
           "passes_received": {
             "value": 14.0,
-            "pctile": 0.285
+            "pctile": 0.2836
           },
           "potential_ast": {
             "value": 2.4,
-            "pctile": 0.3725
+            "pctile": 0.3756
           },
           "ast_points_created": {
             "value": 3.7,
-            "pctile": 0.39
+            "pctile": 0.3905
           },
           "ast_to_pass_pct": {
             "value": 0.086,
-            "pctile": 0.58
+            "pctile": 0.5821
           }
         },
         "possessions": {
           "touches": {
             "value": 23.0,
-            "pctile": 0.3625
+            "pctile": 0.3657
           },
           "front_ct_touches": {
             "value": 15.5,
-            "pctile": 0.4325
+            "pctile": 0.4353
           },
           "time_of_poss": {
             "value": 0.4,
-            "pctile": 0.1775
+            "pctile": 0.1816
           },
           "avg_sec_per_touch": {
             "value": 1.11,
-            "pctile": 0.1525
+            "pctile": 0.1517
           },
           "pts_per_touch": {
             "value": 0.309,
-            "pctile": 0.57
+            "pctile": 0.5796
           },
           "elbow_touches": {
             "value": 1.4,
-            "pctile": 0.8425
+            "pctile": 0.8383
           },
           "post_touches": {
             "value": 0.5,
-            "pctile": 0.71
+            "pctile": 0.7139
           },
           "paint_touches": {
             "value": 5.3,
-            "pctile": 0.8875
-          }
-        }
-      }
-    },
-    {
-      "id": 1642920,
-      "name": "Kobe Sanders",
-      "gp": 26,
-      "mpg": 19.2,
-      "playmaking_tracking": {
-        "drives": {
-          "drives": {
-            "value": 2.7,
-            "pctile": 0.46
-          },
-          "drive_fgm": {
-            "value": 0.3,
-            "pctile": 0.2825
-          },
-          "drive_fga": {
-            "value": 1.1,
-            "pctile": 0.48
-          },
-          "drive_fg_pct": {
-            "value": 0.321,
-            "pctile": 0.1175
-          },
-          "drive_pts": {
-            "value": 0.9,
-            "pctile": 0.3725
-          },
-          "drive_ast": {
-            "value": 0.3,
-            "pctile": 0.465
-          },
-          "drive_tov": {
-            "value": 0.2,
-            "pctile": 0.4075
-          }
-        },
-        "passing": {
-          "passes_made": {
-            "value": 20.6,
-            "pctile": 0.41
-          },
-          "passes_received": {
-            "value": 17.7,
-            "pctile": 0.39
-          },
-          "potential_ast": {
-            "value": 3.5,
-            "pctile": 0.5425
-          },
-          "ast_points_created": {
-            "value": 4.7,
-            "pctile": 0.5175
-          },
-          "ast_to_pass_pct": {
-            "value": 0.082,
-            "pctile": 0.5275
-          }
-        },
-        "possessions": {
-          "touches": {
-            "value": 23.3,
-            "pctile": 0.3725
-          },
-          "front_ct_touches": {
-            "value": 12.9,
-            "pctile": 0.3075
-          },
-          "time_of_poss": {
-            "value": 0.9,
-            "pctile": 0.5125
-          },
-          "avg_sec_per_touch": {
-            "value": 2.29,
-            "pctile": 0.63
-          },
-          "pts_per_touch": {
-            "value": 0.281,
-            "pctile": 0.445
-          },
-          "elbow_touches": {
-            "value": 0.2,
-            "pctile": 0.135
-          },
-          "post_touches": {
-            "value": 0.2,
-            "pctile": 0.46
-          },
-          "paint_touches": {
-            "value": 0.8,
-            "pctile": 0.2475
+            "pctile": 0.8881
           }
         }
       }
@@ -478,93 +478,93 @@
     {
       "id": 203932,
       "name": "Aaron Gordon",
-      "gp": 22,
-      "mpg": 28.3,
+      "gp": 23,
+      "mpg": 28.1,
       "playmaking_tracking": {
         "drives": {
           "drives": {
-            "value": 3.0,
-            "pctile": 0.4775
+            "value": 3.4,
+            "pctile": 0.5299
           },
           "drive_fgm": {
-            "value": 0.4,
-            "pctile": 0.375
+            "value": 0.5,
+            "pctile": 0.4378
           },
           "drive_fga": {
-            "value": 1.0,
-            "pctile": 0.435
+            "value": 1.1,
+            "pctile": 0.4826
           },
           "drive_fg_pct": {
-            "value": 0.429,
-            "pctile": 0.29
+            "value": 0.423,
+            "pctile": 0.2886
           },
           "drive_pts": {
-            "value": 1.4,
-            "pctile": 0.51
+            "value": 1.5,
+            "pctile": 0.5299
           },
           "drive_ast": {
             "value": 0.3,
-            "pctile": 0.465
+            "pctile": 0.4701
           },
           "drive_tov": {
-            "value": 0.3,
-            "pctile": 0.5675
+            "value": 0.4,
+            "pctile": 0.6667
           }
         },
         "passing": {
           "passes_made": {
             "value": 30.7,
-            "pctile": 0.6825
+            "pctile": 0.6841
           },
           "passes_received": {
-            "value": 26.8,
-            "pctile": 0.625
+            "value": 27.0,
+            "pctile": 0.6318
           },
           "potential_ast": {
-            "value": 4.4,
-            "pctile": 0.65
+            "value": 4.3,
+            "pctile": 0.6468
           },
           "ast_points_created": {
-            "value": 6.6,
-            "pctile": 0.6625
+            "value": 6.4,
+            "pctile": 0.6517
           },
           "ast_to_pass_pct": {
-            "value": 0.081,
-            "pctile": 0.51
+            "value": 0.079,
+            "pctile": 0.49
           }
         },
         "possessions": {
           "touches": {
-            "value": 37.7,
-            "pctile": 0.6475
+            "value": 38.0,
+            "pctile": 0.6567
           },
           "front_ct_touches": {
             "value": 21.0,
-            "pctile": 0.6125
+            "pctile": 0.6144
           },
           "time_of_poss": {
-            "value": 1.4,
-            "pctile": 0.625
+            "value": 1.5,
+            "pctile": 0.6517
           },
           "avg_sec_per_touch": {
-            "value": 2.31,
-            "pctile": 0.6325
+            "value": 2.38,
+            "pctile": 0.6368
           },
           "pts_per_touch": {
-            "value": 0.263,
-            "pctile": 0.36
+            "value": 0.264,
+            "pctile": 0.3483
           },
           "elbow_touches": {
             "value": 0.7,
-            "pctile": 0.6275
+            "pctile": 0.6368
           },
           "post_touches": {
-            "value": 1.6,
-            "pctile": 0.9075
+            "value": 1.7,
+            "pctile": 0.9154
           },
           "paint_touches": {
-            "value": 4.9,
-            "pctile": 0.8725
+            "value": 5.0,
+            "pctile": 0.8781
           }
         }
       }
@@ -572,93 +572,93 @@
     {
       "id": 1642394,
       "name": "Baba Miller",
-      "gp": 22,
-      "mpg": 10.5,
+      "gp": 23,
+      "mpg": 11.0,
       "playmaking_tracking": {
         "drives": {
           "drives": {
-            "value": 1.1,
-            "pctile": 0.22
+            "value": 1.2,
+            "pctile": 0.2313
           },
           "drive_fgm": {
             "value": 0.1,
-            "pctile": 0.0675
+            "pctile": 0.0647
           },
           "drive_fga": {
             "value": 0.3,
-            "pctile": 0.1425
+            "pctile": 0.1368
           },
           "drive_fg_pct": {
             "value": 0.429,
-            "pctile": 0.29
+            "pctile": 0.3035
           },
           "drive_pts": {
             "value": 0.6,
-            "pctile": 0.25
+            "pctile": 0.2488
           },
           "drive_ast": {
             "value": 0.0,
             "pctile": 0.0
           },
           "drive_tov": {
-            "value": 0.2,
-            "pctile": 0.4075
+            "value": 0.3,
+            "pctile": 0.5622
           }
         },
         "passing": {
           "passes_made": {
-            "value": 14.5,
-            "pctile": 0.24
+            "value": 15.6,
+            "pctile": 0.2836
           },
           "passes_received": {
-            "value": 9.2,
-            "pctile": 0.14
+            "value": 10.0,
+            "pctile": 0.1741
           },
           "potential_ast": {
-            "value": 1.4,
-            "pctile": 0.18
+            "value": 1.6,
+            "pctile": 0.209
           },
           "ast_points_created": {
-            "value": 2.6,
-            "pctile": 0.2475
+            "value": 2.9,
+            "pctile": 0.2935
           },
           "ast_to_pass_pct": {
-            "value": 0.066,
-            "pctile": 0.27
+            "value": 0.07,
+            "pctile": 0.3358
           }
         },
         "possessions": {
           "touches": {
-            "value": 15.7,
-            "pctile": 0.185
+            "value": 16.8,
+            "pctile": 0.2114
           },
           "front_ct_touches": {
-            "value": 7.8,
-            "pctile": 0.13
+            "value": 8.4,
+            "pctile": 0.1443
           },
           "time_of_poss": {
             "value": 0.4,
-            "pctile": 0.1775
+            "pctile": 0.1816
           },
           "avg_sec_per_touch": {
-            "value": 1.51,
-            "pctile": 0.3775
+            "value": 1.6,
+            "pctile": 0.4303
           },
           "pts_per_touch": {
-            "value": 0.296,
-            "pctile": 0.5175
+            "value": 0.282,
+            "pctile": 0.4552
           },
           "elbow_touches": {
             "value": 0.5,
-            "pctile": 0.4825
+            "pctile": 0.4851
           },
           "post_touches": {
             "value": 0.2,
-            "pctile": 0.46
+            "pctile": 0.4577
           },
           "paint_touches": {
-            "value": 1.8,
-            "pctile": 0.5725
+            "value": 1.9,
+            "pctile": 0.5945
           }
         }
       }
@@ -666,93 +666,93 @@
     {
       "id": 1629622,
       "name": "Max Strus",
-      "gp": 21,
-      "mpg": 24.7,
+      "gp": 22,
+      "mpg": 24.5,
       "playmaking_tracking": {
         "drives": {
           "drives": {
-            "value": 3.0,
-            "pctile": 0.4775
+            "value": 2.9,
+            "pctile": 0.4776
           },
           "drive_fgm": {
             "value": 0.3,
-            "pctile": 0.2825
+            "pctile": 0.2836
           },
           "drive_fga": {
             "value": 1.0,
-            "pctile": 0.435
+            "pctile": 0.4502
           },
           "drive_fg_pct": {
             "value": 0.286,
-            "pctile": 0.0925
+            "pctile": 0.0871
           },
           "drive_pts": {
             "value": 0.8,
-            "pctile": 0.3175
+            "pctile": 0.3209
           },
           "drive_ast": {
             "value": 0.2,
-            "pctile": 0.3425
+            "pctile": 0.3507
           },
           "drive_tov": {
             "value": 0.2,
-            "pctile": 0.4075
+            "pctile": 0.4129
           }
         },
         "passing": {
           "passes_made": {
-            "value": 31.0,
-            "pctile": 0.6875
+            "value": 30.8,
+            "pctile": 0.6866
           },
           "passes_received": {
-            "value": 25.0,
-            "pctile": 0.59
+            "value": 24.6,
+            "pctile": 0.5821
           },
           "potential_ast": {
             "value": 4.7,
-            "pctile": 0.675
+            "pctile": 0.6766
           },
           "ast_points_created": {
-            "value": 7.0,
-            "pctile": 0.6825
+            "value": 6.7,
+            "pctile": 0.6692
           },
           "ast_to_pass_pct": {
-            "value": 0.089,
-            "pctile": 0.6175
+            "value": 0.087,
+            "pctile": 0.5945
           }
         },
         "possessions": {
           "touches": {
-            "value": 35.6,
-            "pctile": 0.605
+            "value": 35.2,
+            "pctile": 0.597
           },
           "front_ct_touches": {
-            "value": 21.4,
-            "pctile": 0.63
+            "value": 21.2,
+            "pctile": 0.6194
           },
           "time_of_poss": {
             "value": 0.8,
-            "pctile": 0.4575
+            "pctile": 0.4552
           },
           "avg_sec_per_touch": {
             "value": 1.32,
-            "pctile": 0.265
+            "pctile": 0.2637
           },
           "pts_per_touch": {
-            "value": 0.229,
-            "pctile": 0.2225
+            "value": 0.227,
+            "pctile": 0.2239
           },
           "elbow_touches": {
             "value": 0.4,
-            "pctile": 0.385
+            "pctile": 0.3881
           },
           "post_touches": {
-            "value": 0.0,
-            "pctile": 0.0
+            "value": 0.1,
+            "pctile": 0.2114
           },
           "paint_touches": {
             "value": 1.4,
-            "pctile": 0.455
+            "pctile": 0.4627
           }
         }
       }
@@ -760,93 +760,93 @@
     {
       "id": 1641711,
       "name": "Gradey Dick",
-      "gp": 20,
-      "mpg": 14.9,
+      "gp": 21,
+      "mpg": 15.0,
       "playmaking_tracking": {
         "drives": {
           "drives": {
             "value": 2.2,
-            "pctile": 0.4025
+            "pctile": 0.4055
           },
           "drive_fgm": {
-            "value": 0.3,
-            "pctile": 0.2825
+            "value": 0.2,
+            "pctile": 0.199
           },
           "drive_fga": {
             "value": 0.8,
-            "pctile": 0.365
+            "pctile": 0.3607
           },
           "drive_fg_pct": {
             "value": 0.313,
-            "pctile": 0.1125
+            "pctile": 0.1095
           },
           "drive_pts": {
             "value": 0.8,
-            "pctile": 0.3175
+            "pctile": 0.3209
           },
           "drive_ast": {
             "value": 0.2,
-            "pctile": 0.3425
+            "pctile": 0.3507
           },
           "drive_tov": {
-            "value": 0.2,
-            "pctile": 0.4075
+            "value": 0.1,
+            "pctile": 0.1716
           }
         },
         "passing": {
           "passes_made": {
-            "value": 10.0,
-            "pctile": 0.11
+            "value": 10.4,
+            "pctile": 0.1269
           },
           "passes_received": {
-            "value": 11.7,
-            "pctile": 0.22
+            "value": 11.6,
+            "pctile": 0.2214
           },
           "potential_ast": {
-            "value": 1.4,
-            "pctile": 0.18
+            "value": 1.6,
+            "pctile": 0.209
           },
           "ast_points_created": {
-            "value": 1.8,
-            "pctile": 0.1425
+            "value": 2.1,
+            "pctile": 0.194
           },
           "ast_to_pass_pct": {
-            "value": 0.07,
-            "pctile": 0.3375
+            "value": 0.078,
+            "pctile": 0.4652
           }
         },
         "possessions": {
           "touches": {
-            "value": 15.9,
-            "pctile": 0.1925
+            "value": 16.3,
+            "pctile": 0.199
           },
           "front_ct_touches": {
             "value": 11.3,
-            "pctile": 0.2575
+            "pctile": 0.2612
           },
           "time_of_poss": {
             "value": 0.4,
-            "pctile": 0.1775
+            "pctile": 0.1816
           },
           "avg_sec_per_touch": {
-            "value": 1.43,
-            "pctile": 0.325
+            "value": 1.39,
+            "pctile": 0.306
           },
           "pts_per_touch": {
-            "value": 0.406,
-            "pctile": 0.8975
+            "value": 0.383,
+            "pctile": 0.8657
           },
           "elbow_touches": {
             "value": 0.5,
-            "pctile": 0.4825
+            "pctile": 0.4851
           },
           "post_touches": {
-            "value": 0.1,
-            "pctile": 0.2175
+            "value": 0.0,
+            "pctile": 0.0
           },
           "paint_touches": {
-            "value": 1.7,
-            "pctile": 0.5475
+            "value": 1.8,
+            "pctile": 0.5746
           }
         }
       }
@@ -854,93 +854,93 @@
     {
       "id": 1627742,
       "name": "Brandon Ingram",
-      "gp": 11,
-      "mpg": 29.7,
+      "gp": 12,
+      "mpg": 29.2,
       "playmaking_tracking": {
         "drives": {
           "drives": {
-            "value": 11.3,
-            "pctile": 0.8625
+            "value": 10.8,
+            "pctile": 0.8507
           },
           "drive_fgm": {
-            "value": 2.3,
-            "pctile": 0.885
+            "value": 2.1,
+            "pctile": 0.8682
           },
           "drive_fga": {
-            "value": 5.2,
-            "pctile": 0.9075
+            "value": 4.8,
+            "pctile": 0.8905
           },
           "drive_fg_pct": {
             "value": 0.439,
-            "pctile": 0.3375
+            "pctile": 0.3532
           },
           "drive_pts": {
-            "value": 5.6,
-            "pctile": 0.8825
+            "value": 5.3,
+            "pctile": 0.8632
           },
           "drive_ast": {
-            "value": 1.5,
-            "pctile": 0.9475
+            "value": 1.3,
+            "pctile": 0.908
           },
           "drive_tov": {
             "value": 1.1,
-            "pctile": 0.97
+            "pctile": 0.9726
           }
         },
         "passing": {
           "passes_made": {
-            "value": 26.4,
-            "pctile": 0.575
+            "value": 26.2,
+            "pctile": 0.5771
           },
           "passes_received": {
-            "value": 35.3,
-            "pctile": 0.735
+            "value": 34.6,
+            "pctile": 0.7313
           },
           "potential_ast": {
-            "value": 6.5,
-            "pctile": 0.78
+            "value": 6.4,
+            "pctile": 0.7761
           },
           "ast_points_created": {
-            "value": 10.6,
-            "pctile": 0.8275
+            "value": 9.9,
+            "pctile": 0.8085
           },
           "ast_to_pass_pct": {
-            "value": 0.166,
-            "pctile": 0.995
+            "value": 0.153,
+            "pctile": 0.9826
           }
         },
         "possessions": {
           "touches": {
-            "value": 46.0,
-            "pctile": 0.745
+            "value": 45.0,
+            "pctile": 0.7363
           },
           "front_ct_touches": {
-            "value": 28.8,
-            "pctile": 0.8325
+            "value": 28.2,
+            "pctile": 0.8234
           },
           "time_of_poss": {
             "value": 2.7,
-            "pctile": 0.825
+            "pctile": 0.8234
           },
           "avg_sec_per_touch": {
-            "value": 3.51,
-            "pctile": 0.8
+            "value": 3.54,
+            "pctile": 0.8035
           },
           "pts_per_touch": {
-            "value": 0.374,
-            "pctile": 0.8325
+            "value": 0.361,
+            "pctile": 0.7811
           },
           "elbow_touches": {
             "value": 1.8,
-            "pctile": 0.9
+            "pctile": 0.9005
           },
           "post_touches": {
             "value": 1.8,
-            "pctile": 0.9225
+            "pctile": 0.9254
           },
           "paint_touches": {
-            "value": 1.8,
-            "pctile": 0.5725
+            "value": 1.7,
+            "pctile": 0.5522
           }
         }
       }
@@ -948,93 +948,93 @@
     {
       "id": 1642353,
       "name": "Cam Christie",
-      "gp": 10,
-      "mpg": 5.8,
+      "gp": 11,
+      "mpg": 6.1,
       "playmaking_tracking": {
         "drives": {
           "drives": {
-            "value": 1.2,
-            "pctile": 0.23
+            "value": 1.1,
+            "pctile": 0.2214
           },
           "drive_fgm": {
             "value": 0.1,
-            "pctile": 0.0675
+            "pctile": 0.0647
           },
           "drive_fga": {
             "value": 0.4,
-            "pctile": 0.1975
+            "pctile": 0.194
           },
           "drive_fg_pct": {
             "value": 0.25,
-            "pctile": 0.07
+            "pctile": 0.0697
           },
           "drive_pts": {
             "value": 0.4,
-            "pctile": 0.185
+            "pctile": 0.1791
           },
           "drive_ast": {
             "value": 0.1,
-            "pctile": 0.17
+            "pctile": 0.1692
           },
           "drive_tov": {
             "value": 0.1,
-            "pctile": 0.17
+            "pctile": 0.1716
           }
         },
         "passing": {
           "passes_made": {
-            "value": 3.8,
-            "pctile": 0.0075
+            "value": 4.5,
+            "pctile": 0.0274
           },
           "passes_received": {
-            "value": 5.0,
-            "pctile": 0.035
+            "value": 5.7,
+            "pctile": 0.0473
           },
           "potential_ast": {
             "value": 0.7,
-            "pctile": 0.04
+            "pctile": 0.0398
           },
           "ast_points_created": {
-            "value": 1.0,
-            "pctile": 0.0525
+            "value": 1.1,
+            "pctile": 0.0647
           },
           "ast_to_pass_pct": {
-            "value": 0.105,
-            "pctile": 0.765
+            "value": 0.1,
+            "pctile": 0.7313
           }
         },
         "possessions": {
           "touches": {
-            "value": 6.0,
-            "pctile": 0.025
+            "value": 7.0,
+            "pctile": 0.0373
           },
           "front_ct_touches": {
-            "value": 3.7,
-            "pctile": 0.0325
+            "value": 4.1,
+            "pctile": 0.0348
           },
           "time_of_poss": {
             "value": 0.3,
-            "pctile": 0.1
+            "pctile": 0.097
           },
           "avg_sec_per_touch": {
-            "value": 2.56,
-            "pctile": 0.6625
+            "value": 2.49,
+            "pctile": 0.6542
           },
           "pts_per_touch": {
-            "value": 0.333,
-            "pctile": 0.67
+            "value": 0.403,
+            "pctile": 0.8955
           },
           "elbow_touches": {
             "value": 0.3,
-            "pctile": 0.265
+            "pctile": 0.2662
           },
           "post_touches": {
             "value": 0.0,
             "pctile": 0.0
           },
           "paint_touches": {
-            "value": 0.3,
-            "pctile": 0.0375
+            "value": 0.4,
+            "pctile": 0.0846
           }
         }
       }
@@ -1042,29 +1042,29 @@
     {
       "id": 1643568,
       "name": "Nick Martinelli",
-      "gp": 8,
-      "mpg": 5.1,
+      "gp": 9,
+      "mpg": 5.5,
       "playmaking_tracking": {
         "drives": {
           "drives": {
-            "value": 0.8,
-            "pctile": 0.1675
+            "value": 0.7,
+            "pctile": 0.1318
           },
           "drive_fgm": {
-            "value": 0.3,
-            "pctile": 0.2825
+            "value": 0.2,
+            "pctile": 0.199
           },
           "drive_fga": {
-            "value": 0.5,
-            "pctile": 0.2625
+            "value": 0.4,
+            "pctile": 0.194
           },
           "drive_fg_pct": {
             "value": 0.5,
-            "pctile": 0.52
+            "pctile": 0.5373
           },
           "drive_pts": {
-            "value": 0.5,
-            "pctile": 0.23
+            "value": 0.4,
+            "pctile": 0.1791
           },
           "drive_ast": {
             "value": 0.0,
@@ -1077,58 +1077,58 @@
         },
         "passing": {
           "passes_made": {
-            "value": 3.9,
-            "pctile": 0.0175
+            "value": 4.0,
+            "pctile": 0.0224
           },
           "passes_received": {
-            "value": 3.8,
-            "pctile": 0.025
+            "value": 4.1,
+            "pctile": 0.0249
           },
           "potential_ast": {
             "value": 0.8,
-            "pctile": 0.06
+            "pctile": 0.0647
           },
           "ast_points_created": {
-            "value": 1.6,
-            "pctile": 0.1075
+            "value": 1.4,
+            "pctile": 0.092
           },
           "ast_to_pass_pct": {
-            "value": 0.161,
-            "pctile": 0.995
+            "value": 0.139,
+            "pctile": 0.9552
           }
         },
         "possessions": {
           "touches": {
-            "value": 6.1,
-            "pctile": 0.0275
+            "value": 6.3,
+            "pctile": 0.0299
           },
           "front_ct_touches": {
-            "value": 3.8,
-            "pctile": 0.035
+            "value": 4.1,
+            "pctile": 0.0348
           },
           "time_of_poss": {
-            "value": 0.1,
-            "pctile": 0.0
+            "value": 0.2,
+            "pctile": 0.0299
           },
           "avg_sec_per_touch": {
-            "value": 1.3,
-            "pctile": 0.26
+            "value": 1.46,
+            "pctile": 0.3483
           },
           "pts_per_touch": {
-            "value": 0.429,
-            "pctile": 0.935
+            "value": 0.474,
+            "pctile": 0.9751
           },
           "elbow_touches": {
             "value": 0.0,
             "pctile": 0.0
           },
           "post_touches": {
-            "value": 0.0,
-            "pctile": 0.0
+            "value": 0.1,
+            "pctile": 0.2114
           },
           "paint_touches": {
-            "value": 0.6,
-            "pctile": 0.155
+            "value": 0.7,
+            "pctile": 0.199
           }
         }
       }
@@ -1136,21 +1136,21 @@
     {
       "id": 1629618,
       "name": "Jalen Pickett",
-      "gp": 7,
-      "mpg": 5.5,
+      "gp": 8,
+      "mpg": 7.8,
       "playmaking_tracking": {
         "drives": {
           "drives": {
-            "value": 1.1,
-            "pctile": 0.22
+            "value": 1.9,
+            "pctile": 0.3682
           },
           "drive_fgm": {
             "value": 0.0,
             "pctile": 0.0
           },
           "drive_fga": {
-            "value": 0.4,
-            "pctile": 0.1975
+            "value": 0.5,
+            "pctile": 0.2512
           },
           "drive_fg_pct": {
             "value": 0.0,
@@ -1162,67 +1162,161 @@
           },
           "drive_ast": {
             "value": 0.1,
-            "pctile": 0.17
+            "pctile": 0.1692
           },
           "drive_tov": {
-            "value": 0.0,
-            "pctile": 0.0
+            "value": 0.1,
+            "pctile": 0.1716
           }
         },
         "passing": {
           "passes_made": {
-            "value": 7.4,
-            "pctile": 0.0625
+            "value": 10.1,
+            "pctile": 0.1219
           },
           "passes_received": {
-            "value": 8.9,
-            "pctile": 0.135
+            "value": 12.4,
+            "pctile": 0.2438
           },
           "potential_ast": {
-            "value": 2.0,
-            "pctile": 0.3
+            "value": 2.9,
+            "pctile": 0.4502
           },
           "ast_points_created": {
-            "value": 3.0,
-            "pctile": 0.3075
+            "value": 4.3,
+            "pctile": 0.4652
           },
           "ast_to_pass_pct": {
-            "value": 0.154,
-            "pctile": 0.9825
+            "value": 0.16,
+            "pctile": 0.9975
           }
         },
         "possessions": {
           "touches": {
-            "value": 9.9,
-            "pctile": 0.0625
+            "value": 13.6,
+            "pctile": 0.1493
           },
           "front_ct_touches": {
-            "value": 5.0,
-            "pctile": 0.0475
+            "value": 6.6,
+            "pctile": 0.0821
           },
           "time_of_poss": {
-            "value": 0.7,
-            "pctile": 0.4025
+            "value": 1.0,
+            "pctile": 0.5448
           },
           "avg_sec_per_touch": {
-            "value": 4.08,
-            "pctile": 0.8725
+            "value": 4.3,
+            "pctile": 0.9254
           },
           "pts_per_touch": {
-            "value": 0.261,
-            "pctile": 0.3525
+            "value": 0.211,
+            "pctile": 0.1493
           },
           "elbow_touches": {
             "value": 0.1,
-            "pctile": 0.0175
+            "pctile": 0.0224
           },
           "post_touches": {
             "value": 0.1,
-            "pctile": 0.2175
+            "pctile": 0.2114
           },
           "paint_touches": {
+            "value": 0.5,
+            "pctile": 0.107
+          }
+        }
+      }
+    },
+    {
+      "id": 1642949,
+      "name": "Yanic Konan Niederh\u00e4user",
+      "gp": 7,
+      "mpg": 14.6,
+      "playmaking_tracking": {
+        "drives": {
+          "drives": {
+            "value": 1.0,
+            "pctile": 0.2114
+          },
+          "drive_fgm": {
+            "value": 0.3,
+            "pctile": 0.2836
+          },
+          "drive_fga": {
             "value": 0.6,
-            "pctile": 0.155
+            "pctile": 0.2935
+          },
+          "drive_fg_pct": {
+            "value": 0.5,
+            "pctile": 0.5373
+          },
+          "drive_pts": {
+            "value": 0.7,
+            "pctile": 0.2786
+          },
+          "drive_ast": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "drive_tov": {
+            "value": 0.1,
+            "pctile": 0.1716
+          }
+        },
+        "passing": {
+          "passes_made": {
+            "value": 12.3,
+            "pctile": 0.1891
+          },
+          "passes_received": {
+            "value": 10.0,
+            "pctile": 0.1741
+          },
+          "potential_ast": {
+            "value": 1.0,
+            "pctile": 0.0945
+          },
+          "ast_points_created": {
+            "value": 0.7,
+            "pctile": 0.0249
+          },
+          "ast_to_pass_pct": {
+            "value": 0.023,
+            "pctile": 0.01
+          }
+        },
+        "possessions": {
+          "touches": {
+            "value": 17.4,
+            "pctile": 0.2214
+          },
+          "front_ct_touches": {
+            "value": 11.9,
+            "pctile": 0.2736
+          },
+          "time_of_poss": {
+            "value": 0.3,
+            "pctile": 0.097
+          },
+          "avg_sec_per_touch": {
+            "value": 1.18,
+            "pctile": 0.1866
+          },
+          "pts_per_touch": {
+            "value": 0.287,
+            "pctile": 0.4851
+          },
+          "elbow_touches": {
+            "value": 1.9,
+            "pctile": 0.908
+          },
+          "post_touches": {
+            "value": 0.4,
+            "pctile": 0.6493
+          },
+          "paint_touches": {
+            "value": 5.0,
+            "pctile": 0.8781
           }
         }
       }
@@ -1236,7 +1330,7 @@
         "drives": {
           "drives": {
             "value": 0.1,
-            "pctile": 0.0075
+            "pctile": 0.01
           },
           "drive_fgm": {
             "value": 0.0,
@@ -1252,7 +1346,7 @@
           },
           "drive_pts": {
             "value": 0.3,
-            "pctile": 0.1225
+            "pctile": 0.1244
           },
           "drive_ast": {
             "value": 0.0,
@@ -1266,7 +1360,7 @@
         "passing": {
           "passes_made": {
             "value": 2.7,
-            "pctile": 0.0025
+            "pctile": 0.0
           },
           "passes_received": {
             "value": 2.6,
@@ -1274,15 +1368,15 @@
           },
           "potential_ast": {
             "value": 0.4,
-            "pctile": 0.0225
+            "pctile": 0.0224
           },
           "ast_points_created": {
             "value": 0.4,
-            "pctile": 0.0125
+            "pctile": 0.0124
           },
           "ast_to_pass_pct": {
             "value": 0.053,
-            "pctile": 0.1425
+            "pctile": 0.1393
           }
         },
         "possessions": {
@@ -1300,15 +1394,15 @@
           },
           "avg_sec_per_touch": {
             "value": 1.27,
-            "pctile": 0.25
+            "pctile": 0.2512
           },
           "pts_per_touch": {
             "value": 0.556,
-            "pctile": 0.9975
+            "pctile": 1.0
           },
           "elbow_touches": {
             "value": 0.3,
-            "pctile": 0.265
+            "pctile": 0.2662
           },
           "post_touches": {
             "value": 0.0,
@@ -1316,101 +1410,7 @@
           },
           "paint_touches": {
             "value": 0.6,
-            "pctile": 0.155
-          }
-        }
-      }
-    },
-    {
-      "id": 1642949,
-      "name": "Yanic Konan Niederh\u00e4user",
-      "gp": 6,
-      "mpg": 13.7,
-      "playmaking_tracking": {
-        "drives": {
-          "drives": {
-            "value": 1.2,
-            "pctile": 0.23
-          },
-          "drive_fgm": {
-            "value": 0.3,
-            "pctile": 0.2825
-          },
-          "drive_fga": {
-            "value": 0.7,
-            "pctile": 0.325
-          },
-          "drive_fg_pct": {
-            "value": 0.5,
-            "pctile": 0.52
-          },
-          "drive_pts": {
-            "value": 0.8,
-            "pctile": 0.3175
-          },
-          "drive_ast": {
-            "value": 0.0,
-            "pctile": 0.0
-          },
-          "drive_tov": {
-            "value": 0.2,
-            "pctile": 0.4075
-          }
-        },
-        "passing": {
-          "passes_made": {
-            "value": 11.3,
-            "pctile": 0.1575
-          },
-          "passes_received": {
-            "value": 9.5,
-            "pctile": 0.155
-          },
-          "potential_ast": {
-            "value": 1.0,
-            "pctile": 0.09
-          },
-          "ast_points_created": {
-            "value": 0.8,
-            "pctile": 0.03
-          },
-          "ast_to_pass_pct": {
-            "value": 0.029,
-            "pctile": 0.015
-          }
-        },
-        "possessions": {
-          "touches": {
-            "value": 16.0,
-            "pctile": 0.195
-          },
-          "front_ct_touches": {
-            "value": 11.0,
-            "pctile": 0.2525
-          },
-          "time_of_poss": {
-            "value": 0.3,
-            "pctile": 0.1
-          },
-          "avg_sec_per_touch": {
-            "value": 1.22,
-            "pctile": 0.2025
-          },
-          "pts_per_touch": {
-            "value": 0.26,
-            "pctile": 0.3375
-          },
-          "elbow_touches": {
-            "value": 2.0,
-            "pctile": 0.9075
-          },
-          "post_touches": {
-            "value": 0.3,
-            "pctile": 0.5725
-          },
-          "paint_touches": {
-            "value": 4.3,
-            "pctile": 0.8525
+            "pctile": 0.1567
           }
         }
       }
