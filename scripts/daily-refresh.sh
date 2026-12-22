@@ -118,6 +118,15 @@ run_step fetch_league_clutch          python3 -m pipeline.fetch_league_clutch
 # estimates. One API call, league-wide.
 run_step fetch_league_totals          python3 -m pipeline.fetch_league_totals
 run_step transform_hustle             python3 -m pipeline.transform_hustle
+
+# Dec 22, 2026: per-team hustle splits for mid-season-traded players.
+# Reads boxScoreHustle box scores from R2 for each game each traded player
+# played in, aggregates per (player, team), writes to
+# app/public/hustle_splits/<team_id>-<SEASON>.json. HustleTab on
+# NonHawksProfile prefers this split entry over the full-season when
+# present, so Trae Young's WAS hustle view shows 5 games instead of 15.
+# See post-launch-followups #47 commit 1.
+run_step transform_hustle_splits      python3 -m pipeline.transform_hustle_splits
 run_step transform_clutch             python3 -m pipeline.transform_clutch
 run_step transform_defensive_rates    python3 -m pipeline.transform_defensive_rates
 

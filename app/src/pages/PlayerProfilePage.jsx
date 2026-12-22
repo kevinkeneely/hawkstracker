@@ -1013,19 +1013,29 @@ function NonHawksProfile({ playerId, season, leagueBaseline }) {
       const entry = file.players.find((p) => p.id === playerId)
       return entry?.[key] || null
     }
+    // post-launch-followups #47 (hustle commit 1): also fetch per-team
+    // hustle splits. For traded players the split carries per-team hustle
+    // numbers (5 games for Trae WAS, not 15 combined with ATL). Prefer
+    // the split entry over the full-season when present for this player.
+    const pickSplit = (file, key) => {
+      if (!file?.split_players) return null
+      const entry = file.split_players.find((p) => p.id === playerId)
+      return entry?.[key] || null
+    }
     Promise.all([
       safeJsonFetch(`/shooting_tracking/${teamId}-${season}.json`),
       safeJsonFetch(`/defense_tracking/${teamId}-${season}.json`),
       safeJsonFetch(`/playmaking_tracking/${teamId}-${season}.json`),
       safeJsonFetch(`/hustle/${teamId}-${season}.json`),
+      safeJsonFetch(`/hustle_splits/${teamId}-${season}.json`),
       safeJsonFetch(`/team_player_stats-${teamId}-${season}.json`),
       safeJsonFetch(`/hawksData-${season}.json`),
-    ]).then(([shoot, def, play, hust, stats, hawksData]) => {
+    ]).then(([shoot, def, play, hust, hustSplit, stats, hawksData]) => {
       if (cancelled) return
       setShootingTracking(pick(shoot, 'shooting_tracking'))
       setDefenseTracking(pick(def, 'defense_tracking'))
       setPlaymakingTracking(pick(play, 'playmaking_tracking'))
-      setHustle(pick(hust, 'hustle'))
+      setHustle(pickSplit(hustSplit, 'hustle') || pick(hust, 'hustle'))
       // Per-team stats file keys players by `.id` (same as league_leaderboards),
       // and each row IS the full trad+adv stats block — no sub-key pick like
       // the tracking files. Grab the whole row for this player.
