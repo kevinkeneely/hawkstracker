@@ -248,6 +248,18 @@ run_step transform_team_rosters       python3 -m pipeline.transform_team_rosters
 # Depends on: fetch_league_totals, transform_league_leaderboards, transform_team_rosters.
 run_step transform_team_player_stats  python3 -m pipeline.transform_team_player_stats
 
+# Dec 21, 2026: per-team stat splits for mid-season-traded players.
+# Reads app/public/player_game_logs/*-<SEASON>.json, aggregates each
+# player's stats per team they played for (only multi-team players get
+# entries), writes team_player_stats_splits-<team_id>-<season>.json.
+# PlayerStatsPage.jsx merges these over the full-season entries so the
+# team-scoped Player Stats tab shows Trae Young's 5 WAS games instead
+# of his 15 ATL+WAS total. Per Kevin's design rule, player profile +
+# Compare view continue reading only the main team_player_stats file,
+# so they still show full-season. Traditional columns only (v1);
+# Advanced/hustle/tracking/custom-metric splits are post-launch-followups #46.
+run_step transform_team_player_stats_splits python3 -m pipeline.transform_team_player_stats_splits
+
 # Dec 21, 2026: backfill shots for mid-season-traded players before
 # the late shot-zone recompute below. transform_shots.py (early in the
 # chain) only fetches shots per player keyed to their CURRENT team, so

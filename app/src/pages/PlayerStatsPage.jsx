@@ -85,16 +85,39 @@ function NonHawksStatsView({ tricode, teamId, season }) {
     // public files, not a real 404. Vercel prod does the same. Rely on
     // JSON-parsability rather than the status code: anything that doesn't
     // parse as JSON is treated as "file not available for this team/season."
-    fetch(`/team_player_stats-${teamId}-${season}.json`)
-      .then(async (r) => {
-        if (!r.ok) return Promise.reject(new Error(`HTTP ${r.status}`))
-        const text = await r.text()
-        try { return JSON.parse(text) }
-        catch { return Promise.reject(new Error('NOT_AVAILABLE')) }
-      })
-      .then((data) => {
+    //
+    // post-launch-followups #42: also fetch the per-team splits file,
+    // which contains Traditional-tab stats derived from game logs for
+    // ONLY those players who played for multiple teams this season.
+    // Merge each split entry over the matching full-season entry so the
+    // team-scoped view shows per-team stats (Trae WAS = 5 games) rather
+    // than full-season (Trae WAS = 15 games). Pctile fields intentionally
+    // stay as full-season — per-team-split pctiles against a league pool
+    // would be a tortured comparison. Advanced/hustle/tracking/custom
+    // metrics (PER/FFOS/PIS/TWI+/RAPM) stay full-season too — see #46.
+    const parseOrNotAvail = async (r) => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`)
+      const text = await r.text()
+      try { return JSON.parse(text) } catch { throw new Error('NOT_AVAILABLE') }
+    }
+    const splitsFetch = fetch(`/team_player_stats_splits-${teamId}-${season}.json`)
+      .then(parseOrNotAvail)
+      .catch(() => null)  // splits file is optional (only teams with traded players)
+
+    Promise.all([
+      fetch(`/team_player_stats-${teamId}-${season}.json`).then(parseOrNotAvail),
+      splitsFetch,
+    ])
+      .then(([base, splits]) => {
         if (cancelled) return
-        setPlayers(data.players || [])
+        const splitsById = new Map(
+          (splits?.split_players ?? []).map((p) => [p.player_id, p])
+        )
+        const merged = (base.players || []).map((p) => {
+          const split = splitsById.get(p.player_id)
+          return split ? { ...p, ...split } : p
+        })
+        setPlayers(merged)
       })
       .catch((e) => !cancelled && setError(e.message))
     return () => { cancelled = true }
