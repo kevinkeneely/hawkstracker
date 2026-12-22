@@ -237,7 +237,7 @@ export default function RollingPowerRating({ teamId = HAWKS_ID, teamName = 'Hawk
 
       <div className="rpr-chart" style={{ height: 240 }}>
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={seriesRows} margin={{ top: 8, right: 16, bottom: 8, left: 8 }}>
+          <LineChart data={seriesRows} margin={{ top: 8, right: 36, bottom: 8, left: 8 }}>
             <CartesianGrid stroke="var(--border)" strokeDasharray="2 3" vertical={false} />
             <XAxis
               dataKey="date"
