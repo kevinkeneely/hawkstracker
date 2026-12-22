@@ -197,7 +197,13 @@ def run():
 
     pb_path = _latest("league_base_*.json")
     tb_path = _latest("team_base_*.json")
-    ta_path = _latest("team_advanced_*.json")
+    # Dec 22, 2026: glob narrowed from "team_advanced_*.json" to match
+    # dated league-wide files only. The broader pattern was picking up
+    # per-team-PLAYER advanced splits files
+    # (team_advanced_splits_<team_id>_<date>.json) introduced by #46,
+    # which have a different resultSet schema and caused compute_per to
+    # silently return 0 entries. See followups note on #46.
+    ta_path = _latest("team_advanced_2[0-9][0-9][0-9]-*.json")
     if not all([pb_path, tb_path, ta_path]):
         print("[per] missing one of league_base/team_base/team_advanced — skipping")
         return
