@@ -291,6 +291,19 @@ function App() {
               />
             </div>
           </div>
+
+          {/* Mobile hamburger — only visible at <=1024px via CSS.
+              Holds all nav tabs + utilities; the desktop .tabs and
+              .header-utilities above are hidden on mobile.
+              Dec 22, 2026 — Option B mobile restructure. */}
+          <MobileHamburgerMenu
+            showTeamChrome={showTeamChrome}
+            activeTricode={activeTricode}
+            theme={theme}
+            toggleTheme={toggleTheme}
+            season={season}
+            setSeason={setSeason}
+          />
         </div>
 
         <p className="header-subtitle">{showTeamChrome
@@ -417,6 +430,145 @@ function useHoverOpen(setOpen) {
   }
   return { onMouseEnter: onEnter, onMouseLeave: onLeave }
 }
+
+/**
+ * MobileHamburgerMenu — hamburger button + right-slide-in drawer for mobile.
+ * Only visible at <1025px viewports (see .mobile-hamburger-btn CSS). The
+ * drawer carries ALL nav tabs + utilities since the desktop header bar is
+ * hidden on mobile. Matches the Dunks & Threes pattern Kevin referenced.
+ *
+ * Dec 22, 2026 — shipped with Option B mobile restructure.
+ */
+function MobileHamburgerMenu({ showTeamChrome, activeTricode, theme, toggleTheme, season, setSeason }) {
+  const location = useLocation()
+  const navigate = useNavigate()
+  const [open, setOpen] = useState(false)
+
+  // Scroll-lock the page body while drawer is open so touch-scroll
+  // doesn't bleed through to the dimmed background.
+  useEffect(() => {
+    if (open) {
+      const prev = document.body.style.overflow
+      document.body.style.overflow = 'hidden'
+      return () => { document.body.style.overflow = prev }
+    }
+  }, [open])
+
+  // Close on Escape
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open])
+
+  // Close on route change
+  useEffect(() => { setOpen(false) }, [location.pathname])
+
+  // All nav items flattened (dropdowns from desktop become inline items here)
+  const advancedPaths = new Set(['shooting', 'defense', 'playmaking', 'hustle'])
+  const scatterTricode = activeTricode || 'ATL'
+  const navItems = [
+    ...(showTeamChrome ? [
+      { to: `/${activeTricode}`,          label: 'Team Stats',   match: (p) => {
+          const seg = p.split('/').filter(Boolean)
+          const firstIsTricode = seg[0] && TRICODE_TO_TEAM_ID[seg[0].toUpperCase()]
+          return firstIsTricode && seg.length === 1
+        } },
+      { to: `/${activeTricode}/players`,  label: 'Player Stats', match: (p) => p.endsWith('/players') },
+      { to: `/${activeTricode}/lineups`,  label: 'Lineups',      match: (p) => p.endsWith('/lineups') },
+    ] : []),
+    { to: '/standings', label: 'Standings', match: (p) => p === '/standings' },
+    { to: '/insights',  label: 'Insights',  match: (p) => p === '/insights' },
+    { to: `/${scatterTricode}/shooting`, label: 'Scatterplots', match: (p) => {
+        const seg = p.split('/').filter(Boolean)
+        return seg.length === 2 && advancedPaths.has(seg[1]) && TRICODE_TO_TEAM_ID[seg[0].toUpperCase()]
+      } },
+    { to: '/leaders',   label: 'Leaders',   match: (p) => p === '/leaders' },
+  ]
+
+  return (
+    <>
+      <button
+        type="button"
+        className="mobile-hamburger-btn"
+        onClick={() => setOpen(true)}
+        aria-label="Open menu"
+        aria-expanded={open}
+      >
+        <span /><span /><span />
+      </button>
+
+      {open && (
+        <>
+          <div
+            className="mobile-drawer-overlay"
+            onClick={() => setOpen(false)}
+            aria-hidden="true"
+          />
+          <aside className="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu">
+            <div className="mobile-drawer-head">
+              <button
+                type="button"
+                className="mobile-drawer-close"
+                onClick={() => setOpen(false)}
+                aria-label="Close menu"
+              >
+                ✕
+              </button>
+            </div>
+
+            <nav className="mobile-drawer-nav" aria-label="Site navigation">
+              {navItems.map((item) => (
+                <button
+                  key={item.to}
+                  type="button"
+                  className={`mobile-drawer-item ${item.match(location.pathname) ? 'active' : ''}`}
+                  onClick={() => { setOpen(false); navigate(item.to) }}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </nav>
+
+            <div className="mobile-drawer-utils">
+              <TeamPicker />
+              <CustomDropdown
+                value={season ?? CURRENT_SEASON}
+                onChange={setSeason}
+                options={SEASONS.map((s) => ({ value: s, label: s }))}
+                className="header-btn header-btn-season"
+                ariaLabel="Select season"
+                disabled={!season}
+              />
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="header-btn header-btn-theme"
+                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+              >
+                {theme === 'dark' ? 'Light mode' : 'Dark mode'}
+              </button>
+              <a
+                href="https://x.com/KevinKeneely1"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="header-btn header-btn-x"
+                aria-label="Follow @KevinKeneely1 on X"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+                <span className="mobile-drawer-x-label">Follow on X</span>
+              </a>
+            </div>
+          </aside>
+        </>
+      )}
+    </>
+  )
+}
+
 
 function StandingsTab() {
   const location = useLocation()
