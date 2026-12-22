@@ -96,7 +96,7 @@ export default function TeamEfficiencyMap({ teamData }) {
       <p className="widget-sub">Off Rtg vs Def Rtg · all 30 teams</p>
       <div className="team-efficiency-map-chart">
         <ResponsiveContainer width="100%" height={340}>
-          <ScatterChart margin={{ top: 24, right: 32, bottom: 40, left: 32 }}>
+          <ScatterChart margin={{ top: 24, right: 12, bottom: 40, left: 12 }}>
             <CartesianGrid stroke="var(--border)" strokeOpacity={0.6} />
             <XAxis
               type="number"

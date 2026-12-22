@@ -149,7 +149,7 @@ export default function TeamPowerRatingsChart({ season }) {
         <ResponsiveContainer width="100%" height={340}>
           <LineChart
             data={rows}
-            margin={{ top: 16, right: 44, bottom: 28, left: 8 }}
+            margin={{ top: 16, right: 36, bottom: 28, left: 8 }}
             onMouseLeave={() => setHovered(null)}
           >
             <CartesianGrid stroke="var(--border)" strokeOpacity={0.6} vertical={false} />

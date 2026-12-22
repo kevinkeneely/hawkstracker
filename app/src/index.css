@@ -149,7 +149,10 @@ body {
   margin: 0 auto;
   /* Dec 22, 2026: 24px side padding so page body content has the same
      gutter as the .header-bar instead of stretching edge-to-edge of the
-     1500px root. box-sizing already border-box so this doesn't widen #root. */
+     1500px root. box-sizing already border-box so this doesn't widen #root.
+     Mobile override below — the mobile header (logo + hamburger) doesn't
+     need the gutter, and the 48px it took from mobile viewports was cutting
+     off scatterplots and chart panels. */
   padding-inline: 24px;
   text-align: center;
   border-inline: 1px solid var(--border);
@@ -157,6 +160,9 @@ body {
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
+}
+@media (max-width: 1024px) {
+  #root { padding-inline: 0; }
 }
 
 h1,
