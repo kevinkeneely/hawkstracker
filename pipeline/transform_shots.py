@@ -23,6 +23,14 @@ FIELDS = {
     "SHOT_TYPE": "type",          # "2PT Field Goal" or "3PT Field Goal"
     "SHOT_DISTANCE": "dist",      # in feet
     "SHOT_ZONE_BASIC": "zone",    # "Restricted Area", "Mid-Range", etc.
+    "GAME_ID": "game_id",         # Added Dec 21, 2026 — needed by
+                                  # backfill_traded_player_shots.py so
+                                  # already-fetched shots dedup correctly
+                                  # against new fetches for traded players.
+                                  # Without it, the backfill script can't
+                                  # tell which teams are already covered
+                                  # and re-fetches everything → duplicates.
+                                  # See post-launch-followups #41.
 }
 
 
