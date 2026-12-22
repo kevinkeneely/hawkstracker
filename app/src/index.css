@@ -3128,7 +3128,7 @@ header {
    the layout falls back on its own on narrow laptops and mobile. */
 .advanced-scatter-stack {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(500px, 100%), 1fr));
   gap: 24px;
 }
 .adv-scatter {
