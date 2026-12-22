@@ -5321,6 +5321,21 @@ header {
   margin-top: 0;
 }
 
+/* Dec 22, 2026: Stretch Rolling Power Rating + Next Game cards to equal
+   height on the team home page. The outer <section> wrappers are already
+   grid-stretched by default; these rules push height down into the inner
+   card so both end at the same y-position regardless of content height. */
+.home-elo,
+.home-matchup {
+  display: flex;
+}
+.home-elo .rpr-section,
+.home-matchup .mp-section {
+  flex: 1;
+  width: 100%;
+  box-sizing: border-box;
+}
+
 /* KPI tile modifier: 2 columns × 4 rows (used on the home page next to
    the point-differential chart). Default .header-stats is 4 × 2. */
 .header-stats--two-col {
