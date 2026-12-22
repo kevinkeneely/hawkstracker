@@ -159,12 +159,72 @@ def _aggregate_team_games(games):
     fga = totals["fga"]
     if fga:
         out["efg_pct"] = round((totals["fgm"] + 0.5 * totals["fg3m"]) / fga, 3)
+        # FTr (free-throw rate) = FTA / FGA — derivable from totals,
+        # no API cost. Advanced-tab column.
+        out["fta_rate"] = round(totals["fta"] / fga, 3)
 
     tsa_denom = totals["fga"] + 0.44 * totals["fta"]
     if tsa_denom > 0:
         out["ts_pct"] = round(totals["pts"] / (2 * tsa_denom), 3)
 
     return out
+
+
+def _load_team_advanced(team_id):
+    """
+    Load the newest team_advanced_splits raw for a team. Returns a dict
+    mapping player_id -> dict of advanced fields from NBA.com's
+    TeamPlayerDashboard (MeasureType=Advanced). These are already
+    team-filtered — every stat reflects only this player's games for
+    this team. Returns empty dict if no raw file exists.
+    """
+    raws = sorted(Path("data/raw", SEASON).glob(f"team_advanced_splits_{team_id}_*.json"))
+    if not raws:
+        return {}
+    try:
+        d = json.loads(raws[-1].read_text())
+    except Exception:
+        return {}
+    for rs in d.get("resultSets", []):
+        if rs.get("name") == "PlayersSeasonTotals":
+            headers = rs["headers"]
+            try:
+                idx = {
+                    "player_id": headers.index("PLAYER_ID"),
+                    "off_rating": headers.index("OFF_RATING"),
+                    "def_rating": headers.index("DEF_RATING"),
+                    "net_rating": headers.index("NET_RATING"),
+                    "ast_pct": headers.index("AST_PCT"),
+                    "oreb_pct": headers.index("OREB_PCT"),
+                    "dreb_pct": headers.index("DREB_PCT"),
+                    "reb_pct": headers.index("REB_PCT"),
+                    "tov_pct": headers.index("E_TOV_PCT"),   # individual estimated TOV%
+                    "usg_pct": headers.index("USG_PCT"),
+                    "pace": headers.index("PACE"),
+                    "pie": headers.index("PIE"),
+                }
+            except ValueError:
+                return {}
+            out = {}
+            for row in rs["rowSet"]:
+                pid = row[idx["player_id"]]
+                out[pid] = {
+                    "off_rating": row[idx["off_rating"]],
+                    "def_rating": row[idx["def_rating"]],
+                    "net_rating": row[idx["net_rating"]],
+                    "ast_pct": row[idx["ast_pct"]],
+                    "oreb_pct": row[idx["oreb_pct"]],
+                    "dreb_pct": row[idx["dreb_pct"]],
+                    "reb_pct": row[idx["reb_pct"]],
+                    # NBA.com returns E_TOV_PCT as percent (13.5); main file
+                    # stores tov_pct as decimal (0.135) — scale by /100.
+                    "tov_pct": row[idx["tov_pct"]] / 100.0 if row[idx["tov_pct"]] is not None else None,
+                    "usg_pct": row[idx["usg_pct"]],
+                    "pace": row[idx["pace"]],
+                    "pie": row[idx["pie"]],
+                }
+            return out
+    return {}
 
 
 def main():
@@ -229,6 +289,19 @@ def main():
                 **agg,
             }
             team_splits[meta["team_id"]].append(entry)
+
+    # Pass 3b: enrich each team's entries with Advanced fields from
+    # the TeamPlayerDashboard fetches (see fetch_team_advanced_splits.py).
+    # Those are already team-filtered, so per-team splits land naturally.
+    for team_id, entries in team_splits.items():
+        adv_by_pid = _load_team_advanced(team_id)
+        for e in entries:
+            adv = adv_by_pid.get(e["player_id"])
+            if adv:
+                # Keep game-log-derived ts_pct / efg_pct (slightly more
+                # accurate from raw totals) and overwrite only the fields
+                # that need NBA.com's possession-based math.
+                e.update({k: v for k, v in adv.items() if k not in ("ts_pct", "efg_pct")})
 
     # Write one file per team (only teams that have splits)
     OUT_DIR.mkdir(parents=True, exist_ok=True)

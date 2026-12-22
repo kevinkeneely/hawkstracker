@@ -258,6 +258,14 @@ run_step transform_team_player_stats  python3 -m pipeline.transform_team_player_
 # Compare view continue reading only the main team_player_stats file,
 # so they still show full-season. Traditional columns only (v1);
 # Advanced/hustle/tracking/custom-metric splits are post-launch-followups #46.
+# Dec 21, 2026 (v2): fetch per-team Advanced stats for teams with
+# traded players. TeamPlayerDashboard with MeasureType=Advanced returns
+# team-filtered advanced rates (USG%, AST%, TOV%, REB%, ORtg, DRtg, PACE,
+# PIE) for each player's games with THAT team — exactly what we need to
+# fill out the Advanced tab for traded players on team-scoped views.
+# Only teams with multi-team players get fetched (~10 teams typical).
+# See post-launch-followups #46 (closes Advanced scope of #42).
+run_step fetch_team_advanced_splits  python3 -m pipeline.fetch_team_advanced_splits
 run_step transform_team_player_stats_splits python3 -m pipeline.transform_team_player_stats_splits
 
 # Dec 21, 2026: backfill shots for mid-season-traded players before
