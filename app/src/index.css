@@ -8569,3 +8569,75 @@ body.light-mode .rapm-table th.rapm-col-name,
   background: var(--name-col-bg);
   background-clip: padding-box;
 }
+
+/* ─── Header: Option B restructure (Dec 22, 2026) ─────────────────
+   Desktop (>=1025px): logo upper-left, nav inline right of logo,
+   utilities (X / Dark mode / TeamPicker / Season) on far right.
+   Below 1025px: falls back to the previous stacked layout — logo
+   centered, utilities row above it, tabs centered below. */
+@media (min-width: 1025px) {
+  .header-bar {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 10px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  /* Logo: small, left-aligned, no auto margins */
+  .header-bar .site-title {
+    max-width: 130px;
+    margin: 0;
+    flex-shrink: 0;
+  }
+  .header-logo-link {
+    color: inherit;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+  }
+  /* Tabs: inline next to logo, left-aligned — override the default
+     centered pill nav */
+  .header-bar .tabs {
+    margin: 0;
+    padding: 4px;
+    width: auto;
+    max-width: none;
+    justify-content: flex-start;
+  }
+  /* Utilities pushed to far right */
+  .header-bar .header-utilities {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  /* Override .header-actions absolute positioning on desktop so they
+     flow in the flex row instead */
+  .header-bar .header-actions {
+    position: static;
+    top: auto;
+    left: auto;
+    right: auto;
+  }
+  /* Subtitle: still centered below the header bar, smaller margin */
+  .header-subtitle {
+    text-align: center;
+    margin: 14px auto 4px;
+  }
+  .header-subtitle + .last-updated {
+    text-align: center;
+    margin-top: 0;
+  }
+}
+
+/* Below 1025px — the old stacked layout. .header-bar becomes a transparent
+   wrapper and its children (logo, tabs, utilities) stack vertically,
+   matching pre-Option-B behavior. */
+@media (max-width: 1024px) {
+  .header-bar { display: block; }
+  .header-logo-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+}

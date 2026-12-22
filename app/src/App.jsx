@@ -214,48 +214,17 @@ function App() {
   return (
     <main>
       <header>
-        <div className="header-actions-row">
-        <div className="header-actions header-actions-left">
-          <a
-            href="https://x.com/KevinKeneely1"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="header-btn header-btn-x"
-            aria-label="Follow @KevinKeneely1 on X"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-            </svg>
-          </a>
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="header-btn header-btn-theme"
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-          >
-            {theme === 'dark' ? 'Light mode' : 'Dark mode'}
-          </button>
-        </div>
-        <div className="header-actions header-actions-right">
-          <TeamPicker />
-          <CustomDropdown
-            value={season ?? CURRENT_SEASON}
-            onChange={setSeason}
-            options={SEASONS.map((s) => ({ value: s, label: s }))}
-            className="header-btn header-btn-season"
-            ariaLabel="Select season"
-            disabled={!season}
-          />
-        </div>
-        </div>
-        <Link to="/" style={{ color: "inherit", textDecoration: "none", display: "block" }} aria-label={siteTitle}><h1 className="site-title"><HustleHoopsLogo /></h1></Link>
-        <p>{showTeamChrome
-            ? `${fullNameFor(activeTricode)} ${playerData?.season ?? season ?? '2025–26'} season dashboard`
-            : `NBA ${playerData?.season ?? season ?? '2025–26'} season dashboard`}</p>
-        {leaderboards?.generated_at && (
-          <p className="last-updated">Updated {formatUpdatedAt(leaderboards.generated_at)}</p>
-        )}
-        <nav className={`tabs${showTeamChrome ? '' : ' tabs--league-home'}`}>
+        {/* Dec 22, 2026 header restructure (Option B): logo upper-left,
+            nav inline, utilities far-right on desktop (>=1025px). Below
+            that, the existing stacked layout kicks in via the mobile
+            media query on .header-actions-row — logo sits centered
+            above everything, utilities row on top. */}
+        <div className="header-bar">
+          <Link to="/" className="header-logo-link" aria-label={siteTitle}>
+            <h1 className="site-title"><HustleHoopsLogo /></h1>
+          </Link>
+
+          <nav className={`tabs${showTeamChrome ? '' : ' tabs--league-home'}`}>
           {/* Session 3 step 5+6+7 + 10b — Team Stats / Player Stats / Lineups
               are team-scoped and hidden on the league home (even when a team
               is stored in localStorage) or any route without an active team.
@@ -284,9 +253,52 @@ function App() {
               >Lineups</NavLink>
             </>
           )}
-          <StandingsTab />
-          <MoreTab />
-        </nav>
+            <StandingsTab />
+            <MoreTab />
+          </nav>
+
+          <div className="header-utilities header-actions-row">
+            <div className="header-actions header-actions-left">
+              <a
+                href="https://x.com/KevinKeneely1"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="header-btn header-btn-x"
+                aria-label="Follow @KevinKeneely1 on X"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+              </a>
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="header-btn header-btn-theme"
+                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+              >
+                {theme === 'dark' ? 'Light mode' : 'Dark mode'}
+              </button>
+            </div>
+            <div className="header-actions header-actions-right">
+              <TeamPicker />
+              <CustomDropdown
+                value={season ?? CURRENT_SEASON}
+                onChange={setSeason}
+                options={SEASONS.map((s) => ({ value: s, label: s }))}
+                className="header-btn header-btn-season"
+                ariaLabel="Select season"
+                disabled={!season}
+              />
+            </div>
+          </div>
+        </div>
+
+        <p className="header-subtitle">{showTeamChrome
+            ? `${fullNameFor(activeTricode)} ${playerData?.season ?? season ?? '2025–26'} season dashboard`
+            : `NBA ${playerData?.season ?? season ?? '2025–26'} season dashboard`}</p>
+        {leaderboards?.generated_at && (
+          <p className="last-updated">Updated {formatUpdatedAt(leaderboards.generated_at)}</p>
+        )}
       </header>
       <section>
         {error && <p>Error: {error}</p>}
