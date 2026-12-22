@@ -10,6 +10,7 @@ import {
 import UpcomingGamePrediction from '../components/UpcomingGamePrediction'
 import UpcomingGamePlayerProjections from '../components/UpcomingGamePlayerProjections'
 import CalibrationDiagram from '../components/CalibrationDiagram'
+import { SHOW_PROJECTIONS } from '../config/features'
 import { HAWKS_TEAM_ID, TRICODE_TO_TEAM_ID, tricodeFor } from '../lib/teamIds'
 
 /**
@@ -281,34 +282,43 @@ export default function BoxScorePage({ season, playerData }) {
             Box score will appear here after the game is played.
           </p>
         </header>
-        <UpcomingGamePrediction
-          teamId={displayTeamId}
-          oppTricode={oppTricode}
-          teamIsHome={displayIsHome}
-          gameDate={game.date}
-        />
-        <UpcomingGamePlayerProjections
-          teamId={displayTeamId}
-          oppTricode={oppTricode}
-          gameDate={game.date}
-          teamIsHome={displayIsHome}
-        />
-        {oppTeamId && (
-          <UpcomingGamePlayerProjections
-            teamId={oppTeamId}
-            oppTricode={displayTricode}
-            gameDate={game.date}
-            teamIsHome={!displayIsHome}
-          />
+        {/* Pre-game projections hidden behind SHOW_PROJECTIONS flag
+            (Dec 22, 2026 — model being perfected in private before a
+            paywall rollout). Pipeline keeps generating predictions +
+            backtest + calibration data; only the frontend surfaces are
+            gated. Flip the flag in config/features.js to re-enable. */}
+        {SHOW_PROJECTIONS && (
+          <>
+            <UpcomingGamePrediction
+              teamId={displayTeamId}
+              oppTricode={oppTricode}
+              teamIsHome={displayIsHome}
+              gameDate={game.date}
+            />
+            <UpcomingGamePlayerProjections
+              teamId={displayTeamId}
+              oppTricode={oppTricode}
+              gameDate={game.date}
+              teamIsHome={displayIsHome}
+            />
+            {oppTeamId && (
+              <UpcomingGamePlayerProjections
+                teamId={oppTeamId}
+                oppTricode={displayTricode}
+                gameDate={game.date}
+                teamIsHome={!displayIsHome}
+              />
+            )}
+            {/* #21 full reliability diagram — collapsed by default.
+                Callout under the game projection tiles (UpcomingGamePrediction)
+                carries the game-specific honesty line; this is the season-wide
+                context for curious users. */}
+            <details className="boxscore-calibration-details">
+              <summary>How well-calibrated are our forecasts this season?</summary>
+              <CalibrationDiagram season={season} compact />
+            </details>
+          </>
         )}
-        {/* #21 full reliability diagram — collapsed by default. Callout
-            under the game projection tiles (UpcomingGamePrediction) carries
-            the game-specific honesty line; this is the season-wide context
-            for curious users. */}
-        <details className="boxscore-calibration-details">
-          <summary>How well-calibrated are our forecasts this season?</summary>
-          <CalibrationDiagram season={season} compact />
-        </details>
       </div>
     )
   }

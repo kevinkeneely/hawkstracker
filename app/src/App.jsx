@@ -9,6 +9,7 @@ import { useActiveTeam } from './contexts/TeamContext'
 import { fullNameFor, TRICODE_TO_TEAM_ID } from './lib/teamIds'
 import StandingsPage from './pages/StandingsPage'
 import ResultsPage from './pages/ResultsPage'
+import { SHOW_PROJECTIONS } from './config/features'
 import PlayerProfilePage from './pages/PlayerProfilePage'
 import TeamHomePage from './pages/TeamHomePage'
 import LeadersPage from './pages/LeadersPage'
@@ -295,7 +296,7 @@ function App() {
             <Route path="/" element={<LeagueHomePage standingsData={standingsData} teamData={teamData} season={season} currentSeason={CURRENT_SEASON} />} />
             <Route path="/insights" element={<InsightsPage leagueLeaderboards={leaderboards} season={season} />} />
             <Route path="/standings" element={<StandingsPage standingsData={standingsData} season={season} />} />
-            <Route path="/results" element={<ResultsPage season={season} />} />
+            {SHOW_PROJECTIONS && <Route path="/results" element={<ResultsPage season={season} />} />}
             <Route path="/leaders" element={<LeadersPage leaderboards={leaderboards} playerData={playerData} />} />
             <Route path="/players/:id" element={<PlayerProfilePage playerData={playerData} season={season} leagueBaseline={leagueBaseline} gameLogs={gameLogs} onoff={onoff} />} />
             <Route path="/compare/:ids" element={<ComparePage playerData={playerData} season={season} leagueBaseline={leagueBaseline} />} />
@@ -412,11 +413,30 @@ function StandingsTab() {
   const containerRef = useRef(null)
   const hoverHandlers = useHoverOpen(setOpen)
 
+  // Dec 22, 2026: Results item hidden with SHOW_PROJECTIONS off (model
+  // being perfected in private). When flag flips back on it reappears.
   const items = [
     { to: '/standings', label: 'Standings', match: (p) => p === '/standings' },
-    { to: '/results',   label: 'Results',   match: (p) => p === '/results' },
+    ...(SHOW_PROJECTIONS
+      ? [{ to: '/results', label: 'Results', match: (p) => p === '/results' }]
+      : []),
   ]
   const isActive = items.some((it) => it.match(location.pathname))
+
+  // With SHOW_PROJECTIONS off there's only one item (Standings) so a
+  // dropdown of one would be weird — render a plain tab link instead.
+  if (items.length === 1) {
+    const only = items[0]
+    return (
+      <button
+        type="button"
+        className={`tab ${only.match(location.pathname) ? 'active' : ''}`}
+        onPointerDown={(e) => { e.stopPropagation(); navigate(only.to) }}
+      >
+        {only.label}
+      </button>
+    )
+  }
 
   useEffect(() => {
     if (!open) return
