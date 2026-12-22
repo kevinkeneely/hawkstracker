@@ -147,6 +147,10 @@ body {
   width: 1500px;
   max-width: 100%;
   margin: 0 auto;
+  /* Dec 22, 2026: 24px side padding so page body content has the same
+     gutter as the .header-bar instead of stretching edge-to-edge of the
+     1500px root. box-sizing already border-box so this doesn't widen #root. */
+  padding-inline: 24px;
   text-align: center;
   border-inline: 1px solid var(--border);
   min-height: 100svh;
@@ -8580,7 +8584,7 @@ body.light-mode .rapm-table th.rapm-col-name,
     display: flex;
     align-items: center;
     gap: 20px;
-    padding: 10px 24px;
+    padding: 10px 0;  /* horizontal padding inherited from #root */
     border-bottom: 1px solid var(--border);
   }
   /* Logo: small, left-aligned, no auto margins */
