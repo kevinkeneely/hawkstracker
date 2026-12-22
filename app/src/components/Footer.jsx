@@ -6,7 +6,7 @@ export default function Footer() {
         <a href="https://www.nba.com/stats" target="_blank" rel="noopener noreferrer">
           NBA.com
         </a>
-        . Not affiliated with the NBA or the Atlanta Hawks. Player names,
+        . Not affiliated with the NBA. Player names,
         team names, and logos are property of their respective owners.
       </p>
     </footer>
