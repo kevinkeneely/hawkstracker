@@ -8553,3 +8553,11 @@ body.light-mode .rapm-table th.rapm-col-name,
     text-align: left;
   }
 }
+
+/* Totals footer row in each team's Traditional box score — bold,
+   subtle top border separating from player rows. Dec 22, 2026. */
+.boxscore-table tfoot .boxscore-totals td {
+  font-weight: 600;
+  border-top: 2px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+}

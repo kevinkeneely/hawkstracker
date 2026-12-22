@@ -154,6 +154,18 @@ function fmtPlusMinus(v) {
 // neutral for zero/null — matching the rank-good / rank-bad convention
 // used elsewhere (stat tiles, Hustle/Clutch percentile fills), so the
 // box score looks like it belongs with the rest of the site.
+function parseMinutes(min) {
+  // NBA returns MIN as either "MM:SS" string or a plain number (in minutes).
+  // Return minutes as a float for summation. Null/empty → 0.
+  if (min == null || min === '') return 0
+  if (typeof min === 'string' && min.includes(':')) {
+    const [mm, ss] = min.split(':').map((n) => parseInt(n, 10))
+    return (isNaN(mm) ? 0 : mm) + (isNaN(ss) ? 0 : ss / 60)
+  }
+  const n = Number(min)
+  return isNaN(n) ? 0 : n
+}
+
 function plusMinusClass(v) {
   if (v == null) return ''
   const n = Number(v)
@@ -499,6 +511,9 @@ function TeamBox({ team, players }) {
             )}
             {bench.map((p) => <PlayerRow key={p.name} p={p} />)}
           </tbody>
+          <tfoot>
+            <TotalsRow players={players} />
+          </tfoot>
         </table>
       </div>
       {dnp.length > 0 && (
@@ -525,6 +540,37 @@ function PlayerRow({ p }) {
       <td>{fmtMA(p.fg3m, p.fg3a)}</td>
       <td>{fmtMA(p.ftm, p.fta)}</td>
       <td className={plusMinusClass(p.plusMinus)}>{fmtPlusMinus(p.plusMinus)}</td>
+    </tr>
+  )
+}
+
+/**
+ * Team totals footer row for TeamBox. Sums the per-player stats and
+ * renders a bold tfoot row below the player list. +/- is intentionally
+ * blank — summing each player's +/- across the roster double-counts
+ * (many players share the floor on each stint). MIN totals to ~240 for
+ * a regulation game (+25 per OT), from "MM:SS" strings per player.
+ */
+function TotalsRow({ players }) {
+  // Only players who actually played (ignore DNPs / null mins).
+  const active = players.filter((p) => p.min != null && p.min !== '')
+  const sum = (key) =>
+    active.reduce((acc, p) => acc + (p[key] == null ? 0 : Number(p[key])), 0)
+  const totalMinutes = active.reduce((acc, p) => acc + parseMinutes(p.min), 0)
+  return (
+    <tr className="boxscore-totals">
+      <td className="col-player">Totals</td>
+      <td>{Math.round(totalMinutes)}</td>
+      <td>{sum('pts')}</td>
+      <td>{sum('reb')}</td>
+      <td>{sum('ast')}</td>
+      <td>{sum('stl')}</td>
+      <td>{sum('blk')}</td>
+      <td>{sum('tov')}</td>
+      <td>{fmtMA(sum('fgm'), sum('fga'))}</td>
+      <td>{fmtMA(sum('fg3m'), sum('fg3a'))}</td>
+      <td>{fmtMA(sum('ftm'), sum('fta'))}</td>
+      <td />
     </tr>
   )
 }
