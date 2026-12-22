@@ -10,6 +10,7 @@ import {
 import UpcomingGamePrediction from '../components/UpcomingGamePrediction'
 import UpcomingGamePlayerProjections from '../components/UpcomingGamePlayerProjections'
 import CalibrationDiagram from '../components/CalibrationDiagram'
+import GameRecap from '../components/GameRecap'
 import { SHOW_PROJECTIONS } from '../config/features'
 import { HAWKS_TEAM_ID, TRICODE_TO_TEAM_ID, tricodeFor } from '../lib/teamIds'
 
@@ -411,6 +412,8 @@ export default function BoxScorePage({ season, playerData }) {
           })}
         </h1>
       </header>
+
+      <GameRecap gameId={id} teams={teams} teamScores={teamScores} />
 
       <CategoryTabs active={category} onChange={setCategory} />
 

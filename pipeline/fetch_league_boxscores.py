@@ -43,6 +43,7 @@ from nba_api.stats.endpoints import (
     boxscoreplayertrackv3,
     boxscorescoringv3,
     boxscoredefensivev2,
+    boxscoresummaryv3,
 )
 
 from pipeline.fetch import TIMEOUT, fetch_with_retries
@@ -66,6 +67,10 @@ BOX_TYPES = [
     ("-player-track", boxscoreplayertrackv3.BoxScorePlayerTrackV3),
     ("-scoring",      boxscorescoringv3.BoxScoreScoringV3),
     ("-defensive",    boxscoredefensivev2.BoxScoreDefensiveV2),
+    # Added Dec 22, 2026 for GameRecap panel (period-by-period scoring)
+    # on completed-game BoxScorePage. V3 summary endpoint has
+    # homeTeam/awayTeam.periods[] with {period, periodType, score}.
+    ("-summary",      boxscoresummaryv3.BoxScoreSummaryV3),
 ]
 
 

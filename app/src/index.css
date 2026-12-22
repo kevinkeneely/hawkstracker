@@ -8446,3 +8446,110 @@ body.light-mode .rapm-table th.rapm-col-name,
   margin: 0;
   padding: 0;
 }
+
+/* ─── Game Recap panel (BoxScorePage, completed games) ─────────
+   Sits between the final-score header and the Traditional/Hustle/etc.
+   category tabs. Shows period-by-period scoring + per-team ORTG.
+   Dec 22, 2026 — post-launch-followups panel inspired by common
+   NBA scorebar UIs. Projection fields (W-Prob, pScore) excluded
+   per SHOW_PROJECTIONS flag (#49). */
+.game-recap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+  align-items: flex-start;
+  margin: 12px auto 24px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  max-width: fit-content;
+}
+.game-recap-periods {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.game-recap-periods th,
+.game-recap-periods td {
+  padding: 4px 10px;
+  text-align: center;
+  font-size: 14px;
+}
+.game-recap-periods thead th {
+  color: var(--muted);
+  font-weight: 500;
+  border-bottom: 1px solid var(--border);
+}
+.game-recap-team-th {
+  min-width: 48px;
+}
+.game-recap-team {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  text-align: left;
+  padding-right: 14px;
+}
+.game-recap-tricode {
+  font-size: 14px;
+}
+.game-recap-total-th,
+.game-recap-total {
+  font-weight: 700;
+  padding-left: 14px !important;
+  border-left: 1px solid var(--border);
+}
+.game-recap-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 90px;
+  padding-left: 18px;
+  border-left: 1px solid var(--border);
+}
+.game-recap-metric-header {
+  color: var(--muted);
+  font-size: 13px;
+  text-align: right;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2px;
+}
+.game-recap-metric-label {
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.game-recap-metric-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.game-recap-metric-team {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.game-recap-metric-value {
+  font-weight: 600;
+}
+/* Mobile: stack metrics below period table instead of beside */
+@media (max-width: 560px) {
+  .game-recap {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .game-recap-metrics {
+    padding-left: 0;
+    padding-top: 10px;
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+  .game-recap-metrics .game-recap-metric-header {
+    text-align: left;
+  }
+}
