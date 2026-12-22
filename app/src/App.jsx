@@ -561,10 +561,15 @@ function MoreTab() {
   const containerRef = useRef(null)
   const hoverHandlers = useHoverOpen(setOpen)
 
-  // Insights + Leaders are league-wide and always present. Trends + the
-  // four Scatterplots pages are team-scoped and only appear when a team
-  // is active (step 5+6+7).
+  // Insights + Leaders are league-wide and always present. Trends is
+  // team-scoped and hidden on the league home. Scatterplots are
+  // team-scoped routes but the underlying data is league-wide
+  // (all 500+ players shown regardless of selected team — the tricode
+  // just controls which logos are highlighted), so Scatterplots is
+  // ALWAYS available. When on the league home with no active team,
+  // fall back to ATL for the tricode in the link target.
   const advancedPaths = new Set(['shooting', 'defense', 'playmaking', 'hustle'])
+  const scatterTricode = activeTricode || 'ATL'
   const items = [
     { to: '/insights', label: 'Insights',    match: (p) => p === '/insights' },
     ...(showTeamItems ? [
@@ -572,11 +577,11 @@ function MoreTab() {
           const seg = p.split('/').filter(Boolean)
           return seg.length === 2 && seg[1] === 'trends' && TRICODE_TO_TEAM_ID[seg[0].toUpperCase()]
         } },
-      { to: `/${activeTricode}/shooting`, label: 'Scatterplots', match: (p) => {
-          const seg = p.split('/').filter(Boolean)
-          return seg.length === 2 && advancedPaths.has(seg[1]) && TRICODE_TO_TEAM_ID[seg[0].toUpperCase()]
-        } },
     ] : []),
+    { to: `/${scatterTricode}/shooting`, label: 'Scatterplots', match: (p) => {
+        const seg = p.split('/').filter(Boolean)
+        return seg.length === 2 && advancedPaths.has(seg[1]) && TRICODE_TO_TEAM_ID[seg[0].toUpperCase()]
+      } },
     { to: '/leaders',  label: 'Leaders',     match: (p) => p === '/leaders' },
   ]
   const isActive = items.some((it) => it.match(location.pathname))
