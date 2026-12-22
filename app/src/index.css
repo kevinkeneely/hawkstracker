@@ -8555,9 +8555,17 @@ body.light-mode .rapm-table th.rapm-col-name,
 }
 
 /* Totals footer row in each team's Traditional box score — bold,
-   subtle top border separating from player rows. Dec 22, 2026. */
+   subtle top border separating from player rows. Dec 22, 2026.
+   Dec 22, 2026 fix: use OPAQUE backgrounds everywhere so the sticky
+   "Totals" col-player cell doesn't let body cells bleed through on
+   horizontal mobile scroll. The col-player cell keeps its own
+   player-column bg for continuity with the sticky Player column above. */
 .boxscore-table tfoot .boxscore-totals td {
   font-weight: 600;
   border-top: 2px solid var(--border);
-  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  background: var(--surface);
+}
+.boxscore-table tfoot .boxscore-totals td.col-player {
+  background: var(--name-col-bg);
+  background-clip: padding-box;
 }
