@@ -37,17 +37,20 @@
  */
 
 import { useMemo } from 'react'
-import { NavLink } from 'react-router-dom'
+import { NavLink, useParams } from 'react-router-dom'
 import AdvancedScatterPlot from '../../components/AdvancedScatterPlot'
 
 // Section nav — lets the user move between the 4 Advanced sub-pages
 // without going back to the main nav. Shown at the top of every Advanced
 // page. Routes stay the same; only the visual tab is new.
+// slug + label; path is built with the active tricode at render time
+// (routes are team-scoped: /:tricode/shooting etc., so a bare /shooting
+// falls through to the catch-all home route).
 const ADVANCED_SECTIONS = [
-  { to: '/shooting',   label: 'Shooting'   },
-  { to: '/defense',    label: 'Defense'    },
-  { to: '/playmaking', label: 'Playmaking' },
-  { to: '/hustle',     label: 'Hustle'     },
+  { slug: 'shooting',   label: 'Shooting'   },
+  { slug: 'defense',    label: 'Defense'    },
+  { slug: 'playmaking', label: 'Playmaking' },
+  { slug: 'hustle',     label: 'Hustle'     },
 ]
 
 export default function AdvancedPage({
@@ -56,6 +59,10 @@ export default function AdvancedPage({
   scatterConfigs,
   extraSection,
 }) {
+  // Routes for the four Advanced sections are team-scoped
+  // (/:tricode/shooting etc.) — pull the active tricode out of the
+  // URL so the sub-nav links stay within the current team context.
+  const { tricode } = useParams()
   const leaguePlayers = leagueData?.players || []
 
   // Team games played — derived from the max `gp` across every player on a
@@ -187,8 +194,8 @@ export default function AdvancedPage({
       <nav className="advanced-section-nav" aria-label="Advanced sections">
         {ADVANCED_SECTIONS.map((sec) => (
           <NavLink
-            key={sec.to}
-            to={sec.to}
+            key={sec.slug}
+            to={tricode ? `/${tricode}/${sec.slug}` : `/${sec.slug}`}
             className={({ isActive }) =>
               `advanced-section-btn ${isActive ? 'active' : ''}`
             }
