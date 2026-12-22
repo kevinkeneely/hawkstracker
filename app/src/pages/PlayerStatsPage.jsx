@@ -114,7 +114,7 @@ function NonHawksStatsView({ tricode, teamId, season }) {
           (splits?.split_players ?? []).map((p) => [p.player_id, p])
         )
         const merged = (base.players || []).map((p) => {
-          const split = splitsById.get(p.player_id)
+          const split = splitsById.get(p.id)  // main file uses 'id' not 'player_id'
           return split ? { ...p, ...split } : p
         })
         setPlayers(merged)
