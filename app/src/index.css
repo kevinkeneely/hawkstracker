@@ -1855,6 +1855,18 @@ header {
   position: relative;
 }
 
+/* Dec 23, 2026: pin the top bar (logo + nav + X + Dark mode + TeamPicker
+   + Season) to the viewport top as the user scrolls down a page. Matches
+   the Dunks & Threes / DARKO pattern — nav stays accessible on long
+   dashboards. The subtitle + "Updated" line are OUTSIDE .header-bar so
+   they scroll off with the content, same as those reference sites. */
+.header-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+}
+
 /* Dec 8: header split into left (X + Dark mode) and right (TeamPicker +
    Season) so four buttons stop cramming into the right corner. */
 .header-actions {
