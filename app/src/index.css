@@ -3437,6 +3437,28 @@ header {
   background: #C8102E;
   border-color: #C8102E;
 }
+/* Dec 23, 2026: on phones the 5 category buttons (Traditional / Hustle /
+   Defense / Shooting / Playmaking) are ~434px wide in default padding —
+   wider than a 390px viewport, so Playmaking was wrapping to row 2.
+   Tighter padding + smaller gap + no-wrap keeps them on one line;
+   overflow-x: auto is a future-proof fallback if a longer label is
+   ever added or the viewport is unusually narrow. */
+@media (max-width: 640px) {
+  .boxscore-category-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 4px;
+    justify-content: flex-start;
+    padding-inline: 8px;
+    scrollbar-width: none;
+  }
+  .boxscore-category-tabs::-webkit-scrollbar { display: none; }
+  .boxscore-category-tab {
+    padding: 6px 10px;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+}
 .boxscore-category-placeholder {
   text-align: center;
   padding: 40px 20px;
