@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import PlayerStatsTable from '../components/PlayerStatsTable'
+import TeamPicker from '../components/TeamPicker'
 import Tabs from '../components/Tabs'
 import RapmTab from '../components/RapmTab'
 import { useActiveTeam } from '../contexts/TeamContext'
@@ -26,39 +27,46 @@ export default function PlayerStatsPage({ playerData }) {
 
   if (isHawks) {
     return (
-      <Tabs
-        tabs={[
-          {
-            key: 'stats',
-            label: 'Stats',
-            content: <PlayerStatsTable players={playerData.players} />,
-          },
-          {
-            key: 'rapm',
-            label: 'RAPM',
-            content: <RapmTab players={playerData.players} />,
-          },
-        ]}
-      />
+      <>
+        {/* Dec 23, 2026: on-page team switcher — Q2=A reuse <TeamPicker>. */}
+        <div className="page-team-switcher"><TeamPicker /></div>
+        <Tabs
+          tabs={[
+            {
+              key: 'stats',
+              label: 'Stats',
+              content: <PlayerStatsTable players={playerData.players} />,
+            },
+            {
+              key: 'rapm',
+              label: 'RAPM',
+              content: <RapmTab players={playerData.players} />,
+            },
+          ]}
+        />
+      </>
     )
   }
 
   const season = playerData?.season || '2026-27'
   return (
-    <Tabs
-      tabs={[
-        {
-          key: 'stats',
-          label: 'Stats',
-          content: <NonHawksStatsView tricode={activeTricode} teamId={activeTeamId} season={season} />,
-        },
-        {
-          key: 'rapm',
-          label: 'RAPM',
-          content: <NonHawksRapmView tricode={activeTricode} teamId={activeTeamId} season={season} />,
-        },
-      ]}
-    />
+    <>
+      <div className="page-team-switcher"><TeamPicker /></div>
+      <Tabs
+        tabs={[
+          {
+            key: 'stats',
+            label: 'Stats',
+            content: <NonHawksStatsView tricode={activeTricode} teamId={activeTeamId} season={season} />,
+          },
+          {
+            key: 'rapm',
+            label: 'RAPM',
+            content: <NonHawksRapmView tricode={activeTricode} teamId={activeTeamId} season={season} />,
+          },
+        ]}
+      />
+    </>
   )
 }
 

@@ -72,6 +72,8 @@ export default function LineupsPage({ season = '2026-27' }) {
 
   return (
     <div className="lineups-page">
+      {/* Dec 23, 2026: on-page team switcher — Q2=A reuse <TeamPicker>. */}
+      <div className="page-team-switcher"><TeamPicker /></div>
       <div className="lineups-section-toggle">
         {SECTIONS.map((s) => (
           <button

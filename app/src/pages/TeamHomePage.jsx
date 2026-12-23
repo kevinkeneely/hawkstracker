@@ -5,6 +5,7 @@ import HeaderStats from '../components/HeaderStats'
 import TeamStats from '../components/TeamStats'
 import PointDifferentialChart from '../components/PointDifferentialChart'
 import RollingPowerRating from '../components/RollingPowerRating'
+import TeamPicker from '../components/TeamPicker'
 import MatchupPreview from '../components/MatchupPreview'
 
 /**
@@ -62,6 +63,8 @@ export default function TeamHomePage({ teamData, standingsData, season, isCurren
       <div className="team-home-header">
         <BackLink className="team-home-back" />
         <h2 className="team-home-name"><TeamLogo teamId={standingsRow.team_id} size={32} />{standingsRow.name}</h2>
+        {/* Dec 23, 2026: on-page team switcher — Q2=A reuse <TeamPicker>. */}
+        <div className="page-team-switcher"><TeamPicker /></div>
       </div>
 
       {/* Row 1: ELO + Matchup Preview — mirrors the Hawks HomePage layout. */}

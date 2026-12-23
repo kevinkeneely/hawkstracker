@@ -224,35 +224,31 @@ function App() {
             <h1 className="site-title"><HustleHoopsLogo /></h1>
           </Link>
 
-          <nav className={`tabs${showTeamChrome ? '' : ' tabs--league-home'}`}>
-          {/* Session 3 step 5+6+7 + 10b — Team Stats / Player Stats / Lineups
-              are team-scoped and hidden on the league home (even when a team
-              is stored in localStorage) or any route without an active team.
-              The MoreTab below also drops its team-scoped items. */}
-          {showTeamChrome && (
-            <>
-              <NavLink
-                to={`/${activeTricode}`}
-                className={() => {
-                  // Active only on the bare team home /:tricode —
-                  // /:tricode/players is Player Stats, etc. The league home
-                  // / is not a team page and does not highlight Team Stats.
-                  const segments = location.pathname.split('/').filter(Boolean)
-                  const firstIsTricode = segments[0] && TRICODE_TO_TEAM_ID[segments[0].toUpperCase()]
-                  const onTeamStats = firstIsTricode && segments.length === 1
-                  return `tab${onTeamStats ? ' active' : ''}`
-                }}
-              >Team Stats</NavLink>
-              <NavLink
-                to={`/${activeTricode}/players`}
-                className={({ isActive }) => `tab${isActive ? ' active' : ''}`}
-              >Player Stats</NavLink>
-              <NavLink
-                to={`/${activeTricode}/lineups`}
-                className={({ isActive }) => `tab${isActive ? ' active' : ''}`}
-              >Lineups</NavLink>
-            </>
-          )}
+          <nav className="tabs">
+          {/* Dec 23, 2026: Team Stats / Player Stats / Lineups are ALWAYS
+              shown in nav now (previously gated by showTeamChrome). When a
+              user hasn't picked a team, the links fall back to the stored
+              last-viewed team via useActiveTeam (localStorage), else ATL.
+              Per-page TeamPicker lets them switch teams easily once on-page. */}
+            <NavLink
+              to={`/${activeTricode || 'ATL'}`}
+              className={() => {
+                // Active only on the bare team home /:tricode —
+                // /:tricode/players is Player Stats, etc.
+                const segments = location.pathname.split('/').filter(Boolean)
+                const firstIsTricode = segments[0] && TRICODE_TO_TEAM_ID[segments[0].toUpperCase()]
+                const onTeamStats = firstIsTricode && segments.length === 1
+                return `tab${onTeamStats ? ' active' : ''}`
+              }}
+            >Team Stats</NavLink>
+            <NavLink
+              to={`/${activeTricode || 'ATL'}/players`}
+              className={({ isActive }) => `tab${isActive ? ' active' : ''}`}
+            >Player Stats</NavLink>
+            <NavLink
+              to={`/${activeTricode || 'ATL'}/lineups`}
+              className={({ isActive }) => `tab${isActive ? ' active' : ''}`}
+            >Lineups</NavLink>
             <StandingsTab />
             <MoreTab />
           </nav>
@@ -468,16 +464,17 @@ function MobileHamburgerMenu({ showTeamChrome, activeTricode, theme, toggleTheme
   // All nav items flattened (dropdowns from desktop become inline items here)
   const advancedPaths = new Set(['shooting', 'defense', 'playmaking', 'hustle'])
   const scatterTricode = activeTricode || 'ATL'
+  // Dec 23, 2026: Team Stats / Player Stats / Lineups are ALWAYS in the
+  // mobile drawer now. Falls back to ATL when no stored team.
+  const teamTricode = activeTricode || 'ATL'
   const navItems = [
-    ...(showTeamChrome ? [
-      { to: `/${activeTricode}`,          label: 'Team Stats',   match: (p) => {
-          const seg = p.split('/').filter(Boolean)
-          const firstIsTricode = seg[0] && TRICODE_TO_TEAM_ID[seg[0].toUpperCase()]
-          return firstIsTricode && seg.length === 1
-        } },
-      { to: `/${activeTricode}/players`,  label: 'Player Stats', match: (p) => p.endsWith('/players') },
-      { to: `/${activeTricode}/lineups`,  label: 'Lineups',      match: (p) => p.endsWith('/lineups') },
-    ] : []),
+    { to: `/${teamTricode}`, label: 'Team Stats', match: (p) => {
+        const seg = p.split('/').filter(Boolean)
+        const firstIsTricode = seg[0] && TRICODE_TO_TEAM_ID[seg[0].toUpperCase()]
+        return firstIsTricode && seg.length === 1
+      } },
+    { to: `/${teamTricode}/players`, label: 'Player Stats', match: (p) => p.endsWith('/players') },
+    { to: `/${teamTricode}/lineups`, label: 'Lineups',      match: (p) => p.endsWith('/lineups') },
     { to: '/standings', label: 'Standings', match: (p) => p === '/standings' },
     { to: '/insights',  label: 'Insights',  match: (p) => p === '/insights' },
     { to: `/${scatterTricode}/shooting`, label: 'Scatterplots', match: (p) => {

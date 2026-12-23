@@ -8696,6 +8696,18 @@ body.light-mode .rapm-table th.rapm-col-name,
   }
 }
 
+/* ─── Dec 23, 2026: on-page team switcher ─────────────────────────
+   Shown at the top of team-scoped pages (Team Stats, Player Stats,
+   Lineups). Gives users an in-context way to switch teams without
+   opening the header/drawer picker. Deliberately low-chrome — just
+   centers the existing <TeamPicker> dropdown with breathing room above
+   and below so it reads as a page-level control rather than a nav item. */
+.page-team-switcher {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0 16px;
+}
+
 /* Hamburger button — mobile only (hidden on desktop) */
 .mobile-hamburger-btn {
   display: none;
