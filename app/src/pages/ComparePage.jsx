@@ -493,7 +493,7 @@ export default function ComparePage({ playerData, season, leagueBaseline }) {
   const handleDownload = () => {
     if (players.length < MIN_PLAYERS) return
     const name = players.map(p => p.name).join('-vs-')
-    downloadNodeAsPng(pageRef.current, name, { ignoreSelector: '.save-png-btn,.compare-remove-btn,.compare-add-btn,.compare-add-picker' })
+    downloadNodeAsPng(pageRef.current, name, { ignoreSelector: '.compare-top-bar,.compare-remove-btn,.compare-add-btn,.compare-add-picker' })
   }
 
   // URL mutators — adding/removing a player replaces the ids segment and

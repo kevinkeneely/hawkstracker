@@ -72,8 +72,20 @@ export async function downloadNodeAsPng(node, filename, options = {}) {
     // html2canvas's SVG → data-URI → image rendering pipeline.
     savedStyles = inlineSvgStyles(node)
 
+    // Dec 23, 2026: background now theme-aware. Hardcoded '#111216' (dark)
+    // was baking a near-black fill into every PNG, which bled through
+    // wherever DOM content didn't fully cover the capture region — most
+    // visible in light mode on the Compare page (dark band at top,
+    // invisible back-link text, dark frames around headshots). Reading
+    // data-theme off <html> matches the capture to the user's current
+    // theme. Falls back to dark to preserve prior behavior if the attr
+    // is missing.
+    const theme = (typeof document !== 'undefined')
+      ? document.documentElement.getAttribute('data-theme')
+      : null
+    const bgColor = theme === 'light' ? '#d6cfc4' : '#16171d'
     const canvas = await html2canvas(node, {
-      backgroundColor: '#111216',
+      backgroundColor: bgColor,
       scale: 2,
       useCORS: false,
       logging: false,
