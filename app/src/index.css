@@ -8707,6 +8707,12 @@ body.light-mode .rapm-table th.rapm-col-name,
   justify-content: center;
   margin: 8px 0 16px;
 }
+/* Dec 23, 2026: hide on desktop — the header already has a TeamPicker in
+   the top-right, so the on-page one is redundant above 1024px. Mobile
+   keeps it because the header is just logo + hamburger. */
+@media (min-width: 1025px) {
+  .page-team-switcher { display: none; }
+}
 
 /* Hamburger button — mobile only (hidden on desktop) */
 .mobile-hamburger-btn {
