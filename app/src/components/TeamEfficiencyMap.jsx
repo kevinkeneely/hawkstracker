@@ -126,6 +126,25 @@ export default function TeamEfficiencyMap({ teamData }) {
                 fontSize: 12,
               }}
             />
+            {/* Dec 23, 2026: green tint on the ELITE quadrant (high ORtg + low
+                DRtg; Y axis is reversed so visually upper-right) and red tint
+                on the ROUGH quadrant (low ORtg + high DRtg; visually lower-
+                left). Reuses existing --rank-good-bg / --rank-bad-bg CSS
+                vars so both dark and light themes get the right alpha.
+                Placed BEFORE the ReferenceLines so the dashed averages
+                render on top of the tints. */}
+            <ReferenceArea
+              x1={avgOff} x2={xDomain[1]}
+              y1={yDomain[0]} y2={avgDef}
+              fill="var(--rank-good-bg)" stroke="none"
+              ifOverflow="hidden"
+            />
+            <ReferenceArea
+              x1={xDomain[0]} x2={avgOff}
+              y1={avgDef} y2={yDomain[1]}
+              fill="var(--rank-bad-bg)" stroke="none"
+              ifOverflow="hidden"
+            />
             {/* League-average reference lines carve the chart into four quadrants. */}
             <ReferenceLine
               x={avgOff}

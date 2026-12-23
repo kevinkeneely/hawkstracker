@@ -175,6 +175,29 @@ export default function AdvancedScatterPlot({
       </header>
       <div className="adv-scatter-canvas-wrap">
         <svg viewBox={`0 0 ${W} ${H}`} className="adv-scatter-svg" onClick={() => setPinned(null)}>
+          {/* Dec 23, 2026: green tint on the ELITE quadrant — the corner
+              where both axes favor the player (upper-right by default;
+              adapts when xInvert / yInvert are set, e.g. Defense page
+              where lower X is better). Rendered FIRST so grid + crosshair
+              + dots all paint over it. No red counterpart on player plots
+              — lower-left on a scatter like PPG×TS% can be a legit low-
+              usage specialist, not "rough". */}
+          {scale.mx != null && scale.my != null && (() => {
+            const mxPx = scale.toX(scale.mx)
+            const myPx = scale.toY(scale.my)
+            const left   = xInvert ? PAD.left           : mxPx
+            const right  = xInvert ? mxPx               : PAD.left + PLOT_W
+            const top    = yInvert ? myPx               : PAD.top
+            const bottom = yInvert ? PAD.top + PLOT_H   : myPx
+            return (
+              <rect
+                x={left} y={top}
+                width={Math.max(0, right - left)}
+                height={Math.max(0, bottom - top)}
+                fill="var(--rank-good-bg)"
+              />
+            )
+          })()}
           {/* Grid lines */}
           {ticks.x.map((v, i) => (
             <line key={`gx${i}`} x1={scale.toX(v)} x2={scale.toX(v)}
