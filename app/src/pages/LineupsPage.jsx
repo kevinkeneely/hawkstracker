@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useActiveTeam } from '../contexts/TeamContext'
+import TeamPicker from '../components/TeamPicker'
 
 /**
  * Lineups tab — section toggle lets the user switch between views.
