@@ -1,5 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
-  <style>@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&amp;display=swap');</style>
-  <rect width="100" height="100" fill="#C8102E" rx="14"/>
-  <text x="50" y="72" text-anchor="middle" font-family="'Chakra Petch', sans-serif" font-weight="700" font-size="68" letter-spacing="-0.03em" fill="#ffffff">H<tspan fill="#000000">H</tspan></text>
+  <rect width="100" height="100" fill="#d6cfc4" rx="14"/>
+  <!-- Hawks-red basketball centered, scaled to fill with small padding. -->
+  <g transform="translate(50,50) scale(4.2)">
+    <circle r="10" fill="#C8102E"/>
+    <path d="M -10 0 L 10 0 M 0 -10 L 0 10" stroke="#0a0a0a" stroke-width="1.4" fill="none"/>
+    <path d="M -8 -6 Q 0 -2 8 -6 M -8 6 Q 0 2 8 6" stroke="#0a0a0a" stroke-width="1.4" fill="none"/>
+  </g>
 </svg>
