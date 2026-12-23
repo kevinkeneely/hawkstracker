@@ -1051,6 +1051,40 @@ code {
   margin: 0 4px;
 }
 
+/* ─── Dec 23, 2026: StatsTab sub-view toggles ──────────────────────
+   Three-button row (Traditional / Advanced / Hustle) at the top of
+   the consolidated "Stats" outer tab on player profiles. Same visual
+   pattern as the box-score category tabs: pill buttons with Hawks-red
+   active state. Horizontal, centered, modest spacing. */
+.stats-tab-toggles {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0 20px;
+  flex-wrap: wrap;
+}
+.stats-tab-toggle {
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.stats-tab-toggle:hover {
+  color: var(--text-h);
+  border-color: var(--text);
+}
+.stats-tab-toggle.active {
+  color: #fff;
+  background: #C8102E;
+  border-color: #C8102E;
+}
+
 .pctile-bars {
   display: flex;
   flex-direction: column;

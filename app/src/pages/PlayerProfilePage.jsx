@@ -19,7 +19,13 @@ import { ADVANCED_GLOSSARY } from '../lib/advancedGlossary'
 export default function PlayerProfilePage({ playerData, season, leagueBaseline, gameLogs, onoff }) {
   const { id } = useParams()
   const [searchParams] = useSearchParams()
-  const initialTab = searchParams.get('tab') || undefined
+  const rawInitialTab = searchParams.get('tab') || undefined
+  // Dec 23, 2026: Traditional/Advanced/Hustle now live under a single
+  // "Stats" outer tab. If a URL deep-links to one of those sub-views,
+  // open the Stats outer tab and remember which inner view to show.
+  const STATS_SUB_VIEWS = new Set(['traditional', 'advanced', 'hustle'])
+  const initialTab = STATS_SUB_VIEWS.has(rawInitialTab) ? 'stats' : rawInitialTab
+  const initialStatsView = STATS_SUB_VIEWS.has(rawInitialTab) ? rawInitialTab : 'traditional' 
   const playerId = Number(id)
   const player = playerData?.players.find((p) => p.id === playerId)
 
@@ -151,19 +157,14 @@ export default function PlayerProfilePage({ playerData, season, leagueBaseline, 
       <Tabs
         tabs={[
           {
-            key: 'traditional',
-            label: 'Traditional',
-            content: <TraditionalTab player={player} leagueBaseline={leagueBaseline} season={season} />,
-          },
-          {
-            key: 'advanced',
-            label: 'Advanced',
-            content: <AdvancedTab player={player} />,
-          },
-          {
-            key: 'hustle',
-            label: 'Hustle',
-            content: <HustleTab player={player} />,
+            key: 'stats',
+            label: 'Stats',
+            content: <StatsTab
+              initialView={initialStatsView}
+              traditional={<TraditionalTab player={player} leagueBaseline={leagueBaseline} season={season} />}
+              advanced={<AdvancedTab player={player} />}
+              hustle={<HustleTab player={player} />}
+            />,
           },
           {
             key: 'shot-charts',
@@ -194,6 +195,44 @@ export default function PlayerProfilePage({ playerData, season, leagueBaseline, 
         initialTab={initialTab}
       />
     </div>
+  )
+}
+
+/**
+ * StatsTab (Dec 23, 2026) — consolidates Traditional / Advanced / Hustle
+ * under a single outer "Stats" tab. Reduces player-profile parent tab
+ * count from 7 to 5 so the parent-tab row sits above the fold on more
+ * viewports. Each sub-view is passed in as a rendered React node, so
+ * callers can wire the right props for Hawks vs non-Hawks paths without
+ * StatsTab needing to know the difference.
+ *
+ * initialView: optional prop — when a user deep-links with
+ * ?tab=traditional / advanced / hustle, PlayerProfilePage maps that to
+ * outer tab 'stats' + initialView = that value. Defaults to 'traditional'.
+ */
+function StatsTab({ traditional, advanced, hustle, initialView = 'traditional' }) {
+  const [view, setView] = useState(initialView)
+  const VIEWS = [
+    { key: 'traditional', label: 'Traditional', content: traditional },
+    { key: 'advanced',    label: 'Advanced',    content: advanced },
+    { key: 'hustle',      label: 'Hustle',      content: hustle },
+  ]
+  return (
+    <>
+      <div className="stats-tab-toggles">
+        {VIEWS.map((v) => (
+          <button
+            key={v.key}
+            type="button"
+            className={`stats-tab-toggle ${view === v.key ? 'active' : ''}`}
+            onClick={() => setView(v.key)}
+          >
+            {v.label}
+          </button>
+        ))}
+      </div>
+      {VIEWS.find((v) => v.key === view)?.content}
+    </>
   )
 }
 
@@ -1164,37 +1203,27 @@ function NonHawksProfile({ playerId, season, leagueBaseline }) {
       <Tabs
         tabs={[
           {
-            key: 'traditional',
-            label: 'Traditional',
-            // TraditionalTab reads StatLine fields (gp/mpg), PercentileBars
-            // fields (ppg/rpg/... + their _pctile siblings), and optionally
-            // player.zones. Per-team stats file has all of those except
-            // zones, which comes from league_leaderboards (zones state).
-            content: <TraditionalTab
-              player={{ ...(playerStats || {}), id: playerId, name, zones: zones || undefined }}
-              leagueBaseline={leagueBaseline}
-              season={season}
+            key: 'stats',
+            label: 'Stats',
+            // Dec 23, 2026: Traditional / Advanced / Hustle consolidated
+            // under a single outer tab. Props threaded into each sub-view
+            // match the pre-consolidation shape exactly so nothing moves
+            // in the actual tab content.
+            content: <StatsTab
+              traditional={<TraditionalTab
+                player={{ ...(playerStats || {}), id: playerId, name, zones: zones || undefined }}
+                leagueBaseline={leagueBaseline}
+                season={season}
+              />}
+              advanced={<AdvancedTab player={{
+                ...(playerStats || {}),
+                id: playerId,
+                name,
+                shooting_tracking: shootingTracking,
+                defense_tracking: defenseTracking,
+              }} />}
+              hustle={<HustleTab player={{ id: playerId, name, hustle }} />}
             />,
-          },
-          {
-            key: 'advanced',
-            label: 'Advanced',
-            // AdvancedTab reads advanced ratio fields + their _pctile
-            // siblings, plus nested shooting_tracking + defense_tracking
-            // blocks. Per-team stats file has the ratios; tracking blocks
-            // come from the per-team tracking files fetched above.
-            content: <AdvancedTab player={{
-              ...(playerStats || {}),
-              id: playerId,
-              name,
-              shooting_tracking: shootingTracking,
-              defense_tracking: defenseTracking,
-            }} />,
-          },
-          {
-            key: 'hustle',
-            label: 'Hustle',
-            content: <HustleTab player={{ id: playerId, name, hustle }} />,
           },
           {
             key: 'shot-charts',
