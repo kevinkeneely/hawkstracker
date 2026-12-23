@@ -182,8 +182,8 @@ export default function FormWatchRow({ gameLogs, teamTricodes, picked, onPick, n
     <section className="form-watch-section">
       <div className="form-watch-head">
         <h3 className="rc-title">
-          Hot &amp; Cold
-          <InfoTip label="About Hot & Cold">
+          Trending Players
+          <InfoTip label="About Trending Players">
             Shows players whose shooting has most <strong>changed</strong> over
             their last 5 games vs their season average — not the absolute best
             or worst shooters. A player at 70% all year who shoots 70% in their
@@ -194,7 +194,7 @@ export default function FormWatchRow({ gameLogs, teamTricodes, picked, onPick, n
         <span className="form-watch-sub">Last {WINDOW} games vs season</span>
       </div>
       {teamTricodes && teamTricodes.length > 0 && (
-        <div className="insights-pill-row form-watch-pill-row" role="tablist" aria-label="Filter Hot & Cold by team">
+        <div className="insights-pill-row form-watch-pill-row" role="tablist" aria-label="Filter Trending Players by team">
           {teamTricodes.map((tc) => (
             <button
               key={tc}
