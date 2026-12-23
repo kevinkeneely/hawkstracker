@@ -1852,10 +1852,13 @@ html, body {
 }
 
 .pctile-divider {
-  height: 1px;
+  /* Dec 23, 2026: bumped 1px → 3px and dropped opacity so Advanced
+     (and any other GroupedPctileBars tab) match the bold section
+     divider on Traditional (.profile-zones + .profile-percentiles).
+     Consistency win — same red section separator everywhere. */
+  height: 3px;
   background: #C8102E;
   margin: 16px 0;
-  opacity: 0.6;
 }
 
 /* Hustle/Clutch: widen the label column so long labels don't overlap or
