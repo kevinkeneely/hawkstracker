@@ -143,7 +143,7 @@ function OnOffView({ data, tricode = 'ATL' }) {
           is meaningfully better with them playing.
         </p>
         <FilterBar
-          options={[0, 100, 200, 300]}
+          options={[0, 100, 250, 500, 1000]}
           value={minMin}
           onChange={setMinMin}
           label="Minimum minutes on court:"
