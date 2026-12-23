@@ -659,20 +659,23 @@ function TrackingTab({ player }) {
 }
 
 function StatLine({ player }) {
-  // Only GP + MPG shown here — every other stat appears below in the vs.
-  // League percentile bars with its value next to the bar, so duplicating
-  // them as chips at the top is just visual noise.
+  // Dec 23, 2026: redesigned from red-pill chips to a single inline text
+  // line with dot separators. Reads like a byline — "21 GP · 33.1 MPG" —
+  // keeps the Hawks-red accent reserved for actual data moments
+  // (percentile fills, active toggles) rather than UI chrome.
   const rows = [
     ['GP', player.gp],
     ['MPG', fmt(player.mpg)],
   ]
   return (
     <div className="stat-line">
-      {rows.map(([label, value]) => (
-        <div className="stat-chip" key={label}>
-          <div className="stat-chip-label">{label}</div>
-          <div className="stat-chip-value">{value}</div>
-        </div>
+      {rows.map(([label, value], i) => (
+        <span className="stat-line-item" key={label}>
+          {i > 0 && <span className="stat-line-sep" aria-hidden="true"> · </span>}
+          <span className="stat-line-value">{value}</span>
+          {' '}
+          <span className="stat-line-label">{label}</span>
+        </span>
       ))}
     </div>
   )

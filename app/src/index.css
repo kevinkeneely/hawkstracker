@@ -1023,42 +1023,32 @@ code {
   border-radius: 6px;
 }
 
+/* Dec 23, 2026: redesigned from red-pill chips (.stat-chip*, removed) to
+   a single inline text line reading "21 GP · 33.1 MPG". Low-chrome,
+   byline-style. Hawks red is now reserved for actual data moments
+   (percentile fills, active toggles) rather than UI chrome. */
 .stat-line {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  display: block;
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.5;
 }
-
-/* GP + MPG rendered as Hawks-red pills on the player profile Traditional
-   tab. Inline label + value (not stacked), fully rounded, white text on
-   Torch Red. Shape sizes to content rather than flex-growing like the old
-   card treatment. */
-.stat-chip {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 8px 18px;
-  background: #C8102E;
-  border-radius: 999px;
-  color: #fff;
-  border: none;
-}
-
-.stat-chip-label {
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
-  color: rgba(255, 255, 255, 0.85);
-  margin-bottom: 0;
-}
-
-.stat-chip-value {
+.stat-line-value {
   font-family: var(--mono);
-  font-size: 18px;
-  font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: #fff;
+  font-weight: 700;
+  color: var(--text-h);
+}
+.stat-line-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.stat-line-sep {
+  color: var(--text-dim);
+  margin: 0 4px;
 }
 
 .pctile-bars {
