@@ -716,24 +716,20 @@ function MoreTab() {
   const containerRef = useRef(null)
   const hoverHandlers = useHoverOpen(setOpen)
 
-  // Insights + Leaders are league-wide and always present. Trends is
-  // team-scoped and hidden on the league home. Scatterplots are
-  // team-scoped routes but the underlying data is league-wide
-  // (all 500+ players shown regardless of selected team — the tricode
-  // just controls which logos are highlighted), so Scatterplots is
-  // ALWAYS available. When on the league home with no active team,
-  // fall back to ATL for the tricode in the link target.
+  // Dec 23, 2026: Trends now always shows in the dropdown, matching the
+  // Dec 23 nav restructure where team-scoped tabs (Team Stats / Player
+  // Stats / Lineups) stopped being hidden on the league home. Falls back
+  // to ATL when no active team — same pattern Scatterplots uses below.
+  // Insights + Leaders are league-wide and always present either way.
   const advancedPaths = new Set(['shooting', 'defense', 'playmaking', 'hustle'])
-  const scatterTricode = activeTricode || 'ATL'
+  const teamTricode = activeTricode || 'ATL'
   const items = [
     { to: '/insights', label: 'Insights',    match: (p) => p === '/insights' },
-    ...(showTeamItems ? [
-      { to: `/${activeTricode}/trends`, label: 'Trends', match: (p) => {
-          const seg = p.split('/').filter(Boolean)
-          return seg.length === 2 && seg[1] === 'trends' && TRICODE_TO_TEAM_ID[seg[0].toUpperCase()]
-        } },
-    ] : []),
-    { to: `/${scatterTricode}/shooting`, label: 'Scatterplots', match: (p) => {
+    { to: `/${teamTricode}/trends`, label: 'Trends', match: (p) => {
+        const seg = p.split('/').filter(Boolean)
+        return seg.length === 2 && seg[1] === 'trends' && TRICODE_TO_TEAM_ID[seg[0].toUpperCase()]
+      } },
+    { to: `/${teamTricode}/shooting`, label: 'Scatterplots', match: (p) => {
         const seg = p.split('/').filter(Boolean)
         return seg.length === 2 && advancedPaths.has(seg[1]) && TRICODE_TO_TEAM_ID[seg[0].toUpperCase()]
       } },
