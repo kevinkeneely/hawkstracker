@@ -192,7 +192,7 @@ export default function AdvancedScatterPlot({
                 x={mxPx} y={PAD.top}
                 width={Math.max(0, PAD.left + PLOT_W - mxPx)}
                 height={Math.max(0, myPx - PAD.top)}
-                fill="var(--rank-good-bg)"
+                fill="rgba(76, 175, 80, 0.18)"  /* match PointDifferentialChart green */
               />
             )
           })()}

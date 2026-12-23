@@ -136,13 +136,13 @@ export default function TeamEfficiencyMap({ teamData }) {
             <ReferenceArea
               x1={avgOff} x2={xDomain[1]}
               y1={yDomain[0]} y2={avgDef}
-              fill="var(--rank-good-bg)" stroke="none"
+              fill="rgba(76, 175, 80, 0.18)" stroke="none"  /* match PointDifferentialChart green */
               ifOverflow="hidden"
             />
             <ReferenceArea
               x1={xDomain[0]} x2={avgOff}
               y1={avgDef} y2={yDomain[1]}
-              fill="var(--rank-bad-bg)" stroke="none"
+              fill="rgba(200, 16, 46, 0.18)" stroke="none"  /* match PointDifferentialChart red */
               ifOverflow="hidden"
             />
             {/* League-average reference lines carve the chart into four quadrants. */}
