@@ -213,13 +213,18 @@ function App() {
 
   return (
     <main>
-      <header>
-        {/* Dec 22, 2026 header restructure (Option B): logo upper-left,
-            nav inline, utilities far-right on desktop (>=1025px). Below
-            that, the existing stacked layout kicks in via the mobile
-            media query on .header-actions-row — logo sits centered
-            above everything, utilities row on top. */}
-        <div className="header-bar">
+      {/* Dec 23, 2026: .header-bar lives OUTSIDE <header> now so its
+          containing block is <main> (the full page scroll height).
+          Previously it sat inside <header>, which meant position: sticky
+          only worked until <header> (bar + subtitle + updated line)
+          scrolled fully out of view — about one screen's worth. Now the
+          sticky anchor extends the whole page.
+          Dec 22, 2026 header restructure (Option B): logo upper-left,
+          nav inline, utilities far-right on desktop (>=1025px). Below
+          that, the existing stacked layout kicks in via the mobile
+          media query on .header-actions-row — logo sits centered
+          above everything, utilities row on top. */}
+      <div className="header-bar">
           <Link to="/" className="header-logo-link" aria-label={siteTitle}>
             <h1 className="site-title"><HustleHoopsLogo /></h1>
           </Link>
@@ -299,9 +304,10 @@ function App() {
             toggleTheme={toggleTheme}
             season={season}
             setSeason={setSeason}
-          />
-        </div>
+        />
+      </div>
 
+      <header>
         <p className="header-subtitle">{showTeamChrome
             ? `${fullNameFor(activeTricode)} ${playerData?.season ?? season ?? '2025–26'} season dashboard`
             : `NBA ${playerData?.season ?? season ?? '2025–26'} season dashboard`}</p>
