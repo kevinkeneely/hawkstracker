@@ -562,55 +562,67 @@ function ClutchTab({ playerId, season }) {
     <section className="profile-clutch">
       <h2>Clutch</h2>
       <div className="stat-line">
-        <span className="stat-line-value">{gp}</span>
-        <span className="stat-line-label">clutch games</span>
-        <span className="stat-line-sep">·</span>
-        <span className="stat-line-value">{num1(p.clutch_min)}</span>
-        <span className="stat-line-label">clutch MIN</span>
-        <span className="stat-line-sep">·</span>
-        <span className="stat-line-value">{signed(p.plus_minus)}</span>
-        <span className="stat-line-label">+/-</span>
+        <span className="stat-line-item">
+          <span className="stat-line-value">{gp}</span>
+          {' '}
+          <span className="stat-line-label">clutch games</span>
+        </span>
+        <span className="stat-line-item">
+          <span className="stat-line-sep" aria-hidden="true"> · </span>
+          <span className="stat-line-value">{num1(p.clutch_min)}</span>
+          {' '}
+          <span className="stat-line-label">clutch MIN</span>
+        </span>
+        <span className="stat-line-item">
+          <span className="stat-line-sep" aria-hidden="true"> · </span>
+          <span className="stat-line-value">{signed(p.plus_minus)}</span>
+          {' '}
+          <span className="stat-line-label">+/-</span>
+        </span>
       </div>
 
-      <table className="player-stats player-stats-clutch">
-        <thead>
-          <tr>
-            <th>Stat</th>
-            <th>Season Total</th>
-            <th>Per Game</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>MIN</td><td>{num1(p.clutch_min)}</td><td>{perGame(p.clutch_min, gp)}</td></tr>
-          <tr><td>PTS</td><td>{p.pts}</td><td>{perGame(p.pts, gp)}</td></tr>
-          <tr><td>REB</td><td>{p.reb}</td><td>{perGame(p.reb, gp)}</td></tr>
-          <tr><td>AST</td><td>{p.ast}</td><td>{perGame(p.ast, gp)}</td></tr>
-          <tr><td>STL</td><td>{p.stl}</td><td>{perGame(p.stl, gp)}</td></tr>
-          <tr><td>BLK</td><td>{p.blk}</td><td>{perGame(p.blk, gp)}</td></tr>
-          <tr><td>TOV</td><td>{p.tov}</td><td>{perGame(p.tov, gp)}</td></tr>
-          <tr><td>FGM / FGA</td><td>{p.fgm} / {p.fga}</td><td>{perGame(p.fgm, gp)} / {perGame(p.fga, gp)}</td></tr>
-          <tr><td>3PM / 3PA</td><td>{p.fg3m} / {p.fg3a}</td><td>{perGame(p.fg3m, gp)} / {perGame(p.fg3a, gp)}</td></tr>
-          <tr><td>FTM / FTA</td><td>{p.ftm} / {p.fta}</td><td>{perGame(p.ftm, gp)} / {perGame(p.fta, gp)}</td></tr>
-        </tbody>
-      </table>
+      <div className="profile-clutch-table-wrap">
+        <table className="player-stats player-stats-clutch">
+          <thead>
+            <tr>
+              <th>Stat</th>
+              <th>Per Game</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>MIN</td><td>{perGame(p.clutch_min, gp)}</td></tr>
+            <tr><td>PTS</td><td>{perGame(p.pts, gp)}</td></tr>
+            <tr><td>REB</td><td>{perGame(p.reb, gp)}</td></tr>
+            <tr><td>AST</td><td>{perGame(p.ast, gp)}</td></tr>
+            <tr><td>STL</td><td>{perGame(p.stl, gp)}</td></tr>
+            <tr><td>BLK</td><td>{perGame(p.blk, gp)}</td></tr>
+            <tr><td>TOV</td><td>{perGame(p.tov, gp)}</td></tr>
+            <tr><td>FGM / FGA</td><td>{perGame(p.fgm, gp)} / {perGame(p.fga, gp)}</td></tr>
+            <tr><td>3PM / 3PA</td><td>{perGame(p.fg3m, gp)} / {perGame(p.fg3a, gp)}</td></tr>
+            <tr><td>FTM / FTA</td><td>{perGame(p.ftm, gp)} / {perGame(p.fta, gp)}</td></tr>
+          </tbody>
+        </table>
+      </div>
 
       <h3 className="profile-clutch-rates-heading">Shooting Efficiency</h3>
-      <table className="player-stats player-stats-clutch">
-        <thead>
-          <tr>
-            <th>FG%</th><th>3P%</th><th>FT%</th><th>eFG%</th><th>TS%</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>{pct(p.fg_pct)}</td>
-            <td>{pct(p.fg3_pct)}</td>
-            <td>{pct(p.ft_pct)}</td>
-            <td>{pct(p.efg_pct)}</td>
-            <td>{pct(p.ts_pct)}</td>
-          </tr>
-        </tbody>
-      </table>
+      <div className="profile-clutch-table-wrap">
+        <table className="player-stats player-stats-clutch">
+          <thead>
+            <tr>
+              <th>FG%</th><th>3P%</th><th>FT%</th><th>eFG%</th><th>TS%</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>{pct(p.fg_pct)}</td>
+              <td>{pct(p.fg3_pct)}</td>
+              <td>{pct(p.ft_pct)}</td>
+              <td>{pct(p.efg_pct)}</td>
+              <td>{pct(p.ts_pct)}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <p className="profile-clutch-footer muted">
         Clutch = last 5:00 of Q4 or OT with margin within 5 points (NBA standard).

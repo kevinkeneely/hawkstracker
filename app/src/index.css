@@ -8925,3 +8925,18 @@ body.light-mode .rapm-table th.rapm-col-name,
 .tracking-full-season-badge:hover {
   opacity: 1;
 }
+
+/* ---- Clutch tab table width constraint (Dec 24, 2026) ----------------
+   The Clutch tab's tables are only 2 cols (Stat | Per Game) and 5 cols
+   (shooting efficiency), much narrower than the Advanced/Hustle tables
+   that fill the viewport naturally. Without constraining, the 2-col
+   table stretches with huge whitespace between columns on desktop.
+   Cap at a readable max-width; left-aligned so the Clutch section reads
+   top-to-bottom without wasted horizontal real estate. */
+.profile-clutch-table-wrap {
+  max-width: 480px;
+  margin-top: 12px;
+}
+.profile-clutch-rates-heading {
+  margin-top: 24px;
+}
