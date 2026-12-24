@@ -15,7 +15,7 @@ Reads:
   Boxscore (traditional) via league_box_cache.load(game_id) - starting lineups
 
 Writes:
-  app/public/clutch-<SEASON>.json
+  app/public/per_player_clutch-<SEASON>.json
 
 Output shape:
   {
@@ -61,7 +61,7 @@ from pipeline.config import SEASON
 
 LEAGUE_SCHEDULE_PATH = Path(f"app/public/league_schedule-{SEASON}.json")
 ROSTERS_PATH = Path(f"app/public/team_rosters-{SEASON}.json")
-OUT_PATH = Path(f"app/public/clutch-{SEASON}.json")
+OUT_PATH = Path(f"app/public/per_player_clutch-{SEASON}.json")
 
 # The 30 real NBA team IDs. Keys in the schedule's schedules_by_team dict
 # are strings. Exhibition/preseason buckets (e.g. London) are excluded.

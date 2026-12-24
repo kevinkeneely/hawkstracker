@@ -167,6 +167,11 @@ export default function PlayerProfilePage({ playerData, season, leagueBaseline, 
             />,
           },
           {
+            key: 'clutch',
+            label: 'Clutch',
+            content: <ClutchTab playerId={player.id} season={season} />,
+          },
+          {
             key: 'shot-charts',
             label: 'Shot Charts',
             content: <ShotChartTab player={player} season={season} leagueBaseline={leagueBaseline} />,
@@ -502,6 +507,119 @@ function useIsMobile() {
 // constant, the compare-chip header, the shared view toggle, the
 // compare grid rendering, and the ShotCompareAddPicker component.
 // If on-profile compare is ever wanted back, the pattern lives in
+/**
+ * ClutchTab (Dec 24, 2026) — Phase 2 ship 1 UI surface for the PBP clutch
+ * analytics landed as commit e65a1619. Fetches per_player_clutch-<SEASON>.json
+ * on mount (244KB, lazy — only paid when user clicks the tab) and renders
+ * this player's clutch line plus season-totals + per-game table.
+ *
+ * Clutch definition: NBA standard — last 5:00 of Q4 or OT with |margin| <= 5.
+ * MIN is approximate (~seconds off per clutch stretch, see
+ * pipeline/transform_pbp_clutch.py docstring for details). Exact MIN
+ * requires full 5-man lineup state reconstruction, deferred to a later ship.
+ */
+function ClutchTab({ playerId, season }) {
+  const [state, setState] = useState({ loading: true, data: null, error: null })
+
+  useEffect(() => {
+    let cancelled = false
+    setState({ loading: true, data: null, error: null })
+    fetch(`/per_player_clutch-${season}.json`)
+      .then(async (r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`)
+        const text = await r.text()
+        try { return JSON.parse(text) } catch { throw new Error('NOT_AVAILABLE') }
+      })
+      .then((d) => {
+        if (cancelled) return
+        setState({ loading: false, data: d, error: null })
+      })
+      .catch((e) => {
+        if (cancelled) return
+        setState({ loading: false, data: null, error: e.message })
+      })
+    return () => { cancelled = true }
+  }, [playerId, season])
+
+  if (state.loading) return <p className="muted">Loading clutch stats…</p>
+  if (state.error === 'NOT_AVAILABLE') return <p className="muted">Clutch stats for the {season} season aren't available yet.</p>
+  if (state.error) return <p className="muted">Could not load clutch stats: {state.error}</p>
+
+  const p = state.data.players[String(playerId)]
+  if (!p || p.clutch_games === 0) {
+    return <p className="muted">No clutch minutes for this player this season.</p>
+  }
+
+  // Display helpers — match the formatting conventions used elsewhere on the profile.
+  const num1 = (v) => (v == null ? '—' : Number(v).toFixed(1))
+  const pct  = (v) => (v == null ? '—' : (v * 100).toFixed(1) + '%')
+  const signed = (v) => (v == null ? '—' : (v > 0 ? '+' : '') + v)
+  const perGame = (total, games) => (games > 0 ? (total / games).toFixed(1) : '—')
+
+  const gp = p.clutch_games
+
+  return (
+    <section className="profile-clutch">
+      <h2>Clutch</h2>
+      <div className="stat-line">
+        <span className="stat-line-value">{gp}</span>
+        <span className="stat-line-label">clutch games</span>
+        <span className="stat-line-sep">·</span>
+        <span className="stat-line-value">{num1(p.clutch_min)}</span>
+        <span className="stat-line-label">clutch MIN</span>
+        <span className="stat-line-sep">·</span>
+        <span className="stat-line-value">{signed(p.plus_minus)}</span>
+        <span className="stat-line-label">+/-</span>
+      </div>
+
+      <table className="player-stats player-stats-clutch">
+        <thead>
+          <tr>
+            <th>Stat</th>
+            <th>Season Total</th>
+            <th>Per Game</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>MIN</td><td>{num1(p.clutch_min)}</td><td>{perGame(p.clutch_min, gp)}</td></tr>
+          <tr><td>PTS</td><td>{p.pts}</td><td>{perGame(p.pts, gp)}</td></tr>
+          <tr><td>REB</td><td>{p.reb}</td><td>{perGame(p.reb, gp)}</td></tr>
+          <tr><td>AST</td><td>{p.ast}</td><td>{perGame(p.ast, gp)}</td></tr>
+          <tr><td>STL</td><td>{p.stl}</td><td>{perGame(p.stl, gp)}</td></tr>
+          <tr><td>BLK</td><td>{p.blk}</td><td>{perGame(p.blk, gp)}</td></tr>
+          <tr><td>TOV</td><td>{p.tov}</td><td>{perGame(p.tov, gp)}</td></tr>
+          <tr><td>FGM / FGA</td><td>{p.fgm} / {p.fga}</td><td>{perGame(p.fgm, gp)} / {perGame(p.fga, gp)}</td></tr>
+          <tr><td>3PM / 3PA</td><td>{p.fg3m} / {p.fg3a}</td><td>{perGame(p.fg3m, gp)} / {perGame(p.fg3a, gp)}</td></tr>
+          <tr><td>FTM / FTA</td><td>{p.ftm} / {p.fta}</td><td>{perGame(p.ftm, gp)} / {perGame(p.fta, gp)}</td></tr>
+        </tbody>
+      </table>
+
+      <h3 className="profile-clutch-rates-heading">Shooting Efficiency</h3>
+      <table className="player-stats player-stats-clutch">
+        <thead>
+          <tr>
+            <th>FG%</th><th>3P%</th><th>FT%</th><th>eFG%</th><th>TS%</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>{pct(p.fg_pct)}</td>
+            <td>{pct(p.fg3_pct)}</td>
+            <td>{pct(p.ft_pct)}</td>
+            <td>{pct(p.efg_pct)}</td>
+            <td>{pct(p.ts_pct)}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p className="profile-clutch-footer muted">
+        Clutch = last 5:00 of Q4 or OT with margin within 5 points (NBA standard).
+        Clutch MIN is approximate — see <code>pipeline/transform_pbp_clutch.py</code> for the derivation.
+      </p>
+    </section>
+  )
+}
+
 // git history (see commit this change belongs to) and CompareShotCharts
 // in ComparePage.jsx is a direct template.
 function ShotChartTab({ player, season, leagueBaseline }) {
@@ -1224,6 +1342,11 @@ function NonHawksProfile({ playerId, season, leagueBaseline }) {
               }} />}
               hustle={<HustleTab player={{ id: playerId, name, hustle }} />}
             />,
+          },
+          {
+            key: 'clutch',
+            label: 'Clutch',
+            content: <ClutchTab playerId={playerId} season={season} />,
           },
           {
             key: 'shot-charts',
