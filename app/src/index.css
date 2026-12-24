@@ -8937,6 +8937,18 @@ body.light-mode .rapm-table th.rapm-col-name,
   max-width: 480px;
   margin-top: 12px;
 }
+/* Prevent FGM / 3PM / FTM labels and percentage values like "33.3%"
+   from being clipped in the narrow Clutch tables — force each cell to
+   its natural width via nowrap, and give the first column a comfortable
+   minimum so stat labels always render in full. */
+.player-stats-clutch th,
+.player-stats-clutch td {
+  white-space: nowrap;
+}
+.player-stats-clutch th:first-child,
+.player-stats-clutch td:first-child {
+  min-width: 90px;
+}
 .profile-clutch-rates-heading {
   margin-top: 24px;
 }

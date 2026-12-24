@@ -609,17 +609,16 @@ function ClutchTab({ playerId, season }) {
         <table className="player-stats player-stats-clutch">
           <thead>
             <tr>
-              <th>FG%</th><th>3P%</th><th>FT%</th><th>eFG%</th><th>TS%</th>
+              <th>Stat</th>
+              <th>Per Game</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>{pct(p.fg_pct)}</td>
-              <td>{pct(p.fg3_pct)}</td>
-              <td>{pct(p.ft_pct)}</td>
-              <td>{pct(p.efg_pct)}</td>
-              <td>{pct(p.ts_pct)}</td>
-            </tr>
+            <tr><td>FG%</td><td>{pct(p.fg_pct)}</td></tr>
+            <tr><td>3P%</td><td>{pct(p.fg3_pct)}</td></tr>
+            <tr><td>FT%</td><td>{pct(p.ft_pct)}</td></tr>
+            <tr><td>eFG%</td><td>{pct(p.efg_pct)}</td></tr>
+            <tr><td>TS%</td><td>{pct(p.ts_pct)}</td></tr>
           </tbody>
         </table>
       </div>
