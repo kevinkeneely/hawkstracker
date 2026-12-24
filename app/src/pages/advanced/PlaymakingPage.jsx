@@ -9,6 +9,7 @@
 
 import { useEffect, useState } from 'react'
 import AdvancedPage from './AdvancedPage'
+import { SCATTER_MIN_MINUTES } from '../../lib/thresholds'
 
 // Shape adapter: Hawks data nests under player.playmaking_tracking.<sub>.<field>.value;
 // League data has player.<sub>.<field> directly. This handles both.
@@ -34,7 +35,7 @@ const SCATTER_CONFIGS = [
     yFormat: num,
     extractRate: (p) => extract(p, 'drives', 'drives'),
     minRate: 2.5,
-    minMinutes: 250,
+    minMinutes: SCATTER_MIN_MINUTES,
   },
   {
     title: 'Drive PTS × Drive FG%',
@@ -46,7 +47,7 @@ const SCATTER_CONFIGS = [
     yFormat: pct,
     extractRate: (p) => extract(p, 'drives', 'drives'),
     minRate: 2.5,
-    minMinutes: 250,
+    minMinutes: SCATTER_MIN_MINUTES,
   },
   {
     title: 'Drive TOV × Drive AST',
@@ -59,7 +60,7 @@ const SCATTER_CONFIGS = [
     yFormat: num,
     extractRate: (p) => extract(p, 'drives', 'drives'),
     minRate: 2.5,
-    minMinutes: 250,
+    minMinutes: SCATTER_MIN_MINUTES,
   },
   {
     title: 'Touches × Points per Touch',
@@ -69,7 +70,7 @@ const SCATTER_CONFIGS = [
     extractY: (p) => extract(p, 'possessions', 'pts_per_touch'),
     xFormat: num,
     yFormat: num,
-    minMinutes: 250,
+    minMinutes: SCATTER_MIN_MINUTES,
   },
   // ─── Migrated from the former standalone Scatter Plots tab ───────
   // Uses top-level ast_pct / tov_pct added to league_leaderboards by the
@@ -84,7 +85,7 @@ const SCATTER_CONFIGS = [
     extractY: (p) => p.ast_pct ?? null,
     xFormat: pct,
     yFormat: pct,
-    minMinutes: 250,
+    minMinutes: SCATTER_MIN_MINUTES,
   },
 ]
 

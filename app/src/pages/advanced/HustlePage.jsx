@@ -8,6 +8,7 @@
 
 import { useEffect, useState } from 'react'
 import AdvancedPage from './AdvancedPage'
+import { SCATTER_MIN_MINUTES } from '../../lib/thresholds'
 
 // Shape adapter: Hawks data nests under player.hustle.<field>.value;
 // League data has player.hustle.<field> directly.
@@ -30,7 +31,7 @@ const SCATTER_CONFIGS = [
     extractY: (p) => extract(p, 'contested_shots_2pt'),
     xFormat: num,
     yFormat: num,
-    minMinutes: 250,
+    minMinutes: SCATTER_MIN_MINUTES,
   },
   {
     title: 'Loose Balls Recovered × Deflections',
@@ -40,7 +41,7 @@ const SCATTER_CONFIGS = [
     extractY: (p) => extract(p, 'deflections'),
     xFormat: num,
     yFormat: num,
-    minMinutes: 250,
+    minMinutes: SCATTER_MIN_MINUTES,
   },
   {
     title: 'Deflections × Contested Shots',
@@ -50,7 +51,7 @@ const SCATTER_CONFIGS = [
     extractY: (p) => extract(p, 'contested_shots'),
     xFormat: num,
     yFormat: num,
-    minMinutes: 250,
+    minMinutes: SCATTER_MIN_MINUTES,
   },
 ]
 
