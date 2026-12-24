@@ -64,10 +64,10 @@ const ADVANCED_SECTIONS = [
     cols: [
       { key: 'cs_fg3_pct', label: 'C&S 3P%', format: (v) => (v == null ? '—' : (v * 100).toFixed(1) + '%'),
         extract: (p) => p.shooting_tracking?.cs?.fg3_pct?.value,
-        pctile:  (p) => p.shooting_tracking?.cs?.fg3_pct?.pctile },
+        pctile:  (p) => p.shooting_tracking?.cs?.fg3_pct?.pctile, isTracking: true },
       { key: 'pu_fg3_pct', label: 'Pull-Up 3P%', format: (v) => (v == null ? '—' : (v * 100).toFixed(1) + '%'),
         extract: (p) => p.shooting_tracking?.pullup?.fg3_pct?.value,
-        pctile:  (p) => p.shooting_tracking?.pullup?.fg3_pct?.pctile },
+        pctile:  (p) => p.shooting_tracking?.pullup?.fg3_pct?.pctile, isTracking: true },
     ],
   },
   {
@@ -75,11 +75,11 @@ const ADVANCED_SECTIONS = [
     cols: [
       { key: 'd_fg_pct', label: 'DFG% Allowed', format: (v) => (v == null ? '—' : (v * 100).toFixed(1) + '%'),
         extract: (p) => p.defense_tracking?.d_fg_pct?.value,
-        pctile:  (p) => p.defense_tracking?.d_fg_pct?.pctile, invert: true },
+        pctile:  (p) => p.defense_tracking?.d_fg_pct?.pctile, invert: true, isTracking: true },
       { key: 'd_plusminus', label: 'DFG+/- vs Norm',
         format: (v) => { if (v == null) return '—'; const n = v * 100; return (n > 0 ? '+' : '') + n.toFixed(1) + '%' },
         extract: (p) => p.defense_tracking?.pct_plusminus?.value,
-        pctile:  (p) => p.defense_tracking?.pct_plusminus?.pctile, invert: true },
+        pctile:  (p) => p.defense_tracking?.pct_plusminus?.pctile, invert: true, isTracking: true },
     ],
   },
   {
@@ -283,6 +283,7 @@ export default function PlayerStatsTable({ players }) {
                           {section.cols.map((col) => {
                             const value = col.extract(p)
                             const pctile = col.pctile(p)
+                            const trackingBadge = p._tracking_full_season && col.isTracking
                             return (
                               <PctileCell
                                 key={col.key}
@@ -291,6 +292,10 @@ export default function PlayerStatsTable({ players }) {
                                 faded={faded}
                                 invert={!!col.invert}
                                 showPctile={true}
+                                badge={trackingBadge ? {
+                                  symbol: '⚠',
+                                  title: "Full-season stat — NBA.com doesn't publish per-team tracking splits for mid-season-traded players."
+                                } : null}
                               />
                             )
                           })}
@@ -432,7 +437,7 @@ function SortableTh({ k, label, activeKey, activeDir, onSort }) {
 
 // A single colored cell. `invert` flips the gradient (used for TOV where
 // lower is better: low TOV = Torch Red, high TOV = blue).
-function PctileCell({ value, pctile, faded, invert = false, showPctile = false }) {
+function PctileCell({ value, pctile, faded, invert = false, showPctile = false, badge = null }) {
   const colorPctile = invert && pctile != null ? 1 - pctile : pctile
   const bg = colorForPctile(colorPctile)
   const className = ['pctile-cell', faded].filter(Boolean).join(' ')
@@ -442,7 +447,14 @@ function PctileCell({ value, pctile, faded, invert = false, showPctile = false }
   const showBadge = showPctile && pctile != null
   return (
     <td className={className} style={{ backgroundColor: bg }}>
-      <div className="pctile-cell-value">{value}</div>
+      <div className="pctile-cell-value">
+        {value}
+        {badge && (
+          <span className="tracking-full-season-badge" title={badge.title} aria-label={badge.title}>
+            {badge.symbol}
+          </span>
+        )}
+      </div>
       {showBadge && (
         <div className="pctile-cell-badge">{Math.round(colorPctile * 100)}</div>
       )}

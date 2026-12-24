@@ -8908,3 +8908,20 @@ body.light-mode .rapm-table th.rapm-col-name,
 .mobile-drawer-x-label {
   margin-left: 8px;
 }
+
+/* ---- #48 full-season tracking badge ---------------------------------
+   Small ⚠ appended inside PctileCell's value div when a traded player's
+   row shows tracking stats that are actually full-season (not per-team).
+   Hover tooltip explains the limitation. See post-launch-followups #48. */
+.tracking-full-season-badge {
+  margin-left: 4px;
+  font-size: 0.75em;
+  color: #C8102E;              /* Hawks torch red — matches site accent */
+  opacity: 0.75;
+  cursor: help;
+  user-select: none;
+  line-height: 1;
+}
+.tracking-full-season-badge:hover {
+  opacity: 1;
+}

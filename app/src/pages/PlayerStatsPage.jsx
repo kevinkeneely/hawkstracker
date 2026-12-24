@@ -21,34 +21,47 @@ import { HAWKS_TEAM_ID } from '../lib/teamIds'
 // later Phase 2 session — it's in league_leaderboards already, but the
 // PlayerStatsTable component expects enriched Hawks shape and needs a
 // larger refactor to accept league shape too.
+// Fetches the splits file for a team to learn which player ids were
+// traded on/off that team mid-season. Returns a Set of ids. Used to
+// badge tracking cells as "full-season" (NBA.com doesn't publish per-team
+// tracking splits for traded players — see post-launch-followups #48).
+function useTradedPlayerIds(teamId, season) {
+  const [ids, setIds] = useState(() => new Set())
+  useEffect(() => {
+    let cancelled = false
+    fetch(`/team_player_stats_splits-${teamId}-${season}.json`)
+      .then(async (r) => {
+        if (!r.ok) throw new Error('no splits')
+        const text = await r.text()
+        return JSON.parse(text)  // throws on SPA fallback HTML
+      })
+      .then((splits) => {
+        if (cancelled) return
+        setIds(new Set((splits?.split_players ?? []).map((p) => p.player_id)))
+      })
+      .catch(() => { if (!cancelled) setIds(new Set()) })
+    return () => { cancelled = true }
+  }, [teamId, season])
+  return ids
+}
+
+// Tags players with _tracking_full_season: true when their id is in the
+// traded-player set. Used by both Hawks and non-Hawks branches so the
+// badge logic in PlayerStatsTable is symmetric.
+function tagTracking(players, tradedIds) {
+  if (!tradedIds || tradedIds.size === 0) return players
+  return players.map((p) => tradedIds.has(p.id) ? { ...p, _tracking_full_season: true } : p)
+}
+
 export default function PlayerStatsPage({ playerData }) {
   const { activeTricode, activeTeamId } = useActiveTeam()
   const isHawks = activeTeamId === HAWKS_TEAM_ID
 
   if (isHawks) {
-    return (
-      <>
-        {/* Dec 23, 2026: on-page team switcher — Q2=A reuse <TeamPicker>. */}
-        <div className="page-team-switcher"><TeamPicker /></div>
-        <Tabs
-          tabs={[
-            {
-              key: 'stats',
-              label: 'Stats',
-              content: <PlayerStatsTable players={playerData.players} />,
-            },
-            {
-              key: 'rapm',
-              label: 'RAPM',
-              content: <RapmTab players={playerData.players} />,
-            },
-          ]}
-        />
-      </>
-    )
+    return <HawksStatsPage playerData={playerData} />
   }
 
-  const season = playerData?.season || '2026-27'
+    const season = playerData?.season || '2026-27'
   return (
     <>
       <div className="page-team-switcher"><TeamPicker /></div>
@@ -63,6 +76,39 @@ export default function PlayerStatsPage({ playerData }) {
             key: 'rapm',
             label: 'RAPM',
             content: <NonHawksRapmView tricode={activeTricode} teamId={activeTeamId} season={season} />,
+          },
+        ]}
+      />
+    </>
+  )
+}
+
+/* -------- Hawks Stats tab (Dec 24, 2026) ---------------------------
+   Extracted from the inline isHawks branch so it can call useTradedPlayerIds
+   for symmetry with the non-Hawks path. #48: tracking cells for mid-season-
+   traded players need a "full-season" badge since NBA.com doesn't publish
+   per-team tracking splits. No Hawks players are traded this season, so the
+   hook returns an empty set and the tagging is a no-op — but the plumbing
+   is in place for whenever a Hawks player does get traded mid-season.
+*/
+function HawksStatsPage({ playerData }) {
+  const season = playerData?.season || '2026-27'
+  const tradedIds = useTradedPlayerIds(HAWKS_TEAM_ID, season)
+  const taggedPlayers = tagTracking(playerData.players, tradedIds)
+  return (
+    <>
+      <div className="page-team-switcher"><TeamPicker /></div>
+      <Tabs
+        tabs={[
+          {
+            key: 'stats',
+            label: 'Stats',
+            content: <PlayerStatsTable players={taggedPlayers} />,
+          },
+          {
+            key: 'rapm',
+            label: 'RAPM',
+            content: <RapmTab players={playerData.players} />,
           },
         ]}
       />
@@ -123,7 +169,7 @@ function NonHawksStatsView({ tricode, teamId, season }) {
         )
         const merged = (base.players || []).map((p) => {
           const split = splitsById.get(p.id)  // main file uses 'id' not 'player_id'
-          return split ? { ...p, ...split } : p
+          return split ? { ...p, ...split, _tracking_full_season: true } : p
         })
         setPlayers(merged)
       })
