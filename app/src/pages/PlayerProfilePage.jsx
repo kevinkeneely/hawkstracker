@@ -597,23 +597,6 @@ function ClutchTab({ playerId, season }) {
             <tr><td>STL</td><td>{perGame(p.stl, gp)}</td></tr>
             <tr><td>BLK</td><td>{perGame(p.blk, gp)}</td></tr>
             <tr><td>TOV</td><td>{perGame(p.tov, gp)}</td></tr>
-            <tr><td>FGM / FGA</td><td>{perGame(p.fgm, gp)} / {perGame(p.fga, gp)}</td></tr>
-            <tr><td>3PM / 3PA</td><td>{perGame(p.fg3m, gp)} / {perGame(p.fg3a, gp)}</td></tr>
-            <tr><td>FTM / FTA</td><td>{perGame(p.ftm, gp)} / {perGame(p.fta, gp)}</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3 className="profile-clutch-rates-heading">Shooting Efficiency</h3>
-      <div className="profile-clutch-table-wrap">
-        <table className="player-stats player-stats-clutch">
-          <thead>
-            <tr>
-              <th>Stat</th>
-              <th>Per Game</th>
-            </tr>
-          </thead>
-          <tbody>
             <tr><td>FG%</td><td>{pct(p.fg_pct)}</td></tr>
             <tr><td>3P%</td><td>{pct(p.fg3_pct)}</td></tr>
             <tr><td>FT%</td><td>{pct(p.ft_pct)}</td></tr>
