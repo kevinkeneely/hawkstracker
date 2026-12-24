@@ -59,6 +59,11 @@ def _fetch_shots(player_id, team_id, season):
         context_measure_simple="FGA", timeout=TIMEOUT,
     )
     raw = json.loads(result.get_json())
+    config.assert_raw_season_matches(
+        raw,
+        f"ShotChartDetail player={player_id} season={season}",
+        expected_season=season,
+    )
     rs = raw["resultSets"][0]
     headers = rs["headers"]
     idx = {col: headers.index(col) for col in FIELDS if col in headers}
@@ -153,6 +158,6 @@ def backfill_season(season):
 
 
 if __name__ == "__main__":
-    seasons = sys.argv[1:] or ["2026-27"]
+    seasons = sys.argv[1:] or [config.SEASON]
     for s in seasons:
         backfill_season(s)

@@ -285,10 +285,10 @@ run_step transform_team_player_stats_splits python3 -m pipeline.transform_team_p
 # and merges them into app/public/shots/. Idempotent — players already
 # backfilled are skipped. Must run BEFORE transform_shot_zones_late so
 # backfilled shots flow through to zones + leaderboards automatically.
-# Season hardcoded to current for now; see post-launch-followups #45
-# for the future-proofing follow-up (make this work for past seasons
-# too and derive season from config). See #41 for the full context.
-run_step backfill_traded_player_shots python3 -m pipeline.backfill_traded_player_shots 2026-27
+# Season derived from config.SEASON (auto-flips July 1). Pass a season
+# on the CLI to backfill a prior season on purpose. See #41 for the
+# original context on why this backfill exists.
+run_step backfill_traded_player_shots python3 -m pipeline.backfill_traded_player_shots
 
 # Dec 7, 2026: re-run transform_shot_zones LATE so its zone pctile
 # enrichment on league_leaderboards survives the wholesale rebuilds
