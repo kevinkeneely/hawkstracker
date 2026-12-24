@@ -608,7 +608,6 @@ function ClutchTab({ playerId, season }) {
 
       <p className="profile-clutch-footer muted">
         Clutch = last 5:00 of Q4 or OT with margin within 5 points (NBA standard).
-        Clutch MIN is approximate — see <code>pipeline/transform_pbp_clutch.py</code> for the derivation.
       </p>
     </section>
   )
