@@ -9357,3 +9357,24 @@ body.light-mode .rapm-table th.rapm-col-name,
 .splits-table td.splits-total-col {
   border-right: 2px solid var(--accent, #C8102E);
 }
+
+
+/* Dec 25: Sticky Stat column + red divider on the team detail splits table.
+   The league table doesn't need this (its first column is already pinned
+   by the table's natural left edge and we don't want a divider there).
+   The sticky positioning keeps the stat label visible when the table
+   scrolls horizontally on narrow viewports. Background matches the page
+   so cells don't bleed through underneath while scrolling. */
+.splits-team-table th.splits-stat-col,
+.splits-team-table td.splits-stat-col {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--social-bg);
+  border-right: 2px solid var(--accent, #C8102E);
+}
+/* Table header row already has a tinted background from .splits-table th;
+   repeat it here so the sticky header cell matches. */
+.splits-team-table th.splits-stat-col {
+  background: var(--code-bg);
+}
