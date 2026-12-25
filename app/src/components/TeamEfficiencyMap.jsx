@@ -16,8 +16,9 @@
  *   - Active team (from localStorage, picker breadcrumb) gets a slightly
  *     larger logo for visual anchoring.
  */
-import { useMemo } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useMemo, useState } from 'react'
+import { useNavigate, Link } from 'react-router-dom'
+import useHasHover from '../lib/useHasHover'
 import {
   ScatterChart, Scatter, XAxis, YAxis, CartesianGrid, Tooltip,
   ReferenceLine, ReferenceArea, ResponsiveContainer,
@@ -30,6 +31,10 @@ const logoUrl = (teamId) => `${LOGO_BASE}${teamId}/primary/L/logo.svg`
 export default function TeamEfficiencyMap({ teamData }) {
   const navigate = useNavigate()
   const { activeTricode } = useActiveTeam()
+  const hasHover = useHasHover()
+  // On touch devices, logo taps pin a team to show a detail card below the
+  // chart instead of immediately navigating. Lets users explore the map.
+  const [selectedTeam, setSelectedTeam] = useState(null)
 
   // Build chart data + league averages from the 30 teams.
   const { data, avgOff, avgDef, xDomain, yDomain } = useMemo(() => {
@@ -85,7 +90,10 @@ export default function TeamEfficiencyMap({ teamData }) {
         width={size}
         height={size}
         style={{ cursor: 'pointer' }}
-        onClick={() => navigate(`/${payload.tricode}`)}
+        onClick={() => {
+          if (hasHover) navigate(`/${payload.tricode}`)
+          else setSelectedTeam(payload)
+        }}
       />
     )
   }
@@ -170,6 +178,32 @@ export default function TeamEfficiencyMap({ teamData }) {
         <div className="tem-corner tem-corner-tr">Elite</div>
         <div className="tem-corner tem-corner-bl">Rough</div>
       </div>
+      {/* Touch-device detail card — only rendered when a logo was tapped.
+          Shows the same stats as the hover tooltip plus an explicit link
+          to the team page, so tap-to-explore and tap-to-navigate are
+          separate actions. */}
+      {!hasHover && selectedTeam && (
+        <div className="tem-touch-card">
+          <div className="tem-touch-card-head">
+            <img src={logoUrl(selectedTeam.team_id)} alt="" className="tem-touch-card-logo" />
+            <div className="tem-touch-card-title">
+              {selectedTeam.name} <span className="tem-tooltip-record">({selectedTeam.w}-{selectedTeam.l})</span>
+            </div>
+            <button
+              type="button"
+              className="tem-touch-card-close"
+              onClick={() => setSelectedTeam(null)}
+              aria-label="Close"
+            >×</button>
+          </div>
+          <div className="tem-tooltip-row"><span>Off Rtg</span><span>{selectedTeam.off.toFixed(1)}</span></div>
+          <div className="tem-tooltip-row"><span>Def Rtg</span><span>{selectedTeam.def.toFixed(1)}</span></div>
+          <div className="tem-tooltip-row"><span>Net Rtg</span><span>{selectedTeam.net > 0 ? '+' : ''}{selectedTeam.net.toFixed(1)}</span></div>
+          <Link to={`/${selectedTeam.tricode}`} className="tem-touch-card-link">
+            View {selectedTeam.tricode} →
+          </Link>
+        </div>
+      )}
     </div>
   )
 }

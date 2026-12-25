@@ -9122,3 +9122,57 @@ body.light-mode .rapm-table th.rapm-col-name,
      alongside provides those. Defaulting them here would override the
      pill classes due to equal specificity + later-wins ordering. */
 }
+
+
+/* Dec 25: Touch-device detail card for TeamEfficiencyMap + TeamPowerRatings.
+   On devices without hover, tapping a team's logo pins a selection and
+   shows this card below the chart with team info and an explicit
+   "View team →" link. Keeps tap-to-explore and tap-to-navigate separate. */
+.tem-touch-card {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: var(--social-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--text-h);
+}
+.tem-touch-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.tem-touch-card-logo {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+.tem-touch-card-title {
+  font-weight: 700;
+  flex: 1;
+  min-width: 0;
+}
+.tem-touch-card-close {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  font-size: 20px;
+  line-height: 1;
+  padding: 2px 6px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.tem-touch-card-close:hover,
+.tem-touch-card-close:focus {
+  background: var(--code-bg);
+  color: var(--text-h);
+}
+.tem-touch-card-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-weight: 600;
+  color: var(--accent, #C8102E);
+  text-decoration: none;
+}
+.tem-touch-card-link:hover { text-decoration: underline; }

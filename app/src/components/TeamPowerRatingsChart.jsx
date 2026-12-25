@@ -18,7 +18,8 @@
  *   - Active team (localStorage picker breadcrumb): bold line, drawn on top.
  */
 import { useEffect, useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
+import useHasHover from '../lib/useHasHover'
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
   ReferenceLine, ResponsiveContainer,
@@ -33,8 +34,10 @@ const BASE_RATING = 1500
 export default function TeamPowerRatingsChart({ season }) {
   const navigate = useNavigate()
   const { activeTricode } = useActiveTeam()
+  const hasHover = useHasHover()
   const [elo, setElo] = useState(null)
   const [hovered, setHovered] = useState(null)   // tricode of the line being hovered
+  const [selectedTri, setSelectedTri] = useState(null)  // tap-pinned team on touch
   const [error, setError] = useState(null)
 
   useEffect(() => {
@@ -127,7 +130,10 @@ export default function TeamPowerRatingsChart({ season }) {
         width={size}
         height={size}
         style={{ cursor: 'pointer' }}
-        onClick={() => navigate(`/${tri}`)}
+        onClick={() => {
+          if (hasHover) navigate(`/${tri}`)
+          else setSelectedTri(tri)
+        }}
       />
     )
   }
@@ -187,7 +193,10 @@ export default function TeamPowerRatingsChart({ season }) {
                   activeDot={{
                     r: 4,
                     onMouseEnter: () => setHovered(tri),
-                    onClick: () => navigate(`/${tri}`),
+                    onClick: () => {
+                      if (hasHover) navigate(`/${tri}`)
+                      else setSelectedTri(tri)
+                    },
                     style: { cursor: 'pointer' },
                   }}
                   isAnimationActive={false}
@@ -197,6 +206,33 @@ export default function TeamPowerRatingsChart({ season }) {
           </LineChart>
         </ResponsiveContainer>
       </div>
+      {/* Touch-device detail card — same pattern as TeamEfficiencyMap.
+          Tap a team's line/logo to pin a selection; explicit link
+          navigates to the team page. */}
+      {!hasHover && selectedTri && elo && (() => {
+        const selectedId = teamIdFor[selectedTri]
+        const latest = elo?.data?.length ? elo.data[elo.data.length - 1][selectedTri] : null
+        return (
+          <div className="tem-touch-card">
+            <div className="tem-touch-card-head">
+              <img src={logoUrl(selectedId)} alt="" className="tem-touch-card-logo" />
+              <div className="tem-touch-card-title">{selectedTri}</div>
+              <button
+                type="button"
+                className="tem-touch-card-close"
+                onClick={() => setSelectedTri(null)}
+                aria-label="Close"
+              >×</button>
+            </div>
+            {latest != null && (
+              <div className="tem-tooltip-row"><span>Current ELO</span><span>{Math.round(latest)}</span></div>
+            )}
+            <Link to={`/${selectedTri}`} className="tem-touch-card-link">
+              View {selectedTri} →
+            </Link>
+          </div>
+        )
+      })()}
     </div>
   )
 }
