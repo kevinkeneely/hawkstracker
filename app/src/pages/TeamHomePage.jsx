@@ -73,7 +73,7 @@ export default function TeamHomePage({ teamData, standingsData, season, isCurren
         className="home-grid"
         style={{
           display: 'grid',
-          gridTemplateColumns: 'minmax(0, 1.8fr) minmax(0, 1.2fr) minmax(0, 1fr)',
+          gridTemplateColumns: isCurrentSeason ? 'minmax(0, 1.8fr) minmax(0, 1.2fr) minmax(0, 1fr)' : 'minmax(0, 1.8fr) minmax(0, 1fr)',
           gap: '1.5rem',
           padding: '1rem 0',
           maxWidth: '100%',
