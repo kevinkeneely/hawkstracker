@@ -89,7 +89,7 @@ export default function TeamHomePage({ teamData, standingsData, season, isCurren
           </section>
         )}
         <section className="home-clutch" style={{ minWidth: 0, maxWidth: '100%', overflowX: 'hidden' }}>
-          <TeamClutchCard teamId={team.id} teamName={standingsRow.name} season={season} />
+          <TeamClutchCard teamId={team.id} teamName={standingsRow.name} season={season} tricode={upper} />
         </section>
       </div>
 

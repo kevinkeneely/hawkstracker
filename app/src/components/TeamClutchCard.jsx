@@ -18,7 +18,7 @@ import { Link } from 'react-router-dom'
  * (keeps the widget visually quiet). Note from Dec 25 scoping: we may
  * add percentile coloring later once the rank-vs-color mapping feels right.
  */
-export default function TeamClutchCard({ teamId, teamName, season }) {
+export default function TeamClutchCard({ teamId, teamName, season, tricode }) {
   const [state, setState] = useState({ loading: true, data: null, error: null })
 
   useEffect(() => {
@@ -84,7 +84,7 @@ export default function TeamClutchCard({ teamId, teamName, season }) {
         </tbody>
       </table>
 
-      <Link to="/lineups" className="tcc-link">See clutch lineups →</Link>
+      <Link to={tricode ? `/${tricode}/lineups?section=clutch` : '/lineups'} className="tcc-link">See clutch lineups →</Link>
 
       <p className="tcc-footer">Last 5:00 of Q4/OT, margin within 5 points.</p>
     </div>

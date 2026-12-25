@@ -36,7 +36,11 @@ const DEFAULT_SECTION = 'onoff'
 
 export default function LineupsPage({ season = '2026-27' }) {
   const { activeTeamId, activeTricode } = useActiveTeam()
-  const [section, setSection] = useState(DEFAULT_SECTION)
+  const [section, setSection] = useState(() => {
+    if (typeof window === 'undefined') return DEFAULT_SECTION
+    const q = new URLSearchParams(window.location.search).get('section')
+    return SECTIONS.some(s => s.id === q) ? q : DEFAULT_SECTION
+  })
   const [data, setData] = useState({
     lineups5: null, lineups4: null, lineups3: null, lineups2: null, onoff: null,
     clutch: null,
