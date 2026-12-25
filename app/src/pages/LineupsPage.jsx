@@ -24,11 +24,12 @@ import TeamPicker from '../components/TeamPicker'
  */
 
 const SECTIONS = [
-  { id: 'onoff', label: 'On/Off' },
-  { id: '5man',  label: '5-Man'  },
-  { id: '4man',  label: '4-Man'  },
-  { id: '3man',  label: '3-Man'  },
-  { id: '2man',  label: '2-Man'  },
+  { id: 'onoff',  label: 'On/Off' },
+  { id: '5man',   label: '5-Man'  },
+  { id: '4man',   label: '4-Man'  },
+  { id: '3man',   label: '3-Man'  },
+  { id: '2man',   label: '2-Man'  },
+  { id: 'clutch', label: 'Clutch' },
 ]
 
 const DEFAULT_SECTION = 'onoff'
@@ -38,16 +39,27 @@ export default function LineupsPage({ season = '2026-27' }) {
   const [section, setSection] = useState(DEFAULT_SECTION)
   const [data, setData] = useState({
     lineups5: null, lineups4: null, lineups3: null, lineups2: null, onoff: null,
+    clutch: null,
   })
 
   useEffect(() => {
     if (!activeTeamId || !season) return
     let cancelled = false
-    setData({ lineups5: null, lineups4: null, lineups3: null, lineups2: null, onoff: null })
+    setData({ lineups5: null, lineups4: null, lineups3: null, lineups2: null, onoff: null, clutch: null })
 
     const base = `/lineups/${season}/${activeTeamId}`
     const read = (name) =>
       fetch(`${base}/${name}`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+
+    // Clutch data lives at a different path — it's a single league-wide
+    // file written by pipeline/transform_pbp_lineups.py (Ship 2 of the PBP
+    // plan), keyed by team_id at the top level. We extract the active
+    // team's entries after fetching.
+    const readClutch = () =>
+      fetch(`/lineup_clutch-${season}.json`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => (d ? { lineups: d.teams?.[String(activeTeamId)] ?? [] } : null))
+        .catch(() => null)
 
     Promise.all([
       read('latest-5man.json'),
@@ -55,9 +67,10 @@ export default function LineupsPage({ season = '2026-27' }) {
       read('latest-3man.json'),
       read('latest-2man.json'),
       read('latest-onoff.json'),
-    ]).then(([l5, l4, l3, l2, oo]) => {
+      readClutch(),
+    ]).then(([l5, l4, l3, l2, oo, cl]) => {
       if (cancelled) return
-      setData({ lineups5: l5, lineups4: l4, lineups3: l3, lineups2: l2, onoff: oo })
+      setData({ lineups5: l5, lineups4: l4, lineups3: l3, lineups2: l2, onoff: oo, clutch: cl })
     })
 
     return () => { cancelled = true }
