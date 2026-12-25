@@ -9087,3 +9087,8 @@ body.light-mode .rapm-table th.rapm-col-name,
   font-size: 0.9rem;
   margin: 0;
 }
+
+
+/* Dec 25: Pace row in TeamClutchCard reuses .pctile-bar-row for alignment
+   but has no percentile — hide the empty track so it reads as a plain row. */
+.tcc-pace-row .pctile-bar-track { background: transparent; }

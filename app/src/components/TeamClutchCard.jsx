@@ -1,22 +1,22 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 /**
  * TeamClutchCard — team-level clutch summary widget for TeamHomePage.
  * Phase 2 ship 3 UI landing of claude/pbp-pipeline-plan.md.
  *
- * Reads app/public/team_clutch-<SEASON>.json (produced by
- * pipeline/transform_pbp_team_clutch.py), extracts the active team's
- * entry, and renders a compact card:
- *   - Headline: NET rating + "#N of 30" league rank badge
- *   - Record: clutch W-L (games where the team hit the clutch window)
- *   - Small table: OFF / DEF / Pace
- *   - Link: "See clutch lineups →" routing to the Lineups tab
+ * Reads app/public/team_clutch-<SEASON>.json and renders a compact card:
+ *   - Headline: NET rating + "#N of 30" league rank badge (centered)
+ *   - Record: clutch W-L (centered)
+ *   - Percentile bars: OFF / DEF (colored red→mid→blue vs league), Pace (plain)
+ *   - Link: "See clutch lineups →" routing to /{tricode}/lineups?section=clutch
  *   - Footer: clutch definition
  *
- * Deliberately NO percentile coloring in v1 — just raw values + rank
- * (keeps the widget visually quiet). Note from Dec 25 scoping: we may
- * add percentile coloring later once the rank-vs-color mapping feels right.
+ * Dec 25, 2026: added percentile bar treatment to OFF + DEF rows,
+ * matching the PlayerProfile .pctile-bar-row component. Pace stays
+ * uncolored — it's descriptive, not evaluative (fast vs slow in clutch
+ * time isn't inherently good or bad). Percentiles computed inline from
+ * all 30 teams in the same file, so no extra fetch.
  */
 export default function TeamClutchCard({ teamId, teamName, season, tricode }) {
   const [state, setState] = useState({ loading: true, data: null, error: null })
@@ -34,6 +34,35 @@ export default function TeamClutchCard({ teamId, teamName, season, tricode }) {
       .catch((e) => { if (!cancelled) setState({ loading: false, data: null, error: e.message }) })
     return () => { cancelled = true }
   }, [teamId, season])
+
+  // Compute percentiles (0..1) for OFF and DEF across all 30 teams.
+  // Using rank-based percentiles (fraction of teams a given team is better
+  // than) — more stable than value-based when distributions cluster, and
+  // matches how PlayerStatsTable derives its pctile cells. For OFF, higher
+  // rating = higher percentile; for DEF, the invert flag flips the color
+  // scale so a LOW DEF rating (elite) gets the "good" (red) end.
+  const pctiles = useMemo(() => {
+    if (!state.data?.teams) return { off: null, def: null }
+    const teams = Object.values(state.data.teams).filter(
+      (t) => t.clutch_games > 0 && t.off_rtg != null && t.def_rtg != null
+    )
+    if (teams.length === 0) return { off: null, def: null }
+    const me = state.data.teams[String(teamId)]
+    if (!me) return { off: null, def: null }
+
+    // rank percentile = count below / (n - 1), so best = 1.0, worst = 0.0
+    const rank = (val, key) => {
+      const sorted = teams.map((t) => t[key]).sort((a, b) => a - b)
+      const below = sorted.filter((v) => v < val).length
+      return teams.length > 1 ? below / (teams.length - 1) : 0.5
+    }
+    return {
+      off: rank(me.off_rtg, 'off_rtg'),
+      // For DEF, LOWER is better — compute as rank among (-def_rtg) so a
+      // team with the lowest DEF gets pctile=1.0 (elite).
+      def: 1 - rank(me.def_rtg, 'def_rtg'),
+    }
+  }, [state.data, teamId])
 
   if (state.loading) return (
     <div className="tcc-card">
@@ -76,17 +105,61 @@ export default function TeamClutchCard({ teamId, teamName, season, tricode }) {
         <span className="tcc-record-label">in {t.clutch_games} clutch games</span>
       </div>
 
-      <table className="tcc-table">
-        <tbody>
-          <tr><td>OFF</td><td>{t.off_rtg == null ? '—' : t.off_rtg.toFixed(1)}</td></tr>
-          <tr><td>DEF</td><td>{t.def_rtg == null ? '—' : t.def_rtg.toFixed(1)}</td></tr>
-          <tr><td>Pace</td><td>{t.pace == null ? '—' : t.pace.toFixed(1)}</td></tr>
-        </tbody>
-      </table>
+      {/* Percentile bars for OFF + DEF, plain row for Pace. Reuses the
+          .pctile-bar-* classes from PlayerProfile so colors match. */}
+      <div className="tcc-bars pctile-bars">
+        <PctileBarRow label="OFF" value={fmt(t.off_rtg)} pctile={pctiles.off} />
+        <PctileBarRow label="DEF" value={fmt(t.def_rtg)} pctile={pctiles.def} />
+        <div className="pctile-bar-row tcc-pace-row">
+          <div className="pctile-bar-label">Pace</div>
+          <div className="pctile-bar-track" />
+          <div className="pctile-bar-value">{fmt(t.pace)}</div>
+        </div>
+      </div>
 
-      <Link to={tricode ? `/${tricode}/lineups?section=clutch` : '/lineups'} className="tcc-link">See clutch lineups →</Link>
+      {tricode ? (
+        <Link to={`/${tricode}/lineups?section=clutch`} className="tcc-link">See clutch lineups →</Link>
+      ) : (
+        <Link to="/lineups" className="tcc-link">See clutch lineups →</Link>
+      )}
 
       <p className="tcc-footer">Last 5:00 of Q4/OT, margin within 5 points.</p>
     </div>
   )
+}
+
+function fmt(v) { return v == null ? '—' : v.toFixed(1) }
+
+function PctileBarRow({ label, value, pctile }) {
+  const bg = colorForPctile(pctile)
+  const widthPct = pctile == null ? 0 : pctile * 100
+  const dotLabel = pctile == null ? '—' : Math.round(pctile * 100)
+  return (
+    <div className="pctile-bar-row">
+      <div className="pctile-bar-label">{label}</div>
+      <div className="pctile-bar-track">
+        <div className="pctile-bar-fill" style={{ width: `${widthPct}%`, backgroundColor: bg }} />
+        {pctile != null && (
+          <div className="pctile-bar-dot" style={{ left: `${widthPct}%`, backgroundColor: bg }}>
+            {dotLabel}
+          </div>
+        )}
+      </div>
+      <div className="pctile-bar-value">{value}</div>
+    </div>
+  )
+}
+
+function colorForPctile(pctile) {
+  if (pctile == null) return 'transparent'
+  const BLUE = [63, 81, 181]
+  const MID  = [138, 130, 144]
+  const RED  = [200, 16, 46]
+  const [r1, g1, b1] = pctile <= 0.5 ? BLUE : MID
+  const [r2, g2, b2] = pctile <= 0.5 ? MID  : RED
+  const t = pctile <= 0.5 ? pctile * 2 : (pctile - 0.5) * 2
+  const r = Math.round(r1 + (r2 - r1) * t)
+  const g = Math.round(g1 + (g2 - g1) * t)
+  const b = Math.round(b1 + (b2 - b1) * t)
+  return `rgb(${r}, ${g}, ${b})`
 }
