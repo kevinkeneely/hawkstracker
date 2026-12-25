@@ -133,24 +133,25 @@ export default function TeamClutchCard({ teamId, teamName, season, tricode, stan
       <div className="tcc-bars pctile-bars">
         <PctileBarRow label="OFF" value={fmt(t.off_rtg)} pctile={pctiles.off} />
         <PctileBarRow label="DEF" value={fmt(t.def_rtg)} pctile={pctiles.def} />
-        {/* Pace row: label + value on top, dot-plot distribution below.
-            Pace isn't good/bad, so we show WHERE the team sits in the
-            league distribution instead of coloring it on a scale. */}
+        {/* Pace row: label | dot-plot distribution | value — all on one row,
+            matching the OFF/DEF layout. Pace isn't good/bad, so we show
+            WHERE the team sits in the league distribution instead of
+            coloring it on a scale. The DotPlot sits in the same grid cell
+            the bar track uses for OFF/DEF. */}
         <div className="pctile-bar-row tcc-pace-row">
           <div className="pctile-bar-label">Pace</div>
-          <div className="pctile-bar-track" />
+          <div className="tcc-pace-dotplot">
+            {paceData.values.length > 0 ? (
+              <DotPlot
+                values={paceData.values}
+                hawksId={String(teamId)}
+                hawksRank={paceData.rank}
+                format={(v) => v.toFixed(1)}
+              />
+            ) : null}
+          </div>
           <div className="pctile-bar-value">{fmt(t.pace)}</div>
         </div>
-        {paceData.values.length > 0 && (
-          <div className="tcc-pace-dotplot">
-            <DotPlot
-              values={paceData.values}
-              hawksId={String(teamId)}
-              hawksRank={paceData.rank}
-              format={(v) => v.toFixed(1)}
-            />
-          </div>
-        )}
       </div>
 
       {tricode ? (
