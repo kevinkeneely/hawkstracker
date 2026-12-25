@@ -9334,3 +9334,18 @@ body.light-mode .rapm-table th.rapm-col-name,
   .splits-chip-toggle { margin-left: 0; }
   .splits-page h2 { font-size: 18px; }
 }
+
+
+/* Dec 25: sortable period headers on the league Splits table. The
+   arrow indicator sits inline with the header text so column width
+   stays stable as you click between quarters. */
+.splits-table th.splits-sortable {
+  cursor: pointer;
+  user-select: none;
+}
+.splits-table th.splits-sortable:hover {
+  color: var(--accent, #C8102E);
+}
+.splits-table th.splits-sort-active {
+  color: var(--accent, #C8102E);
+}

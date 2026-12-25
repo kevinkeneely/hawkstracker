@@ -42,6 +42,11 @@ export default function SplitsPage({ season = '2026-27' }) {
   const [error, setError] = useState(null)
   const [activeStat, setActiveStat] = useState('net_rtg')
   const [showFactors, setShowFactors] = useState(false)
+  // Sort state: which column drives the row order. Default Q1 desc (so
+  // the "best Q1 teams" headline the table). Clicking any period header
+  // toggles direction; clicking a different header resets to desc.
+  const [sortBy, setSortBy] = useState('Q1')
+  const [sortDir, setSortDir] = useState('desc')
 
   useEffect(() => {
     if (!season) return
@@ -94,14 +99,39 @@ export default function SplitsPage({ season = '2026-27' }) {
 
   const statDef = [...BASIC_STATS, ...FACTOR_STATS].find((s) => s.id === activeStat)
   const sortedTeamIds = Object.keys(data.teams).sort((a, b) => {
-    // Sort by Q1 value of the active stat descending for a stable order
-    const av = data.teams[a].quarters.Q1?.[activeStat]
-    const bv = data.teams[b].quarters.Q1?.[activeStat]
+    // Pull the selected stat's value in the sort-by quarter for each team.
+    // Nulls always sort last regardless of direction.
+    const av = data.teams[a].quarters[sortBy]?.[activeStat]
+    const bv = data.teams[b].quarters[sortBy]?.[activeStat]
     if (av == null && bv == null) return 0
     if (av == null) return 1
     if (bv == null) return -1
-    return statDef?.direction === 'lower' ? av - bv : bv - av
+    // "Best" direction accounts for stats where lower is better (DEF, TOV%).
+    // Desc = best first; asc = worst first. When the stat's natural
+    // direction is "lower is better", flip the comparison so desc still
+    // means "best at top".
+    const lowerIsBetter = statDef?.direction === 'lower'
+    if (sortDir === 'desc') {
+      return lowerIsBetter ? av - bv : bv - av
+    } else {
+      return lowerIsBetter ? bv - av : av - bv
+    }
   })
+
+  // Header click handler — toggles direction if already on this column,
+  // otherwise jumps to that column with desc (best first).
+  const onHeaderClick = (q) => {
+    if (sortBy === q) {
+      setSortDir((d) => d === 'desc' ? 'asc' : 'desc')
+    } else {
+      setSortBy(q)
+      setSortDir('desc')
+    }
+  }
+  const sortArrow = (q) => {
+    if (sortBy !== q) return ''
+    return sortDir === 'desc' ? ' ▼' : ' ▲'
+  }
 
   return (
     <section className="splits-page">
@@ -146,7 +176,12 @@ export default function SplitsPage({ season = '2026-27' }) {
             <tr>
               <th className="splits-team-col">Team</th>
               {QUARTERS.map((q) => (
-                <th key={q}>{q}</th>
+                <th
+                  key={q}
+                  className={`splits-sortable ${sortBy === q ? 'splits-sort-active' : ''}`}
+                  onClick={() => onHeaderClick(q)}
+                  title={`Sort by ${q}`}
+                >{q}{sortArrow(q)}</th>
               ))}
             </tr>
           </thead>
