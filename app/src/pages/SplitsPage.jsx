@@ -30,6 +30,12 @@ const BASIC_STATS = [
   { id: 'def_rtg', label: 'DEF',  fmt: (v) => v == null ? '—' : v.toFixed(1), direction: 'lower' },
   { id: 'pace',    label: 'Pace', fmt: (v) => v == null ? '—' : v.toFixed(1), direction: 'neutral' },
 ]
+const SPLITS_SECTIONS = [
+  { id: 'quarters',  label: 'Per-Quarter' },
+  { id: 'clutch',    label: 'Clutch' },
+  { id: 'sequences', label: 'Event Sequences' },
+]
+
 const FACTOR_STATS = [
   { id: 'efg_pct',  label: 'eFG%',  fmt: (v) => v == null ? '—' : (v * 100).toFixed(1) + '%', direction: 'higher' },
   { id: 'tov_pct',  label: 'TOV%',  fmt: (v) => v == null ? '—' : (v * 100).toFixed(1) + '%', direction: 'lower' },
@@ -51,6 +57,16 @@ export default function SplitsPage({ season = '2026-27' }) {
   // Official NBA.com season team stats, keyed by team id as string.
   // Null while loading or if the file is unavailable.
   const [leagueTotals, setLeagueTotals] = useState(null)
+  // Sub-tab state — Per-Quarter | Clutch | Event Sequences.
+  // Lazy initializer reads ?section= from URL so the tab is bookmarkable.
+  const [section, setSection] = useState(() => {
+    if (typeof window === 'undefined') return 'quarters'
+    const q = new URLSearchParams(window.location.search).get('section')
+    return SPLITS_SECTIONS.some(s => s.id === q) ? q : 'quarters'
+  })
+  // Clutch data (loaded lazily when the Clutch sub-tab is visited).
+  const [clutchData, setClutchData] = useState(null)
+  const [clutchError, setClutchError] = useState(null)
 
   useEffect(() => {
     if (!season) return
@@ -85,6 +101,22 @@ export default function SplitsPage({ season = '2026-27' }) {
       .catch((e) => { if (!cancelled) setError(e.message) })
     return () => { cancelled = true }
   }, [season])
+
+  // Lazy-load clutch data on first visit to the Clutch sub-tab, or when
+  // the season changes. Gracefully falls back to an error message if the
+  // file isn't available for this season.
+  useEffect(() => {
+    if (section !== 'clutch' || !season || clutchData) return
+    let cancelled = false
+    fetch(`/team_clutch-${season}.json`)
+      .then(async (r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`)
+        return JSON.parse(await r.text())
+      })
+      .then((d) => { if (!cancelled) setClutchData(d) })
+      .catch((e) => { if (!cancelled) setClutchError(e.message) })
+    return () => { cancelled = true }
+  }, [section, season, clutchData])
 
   // Season totals: prefer the OFFICIAL NBA.com net_rating from
   // league_team_stats so this column matches the Team Stats dashboard
@@ -207,7 +239,37 @@ export default function SplitsPage({ season = '2026-27' }) {
 
   return (
     <section className="splits-page">
-      <h2>Splits — Per-Quarter</h2>
+      <h2>Splits</h2>
+
+      {/* Sub-tab nav — same pattern as Lineups page section toggle.
+          URL ?section= stays in sync so the tab is bookmarkable. */}
+      <div className="splits-section-toggle">
+        {SPLITS_SECTIONS.map((sec) => (
+          <button
+            key={sec.id}
+            type="button"
+            className={`splits-section-btn ${section === sec.id ? 'active' : ''}`}
+            onClick={() => {
+              setSection(sec.id)
+              const url = new URL(window.location.href)
+              url.searchParams.set('section', sec.id)
+              window.history.replaceState({}, '', url)
+            }}
+          >{sec.label}</button>
+        ))}
+      </div>
+
+      {section === 'sequences' && (
+        <div className="splits-placeholder">
+          <p className="muted">Event sequences — transition, fast break, second-chance, and more — coming soon. Pipeline data is already shipped (<code>team_sequences-{season}.json</code>); the UI is the next ship.</p>
+        </div>
+      )}
+
+      {section === 'clutch' && (
+        <ClutchLeagueView data={clutchData} error={clutchError} season={season} />
+      )}
+
+      {section === 'quarters' && <>
       <p className="muted splits-sub">
         How every team performs by quarter. Click a team for their full Four-Factors breakdown.
       </p>
@@ -308,7 +370,126 @@ export default function SplitsPage({ season = '2026-27' }) {
           </tbody>
         </table>
       </div>
+      </>}
     </section>
+  )
+}
+
+// ────────────────────────────────────────────────────────────────────
+// Clutch sub-view: 30-team league table with clutch NET / OFF / DEF /
+// Pace / W-L columns. Same table styling as per-quarter; sort state
+// local to this component so switching sub-tabs doesn't collide.
+function ClutchLeagueView({ data, error, season }) {
+  const [sortBy, setSortBy] = useState('net_rtg')
+  const [sortDir, setSortDir] = useState('desc')
+
+  // Stats shown as table columns. direction drives rank color: higher
+  // better (green at top) vs lower better (DEF). W-L shown as text
+  // without ranking.
+  const COLS = [
+    { id: 'net_rtg', label: 'NET',  fmt: (v) => v == null ? '—' : (v > 0 ? '+' : '') + v.toFixed(1), direction: 'higher' },
+    { id: 'off_rtg', label: 'OFF',  fmt: (v) => v == null ? '—' : v.toFixed(1),                     direction: 'higher' },
+    { id: 'def_rtg', label: 'DEF',  fmt: (v) => v == null ? '—' : v.toFixed(1),                     direction: 'lower' },
+    { id: 'pace',    label: 'Pace', fmt: (v) => v == null ? '—' : v.toFixed(1),                     direction: 'neutral' },
+    { id: 'record',  label: 'W-L',  fmt: (t) => `${t.clutch_wins}-${t.clutch_losses}`,              direction: 'none' },
+  ]
+
+  // Per-column ranks across the league. {colId: Map<team_id, {rank, total}>}
+  const ranks = useMemo(() => {
+    if (!data?.teams) return {}
+    const out = {}
+    for (const col of COLS) {
+      if (col.direction === 'none' || col.direction === 'neutral') continue
+      const entries = Object.entries(data.teams)
+        .map(([tid, t]) => ({ tid, v: t[col.id] }))
+        .filter((e) => e.v != null)
+      entries.sort((a, b) => col.direction === 'lower' ? a.v - b.v : b.v - a.v)
+      const map = {}
+      entries.forEach((e, i) => { map[e.tid] = { rank: i + 1, total: entries.length } })
+      out[col.id] = map
+    }
+    return out
+  }, [data])
+
+  if (error) return <p className="muted">Clutch stats aren't available for the {season} season.</p>
+  if (!data) return <p className="muted">Loading clutch stats…</p>
+
+  const sortedTeamIds = Object.keys(data.teams).sort((a, b) => {
+    const ta = data.teams[a], tb = data.teams[b]
+    if (sortBy === 'record') {
+      const av = ta.clutch_wins - ta.clutch_losses
+      const bv = tb.clutch_wins - tb.clutch_losses
+      return sortDir === 'desc' ? bv - av : av - bv
+    }
+    const av = ta[sortBy], bv = tb[sortBy]
+    if (av == null && bv == null) return 0
+    if (av == null) return 1
+    if (bv == null) return -1
+    const col = COLS.find((c) => c.id === sortBy)
+    const lowerIsBetter = col?.direction === 'lower'
+    if (sortDir === 'desc') return lowerIsBetter ? av - bv : bv - av
+    return lowerIsBetter ? bv - av : av - bv
+  })
+
+  const onHeaderClick = (id) => {
+    if (sortBy === id) setSortDir((d) => d === 'desc' ? 'asc' : 'desc')
+    else { setSortBy(id); setSortDir('desc') }
+  }
+  const sortArrow = (id) => sortBy !== id ? '' : (sortDir === 'desc' ? ' ▼' : ' ▲')
+
+  return (
+    <>
+      <p className="muted splits-sub">
+        NBA-standard clutch (last 5:00 of Q4/OT, margin ≤ 5). Click a team for their full clutch breakdown on the team home page.
+      </p>
+      <div className="table-wrap splits-table-wrap">
+        <table className="splits-table">
+          <thead>
+            <tr>
+              <th className="splits-team-col">Team</th>
+              {COLS.map((c) => (
+                <th
+                  key={c.id}
+                  className={`splits-sortable ${sortBy === c.id ? 'splits-sort-active' : ''}`}
+                  onClick={() => onHeaderClick(c.id)}
+                  title={`Sort by ${c.label}`}
+                >{c.label}{sortArrow(c.id)}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {sortedTeamIds.map((tid) => {
+              const team = data.teams[tid]
+              const tri = TEAM_ID_TO_TRICODE[tid] || tid
+              return (
+                <tr key={tid}>
+                  <td className="splits-team-col">
+                    <Link to={`/${tri}`} className="splits-team-link">{tri}</Link>
+                  </td>
+                  {COLS.map((c) => {
+                    const val = c.id === 'record' ? team : team[c.id]
+                    const rankInfo = ranks[c.id]?.[tid]
+                    const pillClass = c.direction === 'none'
+                      ? ''
+                      : c.direction === 'neutral'
+                        ? 'ts-value-mid'
+                        : rankClass(rankInfo?.rank, rankInfo?.total)
+                    return (
+                      <td key={c.id}>
+                        <span className={`splits-pill ${pillClass}`}>{c.fmt(val)}</span>
+                        {rankInfo && (
+                          <span className="splits-rank-badge">#{rankInfo.rank}</span>
+                        )}
+                      </td>
+                    )
+                  })}
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
+    </>
   )
 }
 

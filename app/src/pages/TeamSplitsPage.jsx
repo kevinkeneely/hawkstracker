@@ -17,6 +17,12 @@ import { TRICODE_TO_TEAM_ID } from '../lib/teamIds'
  */
 const QUARTERS = ['Q1', 'Q2', 'Q3', 'Q4', 'OT']
 
+const SPLITS_SECTIONS = [
+  { id: 'quarters',  label: 'Per-Quarter' },
+  { id: 'clutch',    label: 'Clutch' },
+  { id: 'sequences', label: 'Event Sequences' },
+]
+
 const STAT_ROWS = [
   // direction: 'higher' = higher-is-better, 'lower' = lower-is-better
   // (DEF, TOV% — invert the rank scale), 'neutral' = no good/bad direction
@@ -37,6 +43,13 @@ export default function TeamSplitsPage({ season = '2026-27' }) {
   const teamId = TRICODE_TO_TEAM_ID[upper]
   const [data, setData] = useState(null)
   const [error, setError] = useState(null)
+  const [section, setSection] = useState(() => {
+    if (typeof window === 'undefined') return 'quarters'
+    const q = new URLSearchParams(window.location.search).get('section')
+    return SPLITS_SECTIONS.some(s => s.id === q) ? q : 'quarters'
+  })
+  const [clutchData, setClutchData] = useState(null)
+  const [clutchError, setClutchError] = useState(null)
 
   useEffect(() => {
     if (!season) return
@@ -52,6 +65,19 @@ export default function TeamSplitsPage({ season = '2026-27' }) {
       .catch((e) => { if (!cancelled) setError(e.message) })
     return () => { cancelled = true }
   }, [season])
+
+  useEffect(() => {
+    if (section !== 'clutch' || !season || clutchData) return
+    let cancelled = false
+    fetch(`/team_clutch-${season}.json`)
+      .then(async (r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`)
+        return JSON.parse(await r.text())
+      })
+      .then((d) => { if (!cancelled) setClutchData(d) })
+      .catch((e) => { if (!cancelled) setClutchError(e.message) })
+    return () => { cancelled = true }
+  }, [section, season, clutchData])
 
   const team = data?.teams?.[String(teamId)]
 
@@ -97,12 +123,42 @@ export default function TeamSplitsPage({ season = '2026-27' }) {
     </section>
   )
 
+  const onSectionClick = (id) => {
+    setSection(id)
+    const url = new URL(window.location.href)
+    url.searchParams.set('section', id)
+    window.history.replaceState({}, '', url)
+  }
+
   return (
     <section className="splits-page">
       <div className="splits-breadcrumb">
-        <Link to="/splits" className="splits-back-link">← Back to all teams</Link>
+        <Link to={`/splits?section=${section}`} className="splits-back-link">← Back to all teams</Link>
       </div>
-      <h2>{upper} — Per-Quarter Splits</h2>
+      <h2>{upper} — Splits</h2>
+
+      <div className="splits-section-toggle">
+        {SPLITS_SECTIONS.map((sec) => (
+          <button
+            key={sec.id}
+            type="button"
+            className={`splits-section-btn ${section === sec.id ? 'active' : ''}`}
+            onClick={() => onSectionClick(sec.id)}
+          >{sec.label}</button>
+        ))}
+      </div>
+
+      {section === 'sequences' && (
+        <div className="splits-placeholder">
+          <p className="muted">Event sequences — transition, fast break, second-chance, and more — coming soon. Pipeline data is already shipped; the UI is the next ship.</p>
+        </div>
+      )}
+
+      {section === 'clutch' && (
+        <TeamClutchDetail tricode={upper} teamId={teamId} data={clutchData} error={clutchError} season={season} />
+      )}
+
+      {section === 'quarters' && <>
       <p className="muted splits-sub">
         Across {team.games} games this season. Rank badge on the NET row shows league position (1 = best in that quarter).
       </p>
@@ -150,8 +206,91 @@ export default function TeamSplitsPage({ season = '2026-27' }) {
         OT combines all overtime periods across the {team.quarters.OT?.games_with_ot ?? 0} games that reached one.
         Pace is possessions per 48 min of game time, computed from real elapsed seconds in each period.
       </p>
+      </>}
     </section>
   )
+}
+
+// ────────────────────────────────────────────────────────────────────
+// Team detail Clutch sub-view: this team's clutch numbers at full detail.
+// Mirrors the TeamClutchCard layout but larger — big NET + rank, record,
+// OFF/DEF/Pace with rank-colored pills, plus total clutch minutes.
+function TeamClutchDetail({ tricode, teamId, data, error, season }) {
+  if (error) return <p className="muted">Clutch stats aren't available for the {season} season.</p>
+  if (!data) return <p className="muted">Loading clutch stats…</p>
+  const t = data.teams?.[String(teamId)]
+  if (!t || !t.clutch_games) return <p className="muted">{tricode} hasn't hit the clutch window yet this season.</p>
+
+  const nClutch = Object.values(data.teams).filter((x) => x.clutch_games > 0).length
+  const offRank = rankTeams(data.teams, 'off_rtg', false)[String(teamId)]
+  const defRank = rankTeams(data.teams, 'def_rtg', true)[String(teamId)]
+
+  const signedNet = (t.net_rtg > 0 ? '+' : '') + t.net_rtg.toFixed(1)
+  const netPill = rankClass(t.net_rank, nClutch)
+
+  return (
+    <>
+      <p className="muted splits-sub">
+        NBA-standard clutch: last 5:00 of Q4/OT with the margin within 5 points. {t.clutch_games} games this season ({t.clutch_wins}-{t.clutch_losses}).
+      </p>
+      <div className="tcd-hero">
+        <div>
+          <div className="tcd-eyebrow">Clutch NET</div>
+          <div className={`tcd-value ${netPill}`}>{signedNet}</div>
+          <div className="tcd-sub">#{t.net_rank} of {nClutch}</div>
+        </div>
+        <div>
+          <div className="tcd-eyebrow">Record</div>
+          <div className="tcd-value">{t.clutch_wins}-{t.clutch_losses}</div>
+          <div className="tcd-sub">in {t.clutch_games} games</div>
+        </div>
+        <div>
+          <div className="tcd-eyebrow">Clutch Min</div>
+          <div className="tcd-value">{t.clutch_min?.toFixed?.(1) ?? '—'}</div>
+          <div className="tcd-sub">total</div>
+        </div>
+      </div>
+
+      <div className="table-wrap splits-table-wrap">
+        <table className="splits-table splits-team-table">
+          <thead>
+            <tr>
+              <th className="splits-stat-col">Stat</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td className="splits-stat-col">OFF</td>
+              <td>
+                <span className={`splits-pill ${rankClass(offRank?.rank, offRank?.total)}`}>{t.off_rtg?.toFixed?.(1) ?? '—'}</span>
+                {offRank && <span className="splits-rank-badge">#{offRank.rank}</span>}
+              </td></tr>
+            <tr><td className="splits-stat-col">DEF</td>
+              <td>
+                <span className={`splits-pill ${rankClass(defRank?.rank, defRank?.total)}`}>{t.def_rtg?.toFixed?.(1) ?? '—'}</span>
+                {defRank && <span className="splits-rank-badge">#{defRank.rank}</span>}
+              </td></tr>
+            <tr><td className="splits-stat-col">Pace</td>
+              <td>
+                <span className="splits-pill ts-value-mid">{t.pace?.toFixed?.(1) ?? '—'}</span>
+              </td></tr>
+          </tbody>
+        </table>
+      </div>
+    </>
+  )
+}
+
+// Rank all teams on a given field. Returns {team_id: {rank, total}}.
+// lowerIsBetter inverts (used for DEF).
+function rankTeams(teams, field, lowerIsBetter) {
+  const entries = Object.entries(teams)
+    .filter(([, t]) => t.clutch_games > 0 && t[field] != null)
+    .map(([tid, t]) => ({ tid, v: t[field] }))
+  entries.sort((a, b) => lowerIsBetter ? a.v - b.v : b.v - a.v)
+  const out = {}
+  entries.forEach((e, i) => { out[e.tid] = { rank: i + 1, total: entries.length } })
+  return out
 }
 
 // Rank thresholds scale with the pool size so OT (fewer teams with data)

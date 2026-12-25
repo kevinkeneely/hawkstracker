@@ -9395,3 +9395,72 @@ body.light-mode .rapm-table th.rapm-col-name,
 .splits-table:not(.splits-team-table) th.splits-team-col {
   background: var(--code-bg);
 }
+
+/* ─────────────── Splits sub-tab toggle + related (Dec 25 PM) ────────
+   Sub-tab navigation on both the league /splits page and the team
+   detail /:tricode/splits page. Matches the Lineups page section
+   toggle visual style — pill buttons with an active state. */
+.splits-section-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 20px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+}
+.splits-section-btn {
+  padding: 8px 16px;
+  background: var(--social-bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-h);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.1s, border-color 0.1s;
+}
+.splits-section-btn:hover { background: var(--code-bg); }
+.splits-section-btn.active {
+  background: var(--accent, #C8102E);
+  border-color: var(--accent, #C8102E);
+  color: #fff;
+}
+
+.splits-placeholder {
+  padding: 24px 0;
+  text-align: center;
+}
+
+/* Team detail Clutch sub-view — hero row of three big numbers above
+   the OFF/DEF/Pace table. Lean and centered on mobile, three-across on
+   desktop. Values reuse the .ts-value-* pill classes for coloring. */
+.tcd-hero {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 16px 0 24px;
+  text-align: center;
+}
+.tcd-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.tcd-value {
+  font-family: var(--mono);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 4px 0;
+  color: var(--text-h);
+}
+.tcd-sub {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+@media (max-width: 640px) {
+  .tcd-hero { grid-template-columns: 1fr; gap: 10px; }
+  .tcd-value { font-size: 1.6rem; }
+}
