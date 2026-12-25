@@ -48,44 +48,78 @@ export default function SplitsPage({ season = '2026-27' }) {
   // sortBy: 'TOTAL' for the season-NET column, otherwise a period id (Q1..OT)
   const [sortBy, setSortBy] = useState('TOTAL')
   const [sortDir, setSortDir] = useState('desc')
+  // Official NBA.com season team stats, keyed by team id as string.
+  // Null while loading or if the file is unavailable.
+  const [leagueTotals, setLeagueTotals] = useState(null)
 
   useEffect(() => {
     if (!season) return
     let cancelled = false
-    setData(null); setError(null)
-    fetch(`/team_quarters-${season}.json`)
-      .then(async (r) => {
+    setData(null); setError(null); setLeagueTotals(null)
+    // Fetch both the quarter splits (PBP-derived) and the official
+    // league team stats (NBA.com totals) in parallel. The NET total
+    // column on this page reads the OFFICIAL value from league_team_stats
+    // — matches the Team Stats dashboard, Efficiency Map tooltip, and the
+    // rest of the site. The per-quarter columns stay PBP-derived because
+    // NBA.com doesn't publish per-quarter ratings.
+    Promise.all([
+      fetch(`/team_quarters-${season}.json`).then(async (r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`)
         const text = await r.text()
         try { return JSON.parse(text) } catch { throw new Error('NOT_JSON') }
+      }),
+      fetch(`/league_team_stats-${season}.json`).then(async (r) => {
+        if (!r.ok) return null  // graceful — total column falls back to PBP-derived
+        try { return JSON.parse(await r.text()) } catch { return null }
+      }),
+    ])
+      .then(([q, lts]) => {
+        if (cancelled) return
+        setData(q)
+        if (lts?.teams) {
+          const map = {}
+          for (const t of lts.teams) map[String(t.id)] = t
+          setLeagueTotals(map)
+        }
       })
-      .then((d) => { if (!cancelled) setData(d) })
       .catch((e) => { if (!cancelled) setError(e.message) })
     return () => { cancelled = true }
   }, [season])
 
-  // Season totals: sum per-quarter pts/possessions for each team to derive
-  // the full-season OFF/DEF/NET. These numbers approximate the "raw" season
-  // ratings (some pre-period events get excluded by the quarter bucketing)
-  // but match to within a tenth of a point. Exposed as the NET total column
-  // so you can see the headline alongside the quarter-by-quarter split.
+  // Season totals: prefer the OFFICIAL NBA.com net_rating from
+  // league_team_stats so this column matches the Team Stats dashboard
+  // and the rest of the site. Fall back to PBP-derived sums (same
+  // formula as the per-quarter cells) only if league_team_stats isn't
+  // available — the numbers differ by ~0.2-0.4 from the official figures
+  // because PBP possession counts and rebound O/D attribution don't
+  // match NBA.com's summary endpoint exactly.
   const totals = useMemo(() => {
     if (!data?.teams) return {}
     const out = {}
     for (const [tid, team] of Object.entries(data.teams)) {
-      let pf = 0, pa = 0, po = 0, pd = 0
-      for (const q of QUARTERS) {
-        const e = team.quarters[q]
-        if (!e) continue
-        pf += e.pts_for || 0
-        pa += e.pts_against || 0
-        po += e.poss_off || 0
-        pd += e.poss_def || 0
+      const official = leagueTotals?.[tid]
+      if (official && official.net_rating != null) {
+        out[tid] = {
+          off_rtg: official.off_rating,
+          def_rtg: official.def_rating,
+          net_rtg: official.net_rating,
+        }
+      } else {
+        // PBP fallback — same math as before
+        let pf = 0, pa = 0, po = 0, pd = 0
+        for (const q of QUARTERS) {
+          const e = team.quarters[q]
+          if (!e) continue
+          pf += e.pts_for || 0
+          pa += e.pts_against || 0
+          po += e.poss_off || 0
+          pd += e.poss_def || 0
+        }
+        const off = po > 0 ? (pf / po) * 100 : null
+        const def = pd > 0 ? (pa / pd) * 100 : null
+        const net = (off != null && def != null) ? off - def : null
+        out[tid] = { off_rtg: off, def_rtg: def, net_rtg: net }
       }
-      const off = po > 0 ? (pf / po) * 100 : null
-      const def = pd > 0 ? (pa / pd) * 100 : null
-      const net = (off != null && def != null) ? off - def : null
-      out[tid] = { off_rtg: off, def_rtg: def, net_rtg: net }
     }
     // Rank by net desc (1 = best)
     const ranked = Object.entries(out)
@@ -93,7 +127,7 @@ export default function SplitsPage({ season = '2026-27' }) {
       .sort((a, b) => b[1].net_rtg - a[1].net_rtg)
     ranked.forEach(([tid], i) => { out[tid].rank = i + 1 })
     return out
-  }, [data])
+  }, [data, leagueTotals])
 
   // Compute per-quarter league rank for the selected stat so non-NET
   // stats can also show a rank badge if we want to later. Only used for
