@@ -7,6 +7,7 @@ import PointDifferentialChart from '../components/PointDifferentialChart'
 import RollingPowerRating from '../components/RollingPowerRating'
 import TeamPicker from '../components/TeamPicker'
 import MatchupPreview from '../components/MatchupPreview'
+import TeamClutchCard from '../components/TeamClutchCard'
 
 /**
  * TeamHomePage — identical layout to the Hawks `/` home page, but for any
@@ -87,6 +88,9 @@ export default function TeamHomePage({ teamData, standingsData, season, isCurren
             <MatchupPreview teamId={team.id} />
           </section>
         )}
+        <section className="home-clutch" style={{ minWidth: 0, maxWidth: '100%', overflowX: 'hidden' }}>
+          <TeamClutchCard teamId={team.id} teamName={standingsRow.name} season={season} />
+        </section>
       </div>
 
       {/* Row 2: KPI tiles (2×4) + Cumulative point differential. */}

@@ -8961,3 +8961,108 @@ body.light-mode .rapm-table th.rapm-col-name,
   opacity: 0.55;
   font-style: italic;
 }
+
+/* ---- Team Clutch Card (Dec 25, 2026) ---------------------------------
+   Phase 2 ship 3 UI: compact widget on TeamHomePage's first row alongside
+   RollingPowerRating + MatchupPreview. Visual language mirrors the
+   mp-* classes on MatchupPreview so the row reads as a coherent set. */
+.tcc-card {
+  background: var(--card-bg, var(--bg-elev, #1a1a1a));
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+  min-width: 0;
+}
+.tcc-head { display: flex; flex-direction: column; gap: 0.1rem; }
+.tcc-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.tcc-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-h, var(--text));
+}
+.tcc-headline {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+.tcc-net {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.tcc-net-good { color: #4C9A4C; }
+.tcc-net-bad  { color: #C8102E; }
+.tcc-rank {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+.tcc-record {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.tcc-record-val {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-h, var(--text));
+}
+.tcc-record-label {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+.tcc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.tcc-table td {
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border, #333);
+}
+.tcc-table td:first-child {
+  font-weight: 600;
+  color: var(--text-dim);
+}
+.tcc-table td:last-child {
+  text-align: right;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-h, var(--text));
+}
+.tcc-table tr:last-child td { border-bottom: none; }
+.tcc-link {
+  font-size: 0.9rem;
+  color: var(--accent, #C8102E);
+  text-decoration: none;
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+.tcc-link:hover { text-decoration: underline; }
+.tcc-footer {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  margin: 0;
+  font-style: italic;
+}
+.tcc-empty {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  margin: 0;
+}
