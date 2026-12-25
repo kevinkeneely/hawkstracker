@@ -9013,6 +9013,7 @@ body.light-mode .rapm-table th.rapm-col-name,
 .tcc-headline {
   display: flex;
   align-items: baseline;
+  justify-content: center;
   gap: 0.75rem;
   margin-top: 0.25rem;
 }
@@ -9033,6 +9034,7 @@ body.light-mode .rapm-table th.rapm-col-name,
 .tcc-record {
   display: flex;
   align-items: baseline;
+  justify-content: center;
   gap: 0.5rem;
 }
 .tcc-record-val {
