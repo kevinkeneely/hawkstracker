@@ -9177,3 +9177,21 @@ body.light-mode .rapm-table th.rapm-col-name,
   text-decoration: none;
 }
 .tem-touch-card-link:hover { text-decoration: underline; }
+
+
+/* Dec 25: Standings page Clutch column. Pill renders inline so it
+   doesn't stretch the cell; uses the shared .ts-value-good/mid/bad
+   classes for green/gray/red by clutch rank. Hidden on narrow
+   viewports (standings is already dense on mobile — Decision 4). */
+.standings-clutch-pill {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  min-width: 48px;
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .standings-table .standings-clutch-col { display: none; }
+}
