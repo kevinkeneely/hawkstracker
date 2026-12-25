@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import DotPlot from './DotPlot'
 
 /**
  * TeamClutchCard — team-level clutch summary widget for TeamHomePage.
@@ -18,7 +19,7 @@ import { Link } from 'react-router-dom'
  * time isn't inherently good or bad). Percentiles computed inline from
  * all 30 teams in the same file, so no extra fetch.
  */
-export default function TeamClutchCard({ teamId, teamName, season, tricode }) {
+export default function TeamClutchCard({ teamId, teamName, season, tricode, standings }) {
   const [state, setState] = useState({ loading: true, data: null, error: null })
 
   useEffect(() => {
@@ -63,6 +64,28 @@ export default function TeamClutchCard({ teamId, teamName, season, tricode }) {
       def: 1 - rank(me.def_rtg, 'def_rtg'),
     }
   }, [state.data, teamId])
+
+  // Pace distribution — build dot-plot inputs from all 30 teams' clutch
+  // pace. Ranked 1 = fastest, 30 = slowest (standard basketball convention).
+  // Uses the standings prop to resolve team_id → display name for the
+  // DotPlot tooltips; falls back to the id as the name if standings is
+  // missing (keeps the card usable without that prop).
+  const paceData = useMemo(() => {
+    if (!state.data?.teams) return { values: [], rank: null }
+    const nameFor = (id) => {
+      if (!standings) return String(id)
+      const all = [...(standings.east || []), ...(standings.west || [])]
+      const row = all.find((t) => String(t.team_id) === String(id))
+      return row?.name || row?.abbr || String(id)
+    }
+    const values = Object.entries(state.data.teams)
+      .filter(([, t]) => t.clutch_games > 0 && t.pace != null)
+      .map(([id, t]) => ({ id: String(id), name: nameFor(id), value: t.pace }))
+    // Rank 1 = fastest; sort desc by pace
+    const sorted = [...values].sort((a, b) => b.value - a.value)
+    const rank = sorted.findIndex((v) => v.id === String(teamId)) + 1
+    return { values, rank: rank || null }
+  }, [state.data, teamId, standings])
 
   if (state.loading) return (
     <div className="tcc-card">
@@ -110,11 +133,24 @@ export default function TeamClutchCard({ teamId, teamName, season, tricode }) {
       <div className="tcc-bars pctile-bars">
         <PctileBarRow label="OFF" value={fmt(t.off_rtg)} pctile={pctiles.off} />
         <PctileBarRow label="DEF" value={fmt(t.def_rtg)} pctile={pctiles.def} />
+        {/* Pace row: label + value on top, dot-plot distribution below.
+            Pace isn't good/bad, so we show WHERE the team sits in the
+            league distribution instead of coloring it on a scale. */}
         <div className="pctile-bar-row tcc-pace-row">
           <div className="pctile-bar-label">Pace</div>
           <div className="pctile-bar-track" />
           <div className="pctile-bar-value">{fmt(t.pace)}</div>
         </div>
+        {paceData.values.length > 0 && (
+          <div className="tcc-pace-dotplot">
+            <DotPlot
+              values={paceData.values}
+              hawksId={String(teamId)}
+              hawksRank={paceData.rank}
+              format={(v) => v.toFixed(1)}
+            />
+          </div>
+        )}
       </div>
 
       {tricode ? (
