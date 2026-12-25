@@ -9118,8 +9118,7 @@ body.light-mode .rapm-table th.rapm-col-name,
   text-align: center;
   padding: 2px 6px;
   border-radius: 6px;
-  color: var(--text-h);
-  background: var(--code-bg);
+  /* NO color/background here — the .ts-value-good/mid/bad class applied
+     alongside provides those. Defaulting them here would override the
+     pill classes due to equal specificity + later-wins ordering. */
 }
-/* .ts-value-good / .ts-value-mid / .ts-value-bad classes applied on top
-   provide the green / gray / red pill backgrounds — already defined. */
