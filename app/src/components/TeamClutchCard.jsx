@@ -9,15 +9,16 @@ import DotPlot from './DotPlot'
  * Reads app/public/team_clutch-<SEASON>.json and renders a compact card:
  *   - Headline: NET rating + "#N of 30" league rank badge (centered)
  *   - Record: clutch W-L (centered)
- *   - Percentile bars: OFF / DEF (colored red→mid→blue vs league), Pace (plain)
+ *   - Distribution rows (OFF / DEF / Pace): label + 30-team DotPlot with
+ *     this team's dot highlighted, plus a pill-colored value matching
+ *     TeamStats' rank-pill treatment (green=top10, gray=mid, red=bottom10).
  *   - Link: "See clutch lineups →" routing to /{tricode}/lineups?section=clutch
  *   - Footer: clutch definition
  *
- * Dec 25, 2026: added percentile bar treatment to OFF + DEF rows,
- * matching the PlayerProfile .pctile-bar-row component. Pace stays
- * uncolored — it's descriptive, not evaluative (fast vs slow in clutch
- * time isn't inherently good or bad). Percentiles computed inline from
- * all 30 teams in the same file, so no extra fetch.
+ * Dec 25, 2026: converted OFF and DEF rows from percentile bars to dot
+ * plots (same component as Pace) for visual consistency across the card.
+ * DotPlot's highlighted dot is always the brand red circle — the per-stat
+ * goodness signal is now carried by the value pill, not the dot color.
  */
 export default function TeamClutchCard({ teamId, teamName, season, tricode, standings }) {
   const [state, setState] = useState({ loading: true, data: null, error: null })
@@ -36,55 +37,37 @@ export default function TeamClutchCard({ teamId, teamName, season, tricode, stan
     return () => { cancelled = true }
   }, [teamId, season])
 
-  // Compute percentiles (0..1) for OFF and DEF across all 30 teams.
-  // Using rank-based percentiles (fraction of teams a given team is better
-  // than) — more stable than value-based when distributions cluster, and
-  // matches how PlayerStatsTable derives its pctile cells. For OFF, higher
-  // rating = higher percentile; for DEF, the invert flag flips the color
-  // scale so a LOW DEF rating (elite) gets the "good" (red) end.
-  const pctiles = useMemo(() => {
-    if (!state.data?.teams) return { off: null, def: null }
-    const teams = Object.values(state.data.teams).filter(
-      (t) => t.clutch_games > 0 && t.off_rtg != null && t.def_rtg != null
-    )
-    if (teams.length === 0) return { off: null, def: null }
-    const me = state.data.teams[String(teamId)]
-    if (!me) return { off: null, def: null }
-
-    // rank percentile = count below / (n - 1), so best = 1.0, worst = 0.0
-    const rank = (val, key) => {
-      const sorted = teams.map((t) => t[key]).sort((a, b) => a - b)
-      const below = sorted.filter((v) => v < val).length
-      return teams.length > 1 ? below / (teams.length - 1) : 0.5
-    }
-    return {
-      off: rank(me.off_rtg, 'off_rtg'),
-      // For DEF, LOWER is better — compute as rank among (-def_rtg) so a
-      // team with the lowest DEF gets pctile=1.0 (elite).
-      def: 1 - rank(me.def_rtg, 'def_rtg'),
-    }
-  }, [state.data, teamId])
-
-  // Pace distribution — build dot-plot inputs from all 30 teams' clutch
-  // pace. Ranked 1 = fastest, 30 = slowest (standard basketball convention).
-  // Uses the standings prop to resolve team_id → display name for the
-  // DotPlot tooltips; falls back to the id as the name if standings is
-  // missing (keeps the card usable without that prop).
-  const paceData = useMemo(() => {
-    if (!state.data?.teams) return { values: [], rank: null }
+  // Per-stat distribution + rank. Builds a {values, rank} pair for each
+  // of OFF / DEF / Pace: values is the [{id, name, value}] array the
+  // DotPlot expects; rank is this team's 1-indexed position where
+  //   OFF: 1 = highest OFF rtg (good)
+  //   DEF: 1 = LOWEST DEF rtg (good — invert via desc sort on -value)
+  //   PACE: 1 = fastest (no good/bad connotation, just position)
+  // Uses standings to look up team names for the DotPlot hover tooltips.
+  const dists = useMemo(() => {
+    if (!state.data?.teams) return null
     const nameFor = (id) => {
       if (!standings) return String(id)
       const all = [...(standings.east || []), ...(standings.west || [])]
       const row = all.find((t) => String(t.team_id) === String(id))
       return row?.name || row?.abbr || String(id)
     }
-    const values = Object.entries(state.data.teams)
-      .filter(([, t]) => t.clutch_games > 0 && t.pace != null)
-      .map(([id, t]) => ({ id: String(id), name: nameFor(id), value: t.pace }))
-    // Rank 1 = fastest; sort desc by pace
-    const sorted = [...values].sort((a, b) => b.value - a.value)
-    const rank = sorted.findIndex((v) => v.id === String(teamId)) + 1
-    return { values, rank: rank || null }
+    const build = (field, lowerIsBetter = false) => {
+      const values = Object.entries(state.data.teams)
+        .filter(([, t]) => t.clutch_games > 0 && t[field] != null)
+        .map(([id, t]) => ({ id: String(id), name: nameFor(id), value: t[field] }))
+      // Rank 1 = best: for OFF/Pace that's max first, for DEF that's min first
+      const sorted = [...values].sort((a, b) =>
+        lowerIsBetter ? a.value - b.value : b.value - a.value
+      )
+      const rank = sorted.findIndex((v) => v.id === String(teamId)) + 1
+      return { values, rank: rank || null }
+    }
+    return {
+      off:  build('off_rtg'),
+      def:  build('def_rtg', true),   // lower def rtg = better
+      pace: build('pace'),
+    }
   }, [state.data, teamId, standings])
 
   if (state.loading) return (
@@ -128,31 +111,18 @@ export default function TeamClutchCard({ teamId, teamName, season, tricode, stan
         <span className="tcc-record-label">in {t.clutch_games} clutch games</span>
       </div>
 
-      {/* Percentile bars for OFF + DEF, plain row for Pace. Reuses the
-          .pctile-bar-* classes from PlayerProfile so colors match. */}
-      <div className="tcc-bars pctile-bars">
-        <PctileBarRow label="OFF" value={fmt(t.off_rtg)} pctile={pctiles.off} />
-        <PctileBarRow label="DEF" value={fmt(t.def_rtg)} pctile={pctiles.def} />
-        {/* Pace row: label | dot-plot distribution | value — all on one row,
-            matching the OFF/DEF layout. Pace isn't good/bad, so we show
-            WHERE the team sits in the league distribution instead of
-            coloring it on a scale. The DotPlot sits in the same grid cell
-            the bar track uses for OFF/DEF. */}
-        <div className="pctile-bar-row tcc-pace-row">
-          <div className="pctile-bar-label">Pace</div>
-          <div className="tcc-pace-dotplot">
-            {paceData.values.length > 0 ? (
-              <DotPlot
-                values={paceData.values}
-                hawksId={String(teamId)}
-                hawksRank={paceData.rank}
-                format={(v) => v.toFixed(1)}
-              />
-            ) : null}
-          </div>
-          <div className="pctile-bar-value">{fmt(t.pace)}</div>
+      {/* Distribution rows — all three stats use the same DotPlot component
+          so the visual vocabulary is uniform. Per-stat goodness is carried
+          by the value pill class (green/gray/red) via rankTextClass().
+          Pace stays neutral (always mid) because fast/slow isn't a value
+          judgment in clutch time. */}
+      {dists && (
+        <div className="tcc-dists">
+          <DistRow label="OFF" value={fmt(t.off_rtg)} data={dists.off}  teamId={teamId} rankClass={rankTextClass(dists.off.rank)} />
+          <DistRow label="DEF" value={fmt(t.def_rtg)} data={dists.def}  teamId={teamId} rankClass={rankTextClass(dists.def.rank)} />
+          <DistRow label="Pace" value={fmt(t.pace)}   data={dists.pace} teamId={teamId} rankClass="ts-value-mid" />
         </div>
-      </div>
+      )}
 
       {tricode ? (
         <Link to={`/${tricode}/lineups?section=clutch`} className="tcc-link">See clutch lineups →</Link>
@@ -167,36 +137,30 @@ export default function TeamClutchCard({ teamId, teamName, season, tricode, stan
 
 function fmt(v) { return v == null ? '—' : v.toFixed(1) }
 
-function PctileBarRow({ label, value, pctile }) {
-  const bg = colorForPctile(pctile)
-  const widthPct = pctile == null ? 0 : pctile * 100
-  const dotLabel = pctile == null ? '—' : Math.round(pctile * 100)
-  return (
-    <div className="pctile-bar-row">
-      <div className="pctile-bar-label">{label}</div>
-      <div className="pctile-bar-track">
-        <div className="pctile-bar-fill" style={{ width: `${widthPct}%`, backgroundColor: bg }} />
-        {pctile != null && (
-          <div className="pctile-bar-dot" style={{ left: `${widthPct}%`, backgroundColor: bg }}>
-            {dotLabel}
-          </div>
-        )}
-      </div>
-      <div className="pctile-bar-value">{value}</div>
-    </div>
-  )
+// Mirror of rankClass() from TeamStats.jsx / HeaderStats.jsx so the pill
+// colors on the Clutch card values match the rest of the site exactly.
+function rankTextClass(rank) {
+  if (rank == null) return ''
+  if (rank <= 10) return 'ts-value-good'
+  if (rank >= 21) return 'ts-value-bad'
+  return 'ts-value-mid'
 }
 
-function colorForPctile(pctile) {
-  if (pctile == null) return 'transparent'
-  const BLUE = [63, 81, 181]
-  const MID  = [138, 130, 144]
-  const RED  = [200, 16, 46]
-  const [r1, g1, b1] = pctile <= 0.5 ? BLUE : MID
-  const [r2, g2, b2] = pctile <= 0.5 ? MID  : RED
-  const t = pctile <= 0.5 ? pctile * 2 : (pctile - 0.5) * 2
-  const r = Math.round(r1 + (r2 - r1) * t)
-  const g = Math.round(g1 + (g2 - g1) * t)
-  const b = Math.round(b1 + (b2 - b1) * t)
-  return `rgb(${r}, ${g}, ${b})`
+function DistRow({ label, value, data, teamId, rankClass }) {
+  return (
+    <div className="tcc-dist-row">
+      <div className="tcc-dist-label">{label}</div>
+      <div className="tcc-dist-plot">
+        {data && data.values.length > 0 && (
+          <DotPlot
+            values={data.values}
+            hawksId={String(teamId)}
+            hawksRank={data.rank}
+            format={(v) => v.toFixed(1)}
+          />
+        )}
+      </div>
+      <div className={`tcc-dist-value ${rankClass}`}>{value}</div>
+    </div>
+  )
 }

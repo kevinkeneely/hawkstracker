@@ -9089,16 +9089,37 @@ body.light-mode .rapm-table th.rapm-col-name,
 }
 
 
-/* Dec 25: Pace row in TeamClutchCard reuses .pctile-bar-row for alignment
-   but has no percentile — hide the empty track so it reads as a plain row. */
-.tcc-pace-row .pctile-bar-track { background: transparent; }
 
 
-/* Dec 25: Dot plot under the Pace row on TeamClutchCard — shows where the
-   team sits in the 30-team pace distribution, since pace isn't a
-   good/bad stat. Negative margin-top pulls it up close to the Pace value
-   row so they read as a pair. */
-.tcc-pace-dotplot {
-  margin-top: -2px;
-  width: 100%;
+
+
+/* Dec 25: TeamClutchCard distribution rows (OFF / DEF / Pace).
+   Grid: label | dot-plot | value-pill. Value column uses the same
+   pill treatment as TeamStats .ts-value* (green/mid/red). */
+.tcc-dists { display: flex; flex-direction: column; gap: 6px; }
+.tcc-dist-row {
+  display: grid;
+  grid-template-columns: 50px 1fr 60px;
+  align-items: center;
+  gap: 10px;
 }
+.tcc-dist-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+.tcc-dist-plot {
+  min-width: 0;
+}
+.tcc-dist-value {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  padding: 2px 6px;
+  border-radius: 6px;
+  color: var(--text-h);
+  background: var(--code-bg);
+}
+/* .ts-value-good / .ts-value-mid / .ts-value-bad classes applied on top
+   provide the green / gray / red pill backgrounds — already defined. */
