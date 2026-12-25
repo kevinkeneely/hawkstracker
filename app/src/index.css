@@ -9378,3 +9378,20 @@ body.light-mode .rapm-table th.rapm-col-name,
 .splits-team-table th.splits-stat-col {
   background: var(--code-bg);
 }
+
+
+/* Dec 25: Sticky Team column on the league SplitsPage. Same pattern as
+   the team-detail view — keeps the team identifier visible when the
+   table scrolls horizontally on narrow viewports. Scoped to tables
+   WITHOUT .splits-team-table so it only applies to the league view
+   (team detail doesn't have a Team column). */
+.splits-table:not(.splits-team-table) th.splits-team-col,
+.splits-table:not(.splits-team-table) td.splits-team-col {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--social-bg);
+}
+.splits-table:not(.splits-team-table) th.splits-team-col {
+  background: var(--code-bg);
+}
