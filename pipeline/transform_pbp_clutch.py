@@ -52,111 +52,31 @@ MIN approximation note:
 """
 import json
 import re
-import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 
 from pipeline import league_box_cache, league_pbp_cache
 from pipeline.config import SEASON
+from pipeline.pbp_events import (
+    NBA_TEAM_IDS,
+    CLUTCH_PERIOD_MIN,
+    CLUTCH_CLOCK_S_MAX,
+    CLUTCH_MARGIN_MAX,
+    parse_clock,
+    parse_sub,
+    _norm,
+    build_name_to_pid,
+    get_starters,
+    collect_played_games,
+)
 
 LEAGUE_SCHEDULE_PATH = Path(f"app/public/league_schedule-{SEASON}.json")
 ROSTERS_PATH = Path(f"app/public/team_rosters-{SEASON}.json")
 OUT_PATH = Path(f"app/public/per_player_clutch-{SEASON}.json")
 
-# The 30 real NBA team IDs. Keys in the schedule's schedules_by_team dict
-# are strings. Exhibition/preseason buckets (e.g. London) are excluded.
-NBA_TEAM_IDS = frozenset(str(tid) for tid in range(1610612737, 1610612767))
-
-# Clutch thresholds (NBA standard definition)
-CLUTCH_PERIOD_MIN = 4       # Q4 or any OT
-CLUTCH_CLOCK_S_MAX = 300    # last 5:00
-CLUTCH_MARGIN_MAX = 5       # within 5 points
-
-# Parse "PT07M10.00S" -> 430.0 seconds remaining in the period
-_CLOCK_RE = re.compile(r"PT(\d+)M([\d.]+)S")
-
-
-def parse_clock(clock: str) -> float:
-    """ISO 8601 duration like PT07M10.00S -> 430.0 seconds remaining."""
-    m = _CLOCK_RE.match(clock)
-    if not m:
-        return 0.0
-    return int(m.group(1)) * 60 + float(m.group(2))
-
-
-# Parse "SUB: Landale FOR Daniels" -> ("Landale", "Daniels")
-_SUB_RE = re.compile(r"SUB:\s*(.+?)\s+FOR\s+(.+?)\s*$")
-
-
-def parse_sub(description: str):
-    """Returns (incoming_name, outgoing_name) or (None, None)."""
-    m = _SUB_RE.match(description.strip())
-    if not m:
-        return None, None
-    return m.group(1).strip(), m.group(2).strip()
-
-
-def _norm(name: str) -> str:
-    """ASCII-normalize a player name. Dončić -> Doncic, Pöltl -> Poltl.
-    PBP descriptions sometimes strip diacritics; our roster keeps them.
-    Normalizing both sides lets the lookup match."""
-    if not name:
-        return ""
-    return unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode("ascii")
-
-
-def build_name_to_pid(roster: list) -> dict:
-    """
-    Build a lookup from PBP-style name (last name, or "I. Lastname" for
-    ambiguous cases) to player_id. PBP uses just the last name when
-    unambiguous within the team's roster; otherwise initial + last.
-    We handle both forms by indexing both.
-
-    Returns: {"Daniels": 1630700, "D. Daniels": 1630700, ...}
-    """
-    # Group by last name to detect duplicates. Normalize both the last
-    # name (for grouping) AND the initial (so e.g. an accented first letter
-    # like Á lines up with PBP's ASCII "A.").
-    by_last = {}
-    for p in roster:
-        last = _norm(p["name"].split()[-1])
-        by_last.setdefault(last, []).append(p)
-
-    lookup = {}
-    for last, players in by_last.items():
-        if len(players) == 1:
-            p = players[0]
-            # Index by last name alone (unambiguous)
-            lookup[last] = p["player_id"]
-            # Also index by initial + last (PBP sometimes uses this anyway)
-            initial = _norm(p["name"][0])
-            lookup[f"{initial}. {last}"] = p["player_id"]
-        else:
-            # Ambiguous: only resolve via initial + last
-            for p in players:
-                initial = _norm(p["name"][0])
-                lookup[f"{initial}. {last}"] = p["player_id"]
-    return lookup
-
-
-def get_starters(boxscore: dict) -> dict:
-    """Returns {team_id: set(player_ids)} for the Q1 starting 5 of each team."""
-    ps = next(
-        (r for r in boxscore["resultSets"] if r["name"] == "PlayerStats"),
-        None,
-    )
-    if not ps:
-        raise ValueError("boxscore missing PlayerStats")
-    h = ps["headers"]
-    sp_idx = h.index("START_POSITION")
-    pid_idx = h.index("PLAYER_ID")
-    tid_idx = h.index("TEAM_ID")
-
-    starters = {}
-    for row in ps["rowSet"]:
-        if row[sp_idx]:  # non-empty position = starter
-            starters.setdefault(row[tid_idx], set()).add(row[pid_idx])
-    return starters
+# NBA_TEAM_IDS, clutch thresholds, and the parse_clock/parse_sub/_norm/
+# build_name_to_pid/get_starters/collect_played_games helpers are shared
+# with transform_pbp_lineups via pipeline.pbp_events (extracted Ship 2).
 
 
 def process_game(game_id: str, rosters: dict, per_player: dict):
@@ -447,23 +367,6 @@ def finalize(per_player: dict) -> dict:
     return out
 
 
-def collect_played_games(schedule: dict) -> list[str]:
-    """Same pattern as fetch_league_pbp/fetch_league_boxscores — dedupe
-    by game_id across team buckets, keep only Final games from the 30
-    real NBA team buckets."""
-    seen = set()
-    out = []
-    for tid, team_info in schedule.get("schedules_by_team", {}).items():
-        if tid not in NBA_TEAM_IDS:
-            continue
-        for g in team_info.get("games", []):
-            gid = g.get("game_id")
-            if gid and gid not in seen and g.get("status_code") == 3:
-                seen.add(gid)
-                out.append(gid)
-    return out
-
-
 def run():
     if not LEAGUE_SCHEDULE_PATH.exists():
         raise FileNotFoundError(
@@ -476,7 +379,7 @@ def run():
 
     schedule = json.loads(LEAGUE_SCHEDULE_PATH.read_text())
     rosters = json.loads(ROSTERS_PATH.read_text())
-    game_ids = collect_played_games(schedule)
+    game_ids = [g["game_id"] for g in collect_played_games(schedule)]
     print(f"[clutch] {len(game_ids)} games to process")
 
     per_player = {}
