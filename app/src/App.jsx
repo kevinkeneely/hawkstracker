@@ -15,6 +15,8 @@ import TeamHomePage from './pages/TeamHomePage'
 import LeadersPage from './pages/LeadersPage'
 import TrendsPage from './pages/TrendsPage'
 import LineupsPage from './pages/LineupsPage'
+import SplitsPage from './pages/SplitsPage'
+import TeamSplitsPage from './pages/TeamSplitsPage'
 import Footer from './components/Footer'
 import BoxScorePage from './pages/BoxScorePage'
 import ShootingPage from './pages/advanced/ShootingPage'
@@ -254,6 +256,14 @@ function App() {
               to={`/${activeTricode || 'ATL'}/lineups`}
               className={({ isActive }) => `tab${isActive ? ' active' : ''}`}
             >Lineups</NavLink>
+            <NavLink
+              to="/splits"
+              className={({ isActive }) => {
+                const p = window.location.pathname
+                const onTeamSplits = /^\/[A-Za-z]{3}\/splits$/.test(p)
+                return `tab${(isActive || onTeamSplits) ? ' active' : ''}`
+              }}
+            >Splits</NavLink>
             <StandingsTab />
             <MoreTab />
           </nav>
@@ -323,6 +333,7 @@ function App() {
             <Route path="/" element={<LeagueHomePage standingsData={standingsData} teamData={teamData} season={season} currentSeason={CURRENT_SEASON} />} />
             <Route path="/insights" element={<InsightsPage leagueLeaderboards={leaderboards} season={season} />} />
             <Route path="/standings" element={<StandingsPage standingsData={standingsData} season={season} />} />
+            <Route path="/splits" element={<SplitsPage season={season} />} />
             {SHOW_PROJECTIONS && <Route path="/results" element={<ResultsPage season={season} />} />}
             <Route path="/leaders" element={<LeadersPage leaderboards={leaderboards} playerData={playerData} />} />
             <Route path="/players/:id" element={<PlayerProfilePage playerData={playerData} season={season} leagueBaseline={leagueBaseline} gameLogs={gameLogs} onoff={onoff} />} />
@@ -336,6 +347,7 @@ function App() {
             <Route path="/:tricode" element={<ValidTricode><TeamHomePage teamData={teamData} standingsData={standingsData} season={season} isCurrentSeason={season === CURRENT_SEASON} /></ValidTricode>} />
             <Route path="/:tricode/players"    element={<ValidTricode><PlayerStatsPage playerData={playerData} /></ValidTricode>} />
             <Route path="/:tricode/lineups"    element={<ValidTricode><LineupsPage season={season} /></ValidTricode>} />
+            <Route path="/:tricode/splits"     element={<ValidTricode><TeamSplitsPage season={season} /></ValidTricode>} />
             <Route path="/:tricode/trends"     element={<ValidTricode><TrendsPage teamData={teamData} season={season} /></ValidTricode>} />
             <Route path="/:tricode/shooting"   element={<ValidTricode><ShootingPage   playerData={playerData} season={season} /></ValidTricode>} />
             <Route path="/:tricode/defense"    element={<ValidTricode><DefensePage    playerData={playerData} season={season} /></ValidTricode>} />
@@ -481,6 +493,7 @@ function MobileHamburgerMenu({ showTeamChrome, activeTricode, theme, toggleTheme
       } },
     { to: `/${teamTricode}/players`, label: 'Player Stats', match: (p) => p.endsWith('/players') },
     { to: `/${teamTricode}/lineups`, label: 'Lineups',      match: (p) => p.endsWith('/lineups') },
+    { to: '/splits',    label: 'Splits',    match: (p) => p === '/splits' || /^\/[A-Za-z]{3}\/splits$/.test(p) },
     { to: '/standings', label: 'Standings', match: (p) => p === '/standings' },
     { to: '/insights',  label: 'Insights',  match: (p) => p === '/insights' },
     { to: `/${scatterTricode}/shooting`, label: 'Scatterplots', match: (p) => {

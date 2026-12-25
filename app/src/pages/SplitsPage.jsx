@@ -1,0 +1,197 @@
+import { useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { TEAM_ID_TO_TRICODE } from '../lib/teamIds'
+
+/**
+ * SplitsPage — league-wide per-quarter splits at /splits.
+ *
+ * Phase 2 Ship 4 UI (Dec 25, 2026). Shows a 30-team × 5-period table
+ * (Q1 / Q2 / Q3 / Q4 / OT). User picks ONE stat at a time via a chip row;
+ * default is NET. "Show Four Factors" toggle below the main chips reveals
+ * eFG / TOV / OREB / FTR options.
+ *
+ * NET cells render with the rank-colored pill treatment (.ts-value-good /
+ * -mid / -bad) plus a small rank badge (#4 of 30 within THAT quarter) so
+ * cross-quarter rank movement pops. Other stats render as pills without
+ * the rank badge (ranks for OFF/DEF/Pace/Four Factors aren't computed in
+ * the pipeline — adding them is a cheap follow-up if useful).
+ *
+ * Clicking a team name routes to /{tricode}/splits for the team's full
+ * detail view.
+ *
+ * Reads app/public/team_quarters-<SEASON>.json. Graceful fallback when
+ * the file is missing (future unsupported seasons) — renders an empty state.
+ */
+const QUARTERS = ['Q1', 'Q2', 'Q3', 'Q4', 'OT']
+
+const BASIC_STATS = [
+  { id: 'net_rtg', label: 'NET',  fmt: (v) => v == null ? '—' : (v > 0 ? '+' : '') + v.toFixed(1), direction: 'higher' },
+  { id: 'off_rtg', label: 'OFF',  fmt: (v) => v == null ? '—' : v.toFixed(1), direction: 'higher' },
+  { id: 'def_rtg', label: 'DEF',  fmt: (v) => v == null ? '—' : v.toFixed(1), direction: 'lower' },
+  { id: 'pace',    label: 'Pace', fmt: (v) => v == null ? '—' : v.toFixed(1), direction: 'neutral' },
+]
+const FACTOR_STATS = [
+  { id: 'efg_pct',  label: 'eFG%',  fmt: (v) => v == null ? '—' : (v * 100).toFixed(1) + '%', direction: 'higher' },
+  { id: 'tov_pct',  label: 'TOV%',  fmt: (v) => v == null ? '—' : (v * 100).toFixed(1) + '%', direction: 'lower' },
+  { id: 'oreb_pct', label: 'OREB%', fmt: (v) => v == null ? '—' : (v * 100).toFixed(1) + '%', direction: 'higher' },
+  { id: 'ftr',      label: 'FTR',   fmt: (v) => v == null ? '—' : v.toFixed(3), direction: 'higher' },
+]
+
+export default function SplitsPage({ season = '2026-27' }) {
+  const [data, setData] = useState(null)
+  const [error, setError] = useState(null)
+  const [activeStat, setActiveStat] = useState('net_rtg')
+  const [showFactors, setShowFactors] = useState(false)
+
+  useEffect(() => {
+    if (!season) return
+    let cancelled = false
+    setData(null); setError(null)
+    fetch(`/team_quarters-${season}.json`)
+      .then(async (r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`)
+        const text = await r.text()
+        try { return JSON.parse(text) } catch { throw new Error('NOT_JSON') }
+      })
+      .then((d) => { if (!cancelled) setData(d) })
+      .catch((e) => { if (!cancelled) setError(e.message) })
+    return () => { cancelled = true }
+  }, [season])
+
+  // Compute per-quarter league rank for the selected stat so non-NET
+  // stats can also show a rank badge if we want to later. Only used for
+  // the pill color right now (NET rank comes from the file directly).
+  const ranks = useMemo(() => {
+    if (!data?.teams) return {}
+    const result = {}
+    const statDef = [...BASIC_STATS, ...FACTOR_STATS].find((s) => s.id === activeStat)
+    const asc = statDef?.direction === 'lower'   // lower=better → ascending sort for "best first"
+    const neutral = statDef?.direction === 'neutral'
+    for (const q of QUARTERS) {
+      const entries = Object.entries(data.teams)
+        .map(([tid, t]) => ({ tid, v: t.quarters[q]?.[activeStat] }))
+        .filter((e) => e.v != null)
+      entries.sort((a, b) => asc ? a.v - b.v : b.v - a.v)
+      const map = {}
+      entries.forEach((e, i) => { map[e.tid] = { rank: i + 1, total: entries.length } })
+      result[q] = { map, neutral }
+    }
+    return result
+  }, [data, activeStat])
+
+  if (error) return (
+    <section className="splits-page">
+      <h2>Splits — Per-Quarter</h2>
+      <p className="muted">Per-quarter splits aren't available for the {season} season.</p>
+    </section>
+  )
+  if (!data) return (
+    <section className="splits-page">
+      <h2>Splits — Per-Quarter</h2>
+      <p className="muted">Loading…</p>
+    </section>
+  )
+
+  const statDef = [...BASIC_STATS, ...FACTOR_STATS].find((s) => s.id === activeStat)
+  const sortedTeamIds = Object.keys(data.teams).sort((a, b) => {
+    // Sort by Q1 value of the active stat descending for a stable order
+    const av = data.teams[a].quarters.Q1?.[activeStat]
+    const bv = data.teams[b].quarters.Q1?.[activeStat]
+    if (av == null && bv == null) return 0
+    if (av == null) return 1
+    if (bv == null) return -1
+    return statDef?.direction === 'lower' ? av - bv : bv - av
+  })
+
+  return (
+    <section className="splits-page">
+      <h2>Splits — Per-Quarter</h2>
+      <p className="muted splits-sub">
+        How every team performs by quarter. Click a team for their full Four-Factors breakdown.
+      </p>
+
+      {/* Stat chip row */}
+      <div className="splits-chip-row">
+        {BASIC_STATS.map((s) => (
+          <button
+            key={s.id}
+            type="button"
+            className={`splits-chip ${activeStat === s.id ? 'active' : ''}`}
+            onClick={() => setActiveStat(s.id)}
+          >{s.label}</button>
+        ))}
+        <button
+          type="button"
+          className={`splits-chip splits-chip-toggle ${showFactors ? 'active' : ''}`}
+          onClick={() => setShowFactors((v) => !v)}
+        >{showFactors ? '− Hide Four Factors' : '+ Show Four Factors'}</button>
+      </div>
+      {showFactors && (
+        <div className="splits-chip-row splits-chip-row-sub">
+          {FACTOR_STATS.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              className={`splits-chip ${activeStat === s.id ? 'active' : ''}`}
+              onClick={() => setActiveStat(s.id)}
+            >{s.label}</button>
+          ))}
+        </div>
+      )}
+
+      {/* The main table */}
+      <div className="table-wrap splits-table-wrap">
+        <table className="splits-table">
+          <thead>
+            <tr>
+              <th className="splits-team-col">Team</th>
+              {QUARTERS.map((q) => (
+                <th key={q}>{q}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {sortedTeamIds.map((tid) => {
+              const team = data.teams[tid]
+              const tri = TEAM_ID_TO_TRICODE[tid] || tid
+              return (
+                <tr key={tid}>
+                  <td className="splits-team-col">
+                    <Link to={`/${tri}/splits`} className="splits-team-link">
+                      {tri}
+                    </Link>
+                  </td>
+                  {QUARTERS.map((q) => {
+                    const val = team.quarters[q]?.[activeStat]
+                    const rankInfo = ranks[q]?.map[tid]
+                    const neutral = ranks[q]?.neutral
+                    const pillClass = neutral ? 'ts-value-mid' : rankClass(rankInfo?.rank, rankInfo?.total)
+                    const showRankBadge = activeStat === 'net_rtg' && rankInfo
+                    return (
+                      <td key={q}>
+                        <span className={`splits-pill ${pillClass}`}>{statDef.fmt(val)}</span>
+                        {showRankBadge && (
+                          <span className="splits-rank-badge">#{rankInfo.rank}</span>
+                        )}
+                      </td>
+                    )
+                  })}
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )
+}
+
+// Rank thresholds scale with the pool size (not everyone has OT data, etc.).
+// Top third → good (green), bottom third → bad (red), middle → mid (gray).
+function rankClass(rank, total) {
+  if (!rank || !total) return ''
+  const pct = rank / total
+  if (pct <= 0.33) return 'ts-value-good'
+  if (pct >= 0.67) return 'ts-value-bad'
+  return 'ts-value-mid'
+}
