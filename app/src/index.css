@@ -9090,5 +9090,12 @@ body.light-mode .rapm-table th.rapm-col-name,
 
 
 /* Dec 25: Pace row in TeamClutchCard reuses .pctile-bar-row for alignment
-   but has no percentile — hide the empty track so it reads as a plain row. */
-.tcc-pace-row .pctile-bar-track { background: transparent; }
+   but has no percentile. Override the grid so the value sits right next to
+   the label (where the bar would have started) instead of being pushed all
+   the way to the right where the OFF/DEF values sit. Hidden-track + auto
+   value column + trailing 1fr absorbs the empty space to the right. */
+.tcc-pace-row {
+  grid-template-columns: 95px auto 1fr;
+}
+.tcc-pace-row .pctile-bar-track { display: none; }
+.tcc-pace-row .pctile-bar-value { text-align: left; }
