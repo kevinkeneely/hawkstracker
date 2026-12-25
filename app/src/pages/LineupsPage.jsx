@@ -89,6 +89,7 @@ export default function LineupsPage({ season = '2026-27' }) {
       </div>
 
       {section === 'onoff' && <OnOffView data={data.onoff} tricode={activeTricode} />}
+      {section === 'clutch' && <ClutchView data={data.clutch} tricode={activeTricode} />}
       {section in groupData && (
         <GroupManView
           data={groupData[section]}
@@ -207,7 +208,7 @@ function GroupManView({ data, groupSize, tricode = 'ATL' }) {
   }, [data, minMin, sortKey, sortDir])
 
   if (!data) {
-    return <TableEmpty msg={`${groupSize}-Man lineup data isn\'t available yet. It\'ll appear after the next pipeline refresh.`} />
+    return <TableEmpty msg={`${groupSize}-Man lineup data isn't available yet. It'll appear after the next pipeline refresh.`} />
   }
 
   return (
@@ -253,6 +254,104 @@ function filterOptionsFor(groupSize) {
   if (groupSize === 3) return [0, 20, 50, 100, 200]
   if (groupSize === 4) return [0, 20, 50, 100, 200]
   return [0, 10, 20, 50, 100]
+}
+
+
+/* ─── Clutch view ────────────────────────────────────────────────
+   Phase 2 ship 2 of claude/pbp-pipeline-plan.md. Reads
+   /lineup_clutch-<SEASON>.json (produced by
+   pipeline/transform_pbp_lineups.py by walking every Final game's PBP,
+   reconstructing 5-man lineup state via substitution events, and
+   filtering to the NBA-standard clutch window — period >= 4, clock
+   <= 5:00, |margin_before_event| <= 5). Only clutch stretches are
+   accumulated; a lineup that never played clutch doesn't appear here.
+*/
+const CLUTCH_COLS = [
+  { key: 'group_name',  label: 'Lineup',  align: 'left',   format: (v) => v },
+  { key: 'min',         label: 'MIN',     align: 'right',  format: (v) => v?.toFixed(1) ?? '—' },
+  { key: 'off_rating',  label: 'OFF',     align: 'right',  format: (v) => v?.toFixed(1) ?? '—' },
+  { key: 'def_rating',  label: 'DEF',     align: 'right',  format: (v) => v?.toFixed(1) ?? '—' },
+  { key: 'net_rating',  label: 'NET',     align: 'right',  format: (v) => fmtSigned(v) },
+  { key: 'pace',        label: 'Pace',    align: 'right',  format: (v) => v?.toFixed(1) ?? '—' },
+  { key: 'plus_minus',  label: '+/-',     align: 'right',  format: (v) => fmtSigned(v) },
+]
+
+const DEFAULT_CLUTCH_MIN = 1.0  // 1 clutch MIN matches the pipeline's
+                                // qualified flag threshold; good default.
+
+function ClutchView({ data, tricode = 'ATL' }) {
+  const [minMin, setMinMin] = useState(DEFAULT_CLUTCH_MIN)
+  const [sortKey, setSortKey] = useState('min')
+  const [sortDir, setSortDir] = useState('desc')
+
+  // Normalize the pipeline's shape to match what SortableTable + the
+  // existing column config expects. The clutch file uses field names
+  // off_rtg / def_rtg / net_rtg / lineup_id and a names array; adapt
+  // on the fly so the table reuses the sortCompare/toggleSortHandler
+  // pattern the other views already use.
+  const rows = useMemo(() => {
+    if (!data?.lineups) return []
+    const normalized = data.lineups.map((l) => ({
+      group_id: l.lineup_id,
+      group_name: (l.names || []).join(' · '),
+      player_ids: l.player_ids,
+      min: l.min,
+      off_rating: l.off_rtg,
+      def_rating: l.def_rtg,
+      net_rating: l.net_rtg,
+      pace: l.pace,
+      plus_minus: l.plus_minus,
+      qualified: l.qualified,
+    }))
+    const filtered = normalized.filter((l) => (l.min ?? 0) >= minMin)
+    return [...filtered].sort(sortCompare(sortKey, sortDir))
+  }, [data, minMin, sortKey, sortDir])
+
+  if (!data) {
+    return <TableEmpty msg={`Clutch lineup data isn't available yet. It'll appear after the next pipeline refresh.`} />
+  }
+  if (!data.lineups || data.lineups.length === 0) {
+    return <TableEmpty msg={`No clutch lineup data for ${tricode} yet this season.`} />
+  }
+
+  return (
+    <>
+      <div className="lineups-header">
+        <h2>Clutch 5-Man Lineups</h2>
+        <p className="lineups-sub">
+          Every {tricode} 5-man group that's shared the floor during clutch
+          time, sorted by total clutch minutes. <strong>Clutch</strong> is
+          the NBA-standard definition: last 5:00 of Q4 or OT with margin
+          within 5 points. Possession rates (OFF / DEF / Pace) are derived
+          from the Basketball-Reference formula on PBP events.
+        </p>
+        <FilterBar
+          options={[0, 0.5, 1, 2, 5]}
+          value={minMin}
+          onChange={setMinMin}
+          label="Minimum clutch minutes:"
+          count={`${rows.length} of ${data.lineups.length} lineups`}
+        />
+      </div>
+
+      <SortableTable
+        cols={CLUTCH_COLS}
+        rows={rows}
+        sortKey={sortKey}
+        sortDir={sortDir}
+        onSort={(k) => toggleSortHandler(k, sortKey, setSortKey, setSortDir, 'group_name')}
+        rowKey={(r) => r.group_id}
+        cellClass={(row, col) => {
+          if (col.key === 'net_rating' || col.key === 'plus_minus') {
+            const v = row[col.key]
+            if (v > 0) return 'net-good'
+            if (v < 0) return 'net-bad'
+          }
+          return ''
+        }}
+      />
+    </>
+  )
 }
 
 /* ─── Shared components ─────────────────────────────────────────── */

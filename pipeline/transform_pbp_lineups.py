@@ -75,12 +75,10 @@ from pipeline.pbp_events import (
 
 LEAGUE_SCHEDULE_PATH = Path(f"app/public/league_schedule-{SEASON}.json")
 ROSTERS_PATH = Path(f"app/public/team_rosters-{SEASON}.json")
-OUT_LINEUP = Path(f"app/public/lineup-{SEASON}.json")
 OUT_LINEUP_CLUTCH = Path(f"app/public/lineup_clutch-{SEASON}.json")
 
 # Soft qualifier thresholds. Frontend decides display filter; pipeline
 # just stamps a boolean so no rerun is needed to change cutoffs.
-MIN_QUALIFIED_SECONDS = 300          # 5 MIN for general lineup
 MIN_CLUTCH_QUALIFIED_SECONDS = 60    # 1 MIN for clutch lineup
 
 # Pre-compiled regex for assist parsing
@@ -108,7 +106,7 @@ def new_bucket():
     }
 
 
-def process_game(game_id, rosters, lineups, lineups_clutch):
+def process_game(game_id, rosters, lineups_clutch):
     """Walk one game's PBP, update lineups + lineups_clutch dicts in place.
     Both dicts are keyed {team_id: {lineup_id: bucket}}.
     Returns True on success, False on skip."""
@@ -157,11 +155,11 @@ def process_game(game_id, rosters, lineups, lineups_clutch):
         delta = last_clock_s - clock_s
         if delta <= 0:
             return
+        if not was_in_clutch:
+            return
         for tid in team_ids:
             lid = make_lineup_id(on_floor[tid])
-            bucket(lineups, tid, lid)["min_seconds"] += delta
-            if was_in_clutch:
-                bucket(lineups_clutch, tid, lid)["min_seconds"] += delta
+            bucket(lineups_clutch, tid, lid)["min_seconds"] += delta
 
     for a in actions:
         period = a.get("period", 0)
@@ -253,7 +251,6 @@ def process_game(game_id, rosters, lineups, lineups_clutch):
                     elif "BLOCK" in desc:
                         b_my["blk_for"] += 1
 
-            credit(lineups)
             if in_clutch:
                 credit(lineups_clutch)
 
@@ -379,38 +376,35 @@ def run():
     game_ids = [g["game_id"] for g in collect_played_games(schedule)]
     print(f"[lineups] {len(game_ids)} games to process")
 
-    lineups = {}         # full-game
-    lineups_clutch = {}  # clutch-window subset
+    lineups_clutch = {}  # clutch-window subset only — full-game lineup
+                         # stats are already available from the existing
+                         # NBA.com-derived /lineups/<season>/<team_id>/
+                         # files, so we don't duplicate them here.
     processed = 0
     skipped = 0
     for i, gid in enumerate(game_ids, 1):
         if i % 50 == 0:
             print(f"[lineups] ({i}/{len(game_ids)})")
-        if process_game(gid, rosters, lineups, lineups_clutch):
+        if process_game(gid, rosters, lineups_clutch):
             processed += 1
         else:
             skipped += 1
 
-    # Write both outputs
-    for raw, out_path, min_qual in [
-        (lineups, OUT_LINEUP, MIN_QUALIFIED_SECONDS),
-        (lineups_clutch, OUT_LINEUP_CLUTCH, MIN_CLUTCH_QUALIFIED_SECONDS),
-    ]:
-        finalized = finalize(raw, rosters, min_qual)
-        total_lineups = sum(len(v) for v in finalized.values())
-        qualified = sum(sum(1 for e in v if e["qualified"]) for v in finalized.values())
-        output = {
-            "season": SEASON,
-            "generated_at": datetime.now(timezone.utc).isoformat(),
-            "games_processed": processed,
-            "games_skipped": skipped,
-            "qualified_min_seconds": min_qual,
-            "teams": finalized,
-        }
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_text(json.dumps(output, indent=2))
-        print(f"[lineups] wrote {out_path} — "
-              f"{total_lineups} lineups ({qualified} qualified)")
+    finalized = finalize(lineups_clutch, rosters, MIN_CLUTCH_QUALIFIED_SECONDS)
+    total_lineups = sum(len(v) for v in finalized.values())
+    qualified = sum(sum(1 for e in v if e["qualified"]) for v in finalized.values())
+    output = {
+        "season": SEASON,
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "games_processed": processed,
+        "games_skipped": skipped,
+        "qualified_min_seconds": MIN_CLUTCH_QUALIFIED_SECONDS,
+        "teams": finalized,
+    }
+    OUT_LINEUP_CLUTCH.parent.mkdir(parents=True, exist_ok=True)
+    OUT_LINEUP_CLUTCH.write_text(json.dumps(output, indent=2))
+    print(f"[lineups] wrote {OUT_LINEUP_CLUTCH} — "
+          f"{total_lineups} lineups ({qualified} qualified)")
 
 
 if __name__ == "__main__":
