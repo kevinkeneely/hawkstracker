@@ -354,6 +354,7 @@ function ClutchView({ data, tricode = 'ATL' }) {
         sortDir={sortDir}
         onSort={(k) => toggleSortHandler(k, sortKey, setSortKey, setSortDir, 'group_name')}
         rowKey={(r) => r.group_id}
+        rowClass={(row) => row.qualified ? '' : 'lineups-row-unqualified'}
         cellClass={(row, col) => {
           if (col.key === 'net_rating' || col.key === 'plus_minus') {
             const v = row[col.key]
@@ -388,7 +389,7 @@ function FilterBar({ options, value, onChange, label, count }) {
   )
 }
 
-function SortableTable({ cols, rows, sortKey, sortDir, onSort, rowKey, cellClass }) {
+function SortableTable({ cols, rows, sortKey, sortDir, onSort, rowKey, cellClass, rowClass }) {
   return (
     <div className="lineups-table-wrap">
       <table className="lineups-table">
@@ -420,7 +421,7 @@ function SortableTable({ cols, rows, sortKey, sortDir, onSort, rowKey, cellClass
             </tr>
           ) : (
             rows.map((row, i) => (
-              <tr key={rowKey(row)}>
+              <tr key={rowKey(row)} className={rowClass ? rowClass(row) : ''}>
                 <td className="lineups-td lineups-col-rank">{i + 1}</td>
                 {cols.map((c) => (
                   <td

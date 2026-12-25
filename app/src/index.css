@@ -8950,3 +8950,14 @@ body.light-mode .rapm-table th.rapm-col-name,
   min-width: 90px;
 }
 
+
+/* ---- Clutch tab — unqualified-row styling (Dec 25, 2026) --------------
+   Rows for 5-man combos that haven't hit the pipeline's clutch qualifier
+   threshold (1 clutch MIN) often have huge rate stats from tiny samples
+   (e.g. OFF 245.9 on 0.8 min, Pace 794.9 on 0.1 min). Fade them so when
+   the user clicks "Show all" to inspect, the qualified rows visually
+   lead and the noisy tail reads as explicitly less trustworthy. */
+.lineups-table tr.lineups-row-unqualified {
+  opacity: 0.55;
+  font-style: italic;
+}
