@@ -9349,3 +9349,11 @@ body.light-mode .rapm-table th.rapm-col-name,
 .splits-table th.splits-sort-active {
   color: var(--accent, #C8102E);
 }
+
+
+/* Dec 25: Season NET total column on the Splits league view.
+   Red right-border separates total from the per-quarter columns. */
+.splits-table th.splits-total-col,
+.splits-table td.splits-total-col {
+  border-right: 2px solid var(--accent, #C8102E);
+}

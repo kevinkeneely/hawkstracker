@@ -45,7 +45,8 @@ export default function SplitsPage({ season = '2026-27' }) {
   // Sort state: which column drives the row order. Default Q1 desc (so
   // the "best Q1 teams" headline the table). Clicking any period header
   // toggles direction; clicking a different header resets to desc.
-  const [sortBy, setSortBy] = useState('Q1')
+  // sortBy: 'TOTAL' for the season-NET column, otherwise a period id (Q1..OT)
+  const [sortBy, setSortBy] = useState('TOTAL')
   const [sortDir, setSortDir] = useState('desc')
 
   useEffect(() => {
@@ -62,6 +63,37 @@ export default function SplitsPage({ season = '2026-27' }) {
       .catch((e) => { if (!cancelled) setError(e.message) })
     return () => { cancelled = true }
   }, [season])
+
+  // Season totals: sum per-quarter pts/possessions for each team to derive
+  // the full-season OFF/DEF/NET. These numbers approximate the "raw" season
+  // ratings (some pre-period events get excluded by the quarter bucketing)
+  // but match to within a tenth of a point. Exposed as the NET total column
+  // so you can see the headline alongside the quarter-by-quarter split.
+  const totals = useMemo(() => {
+    if (!data?.teams) return {}
+    const out = {}
+    for (const [tid, team] of Object.entries(data.teams)) {
+      let pf = 0, pa = 0, po = 0, pd = 0
+      for (const q of QUARTERS) {
+        const e = team.quarters[q]
+        if (!e) continue
+        pf += e.pts_for || 0
+        pa += e.pts_against || 0
+        po += e.poss_off || 0
+        pd += e.poss_def || 0
+      }
+      const off = po > 0 ? (pf / po) * 100 : null
+      const def = pd > 0 ? (pa / pd) * 100 : null
+      const net = (off != null && def != null) ? off - def : null
+      out[tid] = { off_rtg: off, def_rtg: def, net_rtg: net }
+    }
+    // Rank by net desc (1 = best)
+    const ranked = Object.entries(out)
+      .filter(([, v]) => v.net_rtg != null)
+      .sort((a, b) => b[1].net_rtg - a[1].net_rtg)
+    ranked.forEach(([tid], i) => { out[tid].rank = i + 1 })
+    return out
+  }, [data])
 
   // Compute per-quarter league rank for the selected stat so non-NET
   // stats can also show a rank badge if we want to later. Only used for
@@ -99,10 +131,16 @@ export default function SplitsPage({ season = '2026-27' }) {
 
   const statDef = [...BASIC_STATS, ...FACTOR_STATS].find((s) => s.id === activeStat)
   const sortedTeamIds = Object.keys(data.teams).sort((a, b) => {
-    // Pull the selected stat's value in the sort-by quarter for each team.
-    // Nulls always sort last regardless of direction.
-    const av = data.teams[a].quarters[sortBy]?.[activeStat]
-    const bv = data.teams[b].quarters[sortBy]?.[activeStat]
+    // Pull the sort key's value for each team. 'TOTAL' reads from the
+    // computed season totals (always NET); period ids read the active stat
+    // from that quarter's bucket. Nulls always sort last regardless of
+    // direction.
+    const pullValue = (tid) => {
+      if (sortBy === 'TOTAL') return totals[tid]?.net_rtg
+      return data.teams[tid].quarters[sortBy]?.[activeStat]
+    }
+    const av = pullValue(a)
+    const bv = pullValue(b)
     if (av == null && bv == null) return 0
     if (av == null) return 1
     if (bv == null) return -1
@@ -110,7 +148,7 @@ export default function SplitsPage({ season = '2026-27' }) {
     // Desc = best first; asc = worst first. When the stat's natural
     // direction is "lower is better", flip the comparison so desc still
     // means "best at top".
-    const lowerIsBetter = statDef?.direction === 'lower'
+    const lowerIsBetter = sortBy === 'TOTAL' ? false : statDef?.direction === 'lower'
     if (sortDir === 'desc') {
       return lowerIsBetter ? av - bv : bv - av
     } else {
@@ -175,6 +213,11 @@ export default function SplitsPage({ season = '2026-27' }) {
           <thead>
             <tr>
               <th className="splits-team-col">Team</th>
+              <th
+                className={`splits-sortable splits-total-col ${sortBy === 'TOTAL' ? 'splits-sort-active' : ''}`}
+                onClick={() => onHeaderClick('TOTAL')}
+                title="Sort by season NET"
+              >NET{sortArrow('TOTAL')}</th>
               {QUARTERS.map((q) => (
                 <th
                   key={q}
@@ -196,6 +239,20 @@ export default function SplitsPage({ season = '2026-27' }) {
                       {tri}
                     </Link>
                   </td>
+                  {(() => {
+                    const tot = totals[tid]
+                    const net = tot?.net_rtg
+                    const signed = net == null ? '—' : (net > 0 ? '+' : '') + net.toFixed(1)
+                    const pillClass = tot?.rank
+                      ? rankClass(tot.rank, Object.values(totals).filter((v) => v.net_rtg != null).length)
+                      : ''
+                    return (
+                      <td className="splits-total-col">
+                        <span className={`splits-pill ${pillClass}`}>{signed}</span>
+                        {tot?.rank && <span className="splits-rank-badge">#{tot.rank}</span>}
+                      </td>
+                    )
+                  })()}
                   {QUARTERS.map((q) => {
                     const val = team.quarters[q]?.[activeStat]
                     const rankInfo = ranks[q]?.map[tid]
