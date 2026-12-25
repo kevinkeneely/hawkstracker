@@ -225,6 +225,7 @@ run_step transform_pbp_clutch         python3 -m pipeline.transform_pbp_clutch
 run_step transform_pbp_lineups        python3 -m pipeline.transform_pbp_lineups
 run_step transform_pbp_team_clutch    python3 -m pipeline.transform_pbp_team_clutch
 run_step transform_pbp_team_quarters  python3 -m pipeline.transform_pbp_team_quarters
+run_step transform_pbp_team_sequences python3 -m pipeline.transform_pbp_team_sequences
 
 # Transform per-game box scores into the game_logs JSON the Trends tab and
 # Form Watch read. Runs after all fetch_boxscore_* steps so every column
