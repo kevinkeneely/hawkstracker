@@ -33,7 +33,11 @@ const BASIC_STATS = [
 const SPLITS_SECTIONS = [
   { id: 'quarters',  label: 'Per-Quarter' },
   { id: 'clutch',    label: 'Clutch' },
-  { id: 'sequences', label: 'Event Sequences' },
+  // Dec 26 PM: Event Sequences hidden from the UI — needs more work before
+  // it's ready to surface (volume vs efficiency framing, PPP fix, etc.).
+  // The code (SequencesLeagueView / TeamSequencesDetail + data pipeline)
+  // stays wired; re-adding the entry below brings it back to the toggle.
+  // { id: 'sequences', label: 'Event Sequences' },
 ]
 
 const FACTOR_STATS = [
