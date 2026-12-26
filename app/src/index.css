@@ -9374,9 +9374,8 @@ body.light-mode .rapm-table th.rapm-col-name,
   z-index: 1;
   /* Match the Player column treatment: Medium Stone stripe pins the
      Stat column visually. Same variable the Team column uses on the
-     league views. */
+     league views. No divider — the darker stripe is enough separation. */
   background: var(--name-col-bg);
-  border-right: 2px solid var(--accent, #C8102E);
 }
 .splits-team-table th.splits-stat-col {
   background: var(--code-bg);  /* header row keeps the deeper tint */
