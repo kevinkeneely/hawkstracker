@@ -9387,14 +9387,24 @@ body.light-mode .rapm-table th.rapm-col-name,
    table scrolls horizontally on narrow viewports. Scoped to tables
    WITHOUT .splits-team-table so it only applies to the league view
    (team detail doesn't have a Team column). */
+/* Dec 26 PM: sticky Team column on all three league splits views —
+   Per-Quarter, Clutch, and Event Sequences dashboard. The :not() rule
+   below catches all three because none of them have the splits-team-table
+   class (only the team-detail pages do). Explicit .seq-dashboard rule
+   added for the Event Sequences grid because its two-row header +
+   rowSpan=2 Team cell can lose sticky positioning in some browsers if
+   specificity isn't explicit. */
 .splits-table:not(.splits-team-table) th.splits-team-col,
-.splits-table:not(.splits-team-table) td.splits-team-col {
+.splits-table:not(.splits-team-table) td.splits-team-col,
+.seq-dashboard th.splits-team-col,
+.seq-dashboard td.splits-team-col {
   position: sticky;
   left: 0;
-  z-index: 1;
+  z-index: 2;  /* was 1 — needs to beat the sticky-ish table header */
   background: var(--bg);  /* opaque */
 }
-.splits-table:not(.splits-team-table) th.splits-team-col {
+.splits-table:not(.splits-team-table) th.splits-team-col,
+.seq-dashboard th.splits-team-col {
   background: var(--code-bg);
 }
 
