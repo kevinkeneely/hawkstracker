@@ -9370,7 +9370,7 @@ body.light-mode .rapm-table th.rapm-col-name,
   position: sticky;
   left: 0;
   z-index: 1;
-  background: var(--social-bg);
+  background: var(--bg);  /* opaque — --social-bg is rgba 50% and bleeds */
   border-right: 2px solid var(--accent, #C8102E);
 }
 /* Table header row already has a tinted background from .splits-table th;
@@ -9390,7 +9390,7 @@ body.light-mode .rapm-table th.rapm-col-name,
   position: sticky;
   left: 0;
   z-index: 1;
-  background: var(--social-bg);
+  background: var(--bg);  /* opaque */
 }
 .splits-table:not(.splits-team-table) th.splits-team-col {
   background: var(--code-bg);
@@ -9574,8 +9574,26 @@ body.light-mode .rapm-table th.rapm-col-name,
   position: sticky;
   left: 0;
   z-index: 1;
-  background: var(--social-bg);
+  background: var(--bg);  /* opaque — --social-bg is rgba 50% and bleeds */
 }
 .seq-detail-table th.splits-stat-col {
-  background: var(--code-bg);
+  background: var(--code-bg);  /* code-bg IS opaque, header cell stays tinted */
+}
+
+
+/* Dec 26 PM: tighter seq-detail-table columns so Pts/g | PPP | FG% | Rank
+   all fit next to the Chain label without horizontal scroll on a laptop. */
+.seq-detail-table th,
+.seq-detail-table td {
+  padding: 6px 6px;
+  font-size: 12.5px;
+}
+.seq-detail-table th:first-child,
+.seq-detail-table td:first-child {
+  padding-right: 10px;  /* a touch more room between Chain and the red divider */
+}
+.seq-detail-table .splits-pill {
+  min-width: 42px;
+  padding: 2px 4px;
+  font-size: 12px;
 }
