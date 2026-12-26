@@ -25,4 +25,4 @@ fi
 # non-interactive context finds python3 + any Homebrew tools.
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 
-exec python3 -I pipeline/fetch_live_scoreboard.py
+exec python3 -m pipeline.fetch_live_scoreboard

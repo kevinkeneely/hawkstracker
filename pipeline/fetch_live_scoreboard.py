@@ -18,7 +18,7 @@ Uploads to:
 import sys
 import urllib.request
 
-from blob_storage import upload_json
+from pipeline.blob_storage import upload_json
 
 NBA_URL = (
     "https://cdn.nba.com/static/json/liveData/scoreboard/"
