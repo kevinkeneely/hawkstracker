@@ -350,8 +350,7 @@ function TeamSequencesDetail({ tricode, teamId, data, error, season }) {
         <table className="splits-table seq-detail-table">
           <thead>
             <tr>
-              <th className="splits-stat-col">Chain</th>
-              <th>Count</th>
+              <th className="splits-stat-col seq-chain-col">Chain</th>
               <th>Pts/g</th>
               <th>PPP</th>
               <th>FG%</th>
@@ -366,8 +365,7 @@ function TeamSequencesDetail({ tricode, teamId, data, error, season }) {
               const pillClass = rankClass(rank, 30)
               return (
                 <tr key={c.id}>
-                  <td className="splits-stat-col">{c.label}</td>
-                  <td>{e.count}</td>
+                  <td className="splits-stat-col seq-chain-col">{c.label}</td>
                   <td>{e.per_game_pts != null ? e.per_game_pts.toFixed(1) : '—'}</td>
                   <td>{e.ppp != null ? e.ppp.toFixed(2) : '—'}</td>
                   <td>{e.fg_pct != null ? (e.fg_pct * 100).toFixed(1) + '%' : '—'}</td>

@@ -535,6 +535,12 @@ const SEQ_CHAINS = [
 
 function SequencesLeagueView({ data, error, season }) {
   const [sortBy, setSortBy] = useState({ side: 'offense', chainId: 'paint' })
+  // rankMode: 'volume' = pts/g rank (how MUCH you score this way)
+  //           'efficiency' = FG% rank (how WELL you score when attempting).
+  // Some chains (off_turnovers, and_ones) don't have FG% tracked in the
+  // pipeline, so their cells show "—" in efficiency mode.
+  const [rankMode, setRankMode] = useState('volume')
+  const rankField = rankMode === 'volume' ? 'pts_rank' : 'fg_rank'
 
   if (error) return <p className="muted">Event-sequence stats aren\'t available for the {season} season.</p>
   if (!data) return <p className="muted">Loading event-sequence stats…</p>
@@ -545,8 +551,8 @@ function SequencesLeagueView({ data, error, season }) {
   // pre-inverted in the pipeline), so a straight ascending sort puts the
   // best teams first.
   teams.sort((a, b) => {
-    const ar = a.t[sortBy.side][sortBy.chainId]?.pts_rank ?? 99
-    const br = b.t[sortBy.side][sortBy.chainId]?.pts_rank ?? 99
+    const ar = a.t[sortBy.side][sortBy.chainId]?.[rankField] ?? 99
+    const br = b.t[sortBy.side][sortBy.chainId]?.[rankField] ?? 99
     return ar - br
   })
 
@@ -559,6 +565,24 @@ function SequencesLeagueView({ data, error, season }) {
       <p className="muted splits-sub">
         League-wide rank for each team across 6 chain types on both offense (scoring this way) and defense (allowing this way). Click any header to sort by that column.
       </p>
+      <div className="seq-rank-toggle">
+        <span className="seq-rank-toggle-label">Rank by:</span>
+        <button
+          type="button"
+          className={`splits-chip ${rankMode === 'volume' ? 'active' : ''}`}
+          onClick={() => setRankMode('volume')}
+        >Volume (pts/g)</button>
+        <button
+          type="button"
+          className={`splits-chip ${rankMode === 'efficiency' ? 'active' : ''}`}
+          onClick={() => setRankMode('efficiency')}
+        >Efficiency (FG%)</button>
+        <span className="seq-rank-toggle-hint">
+          {rankMode === 'volume'
+            ? 'Who scores the most / allows the most in each situation (pace-driven).'
+            : 'Who\'s most efficient when the situation arises. Off TOs and And-Ones have no FG% to rank.'}
+        </span>
+      </div>
       <div className="table-wrap splits-table-wrap">
         <table className="splits-table seq-dashboard">
           <thead>
@@ -595,7 +619,7 @@ function SequencesLeagueView({ data, error, season }) {
                     <Link to={`/${tri}/splits?section=sequences`} className="splits-team-link">{tri}</Link>
                   </td>
                   {SEQ_CHAINS.map((c) => {
-                    const r = t.offense[c.id]?.pts_rank
+                    const r = t.offense[c.id]?.[rankField]
                     return (
                       <td key={`off-${c.id}`}>
                         <span className={`splits-pill ${rankClass(r, 30)}`}>{r ? `#${r}` : '—'}</span>
@@ -603,7 +627,7 @@ function SequencesLeagueView({ data, error, season }) {
                     )
                   })}
                   {SEQ_CHAINS.map((c, i) => {
-                    const r = t.defense[c.id]?.pts_rank
+                    const r = t.defense[c.id]?.[rankField]
                     return (
                       <td key={`def-${c.id}`} className={i === 0 ? 'seq-def-first' : ''}>
                         <span className={`splits-pill ${rankClass(r, 30)}`}>{r ? `#${r}` : '—'}</span>
@@ -617,7 +641,10 @@ function SequencesLeagueView({ data, error, season }) {
         </table>
       </div>
       <p className="muted splits-footer">
-        Rank is by points per game in each chain. Offense: #1 = scores the most that way. Defense: #1 = allows the fewest that way. Green = top 10, gray = middle, red = bottom 10. Paint and Off Turnovers landed near NBA.com's official numbers after the Dec 26 pipeline fixes (coord-based paint rectangle; possession-based off-TO).
+        {rankMode === 'volume'
+          ? 'Rank by points per game in each chain. Offense #1 = scores the most; Defense #1 = allows the fewest. Tracks VOLUME — a fast-pace team can rank green across the board because they get more chances, not because they\'re efficient.'
+          : 'Rank by field-goal percentage in each chain. Measures EFFICIENCY — how often a team converts when the situation arises. Off Turnovers and And-Ones have no FG% to rank.'}
+        {' '}Green = top 10, gray = middle, red = bottom 10.
       </p>
     </>
   )

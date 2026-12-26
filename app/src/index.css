@@ -9529,3 +9529,37 @@ body.light-mode .rapm-table th.rapm-col-name,
 @media (max-width: 900px) {
   .seq-detail-row { grid-template-columns: 1fr; }
 }
+
+/* Dec 26: Volume/Efficiency toggle for Event Sequences league view +
+   divider after the team-detail Chain column. */
+.seq-rank-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0 16px;
+  padding: 10px 14px;
+  background: var(--social-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.seq-rank-toggle-label {
+  font-weight: 600;
+  color: var(--text-h);
+  font-size: 13px;
+}
+.seq-rank-toggle-hint {
+  font-size: 12px;
+  color: var(--text-dim);
+  flex-basis: 100%;
+  margin-top: 4px;
+}
+@media (min-width: 720px) {
+  .seq-rank-toggle-hint { flex-basis: auto; margin-top: 0; margin-left: auto; }
+}
+
+/* Chain column divider on team-detail Event Sequences tables */
+.seq-detail-table th.seq-chain-col,
+.seq-detail-table td.seq-chain-col {
+  border-right: 2px solid var(--accent, #C8102E);
+}
