@@ -20,6 +20,7 @@ import { Link } from 'react-router-dom'
 import { useActiveTeam } from '../contexts/TeamContext'
 import TeamLogo from './TeamLogo'
 import { TRICODE_TO_TEAM_ID } from '../lib/teamIds'
+import useLiveScoreboard from '../lib/useLiveScoreboard'
 
 const WINDOW_DAYS = 7
 
@@ -27,6 +28,10 @@ export default function TonightsGames({ season }) {
   const { activeTricode } = useActiveTeam()
   const [scheduleData, setScheduleData] = useState(null)
   const [error, setError] = useState(null)
+  // Live scores for any games happening today (polls NBA.com every 30s).
+  // Overlay keyed by game_id — scheduled games unaffected, live/final
+  // games get their current score + status text.
+  const { byGameId: liveByGameId } = useLiveScoreboard()
 
   useEffect(() => {
     if (!season) return
@@ -80,7 +85,12 @@ export default function TonightsGames({ season }) {
             <h4 className="tg-day-label">{label}</h4>
             <div className="tg-day-cards">
               {games.map((g) => (
-                <GameCard key={g.game_id} game={g} activeTricode={activeTricode} />
+                <GameCard
+                  key={g.game_id}
+                  game={g}
+                  live={liveByGameId.get(g.game_id)}
+                  activeTricode={activeTricode}
+                />
               ))}
             </div>
           </section>
@@ -184,14 +194,22 @@ function buildUpcomingByDate(scheduleData, windowDays) {
     if (!ownTricode) continue  // 50015 and other non-team keys in the file
     const games = teamsched?.games || []
     for (const g of games) {
-      if (g.status_code !== 1) continue              // scheduled only
+      // Keep scheduled games (code 1) in the next 7 days, and ALSO today's
+      // live (code 2) and final (code 3) games so their scores appear
+      // alongside upcoming tipoffs. Older final games fall off naturally
+      // via the date check.
       const d = parseLocalDate(g.date)
-      if (!d || d < today || d >= horizon) continue  // in window only
+      if (!d || d < today || d >= horizon) continue
+      if (g.status_code !== 1) {
+        const isToday = d.getTime() === today.getTime()
+        if (!isToday) continue
+      }
 
       const existing = seen.get(g.game_id) || {
         game_id: g.game_id,
         date: g.date,
         tipoff: g.status,
+        status_code: g.status_code,
         broadcasts: g.broadcasts || [],
       }
       // Fill home/away from whichever perspective we're currently reading.
