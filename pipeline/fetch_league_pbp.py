@@ -80,6 +80,12 @@ def collect_played_games(schedule: dict) -> list[dict]:
         for g in team_info.get("games", []):
             gid = g.get("game_id")
             if gid and gid not in seen and g.get("status_code") == 3:
+                # Skip preseason (001) and All-Star (003); keep regular
+                # season (002), playoffs (004), play-in (005). Matches
+                # pbp_events.collect_played_games.
+                season_prefix = gid[:3] if len(gid) >= 3 else ""
+                if season_prefix not in ("002", "004", "005"):
+                    continue
                 seen.add(gid)
                 out.append(g)
     return out
