@@ -9481,8 +9481,8 @@ body.light-mode .rapm-table th.rapm-col-name,
   font-size: 11px;
   background: var(--code-bg);
 }
-.seq-dashboard th.seq-side-offense { color: #4C9A4C; }
-.seq-dashboard th.seq-side-defense { color: #C8102E; }
+.seq-dashboard th.seq-side-offense,
+.seq-dashboard th.seq-side-defense { color: var(--accent, #2E5BBA); }
 .seq-dashboard th.seq-def-first,
 .seq-dashboard td.seq-def-first {
   border-left: 2px solid var(--accent, #C8102E);
@@ -9596,4 +9596,12 @@ body.light-mode .rapm-table th.rapm-col-name,
   min-width: 42px;
   padding: 2px 4px;
   font-size: 12px;
+}
+
+
+/* Dec 26 PM: on the Event Sequences dashboard, show the active sort
+   column in Hawks red instead of the accent blue. Section headers
+   (OFFENSE / DEFENSE) stay blue so the sort stands out against them. */
+.seq-dashboard th.splits-sort-active {
+  color: #C8102E;
 }
