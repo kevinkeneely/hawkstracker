@@ -27,7 +27,7 @@ import { useEffect, useRef, useState } from 'react'
  *     gameClock: 'PT04M12.00S' | '',
  *   }
  */
-const ENDPOINT = 'https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json'
+const ENDPOINT = '/api/scoreboard'  // Vercel function proxy — bypasses CORS, 15s edge cache
 const POLL_INTERVAL_MS = 30_000
 
 export default function useLiveScoreboard() {
