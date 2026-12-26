@@ -76,7 +76,25 @@ OUT_PATH = Path(f"app/public/team_sequences-{SEASON}.json")
 
 LIVE_TOV_WINDOW_S = 8     # transition "run" window — opp TO → your score
 FAST_BREAK_WINDOW_S = 8   # fast break = scored within 8s of possession start
-PAINT_MAX_DISTANCE = 8    # ft — rough RA + paint proxy
+# Paint rectangle in NBA xLegacy/yLegacy coords (tenths of feet).
+# The key is 16 ft wide centered on the basket (so |x| ≤ 80) and extends
+# from the baseline area (y ≈ -47.5, slightly behind the backboard) to
+# the free-throw line (y ≈ 137.5). We widen slightly to catch tip-ins
+# and put-backs that NBA rounds to integer-ft coords. Matches NBA.com's
+# "Points in the Paint" definition much better than the old
+# shotDistance <= 8ft proxy, which missed short jumpers in the key and
+# included corner shots that are outside the paint.
+PAINT_X_MAX = 80       # |xLegacy| ≤ 80 → within 8ft of center (16ft wide)
+PAINT_Y_MIN = -50      # slightly behind basket to catch backboard tips
+PAINT_Y_MAX = 140      # roughly free-throw line + small buffer
+
+def shot_in_paint(action):
+    """True if a shot event's coordinates fall inside the NBA paint rectangle."""
+    x = action.get("xLegacy")
+    y = action.get("yLegacy")
+    if x is None or y is None:
+        return False
+    return (-PAINT_X_MAX <= x <= PAINT_X_MAX) and (PAINT_Y_MIN <= y <= PAINT_Y_MAX)
 
 # TO subTypes that keep the ball live (steal-type turnovers). Everything
 # else (offensive fouls, OOB, travels, shot-clock, etc.) stops play.
@@ -140,7 +158,13 @@ def process_game(game_id, teams):
     possession_start_s = None     # elapsed game seconds when it started (for fast-break)
     had_oreb_this_poss = {tid: False for tid in team_ids}   # second-chance eligibility
     pending_livetov_until_s = {tid: None for tid in team_ids}  # opponent's deadline to score
-    pending_anytov_until_s  = {tid: None for tid in team_ids}
+    pending_anytov_until_s  = {tid: None for tid in team_ids}  # kept for backward-compat; off_turnovers uses the boolean below instead
+    # Possession-based off-TO detection: when opp commits a TO (any kind),
+    # set this flag TRUE for the receiving team. Clears when the receiving
+    # team's possession ends (made shot, made last FT, their own TO, DREB
+    # that gives the ball to the other team). Replaces the 8-second window
+    # which was too strict vs NBA.com's "next possession after TO".
+    off_tov_poss = {tid: False for tid in team_ids}
     prev_missed_shot_team = None  # for rebound O/D attribution
     # And-one tracking: when a Made Shot is followed by a shooting foul on the
     # same scoring team's shooter, and then a made FT, it's an and-one.
@@ -179,6 +203,7 @@ def process_game(game_id, teams):
                 had_oreb_this_poss[t] = False
                 pending_livetov_until_s[t] = None
                 pending_anytov_until_s[t] = None
+                off_tov_poss[t] = False
             prev_missed_shot_team = None
             pending_andone = None
             prev_period = period
@@ -195,7 +220,6 @@ def process_game(game_id, teams):
         # ── SCORING EVENTS ──────────────────────────────────────────
         if action_type == "Made Shot":
             sv = a.get("shotValue", 0) or 0
-            shot_dist = a.get("shotDistance") or 99
 
             # Attribution: tid scored. Opponent is the one the defense bucket
             # belongs to.
@@ -210,8 +234,12 @@ def process_game(game_id, teams):
                 b_opp_def["transition_livetov"]["pts"] += sv
                 b_opp_def["transition_livetov"]["fgm"] += 1
                 b_opp_def["transition_livetov"]["fga"] += 1
-            # Any opp TO (superset — includes dead-ball)
-            if pending_anytov_until_s[tid] is not None and now_s <= pending_anytov_until_s[tid]:
+            # Any opp TO — possession-based: if this team's current possession
+            # started from an opponent turnover, every point they score in
+            # this possession counts, no time limit. Matches NBA.com's
+            # "points off turnovers" definition. Flag cleared below when
+            # this possession ends.
+            if off_tov_poss[tid]:
                 b_my_off["off_turnovers"]["count"] += 1
                 b_my_off["off_turnovers"]["pts"] += sv
                 b_opp_def["off_turnovers"]["count"] += 1
@@ -237,8 +265,8 @@ def process_game(game_id, teams):
                 b_opp_def["fast_break"]["pts"] += sv
                 b_opp_def["fast_break"]["fgm"] += 1
                 b_opp_def["fast_break"]["fga"] += 1
-            # Paint
-            if shot_dist <= PAINT_MAX_DISTANCE:
+            # Paint (coord-based classifier — NBA paint rectangle)
+            if shot_in_paint(a):
                 b_my_off["paint"]["count"] += 1
                 b_my_off["paint"]["pts"] += sv
                 b_my_off["paint"]["fgm"] += 1
@@ -257,6 +285,7 @@ def process_game(game_id, teams):
             # Clear all pending flags for the scoring team.
             pending_livetov_until_s[tid] = None
             pending_anytov_until_s[tid]  = None
+            off_tov_poss[tid] = False  # possession ended via made FG
             had_oreb_this_poss[tid] = False
             # New possession about to start for opponent (updated on next event).
             possession_team = opp_tid
@@ -264,8 +293,7 @@ def process_game(game_id, teams):
 
         elif action_type == "Missed Shot":
             # For paint-FGA tracking on misses too (FG% denominator)
-            shot_dist = a.get("shotDistance") or 99
-            if shot_dist <= PAINT_MAX_DISTANCE:
+            if shot_in_paint(a):
                 b_my_off["paint"]["fga"] += 1
                 b_opp_def["paint"]["fga"] += 1
             # Within pending windows, the FGA still counts toward the chain's FG%.
@@ -296,6 +324,15 @@ def process_game(game_id, teams):
                 had_oreb_this_poss[tid] = False
                 # The OTHER team's (opp of rebounder's) OREB streak ends.
                 had_oreb_this_poss[opp_tid] = False
+                # DREB doesn't inherit opp's off_tov_poss flag — new possession
+                # starts from rebound, not from TO. Keep rebounder's existing
+                # flag (they might've already been in a post-TO possession
+                # that included a missed shot + their own DREB — but DREB
+                # requires the OPP missed, which couldn't have happened in a
+                # post-TO possession where my team has the ball, so this
+                # branch means opp's possession ended via DREB → my flag
+                # stays whatever it was).
+                off_tov_poss[opp_tid] = False  # opp's possession ended
             prev_missed_shot_team = None
 
         elif action_type == "Turnover":
@@ -304,7 +341,12 @@ def process_game(game_id, teams):
             deadline = now_s + LIVE_TOV_WINDOW_S
             if is_live:
                 pending_livetov_until_s[opp_tid] = deadline
-            pending_anytov_until_s[opp_tid] = deadline
+            pending_anytov_until_s[opp_tid] = deadline  # legacy, unused now for off_turnovers
+            # Possession-based off-TO: the OPP team's new possession carries
+            # the flag; the committing team's old possession is done so clear
+            # their flag.
+            off_tov_poss[opp_tid] = True
+            off_tov_poss[tid] = False
             # TO always ends the possession for the committing team.
             had_oreb_this_poss[tid] = False
             had_oreb_this_poss[opp_tid] = False
@@ -339,6 +381,18 @@ def process_game(game_id, teams):
                     b_opp_def["and_ones"]["count"] += 1
                     b_opp_def["and_ones"]["pts"] += total_pts
                     pending_andone = None
+            # Last FT of a sequence — count any made FTs toward off_tov if
+            # this possession was post-TO, then clear the flag since the
+            # possession ends on the last FT.
+            if made:
+                m = re.search(r"Free Throw (\d+) of (\d+)", desc)
+                if m and m.group(1) == m.group(2):
+                    if off_tov_poss[tid]:
+                        b_my_off["off_turnovers"]["count"] += 1
+                        b_my_off["off_turnovers"]["pts"] += 1
+                        b_opp_def["off_turnovers"]["count"] += 1
+                        b_opp_def["off_turnovers"]["pts"] += 1
+                    off_tov_poss[tid] = False
             # Prev-missed-shot-team for rebound attribution on missed final FT
             if not made:
                 m = re.search(r"Free Throw (\d+) of (\d+)", desc)
