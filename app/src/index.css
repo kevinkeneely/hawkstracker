@@ -9372,8 +9372,14 @@ body.light-mode .rapm-table th.rapm-col-name,
   position: sticky;
   left: 0;
   z-index: 1;
-  background: var(--bg);  /* opaque — --social-bg is rgba 50% and bleeds */
+  /* Match the Player column treatment: Medium Stone stripe pins the
+     Stat column visually. Same variable the Team column uses on the
+     league views. */
+  background: var(--name-col-bg);
   border-right: 2px solid var(--accent, #C8102E);
+}
+.splits-team-table th.splits-stat-col {
+  background: var(--code-bg);  /* header row keeps the deeper tint */
 }
 /* Table header row already has a tinted background from .splits-table th;
    repeat it here so the sticky header cell matches. */
@@ -9591,10 +9597,10 @@ body.light-mode .rapm-table th.rapm-col-name,
   position: sticky;
   left: 0;
   z-index: 1;
-  background: var(--bg);  /* opaque — --social-bg is rgba 50% and bleeds */
+  background: var(--name-col-bg);  /* Medium Stone stripe */
 }
 .seq-detail-table th.splits-stat-col {
-  background: var(--code-bg);  /* code-bg IS opaque, header cell stays tinted */
+  background: var(--code-bg);  /* header row keeps the deeper tint */
 }
 
 
