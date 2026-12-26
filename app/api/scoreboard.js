@@ -21,14 +21,18 @@
 
 const NBA_URL = 'https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json'
 
+// Minimal headers — the cdn.nba.com liveData endpoint is a pure CDN
+// (not stats.nba.com's API), so it tends to be LESS tolerant of
+// browser-fingerprinting headers, not more. Our first attempt copied
+// the boxscore.js header set wholesale and got 403; stripping Referer
+// and the Sec-Ch-Ua fingerprint headers and keeping only a plain
+// User-Agent + Accept is what NBA.com's own site sends when its JS
+// fetches this file. If this still 403s, the block is IP-based
+// (cloud-provider range) and no header tweak will help — we pivot
+// to writing live-scores.json from the Python pipeline to R2.
 const NBA_HEADERS = {
   'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36',
   Accept: 'application/json, text/plain, */*',
-  'Accept-Language': 'en-US,en;q=0.5',
-  Referer: 'https://www.nba.com/',
-  'Sec-Ch-Ua': '"Not:A-Brand";v="99", "Google Chrome";v="145", "Chromium";v="145"',
-  'Sec-Ch-Ua-Mobile': '?0',
-  'Sec-Fetch-Dest': 'empty',
 }
 
 export default async function handler(req, res) {
