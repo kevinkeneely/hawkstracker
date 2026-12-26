@@ -9400,11 +9400,16 @@ body.light-mode .rapm-table th.rapm-col-name,
 .seq-dashboard td.splits-team-col {
   position: sticky;
   left: 0;
-  z-index: 2;  /* was 1 — needs to beat the sticky-ish table header */
-  background: var(--bg);  /* opaque */
+  z-index: 2;
+  /* Match the Player column treatment from the Player Stats tab — a
+     subtle one-shade-darker beige tint (Medium Stone) that reads as a
+     pinned column at a glance. Same variable the player-stats table uses. */
+  background: var(--name-col-bg);
 }
 .splits-table:not(.splits-team-table) th.splits-team-col,
 .seq-dashboard th.splits-team-col {
+  /* Header row stays with the deeper code-bg tint so it matches the other
+     table headers; the body cells carry the name-col-bg stripe. */
   background: var(--code-bg);
 }
 
