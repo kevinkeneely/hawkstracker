@@ -600,10 +600,10 @@ function SequencesLeagueView({ data, error, season }) {
                   title={`Sort by offensive ${c.short}`}
                 >{c.label}</th>
               ))}
-              {SEQ_CHAINS.map((c) => (
+              {SEQ_CHAINS.map((c, i) => (
                 <th
                   key={`def-${c.id}`}
-                  className={`splits-sortable seq-def-first ${sortBy.side === 'defense' && sortBy.chainId === c.id ? 'splits-sort-active' : ''}`}
+                  className={`splits-sortable ${i === 0 ? 'seq-def-first' : ''} ${sortBy.side === 'defense' && sortBy.chainId === c.id ? 'splits-sort-active' : ''}`}
                   onClick={() => onHeaderClick('defense', c.id)}
                   title={`Sort by defensive ${c.short}`}
                 >{c.label}</th>
