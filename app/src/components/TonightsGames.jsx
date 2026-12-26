@@ -90,34 +90,78 @@ export default function TonightsGames({ season }) {
   )
 }
 
-function GameCard({ game, activeTricode }) {
+function GameCard({ game, live, activeTricode }) {
   const isActive =
     activeTricode === game.home_tricode || activeTricode === game.away_tricode
+  // Prefer the NBA live overlay when we have one for this game; fall back
+  // to the schedule file's static status + scores for games the overlay
+  // doesn't cover.
+  const status = live?.status ?? game.status_code
+  const awayScore = live?.away?.score ?? (game.status_code !== 1 ? game.away_score : null)
+  const homeScore = live?.home?.score ?? (game.status_code !== 1 ? game.home_score : null)
+  const isLive = status === 2
+  const isFinal = status === 3
+  const isScheduled = !isLive && !isFinal
+  const awayWon = isFinal && awayScore > homeScore
+  const homeWon = isFinal && homeScore > awayScore
+
+  let statusText
+  if (isLive) statusText = live?.statusText || formatLiveStatus(live)
+  else if (isFinal) statusText = 'Final'
+  else statusText = game.tipoff
+
+  const title = isLive || isFinal
+    ? `${game.away_tricode} ${awayScore} @ ${game.home_tricode} ${homeScore} · ${statusText}`
+    : `${game.away_tricode} @ ${game.home_tricode} · ${game.tipoff}`
+
   return (
     <Link
       to={`/games/${game.game_id}`}
-      className={`tg-card${isActive ? ' tg-card-active' : ''}`}
-      title={`${game.away_tricode} @ ${game.home_tricode} · ${game.tipoff}`}
+      className={`tg-card${isActive ? ' tg-card-active' : ''}${isLive ? ' tg-card-live' : ''}`}
+      title={title}
     >
       <div className="tg-card-matchup">
-        <div className="tg-card-team">
+        <div className={`tg-card-team ${awayWon ? 'tg-card-winner' : ''}`}>
           <TeamLogo teamId={TRICODE_TO_TEAM_ID[game.away_tricode]} size={24} />
           <span className="tg-card-tri">{game.away_tricode}</span>
+          {(isLive || isFinal) && (
+            <span className="tg-card-score">{awayScore}</span>
+          )}
         </div>
-        <span className="tg-card-at">@</span>
-        <div className="tg-card-team">
+        <span className="tg-card-at">{(isLive || isFinal) ? '–' : '@'}</span>
+        <div className={`tg-card-team ${homeWon ? 'tg-card-winner' : ''}`}>
           <TeamLogo teamId={TRICODE_TO_TEAM_ID[game.home_tricode]} size={24} />
           <span className="tg-card-tri">{game.home_tricode}</span>
+          {(isLive || isFinal) && (
+            <span className="tg-card-score">{homeScore}</span>
+          )}
         </div>
       </div>
       <div className="tg-card-footer">
-        <span className="tg-card-time">{game.tipoff}</span>
-        {game.broadcasts && game.broadcasts.length > 0 && game.broadcasts.map((b) => (
+        {isLive && <span className="tg-card-live-badge">LIVE</span>}
+        <span className={`tg-card-time ${isFinal ? 'tg-card-final-text' : ''}`}>{statusText}</span>
+        {isScheduled && game.broadcasts && game.broadcasts.length > 0 && game.broadcasts.map((b) => (
           <span key={b} className="tg-card-broadcast">{b}</span>
         ))}
       </div>
     </Link>
   )
+}
+
+function formatLiveStatus(live) {
+  if (!live) return ''
+  const q = live.period ? `Q${live.period}` : ''
+  const clock = parseIsoClock(live.gameClock)
+  return [q, clock].filter(Boolean).join(' ')
+}
+
+function parseIsoClock(iso) {
+  if (!iso) return ''
+  const m = /PT(\d+)M([\d.]+)S/.exec(iso)
+  if (!m) return ''
+  const mins = parseInt(m[1], 10)
+  const secs = Math.floor(parseFloat(m[2]))
+  return `${mins}:${String(secs).padStart(2, '0')}`
 }
 
 /**
@@ -151,12 +195,19 @@ function buildUpcomingByDate(scheduleData, windowDays) {
         broadcasts: g.broadcasts || [],
       }
       // Fill home/away from whichever perspective we're currently reading.
+      // Also capture scores from the schedule file — used as the fallback
+      // when the NBA live overlay doesn't have this game (e.g. finals from
+      // earlier today after NBA's today-scoreboard rolls over at midnight).
       if (g.home_away === 'home') {
         existing.home_tricode = ownTricode
         existing.away_tricode = g.opp_tricode
+        existing.home_score = g.team_score
+        existing.away_score = g.opp_score
       } else {
         existing.away_tricode = ownTricode
         existing.home_tricode = g.opp_tricode
+        existing.away_score = g.team_score
+        existing.home_score = g.opp_score
       }
       seen.set(g.game_id, existing)
     }

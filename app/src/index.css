@@ -9635,3 +9635,43 @@ body.light-mode .rapm-table th.rapm-col-name,
 .splits-team-table td.splits-season-col {
   border-right: 2px solid var(--accent, #C8102E);
 }
+
+/* ─────────────── Live scores on Tonight's Games (Dec 26, 2026) ──────
+   Live, final, and scheduled game cards. Live cards get a subtle red
+   pulsing border + "LIVE" badge; final cards show "Final" + bold the
+   winning tricode. Scheduled cards unchanged. */
+.tg-card-live {
+  border-color: #C8102E;
+  box-shadow: 0 0 0 1px rgba(200, 16, 46, 0.2);
+}
+.tg-card-live-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  background: #C8102E;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-radius: 4px;
+  margin-right: 6px;
+  animation: tg-live-pulse 2s ease-in-out infinite;
+}
+@keyframes tg-live-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.55; }
+}
+.tg-card-score {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-h);
+  margin-left: auto;
+}
+.tg-card-winner .tg-card-tri,
+.tg-card-winner .tg-card-score {
+  color: var(--text-h);
+  font-weight: 800;
+}
+.tg-card-final-text {
+  font-weight: 600;
+}
