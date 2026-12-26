@@ -529,7 +529,7 @@ const SEQ_CHAINS = [
   { id: 'fast_break',         label: 'FB',     short: 'Fast Break' },
   { id: 'transition_livetov', label: 'TRAN',   short: 'Transition' },
   { id: 'second_chance',      label: '2ND',    short: 'Second Chance' },
-  { id: 'off_turnovers',      label: 'TOs',    short: 'Off Turnovers' },
+  { id: 'off_turnovers',      label: 'TOV',    short: 'Off Turnovers' },
   { id: 'and_ones',           label: 'AND1',   short: 'And-Ones' },
 ]
 
