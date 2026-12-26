@@ -9347,7 +9347,9 @@ body.light-mode .rapm-table th.rapm-col-name,
   color: var(--accent, #C8102E);
 }
 .splits-table th.splits-sort-active {
-  color: var(--accent, #C8102E);
+  color: #C8102E;  /* Dec 26 PM: Hawks red for active sort column across
+                      all splits league views (Per-Quarter, Clutch, Event
+                      Sequences) — pops against the beige/blue chrome. */
 }
 
 
@@ -9599,9 +9601,7 @@ body.light-mode .rapm-table th.rapm-col-name,
 }
 
 
-/* Dec 26 PM: on the Event Sequences dashboard, show the active sort
-   column in Hawks red instead of the accent blue. Section headers
-   (OFFENSE / DEFENSE) stay blue so the sort stands out against them. */
-.seq-dashboard th.splits-sort-active {
-  color: #C8102E;
-}
+/* Dec 26 PM: active sort column uses Hawks red across all splits
+   views. On the Event Sequences dashboard that means it pops against
+   the blue OFFENSE/DEFENSE section headers. Handled by the general
+   .splits-table th.splits-sort-active rule above. */
