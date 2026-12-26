@@ -318,9 +318,9 @@ function TeamClutchDetail({ tricode, teamId, data, error, season }) {
           <div className="tcd-sub">in {t.clutch_games} games</div>
         </div>
         <div>
-          <div className="tcd-eyebrow">Clutch Min</div>
-          <div className="tcd-value">{t.clutch_min?.toFixed?.(1) ?? '—'}</div>
-          <div className="tcd-sub">total</div>
+          <div className="tcd-eyebrow">Pace</div>
+          <div className="tcd-value">{t.pace?.toFixed?.(1) ?? '—'}</div>
+          <div className="tcd-sub">possessions per 48 min</div>
         </div>
       </div>
 
@@ -342,10 +342,6 @@ function TeamClutchDetail({ tricode, teamId, data, error, season }) {
               <td>
                 <span className={`splits-pill ${rankClass(defRank?.rank, defRank?.total)}`}>{t.def_rtg?.toFixed?.(1) ?? '—'}</span>
                 {defRank && <span className="splits-rank-badge">#{defRank.rank}</span>}
-              </td></tr>
-            <tr><td className="splits-stat-col">Pace</td>
-              <td>
-                <span className="splits-pill ts-value-mid">{t.pace?.toFixed?.(1) ?? '—'}</span>
               </td></tr>
           </tbody>
         </table>
