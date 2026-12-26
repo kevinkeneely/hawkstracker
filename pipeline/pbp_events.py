@@ -175,7 +175,19 @@ def collect_played_games(schedule: dict) -> list[dict]:
     (each game appears twice — home + away), and return only Final games
     from the 30 real NBA team buckets. Mirrors the pattern in
     fetch_league_boxscores.py and fetch_league_pbp.py so every PBP
-    transform processes the same set of games."""
+    transform processes the same set of games.
+
+    Dec 26, 2026: PRESEASON filter added. NBA game IDs are 10 chars
+    prefixed by season type:
+      001 = Preseason
+      002 = Regular season
+      003 = All-Star
+      004 = Playoffs
+      005 = Play-in
+    We keep 002/004/005 (regular + playoffs + play-in) and exclude 001
+    (preseason) and 003 (All-Star) — they\'re Final but not meaningful
+    for team-season splits. Was previously including preseason, which
+    inflated per-team game counts by ~5."""
     seen = set()
     out = []
     for team_id, team_info in schedule.get("schedules_by_team", {}).items():
@@ -183,9 +195,16 @@ def collect_played_games(schedule: dict) -> list[dict]:
             continue  # skip exhibition / preseason buckets
         for g in team_info.get("games", []):
             gid = g.get("game_id")
-            if gid and gid not in seen and g.get("status_code") == 3:
-                seen.add(gid)
-                out.append(g)
+            if not gid or gid in seen:
+                continue
+            if g.get("status_code") != 3:
+                continue  # not Final
+            # Season-type gate — see docstring above.
+            season_prefix = gid[:3] if len(gid) >= 3 else ""
+            if season_prefix not in ("002", "004", "005"):
+                continue
+            seen.add(gid)
+            out.append(g)
     return out
 
 
