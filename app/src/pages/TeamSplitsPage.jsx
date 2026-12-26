@@ -31,14 +31,16 @@ const STAT_ROWS = [
   // direction: 'higher' = higher-is-better, 'lower' = lower-is-better
   // (DEF, TOV% — invert the rank scale), 'neutral' = no good/bad direction
   // (Pace — always mid-gray pill, but the rank badge still shows position).
-  { id: 'net_rtg',  label: 'NET',   fmt: (v) => v == null ? '—' : (v > 0 ? '+' : '') + v.toFixed(1), direction: 'higher' },
-  { id: 'off_rtg',  label: 'OFF',   fmt: (v) => v == null ? '—' : v.toFixed(1),                     direction: 'higher' },
-  { id: 'def_rtg',  label: 'DEF',   fmt: (v) => v == null ? '—' : v.toFixed(1),                     direction: 'lower' },
-  { id: 'pace',     label: 'Pace',  fmt: (v) => v == null ? '—' : v.toFixed(1),                     direction: 'neutral' },
-  { id: 'efg_pct',  label: 'eFG%',  fmt: (v) => v == null ? '—' : (v * 100).toFixed(1) + '%',       direction: 'higher' },
-  { id: 'tov_pct',  label: 'TOV%',  fmt: (v) => v == null ? '—' : (v * 100).toFixed(1) + '%',       direction: 'lower' },
-  { id: 'oreb_pct', label: 'OREB%', fmt: (v) => v == null ? '—' : (v * 100).toFixed(1) + '%',       direction: 'higher' },
-  { id: 'ftr',      label: 'FTR',   fmt: (v) => v == null ? '—' : v.toFixed(3),                     direction: 'higher' },
+  // seasonId: field name in league_team_stats-<SEASON>.json (NBA.com
+  // official season totals). Differs from id only for FTR → fta_rate.
+  { id: 'net_rtg',  seasonId: 'net_rating', label: 'NET',   fmt: (v) => v == null ? '—' : (v > 0 ? '+' : '') + v.toFixed(1), direction: 'higher' },
+  { id: 'off_rtg',  seasonId: 'off_rating', label: 'OFF',   fmt: (v) => v == null ? '—' : v.toFixed(1),                     direction: 'higher' },
+  { id: 'def_rtg',  seasonId: 'def_rating', label: 'DEF',   fmt: (v) => v == null ? '—' : v.toFixed(1),                     direction: 'lower' },
+  { id: 'pace',     seasonId: 'pace',       label: 'Pace',  fmt: (v) => v == null ? '—' : v.toFixed(1),                     direction: 'neutral' },
+  { id: 'efg_pct',  seasonId: 'efg_pct',    label: 'eFG%',  fmt: (v) => v == null ? '—' : (v * 100).toFixed(1) + '%',       direction: 'higher' },
+  { id: 'tov_pct',  seasonId: 'tov_pct',    label: 'TOV%',  fmt: (v) => v == null ? '—' : (v * 100).toFixed(1) + '%',       direction: 'lower' },
+  { id: 'oreb_pct', seasonId: 'oreb_pct',   label: 'OREB%', fmt: (v) => v == null ? '—' : (v * 100).toFixed(1) + '%',       direction: 'higher' },
+  { id: 'ftr',      seasonId: 'fta_rate',   label: 'FTR',   fmt: (v) => v == null ? '—' : v.toFixed(3),                     direction: 'higher' },
 ]
 
 export default function TeamSplitsPage({ season = '2026-27' }) {
@@ -56,18 +58,35 @@ export default function TeamSplitsPage({ season = '2026-27' }) {
   const [clutchError, setClutchError] = useState(null)
   const [seqData, setSeqData] = useState(null)
   const [seqError, setSeqError] = useState(null)
+  // Official NBA.com season stats — powers the SEASON total column so
+  // numbers match the Team Stats dashboard / league Splits page exactly
+  // rather than drifting via PBP-derived sums.
+  const [leagueTotals, setLeagueTotals] = useState(null)
 
   useEffect(() => {
     if (!season) return
     let cancelled = false
     setData(null); setError(null)
-    fetch(`/team_quarters-${season}.json`)
-      .then(async (r) => {
+    Promise.all([
+      fetch(`/team_quarters-${season}.json`).then(async (r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`)
         const text = await r.text()
         try { return JSON.parse(text) } catch { throw new Error('NOT_JSON') }
+      }),
+      fetch(`/league_team_stats-${season}.json`).then(async (r) => {
+        if (!r.ok) return null  // graceful — SEASON column falls back to PBP sums
+        try { return JSON.parse(await r.text()) } catch { return null }
+      }),
+    ])
+      .then(([q, lts]) => {
+        if (cancelled) return
+        setData(q)
+        if (lts?.teams) {
+          const map = {}
+          for (const t of lts.teams) map[String(t.id)] = t
+          setLeagueTotals(map)
+        }
       })
-      .then((d) => { if (!cancelled) setData(d) })
       .catch((e) => { if (!cancelled) setError(e.message) })
     return () => { cancelled = true }
   }, [season])
@@ -123,6 +142,26 @@ export default function TeamSplitsPage({ season = '2026-27' }) {
     }
     return out
   }, [data])
+
+  // Season-column ranks: for each stat row, compute this team's league
+  // rank by that stat's season value (direction-aware). Separate from the
+  // per-quarter ranks since SEASON reads from league_team_stats and
+  // quarters read from team_quarters. Pace stays neutral (gray pill)
+  // like it does in the per-quarter columns.
+  const seasonRanks = useMemo(() => {
+    if (!leagueTotals) return {}
+    const out = {}
+    for (const row of STAT_ROWS) {
+      const entries = Object.entries(leagueTotals)
+        .map(([tid, t]) => ({ tid, v: t[row.seasonId] }))
+        .filter((e) => e.v != null)
+      entries.sort((a, b) => row.direction === 'lower' ? a.v - b.v : b.v - a.v)
+      const map = {}
+      entries.forEach((e, i) => { map[e.tid] = { rank: i + 1, total: entries.length } })
+      out[row.id] = { map, neutral: row.direction === 'neutral' }
+    }
+    return out
+  }, [leagueTotals])
 
   if (!teamId) return (
     <section className="splits-page">
@@ -185,15 +224,31 @@ export default function TeamSplitsPage({ season = '2026-27' }) {
           <thead>
             <tr>
               <th className="splits-stat-col">Stat</th>
+              <th className="splits-season-col">Season</th>
               {QUARTERS.map((q) => (
                 <th key={q}>{q}</th>
               ))}
             </tr>
           </thead>
           <tbody>
-            {STAT_ROWS.map((row) => (
+            {STAT_ROWS.map((row) => {
+              // Season cell data pulled from league_team_stats (NBA.com totals)
+              const seasonTeam = leagueTotals?.[String(teamId)]
+              const seasonVal = seasonTeam?.[row.seasonId]
+              const seasonRankInfo = seasonRanks[row.id]?.map?.[String(teamId)]
+              const seasonNeutral = seasonRanks[row.id]?.neutral
+              const seasonPillClass = seasonVal == null
+                ? ''
+                : seasonNeutral
+                  ? 'ts-value-mid'
+                  : rankClass(seasonRankInfo?.rank, seasonRankInfo?.total)
+              return (
               <tr key={row.id}>
                 <td className="splits-stat-col">{row.label}</td>
+                <td className="splits-season-col">
+                  <span className={`splits-pill ${seasonPillClass}`}>{row.fmt(seasonVal)}</span>
+                  {seasonRankInfo && <span className="splits-rank-badge">#{seasonRankInfo.rank}</span>}
+                </td>
                 {QUARTERS.map((q) => {
                   const entry = team.quarters[q] || {}
                   const val = entry[row.id]
@@ -214,7 +269,8 @@ export default function TeamSplitsPage({ season = '2026-27' }) {
                   )
                 })}
               </tr>
-            ))}
+              )
+            })}
           </tbody>
         </table>
       </div>

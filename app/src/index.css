@@ -9625,3 +9625,13 @@ body.light-mode .rapm-table th.rapm-col-name,
    views. On the Event Sequences dashboard that means it pops against
    the blue OFFENSE/DEFENSE section headers. Handled by the general
    .splits-table th.splits-sort-active rule above. */
+
+
+/* Dec 26 PM: SEASON column on the team-detail Per-Quarter Splits table.
+   Red divider between SEASON and Q1 mirrors the league view's NET-total
+   divider. Background stays the normal table bg so the column reads as
+   "the headline next to the breakdown". */
+.splits-team-table th.splits-season-col,
+.splits-team-table td.splits-season-col {
+  border-right: 2px solid var(--accent, #C8102E);
+}
