@@ -384,7 +384,7 @@ function TeamSequencesDetail({ tricode, teamId, data, error, season }) {
   return (
     <>
       <p className="muted splits-sub">
-        {tricode}&apos;s scoring and allowed-scoring across six event-driven chain types. Paint and Off Turnovers were recalibrated Dec 26 to match NBA.com&apos;s official definitions (coord-based paint rectangle; possession-based off-TO).
+        {tricode}&apos;s scoring and allowed-scoring across six event-driven chain types.
       </p>
       <div className="seq-detail-row">
         {renderTable('offense')}
