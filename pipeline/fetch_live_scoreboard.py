@@ -15,10 +15,19 @@ Why this script exists:
 Uploads to:
   https://pub-1576a7e81e164bd5bf0379f1754125c8.r2.dev/live/scoreboard.json
 """
+import ssl
 import sys
 import urllib.request
 
+import certifi
+
 from pipeline.blob_storage import upload_json
+
+# macOS Python 3.14 from python.org doesn't trust the system cert store,
+# so urllib.request.urlopen fails with CERTIFICATE_VERIFY_FAILED. Point
+# SSL at certifi's bundled Mozilla cert store (boto3 already pulls in
+# certifi, so this adds no new dependency).
+SSL_CTX = ssl.create_default_context(cafile=certifi.where())
 
 NBA_URL = (
     "https://cdn.nba.com/static/json/liveData/scoreboard/"
@@ -42,7 +51,7 @@ R2_PATH = "live/scoreboard.json"
 def main() -> int:
     req = urllib.request.Request(NBA_URL, headers=HEADERS)
     try:
-        with urllib.request.urlopen(req, timeout=10) as resp:
+        with urllib.request.urlopen(req, timeout=10, context=SSL_CTX) as resp:
             raw = resp.read()
     except Exception as e:
         print(f"[live-scoreboard] fetch failed: {e}", file=sys.stderr)
