@@ -25,4 +25,9 @@ fi
 # non-interactive context finds python3 + any Homebrew tools.
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 
+# Activate the project venv — blob_storage pulls in python-dotenv + boto3
+# which only live in .venv, not system python. daily-refresh.sh does the
+# same thing.
+source .venv/bin/activate
+
 exec python3 -m pipeline.fetch_live_scoreboard
