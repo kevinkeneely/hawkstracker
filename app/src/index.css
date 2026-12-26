@@ -9563,3 +9563,19 @@ body.light-mode .rapm-table th.rapm-col-name,
 .seq-detail-table td.seq-chain-col {
   border-right: 2px solid var(--accent, #C8102E);
 }
+
+
+/* Dec 26: Sticky Chain column on the team-detail Event Sequences tables
+   (both Offense and Defense). Keeps the chain label visible while
+   horizontal-scrolling the Pts/g | PPP | FG% | Rank columns on narrow
+   viewports. The red divider already set by .seq-chain-col stays. */
+.seq-detail-table th.splits-stat-col,
+.seq-detail-table td.splits-stat-col {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--social-bg);
+}
+.seq-detail-table th.splits-stat-col {
+  background: var(--code-bg);
+}
