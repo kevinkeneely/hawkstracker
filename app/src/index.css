@@ -9464,3 +9464,68 @@ body.light-mode .rapm-table th.rapm-col-name,
   .tcd-hero { grid-template-columns: 1fr; gap: 10px; }
   .tcd-value { font-size: 1.6rem; }
 }
+
+/* ─────────────── Event Sequences views (Dec 26, 2026) ──────────────
+   Two layouts:
+   1. League dashboard (SequencesLeagueView) — 30 teams × 12 chain pills
+      (6 chain types × offense/defense), all ranks at a glance.
+   2. Team detail (TeamSequencesDetail) — two side-by-side tables with
+      Count/Pts/PPP/FG%/Rank per chain, split offense and defense. */
+
+/* Dashboard grid — the two-row header has OFFENSE/DEFENSE spans over
+   the six chain columns each. seq-def-first adds a thicker left border
+   to visually separate the offense half from the defense half. */
+.seq-dashboard th.seq-side-header {
+  text-align: center;
+  letter-spacing: 0.08em;
+  font-size: 11px;
+  background: var(--code-bg);
+}
+.seq-dashboard th.seq-side-offense { color: #4C9A4C; }
+.seq-dashboard th.seq-side-defense { color: #C8102E; }
+.seq-dashboard th.seq-def-first,
+.seq-dashboard td.seq-def-first {
+  border-left: 2px solid var(--accent, #C8102E);
+}
+.seq-dashboard th {
+  padding: 6px 8px;
+}
+.seq-dashboard td {
+  padding: 4px 6px;
+}
+.seq-dashboard .splits-pill {
+  min-width: 42px;
+  padding: 2px 4px;
+  font-size: 12px;
+}
+
+/* Team detail — side-by-side Offense | Defense tables. On desktop
+   they fit next to each other; on mobile they stack. */
+.seq-detail-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 16px;
+}
+.seq-detail-wrap { min-width: 0; }
+.seq-detail-heading {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 4px;
+  padding: 4px 10px;
+  display: inline-block;
+  border-radius: 6px;
+}
+.seq-detail-heading.seq-side-offense { color: #4C9A4C; background: rgba(76, 154, 76, 0.1); }
+.seq-detail-heading.seq-side-defense { color: #C8102E; background: rgba(200, 16, 46, 0.1); }
+.seq-detail-sub { margin: 0 0 10px; font-size: 12px; }
+.seq-detail-table td,
+.seq-detail-table th { padding: 6px 8px; font-size: 13px; }
+.seq-detail-table .splits-stat-col {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .seq-detail-row { grid-template-columns: 1fr; }
+}

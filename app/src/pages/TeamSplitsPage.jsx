@@ -50,6 +50,8 @@ export default function TeamSplitsPage({ season = '2026-27' }) {
   })
   const [clutchData, setClutchData] = useState(null)
   const [clutchError, setClutchError] = useState(null)
+  const [seqData, setSeqData] = useState(null)
+  const [seqError, setSeqError] = useState(null)
 
   useEffect(() => {
     if (!season) return
@@ -78,6 +80,19 @@ export default function TeamSplitsPage({ season = '2026-27' }) {
       .catch((e) => { if (!cancelled) setClutchError(e.message) })
     return () => { cancelled = true }
   }, [section, season, clutchData])
+
+  useEffect(() => {
+    if (section !== 'sequences' || !season || seqData) return
+    let cancelled = false
+    fetch(`/team_sequences-${season}.json`)
+      .then(async (r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`)
+        return JSON.parse(await r.text())
+      })
+      .then((d) => { if (!cancelled) setSeqData(d) })
+      .catch((e) => { if (!cancelled) setSeqError(e.message) })
+    return () => { cancelled = true }
+  }, [section, season, seqData])
 
   const team = data?.teams?.[String(teamId)]
 
@@ -149,9 +164,7 @@ export default function TeamSplitsPage({ season = '2026-27' }) {
       </div>
 
       {section === 'sequences' && (
-        <div className="splits-placeholder">
-          <p className="muted">Event sequences — transition, fast break, second-chance, and more — coming soon. Pipeline data is already shipped; the UI is the next ship.</p>
-        </div>
+        <TeamSequencesDetail tricode={upper} teamId={teamId} data={seqData} error={seqError} season={season} />
       )}
 
       {section === 'clutch' && (
@@ -301,4 +314,84 @@ function rankClass(rank, total) {
   if (pct <= 0.33) return 'ts-value-good'
   if (pct >= 0.67) return 'ts-value-bad'
   return 'ts-value-mid'
+}
+
+// ────────────────────────────────────────────────────────────────────
+// Team detail Event Sequences — two side-by-side tables (Offense |
+// Defense) with rows = chain types, cols = Count / Pts/game / PPP /
+// FG% / Rank. Shows the full picture of how this team scores and
+// allows across all six chain types.
+const SEQ_CHAINS_DETAIL = [
+  { id: 'paint',              label: 'Paint' },
+  { id: 'fast_break',         label: 'Fast Break' },
+  { id: 'transition_livetov', label: 'Transition (Live TO)' },
+  { id: 'second_chance',      label: 'Second Chance' },
+  { id: 'off_turnovers',      label: 'Off Turnovers' },
+  { id: 'and_ones',           label: 'And-Ones' },
+]
+
+function TeamSequencesDetail({ tricode, teamId, data, error, season }) {
+  if (error) return <p className="muted">Event-sequence stats aren\'t available for the {season} season.</p>
+  if (!data) return <p className="muted">Loading event-sequence stats…</p>
+  const t = data.teams?.[String(teamId)]
+  if (!t) return <p className="muted">No event-sequence data for {tricode} yet.</p>
+
+  const renderTable = (side) => (
+    <div className="seq-detail-wrap">
+      <h3 className={`seq-detail-heading seq-side-${side}`}>
+        {side === 'offense' ? 'Offense' : 'Defense'}
+      </h3>
+      <p className="muted seq-detail-sub">
+        {side === 'offense'
+          ? 'Points you score in each situation.'
+          : "Points opponents score against you in each situation."}
+      </p>
+      <div className="table-wrap">
+        <table className="splits-table seq-detail-table">
+          <thead>
+            <tr>
+              <th className="splits-stat-col">Chain</th>
+              <th>Count</th>
+              <th>Pts/g</th>
+              <th>PPP</th>
+              <th>FG%</th>
+              <th>Rank</th>
+            </tr>
+          </thead>
+          <tbody>
+            {SEQ_CHAINS_DETAIL.map((c) => {
+              const e = t[side][c.id]
+              if (!e) return null
+              const rank = e.pts_rank
+              const pillClass = rankClass(rank, 30)
+              return (
+                <tr key={c.id}>
+                  <td className="splits-stat-col">{c.label}</td>
+                  <td>{e.count}</td>
+                  <td>{e.per_game_pts != null ? e.per_game_pts.toFixed(1) : '—'}</td>
+                  <td>{e.ppp != null ? e.ppp.toFixed(2) : '—'}</td>
+                  <td>{e.fg_pct != null ? (e.fg_pct * 100).toFixed(1) + '%' : '—'}</td>
+                  <td>
+                    <span className={`splits-pill ${pillClass}`}>{rank ? `#${rank}` : '—'}</span>
+                  </td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  )
+
+  return (
+    <>
+      <p className="muted splits-sub">
+        {tricode}&apos;s scoring and allowed-scoring across six event-driven chain types. Paint and Off Turnovers were recalibrated Dec 26 to match NBA.com&apos;s official definitions (coord-based paint rectangle; possession-based off-TO).
+      </p>
+      <div className="seq-detail-row">
+        {renderTable('offense')}
+        {renderTable('defense')}
+      </div>
+    </>
+  )
 }

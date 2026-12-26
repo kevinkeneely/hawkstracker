@@ -67,6 +67,8 @@ export default function SplitsPage({ season = '2026-27' }) {
   // Clutch data (loaded lazily when the Clutch sub-tab is visited).
   const [clutchData, setClutchData] = useState(null)
   const [clutchError, setClutchError] = useState(null)
+  const [seqData, setSeqData] = useState(null)
+  const [seqError, setSeqError] = useState(null)
 
   useEffect(() => {
     if (!season) return
@@ -117,6 +119,19 @@ export default function SplitsPage({ season = '2026-27' }) {
       .catch((e) => { if (!cancelled) setClutchError(e.message) })
     return () => { cancelled = true }
   }, [section, season, clutchData])
+
+  useEffect(() => {
+    if (section !== 'sequences' || !season || seqData) return
+    let cancelled = false
+    fetch(`/team_sequences-${season}.json`)
+      .then(async (r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`)
+        return JSON.parse(await r.text())
+      })
+      .then((d) => { if (!cancelled) setSeqData(d) })
+      .catch((e) => { if (!cancelled) setSeqError(e.message) })
+    return () => { cancelled = true }
+  }, [section, season, seqData])
 
   // Season totals: prefer the OFFICIAL NBA.com net_rating from
   // league_team_stats so this column matches the Team Stats dashboard
@@ -260,9 +275,7 @@ export default function SplitsPage({ season = '2026-27' }) {
       </div>
 
       {section === 'sequences' && (
-        <div className="splits-placeholder">
-          <p className="muted">Event sequences — transition, fast break, second-chance, and more — coming soon. Pipeline data is already shipped (<code>team_sequences-{season}.json</code>); the UI is the next ship.</p>
-        </div>
+        <SequencesLeagueView data={seqData} error={seqError} season={season} />
       )}
 
       {section === 'clutch' && (
@@ -501,4 +514,111 @@ function rankClass(rank, total) {
   if (pct <= 0.33) return 'ts-value-good'
   if (pct >= 0.67) return 'ts-value-bad'
   return 'ts-value-mid'
+}
+
+// ────────────────────────────────────────────────────────────────────
+// Event Sequences league view — Option C "dashboard grid": every team
+// gets 12 rank pills in a row (6 chain types × offense/defense), so you
+// can scan the whole league's strengths and weaknesses at a glance
+// without picking a chain first. Each pill shows the team's league rank
+// for that chain/side, colored green (top third) / gray (mid) / red
+// (bottom third) using the same rankClass helper the rest of the splits
+// pages use.
+const SEQ_CHAINS = [
+  { id: 'paint',              label: 'PAINT',  short: 'Paint' },
+  { id: 'fast_break',         label: 'FB',     short: 'Fast Break' },
+  { id: 'transition_livetov', label: 'TRAN',   short: 'Transition' },
+  { id: 'second_chance',      label: '2ND',    short: 'Second Chance' },
+  { id: 'off_turnovers',      label: 'TOs',    short: 'Off Turnovers' },
+  { id: 'and_ones',           label: 'AND1',   short: 'And-Ones' },
+]
+
+function SequencesLeagueView({ data, error, season }) {
+  const [sortBy, setSortBy] = useState({ side: 'offense', chainId: 'paint' })
+
+  if (error) return <p className="muted">Event-sequence stats aren\'t available for the {season} season.</p>
+  if (!data) return <p className="muted">Loading event-sequence stats…</p>
+
+  const teams = Object.entries(data.teams).map(([tid, t]) => ({ tid, t }))
+  // Sort by the chosen (side, chain) pts_rank. Ranks are already in the
+  // file — 1 = best for both offense and defense (defense ranks are
+  // pre-inverted in the pipeline), so a straight ascending sort puts the
+  // best teams first.
+  teams.sort((a, b) => {
+    const ar = a.t[sortBy.side][sortBy.chainId]?.pts_rank ?? 99
+    const br = b.t[sortBy.side][sortBy.chainId]?.pts_rank ?? 99
+    return ar - br
+  })
+
+  const onHeaderClick = (side, chainId) => {
+    setSortBy({ side, chainId })
+  }
+
+  return (
+    <>
+      <p className="muted splits-sub">
+        League-wide rank for each team across 6 chain types on both offense (scoring this way) and defense (allowing this way). Click any header to sort by that column.
+      </p>
+      <div className="table-wrap splits-table-wrap">
+        <table className="splits-table seq-dashboard">
+          <thead>
+            <tr>
+              <th rowSpan="2" className="splits-team-col">Team</th>
+              <th colSpan="6" className="seq-side-header seq-side-offense">OFFENSE</th>
+              <th colSpan="6" className="seq-side-header seq-side-defense">DEFENSE</th>
+            </tr>
+            <tr>
+              {SEQ_CHAINS.map((c) => (
+                <th
+                  key={`off-${c.id}`}
+                  className={`splits-sortable ${sortBy.side === 'offense' && sortBy.chainId === c.id ? 'splits-sort-active' : ''}`}
+                  onClick={() => onHeaderClick('offense', c.id)}
+                  title={`Sort by offensive ${c.short}`}
+                >{c.label}</th>
+              ))}
+              {SEQ_CHAINS.map((c) => (
+                <th
+                  key={`def-${c.id}`}
+                  className={`splits-sortable seq-def-first ${sortBy.side === 'defense' && sortBy.chainId === c.id ? 'splits-sort-active' : ''}`}
+                  onClick={() => onHeaderClick('defense', c.id)}
+                  title={`Sort by defensive ${c.short}`}
+                >{c.label}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {teams.map(({ tid, t }) => {
+              const tri = TEAM_ID_TO_TRICODE[tid] || tid
+              return (
+                <tr key={tid}>
+                  <td className="splits-team-col">
+                    <Link to={`/${tri}/splits?section=sequences`} className="splits-team-link">{tri}</Link>
+                  </td>
+                  {SEQ_CHAINS.map((c) => {
+                    const r = t.offense[c.id]?.pts_rank
+                    return (
+                      <td key={`off-${c.id}`}>
+                        <span className={`splits-pill ${rankClass(r, 30)}`}>{r ? `#${r}` : '—'}</span>
+                      </td>
+                    )
+                  })}
+                  {SEQ_CHAINS.map((c, i) => {
+                    const r = t.defense[c.id]?.pts_rank
+                    return (
+                      <td key={`def-${c.id}`} className={i === 0 ? 'seq-def-first' : ''}>
+                        <span className={`splits-pill ${rankClass(r, 30)}`}>{r ? `#${r}` : '—'}</span>
+                      </td>
+                    )
+                  })}
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className="muted splits-footer">
+        Rank is by points per game in each chain. Offense: #1 = scores the most that way. Defense: #1 = allows the fewest that way. Green = top 10, gray = middle, red = bottom 10. Paint and Off Turnovers landed near NBA.com's official numbers after the Dec 26 pipeline fixes (coord-based paint rectangle; possession-based off-TO).
+      </p>
+    </>
+  )
 }
