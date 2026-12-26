@@ -27,7 +27,13 @@ import { useEffect, useRef, useState } from 'react'
  *     gameClock: 'PT04M12.00S' | '',
  *   }
  */
-const ENDPOINT = '/api/scoreboard'  // Vercel function proxy — bypasses CORS, 15s edge cache
+// Fetched from Cloudflare R2 — populated every 60s by
+// pipeline/fetch_live_scoreboard.py on Kevin's Mac via launchd
+// (scripts/launchd/com.hawkstracker.livescores.plist), 1pm-1am ET.
+// NBA.com blocks Vercel's IPs for this endpoint, so a serverless
+// proxy got 403s — see post-launch-followups for the TODO to move
+// this off the Mac-dependent setup onto a cloud scheduler.
+const ENDPOINT = 'https://pub-1576a7e81e164bd5bf0379f1754125c8.r2.dev/live/scoreboard.json'
 const POLL_INTERVAL_MS = 30_000
 
 export default function useLiveScoreboard() {
