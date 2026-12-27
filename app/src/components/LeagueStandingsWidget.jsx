@@ -16,12 +16,12 @@
  * column choices unchanged from the stacked version — those are set so the
  * sidebar fits 260px and the main /standings page remains the richer view.
  */
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useActiveTeam } from '../contexts/TeamContext'
 import TeamLogo from './TeamLogo'
 
-export default function LeagueStandingsWidget({ standingsData }) {
+export default function LeagueStandingsWidget({ standingsData, season }) {
   const { activeTricode, activeTeamId } = useActiveTeam()
 
   // Default conference: wherever the active team sits, else East.
@@ -32,6 +32,31 @@ export default function LeagueStandingsWidget({ standingsData }) {
   }, [standingsData, activeTricode])
 
   const [conf, setConf] = useState(defaultConf)
+
+  // Dec 27: fetch league_team_stats + rank 30 teams by net_rating desc
+  // so the NET column (mobile-only, matches /standings) can pill-color
+  // by the team's league-wide rank, not just show a bare number.
+  const [netMap, setNetMap] = useState(null)
+  useEffect(() => {
+    if (!season) return
+    let cancelled = false
+    setNetMap(null)
+    fetch(`/league_team_stats-${season}.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (cancelled || !d?.teams) return
+        const sorted = [...d.teams].sort(
+          (a, b) => (b.net_rating ?? -Infinity) - (a.net_rating ?? -Infinity)
+        )
+        const map = {}
+        sorted.forEach((t, i) => {
+          map[String(t.id)] = { net_rating: t.net_rating, net_rank: i + 1 }
+        })
+        setNetMap(map)
+      })
+      .catch(() => { if (!cancelled) setNetMap({}) })
+    return () => { cancelled = true }
+  }, [season])
 
   // If the user switches teams while the widget is mounted (via the header
   // picker), re-pick the default to follow them. Only fires when activeTricode
@@ -71,6 +96,7 @@ export default function LeagueStandingsWidget({ standingsData }) {
             <th className="lsw-team">Team</th>
             <th className="lsw-wl">W-L</th>
             <th className="lsw-gb">GB</th>
+            <th className="lsw-net">NET</th>
           </tr>
         </thead>
         <tbody>
@@ -95,6 +121,7 @@ export default function LeagueStandingsWidget({ standingsData }) {
               </td>
               <td className="lsw-wl">{t.w}-{t.l}</td>
               <td className="lsw-gb">{formatGb(t.gb)}</td>
+              <td className="lsw-net">{renderNet(netMap, t.team_id)}</td>
             </tr>
           ))}
         </tbody>
@@ -107,4 +134,25 @@ export default function LeagueStandingsWidget({ standingsData }) {
 function formatGb(gb) {
   if (gb == null || gb === 0) return '—'
   return gb.toString()
+}
+
+// Same signed-NET pill the /standings page uses. Loading → blank to
+// avoid a '—' flash. Missing data → '—'.
+function renderNet(netMap, teamId) {
+  if (!netMap) return ''
+  const t = netMap[String(teamId)]
+  if (!t || t.net_rating == null) return '—'
+  const signed = (t.net_rating > 0 ? '+' : '') + t.net_rating.toFixed(1)
+  return <span className={`standings-clutch-pill ${rankTextClass(t.net_rank)}`}>{signed}</span>
+}
+
+// Local copy of the rank → color-class helper used by /standings.
+// Three other files carry identical copies (TeamClutchCard,
+// TeamStats, StandingsPage). Consolidating into a shared lib is a
+// known cleanup item but not blocking.
+function rankTextClass(rank) {
+  if (rank == null) return ''
+  if (rank <= 10) return 'ts-value-good'
+  if (rank >= 21) return 'ts-value-bad'
+  return 'ts-value-mid'
 }

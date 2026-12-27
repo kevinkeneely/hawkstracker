@@ -32,7 +32,7 @@ export default function LeagueHomePage({ standingsData, teamData, season, curren
   return (
     <div className="league-home">
       <aside className="league-sidebar">
-        <LeagueStandingsWidget standingsData={standingsData} />
+        <LeagueStandingsWidget standingsData={standingsData} season={season} />
       </aside>
       <div className="league-main">
         <div className="league-top-row">

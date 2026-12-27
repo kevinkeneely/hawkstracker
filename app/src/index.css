@@ -7981,6 +7981,22 @@ body.light-mode .rapm-table th.rapm-col-name,
   padding-right: 4px !important;
   min-width: 28px;
 }
+/* Dec 27: NET column — mobile-only per Kevin. Desktop sidebar is
+   260px wide and already dense; mobile has room for the fifth column. */
+.lsw-net {
+  display: none;
+}
+.league-standings-table .lsw-net {
+  display: none;
+}
+@media (max-width: 640px) {
+  .league-standings-table .lsw-net {
+    display: table-cell;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    padding-right: 4px;
+  }
+}
 .league-standings-table thead th {
   padding: 2px 2px;
   font-size: 0.68rem;
