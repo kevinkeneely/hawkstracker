@@ -9756,3 +9756,107 @@ body.light-mode .rapm-table th.rapm-col-name,
 .tg-card-final-text {
   font-weight: 600;
 }
+
+/* ─── Mobile header search (Dec 27, 2026) ────────────────────────────
+   Magnifying-glass button sits between the logo and the hamburger on
+   mobile. Tap opens a floating panel beneath the header bar with an
+   input + up to 8 player matches. Desktop header already has
+   TeamPicker + full nav, so this is hidden at >=1025px. */
+.mobile-header-search {
+  display: none;  /* hidden on desktop by default */
+  position: relative;
+}
+@media (max-width: 1024px) {
+  .mobile-header-search {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+.mobile-header-search-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  cursor: pointer;
+  border-radius: 6px;
+}
+.mobile-header-search-btn:hover,
+.mobile-header-search-btn[aria-expanded="true"] {
+  background: var(--code-bg);
+}
+/* Floating panel — drops below the header bar. Fixed to the viewport
+   (not absolute to the button) so it spans the full width and doesn't
+   get clipped by overflow: hidden on parents. z-index above .header-bar
+   (100) so it stays on top. */
+.mobile-header-search-panel {
+  position: fixed;
+  top: 54px;  /* clears the sticky header bar */
+  left: 8px;
+  right: 8px;
+  z-index: 200;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  padding: 8px;
+}
+.mobile-header-search-input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 16px;  /* 16px avoids iOS auto-zoom on focus */
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+.mobile-header-search-input:focus {
+  outline: none;
+  border-color: var(--text-dim);
+}
+.mobile-header-search-results {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+.mobile-header-search-results li + li {
+  border-top: 1px solid var(--border);
+}
+.mobile-header-search-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 12px;
+  background: transparent;
+  color: var(--text);
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-size: 0.95rem;
+}
+.mobile-header-search-result:hover,
+.mobile-header-search-result:active {
+  background: var(--code-bg);
+}
+.mobile-header-search-name {
+  font-weight: 500;
+}
+.mobile-header-search-team {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.mobile-header-search-empty {
+  padding: 10px 12px;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}

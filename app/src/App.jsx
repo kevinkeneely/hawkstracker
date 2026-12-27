@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useState, useRef } from 'react'
 import CustomDropdown from './components/CustomDropdown.jsx'
 import HustleHoopsLogo from './components/HustleHoopsLogo.jsx'
+import MobileHeaderSearch from './components/MobileHeaderSearch.jsx'
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { createPortal } from 'react-dom'
 import PlayerStatsPage from './pages/PlayerStatsPage'
@@ -230,6 +231,12 @@ function App() {
           <Link to="/" className="header-logo-link" aria-label={siteTitle}>
             <h1 className="site-title"><HustleHoopsLogo /></h1>
           </Link>
+
+          {/* Mobile-only player search — sits between logo and hamburger.
+              Hidden on desktop via CSS since the desktop header already has
+              TeamPicker + full nav. Reuses the leaderboards players list
+              that's already loaded for Compare/Leaders — no extra fetch. */}
+          <MobileHeaderSearch players={leaderboards?.players || []} />
 
           <nav className="tabs">
           {/* Dec 23, 2026: Team Stats / Player Stats / Lineups are ALWAYS
