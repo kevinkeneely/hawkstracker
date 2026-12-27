@@ -271,7 +271,6 @@ function PlayerCard({ player, canRemove, onRemove }) {
           onError={(e) => (e.target.style.visibility = 'hidden')}
         />
         <h2>{player.name}</h2>
-        <p>{player.pos ?? '—'} · Age {player.age}</p>
       </Link>
     </div>
   )

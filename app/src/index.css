@@ -2708,12 +2708,6 @@ header {
   color: var(--text-h);
 }
 
-.compare-player-card p {
-  margin: 0;
-  color: var(--text);
-  font-size: 11px;
-}
-
 .compare-vs {
   font-size: 22px;
   font-weight: 700;
@@ -2920,12 +2914,15 @@ header {
   display: grid;
   align-items: flex-start;
   gap: 14px;
-  padding: 10px 14px;
+  /* Dec 26 PM: bottom padding + margin-bottom trimmed so the player
+     names sit directly above the first stat row (NetRtg) — no more
+     dead gap between the headshots and the table top. */
+  padding: 10px 14px 4px;
   background: var(--social-bg);
   border: 1px solid var(--border);
   border-radius: 8px;
   position: relative; /* anchor for absolutely-positioned "+" button */
-  margin-bottom: 6px;
+  margin-bottom: 2px;
 }
 
 /* The .compare-header-label-cell div in the JSX intentionally has no
@@ -3067,9 +3064,6 @@ header {
   .compare-player-card h2 {
     font-size: 13px;
     line-height: 1.2;
-  }
-  .compare-player-card p {
-    font-size: 11px;
   }
   .compare-row {
     padding: 8px 10px;
@@ -8252,10 +8246,6 @@ body.light-mode .rapm-table th.rapm-col-name,
     font-size: 11px;
     line-height: 1.15;
     margin: 4px 0 0;
-  }
-  .compare-header-multi .compare-player-card p {
-    font-size: 10px;
-    margin: 1px 0 0;
   }
   /* "+" button a touch smaller so it doesn't crowd the row. */
   .compare-add-btn {
