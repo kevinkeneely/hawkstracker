@@ -157,8 +157,13 @@ function CompareBar({ pctile, value, invert, format }) {
   const bg = colorForPctile(colorPctile)
   const widthPct = pctile == null ? 0 : (colorPctile ?? 0) * 100
   const dotLabel = pctile == null ? '—' : Math.round((invert ? 1 - pctile : pctile) * 100)
+  const formattedValue = formatStatValue(value, format)
+  // --pctile-bg lets the mobile stat-box variant reuse the same pctile
+  // color on its own cell background without re-computing. Desktop
+  // continues to use inline styles on .compare-bar-fill / .compare-bar-dot.
   return (
-    <div className="compare-bar">
+    <div className="compare-bar" style={{ '--pctile-bg': bg }}>
+      {/* Desktop: bar track + value (hidden on mobile via CSS) */}
       <div className="compare-bar-track">
         <div
           className="compare-bar-fill"
@@ -173,7 +178,14 @@ function CompareBar({ pctile, value, invert, format }) {
           </div>
         )}
       </div>
-      <div className="compare-bar-value">{formatStatValue(value, format)}</div>
+      <div className="compare-bar-value">{formattedValue}</div>
+      {/* Mobile: stat-box (hidden on desktop via CSS). Mirrors the
+          Player Stats tab's PctileCell pattern — colored cell bg,
+          white value on top, yellow pctile badge below. */}
+      <div className="compare-stat-box">
+        <div className="compare-stat-box-value">{formattedValue}</div>
+        {pctile != null && <div className="compare-stat-box-pctile">{dotLabel}</div>}
+      </div>
     </div>
   )
 }
