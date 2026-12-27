@@ -2811,6 +2811,11 @@ header {
   gap: 8px;
 }
 
+/* Mobile-only stat-box variant — mirrors Player Stats tab's PctileCell
+   visual (colored bg, white value, yellow pctile below). Hidden on
+   desktop so the existing bar + value layout is untouched. */
+.compare-stat-box { display: none; }
+
 .compare-bar-track {
   position: relative;
   height: 8px;
@@ -2879,25 +2884,57 @@ header {
    overflow-x: auto container at that breakpoint. */
 @media (max-width: 640px) {
   .compare-bar-row {
-    grid-template-columns: 56px repeat(var(--compare-n, 2), 1fr) !important;
-    gap: 8px;
-    padding: 10px 10px;
+    /* Dec 27: compact stat-box layout for mobile. Narrow label column
+       + flexible stat cells fit 5 players in a 390px viewport without
+       horizontal scroll. See the stat-box rules below. */
+    grid-template-columns: 56px repeat(var(--compare-n, 2), minmax(55px, 1fr)) !important;
+    gap: 4px;
+    padding: 6px 8px;
   }
   .compare-bar-row-label {
     font-size: 11px;
     padding-bottom: 0;
   }
+  /* Hide the desktop bar track + inline value — the stat-box below
+     replaces them on narrow viewports. */
+  .compare-bar-track { display: none; }
+  .compare-bar-value { display: none; }
+  /* Compact stat-box variant: one grid cell per player, colored by
+     pctile, value on top in white, yellow pctile badge below —
+     visually matches the Player Stats tab so phone users see the
+     same pattern they already know. */
   .compare-bar {
-    grid-template-columns: 1fr 36px;
-    gap: 6px;
+    display: block;  /* reset the desktop grid */
+    padding: 0;
+    min-width: 0;
   }
-  .compare-bar-value {
-    font-size: 12px;
+  .compare-stat-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 4px;
+    border-radius: 4px;
+    background-color: var(--pctile-bg, var(--code-bg));
+    min-height: 38px;
   }
-  .compare-bar-dot {
-    width: 24px;
-    height: 24px;
-    font-size: 10px;
+  .compare-stat-box-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+  .compare-stat-box-pctile {
+    margin-top: 2px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--mae-accent);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
   }
 }
 
