@@ -3763,6 +3763,15 @@ header {
 .player-stats-advanced tr:hover .adv-section-divider {
   background: var(--accent, #1D4ED8);
 }
+/* Dec 26 PM: force blue in the header row too. Without this, the more
+   specific base rule .player-stats th { background: var(--code-bg) }
+   wins over .player-stats-advanced .adv-section-divider (equal class
+   count, different element) and the blue line stops just below the
+   header row instead of extending through it. */
+.player-stats-advanced thead th.adv-section-divider,
+:root[data-theme="light"] .player-stats-advanced thead th.adv-section-divider {
+  background: var(--accent, #1D4ED8);
+}
 
 /* Center the stat value in every Advanced-table cell so the number
    stacks directly above the centered percentile badge. The default
