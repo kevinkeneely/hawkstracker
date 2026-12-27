@@ -2894,11 +2894,26 @@ header {
     font-size: 11px;
     padding-bottom: 0;
     /* Pin the stat label (NetRtg, ORtg, …) to the left edge so it
-       stays readable while the player columns scroll horizontally. */
+       stays readable while the player columns scroll horizontally.
+       z-index: 2 beats the pctile bubble's transform stacking context
+       (.compare-bar-dot uses translate(-50%,-50%) which creates its
+       own stacking context — without the bump the bubble could show
+       through the sticky label as it scrolls under).
+       box-shadow on the right edge is a solid 6px strip of the page
+       bg, masking the first pixel or two of any cell sliding
+       underneath — otherwise edges of the bubble can poke out
+       past the label's right side. */
     position: sticky;
     left: 0;
-    z-index: 1;
+    z-index: 2;
     background: var(--bg);
+    box-shadow: 6px 0 0 0 var(--bg);
+    /* Pull the label cell flush with the left wrap edge so the
+       sticky point lines up with the scroll container edge (the
+       row's 10px padding would otherwise leave a gap of page bg
+       visible to the left of the sticky cell when scrolling). */
+    margin-left: -10px;
+    padding-left: 10px;
   }
   .compare-bar {
     grid-template-columns: 1fr 36px;
@@ -8273,6 +8288,19 @@ body.light-mode .rapm-table th.rapm-col-name,
   .compare-header-multi .compare-player-card-wrap {
     width: auto;
     justify-self: center;
+  }
+  /* Sticky anchor on the header's empty label cell — matches the
+     sticky stat labels below so the left edge visually "stays put"
+     through header + rows while the player columns scroll. */
+  .compare-header-multi .compare-header-label-cell {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--social-bg);
+    box-shadow: 6px 0 0 0 var(--social-bg);
+    margin-left: -10px;
+    padding-left: 10px;
+    height: 100%;
   }
   .compare-header-multi .compare-player-card .profile-headshot {
     width: 48px;
