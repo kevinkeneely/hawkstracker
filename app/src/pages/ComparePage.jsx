@@ -493,10 +493,41 @@ export default function ComparePage({ playerData, season, leagueBaseline }) {
     .filter(Boolean)
 
   const pageRef = useRef(null)
-  const handleDownload = () => {
+  const handleDownload = async () => {
     if (players.length < MIN_PLAYERS) return
     const name = players.map(p => p.name).join('-vs-')
-    downloadNodeAsPng(pageRef.current, name, { ignoreSelector: '.compare-top-bar,.compare-remove-btn,.compare-add-btn,.compare-add-picker' })
+
+    // On mobile the compare table lives inside .compare-scroll-wrap with
+    // overflow-x: auto so N × 95px columns can scroll horizontally. At
+    // capture time that means html2canvas only sees the ~390px of
+    // visible columns; the rest are off-screen and get cropped out of
+    // the PNG. Temporarily expand each scroll-wrap to its full
+    // scrollWidth (and switch to overflow: visible) so the whole table
+    // renders inline, then restore the original styles once capture is
+    // done — the user never sees the intermediate state.
+    const scrollWraps = pageRef.current
+      ? Array.from(pageRef.current.querySelectorAll('.compare-scroll-wrap'))
+      : []
+    const saved = scrollWraps.map(el => ({
+      el,
+      width: el.style.width,
+      overflow: el.style.overflow,
+    }))
+    for (const el of scrollWraps) {
+      el.style.width = `${el.scrollWidth}px`
+      el.style.overflow = 'visible'
+    }
+
+    try {
+      await downloadNodeAsPng(pageRef.current, name, {
+        ignoreSelector: '.compare-top-bar,.compare-remove-btn,.compare-add-btn,.compare-add-picker',
+      })
+    } finally {
+      for (const s of saved) {
+        s.el.style.width = s.width
+        s.el.style.overflow = s.overflow
+      }
+    }
   }
 
   // URL mutators — adding/removing a player replaces the ids segment and
