@@ -9879,7 +9879,7 @@ body.light-mode .rapm-table th.rapm-col-name,
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 16px;
-  background: var(--card-bg, transparent);
+  background: var(--code-bg);  /* match the other home-page widgets */
 }
 .lls-header {
   display: flex;
