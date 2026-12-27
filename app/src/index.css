@@ -2940,8 +2940,14 @@ header {
   display: flex;
   flex-direction: column;
   align-items: center;
-  /* Compact: 100px headshot + tight label; names that overflow still wrap. */
-  width: 110px;
+  /* Dec 26 PM: was fixed width: 110px which wrapped long names like
+     'Nickeil Alexander-Walker' to two lines even on roomy laptop grid
+     cells. Now fills its grid cell with a 160px cap — fits NAW on one
+     line on desktop (where each cell is ~200px with 5 players), stays
+     reasonable with 2-player comparisons (cap prevents runaway), and
+     mobile still overrides to width: auto below. */
+  width: 100%;
+  max-width: 160px;
   justify-self: center;
 }
 
