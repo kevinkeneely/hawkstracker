@@ -9249,9 +9249,11 @@ body.light-mode .rapm-table th.rapm-col-name,
   min-width: 48px;
   text-align: center;
 }
-@media (max-width: 640px) {
-  .standings-table .standings-clutch-col { display: none; }
-}
+/* Dec 27: NET column stays visible on mobile — Kevin wants it on the
+   home-screen standings glance. Previous hide-on-mobile was for the
+   older denser Clutch pill which crowded 5 columns on a phone; the
+   new NET value is shorter (+2.4 vs +18.4 range), so it fits. If
+   density ever bites, reinstate the hide here. */
 
 /* ─────────────── Splits pages (Dec 25, 2026) ──────────────────
    Phase 2 Ship 4 UI. League-wide /splits + team-scoped /:tricode/splits
