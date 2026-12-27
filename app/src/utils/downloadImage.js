@@ -89,6 +89,15 @@ export async function downloadNodeAsPng(node, filename, options = {}) {
       scale: 2,
       useCORS: false,
       logging: false,
+      // Caller-supplied capture viewport. When set (e.g., Compare page
+      // passing 1280 for mobile PNG capture), html2canvas renders the
+      // cloned DOM at that window width, so mobile @media queries
+      // don't fire and the layout matches what desktop visitors see.
+      // Without this, a phone user's Save PNG captures only the ~390px
+      // visible viewport, cropping scroll-hidden content.
+      windowWidth: options.windowWidth,
+      windowHeight: options.windowHeight,
+      width: options.width,
       ignoreElements: ignoreSelector
         ? (el) => {
             try {

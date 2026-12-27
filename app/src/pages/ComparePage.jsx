@@ -493,41 +493,21 @@ export default function ComparePage({ playerData, season, leagueBaseline }) {
     .filter(Boolean)
 
   const pageRef = useRef(null)
-  const handleDownload = async () => {
+  const handleDownload = () => {
     if (players.length < MIN_PLAYERS) return
     const name = players.map(p => p.name).join('-vs-')
-
-    // On mobile the compare table lives inside .compare-scroll-wrap with
-    // overflow-x: auto so N × 95px columns can scroll horizontally. At
-    // capture time that means html2canvas only sees the ~390px of
-    // visible columns; the rest are off-screen and get cropped out of
-    // the PNG. Temporarily expand each scroll-wrap to its full
-    // scrollWidth (and switch to overflow: visible) so the whole table
-    // renders inline, then restore the original styles once capture is
-    // done — the user never sees the intermediate state.
-    const scrollWraps = pageRef.current
-      ? Array.from(pageRef.current.querySelectorAll('.compare-scroll-wrap'))
-      : []
-    const saved = scrollWraps.map(el => ({
-      el,
-      width: el.style.width,
-      overflow: el.style.overflow,
-    }))
-    for (const el of scrollWraps) {
-      el.style.width = `${el.scrollWidth}px`
-      el.style.overflow = 'visible'
-    }
-
-    try {
-      await downloadNodeAsPng(pageRef.current, name, {
-        ignoreSelector: '.compare-top-bar,.compare-remove-btn,.compare-add-btn,.compare-add-picker',
-      })
-    } finally {
-      for (const s of saved) {
-        s.el.style.width = s.width
-        s.el.style.overflow = s.overflow
-      }
-    }
+    // Pass windowWidth: 1280 so html2canvas renders the cloned DOM at a
+    // desktop viewport width — mobile @media queries (horizontal scroll,
+    // sticky stat column, shrunk headshots) don't fire in the capture,
+    // so the PNG shows the full N-player comparison the way desktop
+    // visitors see it. Without this, phone captures only the ~390px
+    // of currently-visible content and scroll-hidden columns get
+    // cropped out of the PNG.
+    downloadNodeAsPng(pageRef.current, name, {
+      ignoreSelector: '.compare-top-bar,.compare-remove-btn,.compare-add-btn,.compare-add-picker',
+      windowWidth: 1280,
+      windowHeight: 2000,  // generous so tall compare tables don't clip at the bottom
+    })
   }
 
   // URL mutators — adding/removing a player replaces the ids segment and
