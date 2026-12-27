@@ -377,6 +377,7 @@ function AddPlayerSlot({ options, currentIds, onAdd }) {
         onClose={() => setPicking(false)}
         options={available.map(p => ({ value: String(p.id), label: p.name }))}
         ariaLabel="Pick a player to add"
+        searchable
       />
     </div>
   )
