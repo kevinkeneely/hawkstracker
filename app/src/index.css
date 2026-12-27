@@ -7868,19 +7868,34 @@ body.light-mode .rapm-table th.rapm-col-name,
  * Left sidebar + main area (2-column top row + full-width bottom row).
  * Empty placeholders this commit; Session 4 fills in real widgets.
  * Mobile collapses to a single column. */
+/* Dec 27 (take 3): switched from flex-order to named grid areas so
+   Tonight's Games can span BOTH columns at the top while Standings
+   (left) and the two-up Efficiency Map + Power Ratings row (right)
+   fill the second row beneath it. */
 .league-home {
   display: grid;
   grid-template-columns: 260px 1fr;
+  grid-template-areas:
+    "tonights tonights"
+    "sidebar  main";
   gap: 16px;
   margin-top: 8px;
 }
+.league-bottom-row {
+  grid-area: tonights;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
 .league-sidebar {
+  grid-area: sidebar;
   display: flex;
   flex-direction: column;
   gap: 16px;
   min-width: 0;
 }
 .league-main {
+  grid-area: main;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -7892,34 +7907,20 @@ body.light-mode .rapm-table th.rapm-col-name,
   gap: 16px;
   min-width: 0;
 }
-.league-bottom-row {
-  display: flex;
-  flex-direction: column;
-}
 @media (max-width: 768px) {
+  /* Mobile stack: Tonight's Games → Efficiency Map + Power Ratings
+     → Standings. Grid areas handle the ordering; no flex-order
+     needed anymore. */
   .league-home {
     grid-template-columns: 1fr;
+    grid-template-areas:
+      "tonights"
+      "main"
+      "sidebar";
   }
   .league-top-row {
     grid-template-columns: 1fr;
   }
-  /* On phone, push Standings sidebar to the bottom — it's the least
-     time-sensitive of the four widgets, so it shouldn't push the
-     scatter / power ratings / tonight's games below the fold. */
-  .league-main {
-    order: 1;
-  }
-  .league-sidebar {
-    order: 2;
-  }
-}
-/* Dec 27 (take 2): Tonight's Games sits above everything else on BOTH
-   desktop and phone — matches Kevin's phone-first ask extended to
-   laptop. .league-main is flex column, so order: -1 on the bottom row
-   jumps it above the top row (Efficiency Map + Power Ratings) at every
-   width. No tablet/desktop breakpoint needed — the rule is universal. */
-.league-bottom-row {
-  order: -1;
 }
 
 /* ─── League Standings sidebar widget (Session 4 widget 1) ───────

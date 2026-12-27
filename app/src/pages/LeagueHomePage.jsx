@@ -31,6 +31,16 @@ export default function LeagueHomePage({ standingsData, teamData, season, curren
   const isCurrentSeason = !currentSeason || season === currentSeason
   return (
     <div className="league-home">
+      {/* Dec 27 (take 3): Tonight's Games is now a direct child of
+          .league-home — hoisted out of .league-main so it can span
+          BOTH grid columns at the top of the page (full-width),
+          with Standings and the main two-up row flowing beneath it.
+          Grid area naming handles placement in the CSS. */}
+      {isCurrentSeason && (
+        <div className="league-bottom-row">
+          <TonightsGames season={season} />
+        </div>
+      )}
       <aside className="league-sidebar">
         <LeagueStandingsWidget standingsData={standingsData} season={season} />
       </aside>
@@ -39,11 +49,6 @@ export default function LeagueHomePage({ standingsData, teamData, season, curren
           <TeamEfficiencyMap teamData={teamData} />
           <TeamPowerRatingsChart season={season} />
         </div>
-        {isCurrentSeason && (
-          <div className="league-bottom-row">
-            <TonightsGames season={season} />
-          </div>
-        )}
       </div>
     </div>
   )
