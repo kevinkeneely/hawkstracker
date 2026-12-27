@@ -326,7 +326,10 @@ function CompareShotCharts({ players, season, leagueBaseline, leaguePlayers }) {
         ))}
       </div>
 
-      <div className="compare-shot-charts-grid">
+      <div
+        className="compare-shot-charts-grid"
+        style={{ '--shot-grid-cols': chartsData.length }}
+      >
         {chartsData.map(p => (
           <div key={p.id} className="compare-shot-chart-cell">
             <div className="compare-shot-chart-name">{p.name}</div>
