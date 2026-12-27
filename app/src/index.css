@@ -2914,6 +2914,14 @@ header {
        visible to the left of the sticky cell when scrolling). */
     margin-left: -10px;
     padding-left: 10px;
+    /* Dec 27: stretch to the full row height. Without this the cell
+       only covers its text height (~11px) centered in a ~32px row,
+       so pctile bubbles (~24px tall) from off-screen player columns
+       show through the 10px gap above and below the label text. */
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
   }
   .compare-bar {
     grid-template-columns: 1fr 36px;
@@ -8309,7 +8317,9 @@ body.light-mode .rapm-table th.rapm-col-name,
     box-shadow: 6px 0 0 0 var(--social-bg);
     margin-left: -10px;
     padding-left: 10px;
-    height: 100%;
+    /* Stretch to full header height so no headshot edges peek
+       through above/below the sticky anchor. */
+    align-self: stretch;
   }
   .compare-header-multi .compare-player-card .profile-headshot {
     width: 48px;
