@@ -8410,10 +8410,14 @@ body.light-mode .rapm-table th.rapm-col-name,
   }
 }
 @media (min-width: 1200px) {
-  /* Wide laptop / desktop: 4 columns so 4-player compares sit on one row.
-     Screenshot-worthy per Kevin's Dec 15 PM call. */
+  /* Wide laptop / desktop: one column per player so an N-player compare
+     always sits on one row. Driven by --shot-grid-cols set inline in
+     ComparePage from chartsData.length (max 5 via MAX_PLAYERS).
+     Fallback of 4 preserves the pre-Dec 26 behavior if the inline var
+     is somehow missing. Previously hardcoded to 4 which forced the 5th
+     chart in a 5-player compare to wrap to a second row. */
   .compare-shot-charts-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(var(--shot-grid-cols, 4), 1fr);
   }
 }
 .compare-shot-chart-cell {
