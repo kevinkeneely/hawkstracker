@@ -9,29 +9,42 @@ import TeamLogo from '../components/TeamLogo'
 // to Hawks. CSS class renamed hawks-row -> active-team-row to match the
 // new semantics (Hawks was a special case of the active-team pattern).
 //
-// Dec 25, 2026: added a Clutch column at the far right — reads the team
-// clutch NET + rank from app/public/team_clutch-<SEASON>.json (same
-// source the TeamClutchCard uses). Value is pill-colored by rank
-// (green=top-10, mid=11-20, red=21+) via the shared .ts-value-*
-// classes. Column is hidden on narrow viewports (≤640px) because the
-// standings table is already dense on mobile.
+// Dec 25, 2026: added a NET column at the far right — originally
+// clutch net rating from team_clutch, switched Dec 27 to full-season
+// NET rating from league_team_stats-<SEASON>.json (per Kevin — the
+// clutch value was interesting but regular NET is the cleaner
+// at-a-glance team-strength summary alongside the W-L). Rank
+// computed client-side by sorting the 30 teams by net_rating desc.
+// Value is pill-colored by rank (green=top-10, mid=11-20, red=21+)
+// via the shared .ts-value-* classes. Column is hidden on narrow
+// viewports (≤640px) because the standings table is already dense
+// on mobile.
 
 export default function StandingsPage({ standingsData, season }) {
   const { activeTeamId } = useActiveTeam()
-  const [clutchMap, setClutchMap] = useState(null)
+  const [netMap, setNetMap] = useState(null)
 
   useEffect(() => {
     if (!season) return
     let cancelled = false
-    setClutchMap(null)
-    fetch(`/team_clutch-${season}.json`)
+    setNetMap(null)
+    fetch(`/league_team_stats-${season}.json`)
       .then(async (r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`)
-        const text = await r.text()
-        try { return JSON.parse(text) } catch { throw new Error('NOT_JSON') }
+        return r.json()
       })
-      .then((d) => { if (!cancelled) setClutchMap(d?.teams || {}) })
-      .catch(() => { if (!cancelled) setClutchMap({}) })  // graceful fallback — column renders '—'
+      .then((d) => {
+        if (cancelled) return
+        const teams = d?.teams || []
+        // Rank by net_rating desc; stable sort so ties keep input order.
+        const sorted = [...teams].sort((a, b) => (b.net_rating ?? -Infinity) - (a.net_rating ?? -Infinity))
+        const map = {}
+        sorted.forEach((t, i) => {
+          map[String(t.id)] = { net_rating: t.net_rating, net_rank: i + 1 }
+        })
+        setNetMap(map)
+      })
+      .catch(() => { if (!cancelled) setNetMap({}) })  // graceful fallback — column renders '—'
     return () => { cancelled = true }
   }, [season])
 
@@ -40,13 +53,13 @@ export default function StandingsPage({ standingsData, season }) {
   return (
     <div className="standings">
       <ScheduleStrip season={season} />
-      <ConferenceTable name="Eastern Conference" teams={standingsData.east} activeTeamId={activeTeamId} clutchMap={clutchMap} />
-      <ConferenceTable name="Western Conference" teams={standingsData.west} activeTeamId={activeTeamId} clutchMap={clutchMap} />
+      <ConferenceTable name="Eastern Conference" teams={standingsData.east} activeTeamId={activeTeamId} netMap={netMap} />
+      <ConferenceTable name="Western Conference" teams={standingsData.west} activeTeamId={activeTeamId} netMap={netMap} />
     </div>
   )
 }
 
-function ConferenceTable({ name, teams, activeTeamId, clutchMap }) {
+function ConferenceTable({ name, teams, activeTeamId, netMap }) {
   return (
     <div className="conference">
       <h2 className="conference-name">{name}</h2>
@@ -60,7 +73,7 @@ function ConferenceTable({ name, teams, activeTeamId, clutchMap }) {
             <th>GB</th>
             <th>L10</th>
             <th>Streak</th>
-            <th className="standings-clutch-col">Clutch</th>
+            <th className="standings-clutch-col">NET</th>
           </tr>
         </thead>
         <tbody>
@@ -85,7 +98,7 @@ function ConferenceTable({ name, teams, activeTeamId, clutchMap }) {
               <td>{formatGb(t.gb)}</td>
               <td>{t.last_10}</td>
               <td>{t.streak}</td>
-              <td className="standings-clutch-col">{renderClutch(clutchMap, t.team_id)}</td>
+              <td className="standings-clutch-col">{renderNet(netMap, t.team_id)}</td>
             </tr>
           ))}
         </tbody>
@@ -95,12 +108,12 @@ function ConferenceTable({ name, teams, activeTeamId, clutchMap }) {
 }
 
 // Clutch cell: pill-colored NET rating, "—" when data missing or team has
-// no clutch games yet. Mirrors rankTextClass() from TeamClutchCard / TeamStats.
-function renderClutch(clutchMap, teamId) {
-  if (!clutchMap) return ''  // still loading — blank rather than '—' to avoid flash
-  const t = clutchMap[String(teamId)]
-  if (!t || !t.clutch_games || t.net_rtg == null) return '—'
-  const signed = (t.net_rtg > 0 ? '+' : '') + t.net_rtg.toFixed(1)
+// Mirrors rankTextClass() from TeamClutchCard / TeamStats.
+function renderNet(netMap, teamId) {
+  if (!netMap) return ''  // still loading — blank rather than '—' to avoid flash
+  const t = netMap[String(teamId)]
+  if (!t || t.net_rating == null) return '—'
+  const signed = (t.net_rating > 0 ? '+' : '') + t.net_rating.toFixed(1)
   return <span className={`standings-clutch-pill ${rankTextClass(t.net_rank)}`}>{signed}</span>
 }
 
