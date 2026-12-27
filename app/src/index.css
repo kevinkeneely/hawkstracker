@@ -2886,14 +2886,19 @@ header {
   .compare-bar-row {
     /* Dec 27: compact stat-box layout for mobile. Narrow label column
        + flexible stat cells fit 5 players in a 390px viewport without
-       horizontal scroll. See the stat-box rules below. */
+       horizontal scroll. align-items: start keeps the stat-box at its
+       natural height instead of stretching to a grid-computed row size. */
     grid-template-columns: 56px repeat(var(--compare-n, 2), minmax(55px, 1fr)) !important;
     gap: 4px;
-    padding: 6px 8px;
+    padding: 4px 8px;
+    align-items: start;
+    min-height: 0;
   }
   .compare-bar-row-label {
     font-size: 11px;
     padding-bottom: 0;
+    /* vertically center the label against the stat-box next to it */
+    align-self: center;
   }
   /* Hide the desktop bar track + inline value — the stat-box below
      replaces them on narrow viewports. */
@@ -2902,21 +2907,23 @@ header {
   /* Compact stat-box variant: one grid cell per player, colored by
      pctile, value on top in white, yellow pctile badge below —
      visually matches the Player Stats tab so phone users see the
-     same pattern they already know. */
+     same pattern they already know. Explicit height keeps rows
+     from ballooning to grid-computed sizes. */
   .compare-bar {
-    display: block;  /* reset the desktop grid */
+    display: block;
     padding: 0;
     min-width: 0;
+    min-height: 0;
   }
   .compare-stat-box {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 6px 4px;
+    padding: 3px 4px;
     border-radius: 4px;
     background-color: var(--pctile-bg, var(--code-bg));
-    min-height: 38px;
+    height: 34px;
   }
   .compare-stat-box-value {
     font-size: 13px;
