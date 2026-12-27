@@ -496,17 +496,14 @@ export default function ComparePage({ playerData, season, leagueBaseline }) {
   const handleDownload = () => {
     if (players.length < MIN_PLAYERS) return
     const name = players.map(p => p.name).join('-vs-')
-    // Pass windowWidth: 1280 so html2canvas renders the cloned DOM at a
-    // desktop viewport width — mobile @media queries (horizontal scroll,
-    // sticky stat column, shrunk headshots) don't fire in the capture,
-    // so the PNG shows the full N-player comparison the way desktop
-    // visitors see it. Without this, phone captures only the ~390px
-    // of currently-visible content and scroll-hidden columns get
-    // cropped out of the PNG.
+    // Dec 27: pass windowWidth: 1280 so html2canvas renders the cloned
+    // DOM at a desktop viewport. Without this, phone captures only
+    // showed the ~390px of visible content and scroll-hidden columns
+    // got cropped out of the PNG.
     downloadNodeAsPng(pageRef.current, name, {
       ignoreSelector: '.compare-top-bar,.compare-remove-btn,.compare-add-btn,.compare-add-picker',
       windowWidth: 1280,
-      windowHeight: 2000,  // generous so tall compare tables don't clip at the bottom
+      windowHeight: 2000,
     })
   }
 
@@ -547,17 +544,12 @@ export default function ComparePage({ playerData, season, leagueBaseline }) {
         <button type="button" className="save-png-btn" onClick={handleDownload}>Save PNG</button>
       </div>
 
-      {/* Dec 26 PM: player-card header moved from Tabs' renderBetween
-          slot INTO each tab's content, wrapped alongside the bars in a
-          .compare-scroll-wrap div. This gives both the header row and
-          the stat rows a single horizontal scroll context on mobile —
-          one swipe moves them together, keeping each headshot aligned
-          over its stat column while scrolling.
-          Shot Charts tab doesn't overflow (we size it to fit all N
-          players on one row), so the wrapper's scroll just doesn't
-          activate there. */}
-      {(() => {
-        const headerEl = (
+      {/* Player-card header lives inside Tabs' renderBetween slot so it
+          sits between the tab buttons and the tab content. Same grid
+          template as the stat rows below, so each card still lines up
+          directly above its stat column. */}
+      <Tabs
+        renderBetween={(
           <header
             className="compare-header compare-header-multi"
             style={{
@@ -582,48 +574,38 @@ export default function ComparePage({ playerData, season, leagueBaseline }) {
               />
             )}
           </header>
-        )
-        const wrap = (content) => (
-          <div className="compare-scroll-wrap">
-            {headerEl}
-            {content}
-          </div>
-        )
-        return (
-          <Tabs
-            tabs={[
-              {
-                key: 'traditional',
-                label: 'Traditional',
-                content: wrap(<CompareBarsGrouped groups={TRADITIONAL_GROUPS} players={players} />),
-              },
-              {
-                key: 'advanced',
-                label: 'Advanced',
-                content: wrap(<CompareBarsGrouped groups={ADVANCED_GROUPS} players={players} />),
-              },
-              {
-                key: 'hustle',
-                label: 'Hustle',
-                content: wrap(<CompareBarsMaybeMissing rows={HUSTLE_ROWS} players={players}
-                            block="hustle" missingLabel="hustle" />),
-              },
-              {
-                key: 'shot-charts',
-                label: 'Shot Charts',
-                content: wrap(
-                  <CompareShotCharts
-                    players={players}
-                    season={season}
-                    leagueBaseline={leagueBaseline}
-                    leaguePlayers={leaguePlayers}
-                  />
-                ),
-              },
-            ]}
-          />
-        )
-      })()}
+        )}
+        tabs={[
+          {
+            key: 'traditional',
+            label: 'Traditional',
+            content: <CompareBarsGrouped groups={TRADITIONAL_GROUPS} players={players} />,
+          },
+          {
+            key: 'advanced',
+            label: 'Advanced',
+            content: <CompareBarsGrouped groups={ADVANCED_GROUPS} players={players} />,
+          },
+          {
+            key: 'hustle',
+            label: 'Hustle',
+            content: <CompareBarsMaybeMissing rows={HUSTLE_ROWS} players={players}
+                        block="hustle" missingLabel="hustle" />,
+          },
+          {
+            key: 'shot-charts',
+            label: 'Shot Charts',
+            content: (
+              <CompareShotCharts
+                players={players}
+                season={season}
+                leagueBaseline={leagueBaseline}
+                leaguePlayers={leaguePlayers}
+              />
+            ),
+          },
+        ]}
+      />
     </div>
   )
 }

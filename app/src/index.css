@@ -2879,50 +2879,13 @@ header {
    overflow-x: auto container at that breakpoint. */
 @media (max-width: 640px) {
   .compare-bar-row {
-    /* Dec 26 PM: at 4-5 players each column was squeezed to ~70px,
-       forcing the pctile bubble to overlap into the next column's
-       value. Switched to minmax(95px, 1fr) so columns are guaranteed
-       readable width; when total > viewport the whole row scrolls
-       horizontally (parent .compare-bars gets overflow-x: auto below).
-       Label column stays sticky-left so it remains visible while
-       scrolling. */
-    grid-template-columns: 56px repeat(var(--compare-n, 2), minmax(95px, 1fr)) !important;
+    grid-template-columns: 56px repeat(var(--compare-n, 2), 1fr) !important;
     gap: 8px;
     padding: 10px 10px;
   }
   .compare-bar-row-label {
     font-size: 11px;
-    /* Pin the stat label (NetRtg, ORtg, …) to the left edge so it
-       stays readable while the player columns scroll horizontally.
-       z-index: 2 beats the pctile bubble's transform stacking context. */
-    position: sticky;
-    left: 0;
-    z-index: 2;
-    background: var(--bg);
-    margin-left: -10px;
-    padding: 0 10px;
-    /* Dec 27 (4th attempt): earlier box-shadow approach got clipped
-       by .compare-scroll-wrap's overflow-x: auto (which implicitly
-       sets overflow-y: auto too per CSS spec, creating a clip box
-       that cuts the shadow). Switched to an ::before pseudo-element
-       with absolute positioning — it paints outside the cell's own
-       box but still participates in the row's stacking context, so
-       no shadow-clipping issue and no row-height growth. */
-  }
-  .compare-bar-row-label::before {
-    content: '';
-    position: absolute;
-    /* Extend 20px above and below the cell + 6px right to mask any
-       bubble sliding under from the next column. Negative left to
-       cover the margin-left pull. */
-    top: -20px;
-    bottom: -20px;
-    left: 0;
-    right: -6px;
-    background: var(--bg);
-    z-index: -1;  /* behind the label text but in front of other
-                     cells thanks to the parent's z-index: 2 wrapping
-                     this ::before in the parent's stacking context. */
+    padding-bottom: 0;
   }
   .compare-bar {
     grid-template-columns: 1fr 36px;
@@ -2935,24 +2898,6 @@ header {
     width: 24px;
     height: 24px;
     font-size: 10px;
-  }
-  /* Horizontal scroll lives on the shared .compare-scroll-wrap below
-     — both the header and the stat rows are inside it, so one swipe
-     moves them together and each headshot stays aligned over its
-     stat column. */
-  .compare-scroll-wrap {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-  /* The inner .compare-bars no longer needs its own scroll; drop the
-     overflow: hidden too so its border-radius doesn't clip the wrap's
-     scroll indicator. */
-  .compare-bars {
-    overflow: visible;
-    /* Match the header: grow the rows container to fit all N player
-       columns so the row borders / backgrounds extend across the full
-       scrollable width, not just the viewport. */
-    min-width: max-content;
   }
 }
 
@@ -8290,37 +8235,14 @@ body.light-mode .rapm-table th.rapm-col-name,
 @media (max-width: 640px) {
   .compare-header-multi {
     /* !important to override the inline `gridTemplateColumns` JSX sets;
-       match the shrunk row template below. minmax(95px, 1fr) keeps
-       each headshot in a readable cell; horizontal scroll happens on
-       the shared .compare-scroll-wrap parent so the header and the
-       stat rows move together when the user swipes. */
-    grid-template-columns: 56px repeat(var(--compare-n, 2), minmax(95px, 1fr)) !important;
+       match the shrunk row template. */
+    grid-template-columns: 56px repeat(var(--compare-n, 2), 1fr) !important;
     gap: 8px;
     padding: 10px 10px;
-    /* Grow the shaded header box to fit all N player cards. Without
-       this, only the grid's CONTENT overflows while the visible box
-       stays viewport-width, leaving the 4th/5th headshots rendering
-       outside the shaded area. */
-    min-width: max-content;
   }
   .compare-header-multi .compare-player-card-wrap {
     width: auto;
     justify-self: center;
-  }
-  /* Sticky anchor on the header's empty label cell — matches the
-     sticky stat labels below so the left edge visually "stays put"
-     through header + rows while the player columns scroll. */
-  .compare-header-multi .compare-header-label-cell {
-    position: sticky;
-    left: 0;
-    z-index: 2;
-    background: var(--social-bg);
-    box-shadow: 6px 0 0 0 var(--social-bg);
-    margin-left: -10px;
-    padding-left: 10px;
-    /* Stretch to full header height so no headshot edges peek
-       through above/below the sticky anchor. */
-    align-self: stretch;
   }
   .compare-header-multi .compare-player-card .profile-headshot {
     width: 48px;
@@ -8492,8 +8414,7 @@ body.light-mode .rapm-table th.rapm-col-name,
      always sits on one row. Driven by --shot-grid-cols set inline in
      ComparePage from chartsData.length (max 5 via MAX_PLAYERS).
      Fallback of 4 preserves the pre-Dec 26 behavior if the inline var
-     is somehow missing. Previously hardcoded to 4 which forced the 5th
-     chart in a 5-player compare to wrap to a second row. */
+     is somehow missing. */
   .compare-shot-charts-grid {
     grid-template-columns: repeat(var(--shot-grid-cols, 4), 1fr);
   }
