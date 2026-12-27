@@ -21,7 +21,13 @@ from pathlib import Path
 from pipeline.config import SEASON, assert_raw_season_matches
 
 RAW_DIR = Path("data/raw") / SEASON
-SHOTS_DIR = RAW_DIR / "league_shots"
+# Dec 27, 2026: fetch_league_shots.py moved its output from
+# data/raw/<season>/league_shots/ to data/raw/<season>/ (flat) on Dec 6,
+# but this transform was never updated — it kept reading the stale pre-Dec 6
+# snapshot in the old subdir, so every player's zone fga/fgm in
+# league_leaderboards-<season>.json froze on Dec 6. Repointed to the flat
+# path to match fetch_league_shots's new layout.
+SHOTS_DIR = RAW_DIR
 from pipeline.config import LEADERBOARDS_FILENAME
 OUT_PATH = Path("app/public") / LEADERBOARDS_FILENAME
 

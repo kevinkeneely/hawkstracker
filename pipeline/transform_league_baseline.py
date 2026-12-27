@@ -1,7 +1,7 @@
 """
 Transform raw league shot files into a hex-binned league FG% baseline.
 
-Reads: data/raw/<SEASON>/league_shots/shots_<pid>_<date>.json  (local only)
+Reads: data/raw/<SEASON>/shots_<pid>_<date>.json  (local only)
 Writes: app/public/league_shot_baseline.json  (the only league file that ships)
 """
 
@@ -13,7 +13,10 @@ from pathlib import Path
 
 from pipeline.config import SEASON
 
-RAW_DIR = Path("data/raw") / SEASON / "league_shots"
+# Dec 27, 2026: same fix as transform_league_leaderboards — fetch_league_shots
+# moved its output to the flat data/raw/<season>/ dir on Dec 6. Repointed here
+# to match.
+RAW_DIR = Path("data/raw") / SEASON
 from pipeline.config import SHOT_BASELINE_FILENAME
 OUT_PATH = Path("app/public") / SHOT_BASELINE_FILENAME
 
