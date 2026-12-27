@@ -18,7 +18,7 @@ from collections import defaultdict
 from datetime import date, datetime
 from pathlib import Path
 
-from pipeline.config import SEASON, assert_raw_season_matches
+from pipeline.config import SEASON, assert_raw_season_matches, extract_shot_rows
 
 RAW_DIR = Path("data/raw") / SEASON
 # Dec 27, 2026: fetch_league_shots.py moved its output from
@@ -298,7 +298,7 @@ def compute_zones(shot_file: Path) -> dict:
     """Aggregate one player's shots into zone totals (reads raw NBA.com field names)."""
     data = json.loads(shot_file.read_text())
     assert_raw_season_matches(data, str(shot_file))  # Nov 20 (#12 hardening)
-    shots = data.get("Shot_Chart_Detail", [])
+    shots = extract_shot_rows(data)  # handles both pre/post-Dec-6 shot file formats
 
     totals = defaultdict(lambda: {"fga": 0, "fgm": 0})
     for s in shots:

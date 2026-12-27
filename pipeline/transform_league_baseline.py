@@ -11,7 +11,7 @@ from collections import defaultdict
 from datetime import date
 from pathlib import Path
 
-from pipeline.config import SEASON
+from pipeline.config import SEASON, extract_shot_rows
 
 # Dec 27, 2026: same fix as transform_league_leaderboards — fetch_league_shots
 # moved its output to the flat data/raw/<season>/ dir on Dec 6. Repointed here
@@ -80,7 +80,7 @@ def run():
 
     for path in files:
         data = json.loads(path.read_text())
-        for shot in data.get("Shot_Chart_Detail", []):
+        for shot in extract_shot_rows(data):  # handles both pre/post-Dec-6 shot file formats
             key = pixel_to_hex(shot["LOC_X"], shot["LOC_Y"], HEX_SIZE)
             cells[key]["shots"] += 1
             cells[key]["makes"] += shot["SHOT_MADE_FLAG"]

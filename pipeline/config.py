@@ -163,3 +163,25 @@ def assert_raw_season_matches(raw, source_description, expected_season=None):
             f"Refusing to transform — fix the stale raw file or "
             f"delete it and re-fetch before retrying."
         )
+
+def extract_shot_rows(raw):
+    """Return Shot_Chart_Detail rows as a list of dicts, regardless of
+    whether the raw file was saved via get_normalized_dict (old format,
+    pre Dec 6 2026) or get_dict (new format — current).
+
+    Old shape: {"Shot_Chart_Detail": [{...}, {...}, ...]}
+    New shape: {"resultSets": [{"name": "Shot_Chart_Detail",
+                                "headers": [...], "rowSet": [[...], ...]},
+                               ...]}
+    """
+    # Old normalized format — already a list of dicts
+    direct = raw.get("Shot_Chart_Detail")
+    if isinstance(direct, list):
+        return direct
+    # New raw format — dict-ify each row against the headers
+    for rs in raw.get("resultSets", []):
+        if rs.get("name") == "Shot_Chart_Detail":
+            headers = rs.get("headers", [])
+            return [dict(zip(headers, row)) for row in rs.get("rowSet", [])]
+    return []
+
