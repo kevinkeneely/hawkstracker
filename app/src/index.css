@@ -2912,12 +2912,19 @@ header {
     height: 24px;
     font-size: 10px;
   }
-  /* Enable horizontal scroll on the rows container + header so wide
-     comparisons swipe into view instead of clipping. Mobile only. */
-  .compare-bars {
+  /* Horizontal scroll lives on the shared .compare-scroll-wrap below
+     — both the header and the stat rows are inside it, so one swipe
+     moves them together and each headshot stays aligned over its
+     stat column. */
+  .compare-scroll-wrap {
     overflow-x: auto;
-    overflow-y: visible;
     -webkit-overflow-scrolling: touch;
+  }
+  /* The inner .compare-bars no longer needs its own scroll; drop the
+     overflow: hidden too so its border-radius doesn't clip the wrap's
+     scroll indicator. */
+  .compare-bars {
+    overflow: visible;
   }
 }
 
@@ -8255,17 +8262,13 @@ body.light-mode .rapm-table th.rapm-col-name,
 @media (max-width: 640px) {
   .compare-header-multi {
     /* !important to override the inline `gridTemplateColumns` JSX sets;
-       match the shrunk row template below. Dec 26 PM: minmax(95px, 1fr)
-       to match the stat-row grid so each headshot stays above its
-       stat column while scrolling. */
+       match the shrunk row template below. minmax(95px, 1fr) keeps
+       each headshot in a readable cell; horizontal scroll happens on
+       the shared .compare-scroll-wrap parent so the header and the
+       stat rows move together when the user swipes. */
     grid-template-columns: 56px repeat(var(--compare-n, 2), minmax(95px, 1fr)) !important;
     gap: 8px;
     padding: 10px 10px;
-    /* Horizontal scroll so headshots don't get crammed into tiny cells
-       when N × 95px exceeds the viewport. User can swipe the header
-       row to keep it aligned with the scrolled stat rows below. */
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
   }
   .compare-header-multi .compare-player-card-wrap {
     width: auto;

@@ -536,12 +536,17 @@ export default function ComparePage({ playerData, season, leagueBaseline }) {
         <button type="button" className="save-png-btn" onClick={handleDownload}>Save PNG</button>
       </div>
 
-      {/* Player-card header lives inside Tabs' renderBetween slot so it
-          sits between the tab buttons and the tab content. Same grid
-          template as the stat rows below, so each card still lines up
-          directly above its stat column. */}
-      <Tabs
-        renderBetween={(
+      {/* Dec 26 PM: player-card header moved from Tabs' renderBetween
+          slot INTO each tab's content, wrapped alongside the bars in a
+          .compare-scroll-wrap div. This gives both the header row and
+          the stat rows a single horizontal scroll context on mobile —
+          one swipe moves them together, keeping each headshot aligned
+          over its stat column while scrolling.
+          Shot Charts tab doesn't overflow (we size it to fit all N
+          players on one row), so the wrapper's scroll just doesn't
+          activate there. */}
+      {(() => {
+        const headerEl = (
           <header
             className="compare-header compare-header-multi"
             style={{
@@ -566,38 +571,48 @@ export default function ComparePage({ playerData, season, leagueBaseline }) {
               />
             )}
           </header>
-        )}
-        tabs={[
-          {
-            key: 'traditional',
-            label: 'Traditional',
-            content: <CompareBarsGrouped groups={TRADITIONAL_GROUPS} players={players} />,
-          },
-          {
-            key: 'advanced',
-            label: 'Advanced',
-            content: <CompareBarsGrouped groups={ADVANCED_GROUPS} players={players} />,
-          },
-          {
-            key: 'hustle',
-            label: 'Hustle',
-            content: <CompareBarsMaybeMissing rows={HUSTLE_ROWS} players={players}
-                        block="hustle" missingLabel="hustle" />,
-          },
-          {
-            key: 'shot-charts',
-            label: 'Shot Charts',
-            content: (
-              <CompareShotCharts
-                players={players}
-                season={season}
-                leagueBaseline={leagueBaseline}
-                leaguePlayers={leaguePlayers}
-              />
-            ),
-          },
-        ]}
-      />
+        )
+        const wrap = (content) => (
+          <div className="compare-scroll-wrap">
+            {headerEl}
+            {content}
+          </div>
+        )
+        return (
+          <Tabs
+            tabs={[
+              {
+                key: 'traditional',
+                label: 'Traditional',
+                content: wrap(<CompareBarsGrouped groups={TRADITIONAL_GROUPS} players={players} />),
+              },
+              {
+                key: 'advanced',
+                label: 'Advanced',
+                content: wrap(<CompareBarsGrouped groups={ADVANCED_GROUPS} players={players} />),
+              },
+              {
+                key: 'hustle',
+                label: 'Hustle',
+                content: wrap(<CompareBarsMaybeMissing rows={HUSTLE_ROWS} players={players}
+                            block="hustle" missingLabel="hustle" />),
+              },
+              {
+                key: 'shot-charts',
+                label: 'Shot Charts',
+                content: wrap(
+                  <CompareShotCharts
+                    players={players}
+                    season={season}
+                    leagueBaseline={leagueBaseline}
+                    leaguePlayers={leaguePlayers}
+                  />
+                ),
+              },
+            ]}
+          />
+        )
+      })()}
     </div>
   )
 }
