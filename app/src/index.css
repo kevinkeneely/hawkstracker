@@ -7877,9 +7877,14 @@ body.light-mode .rapm-table th.rapm-col-name,
   grid-template-columns: 260px 1fr;
   grid-template-areas:
     "tonights tonights"
-    "sidebar  main";
+    "sidebar  main"
+    "leaders  leaders";
   gap: 16px;
   margin-top: 8px;
+}
+.league-leaders-row {
+  grid-area: leaders;
+  min-width: 0;
 }
 .league-bottom-row {
   grid-area: tonights;
@@ -7916,6 +7921,7 @@ body.light-mode .rapm-table th.rapm-col-name,
     grid-template-areas:
       "tonights"
       "main"
+      "leaders"
       "sidebar";
   }
   .league-top-row {
@@ -9862,4 +9868,109 @@ body.light-mode .rapm-table th.rapm-col-name,
   padding: 10px 12px;
   color: var(--text-dim);
   font-size: 0.9rem;
+}
+
+/* ─── League Leaders strip (Dec 27, 2026) ────────────────────────────
+   Wide, short strip at the bottom of the league home page. Five
+   mini-leaderboards side by side (Points / Assists / Rebounds / TS%
+   / Stocks), each listing Top 5. Desktop: 5 equal columns. Phone:
+   horizontal scroll so each column stays scannable width. */
+.league-leaders-strip {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  background: var(--card-bg, transparent);
+}
+.lls-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+.lls-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.lls-see-all {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  text-decoration: none;
+}
+.lls-see-all:hover { color: var(--text); }
+.lls-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+.lls-col {
+  min-width: 0;
+}
+.lls-col-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+.lls-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lls-row {
+  display: grid;
+  grid-template-columns: 16px 28px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+.lls-row + .lls-row {
+  border-top: 1px solid var(--border-faint, var(--border));
+}
+.lls-rank {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.lls-name-link {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--text);
+  text-decoration: none;
+  line-height: 1.15;
+}
+.lls-name-link:hover .lls-name { text-decoration: underline; }
+.lls-name {
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lls-team {
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  letter-spacing: 0.04em;
+}
+.lls-value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+/* Phone: horizontal scroll strip so each column stays readable width.
+   Matches how Tonight's Games scrolls on narrow screens. */
+@media (max-width: 768px) {
+  .lls-grid {
+    grid-template-columns: repeat(5, 240px);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
 }

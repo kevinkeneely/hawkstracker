@@ -20,11 +20,12 @@
  */
 
 import LeagueStandingsWidget from '../components/LeagueStandingsWidget'
+import LeagueLeadersStrip from '../components/LeagueLeadersStrip'
 import TeamEfficiencyMap from '../components/TeamEfficiencyMap'
 import TeamPowerRatingsChart from '../components/TeamPowerRatingsChart'
 import TonightsGames from '../components/TonightsGames'
 
-export default function LeagueHomePage({ standingsData, teamData, season, currentSeason }) {
+export default function LeagueHomePage({ standingsData, teamData, season, currentSeason, leaderboards }) {
   // Tonight's Games is live-schedule data — only meaningful on the current
   // season. On historical seasons we hide the whole bottom row rather than
   // show a "No games this week" empty state that reads as broken.
@@ -50,6 +51,13 @@ export default function LeagueHomePage({ standingsData, teamData, season, curren
           <TeamPowerRatingsChart season={season} />
         </div>
       </div>
+      {/* Dec 27: full-width leaders strip below the two-up row. Grid
+          area 'leaders' is defined in CSS (grid-column: 1/-1). */}
+      {leaderboards && (
+        <div className="league-leaders-row">
+          <LeagueLeadersStrip leaderboards={leaderboards} />
+        </div>
+      )}
     </div>
   )
 }
