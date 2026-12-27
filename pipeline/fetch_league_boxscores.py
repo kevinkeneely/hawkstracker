@@ -34,6 +34,7 @@ The old scripts remain in the repo as rollback safety for ~1 week.
 """
 import json
 import time
+from datetime import date, timedelta
 from pathlib import Path
 
 from nba_api.stats.endpoints import (
@@ -58,6 +59,15 @@ SLEEP_BETWEEN_CALLS = 1.0
 # these as strings. The schedule also contains a 31st "exhibition"
 # bucket (e.g. team_id 50015) that we exclude.
 NBA_TEAM_IDS = frozenset(str(tid) for tid in range(1610612737, 1610612767))
+
+# NBA.com's tracking + defensive endpoints have a 24-72h processing lag
+# after a game ends — they return empty/null for too-recent games, which
+# crashes the nba_api parser with "'NoneType' object has no attribute 'get'".
+# We now skip these two for games < 72h old and let the next day's run
+# pick them up naturally. The blob-storage skip check means a game that
+# does eventually get tracking data will backfill on a later run.
+LAG_AFFECTED_SUFFIXES = frozenset({"-player-track", "-defensive"})
+LAG_HOURS = 72
 
 # (path_suffix, endpoint_class). Empty suffix = traditional.
 BOX_TYPES = [
@@ -93,6 +103,24 @@ def fetch_one(endpoint_cls, game_id: str) -> dict:
             endpoint_cls, game_id=game_id, timeout=TIMEOUT,
         )
     return json.loads(endpoint.get_json())
+
+
+def is_lag_affected_and_too_recent(suffix: str, game_date_str: str) -> bool:
+    """True when this endpoint is one NBA takes a while to populate AND the
+    game is recent enough that the data likely isn't ready yet. Pre-empts
+    the fetch and keeps the daily log clean."""
+    if suffix not in LAG_AFFECTED_SUFFIXES:
+        return False
+    if not game_date_str:
+        return False
+    try:
+        g_date = date.fromisoformat(game_date_str)
+    except (ValueError, TypeError):
+        return False
+    # Age in days — treat the schedule date as the game's calendar day.
+    # <3 days old = within the 72h lag window. 3+ days = should be ready.
+    age_days = (date.today() - g_date).days
+    return age_days < 3
 
 
 def collect_played_games(schedule: dict) -> list[dict]:
@@ -142,13 +170,21 @@ def run():
     uploaded = 0
     skipped = 0
     failed = 0
+    deferred = 0  # waiting on NBA to populate the endpoint (tracking lag)
 
     for i, game in enumerate(played, 1):
         gid = game["game_id"]
+        game_date = game.get("date")
         for suffix, endpoint_cls in BOX_TYPES:
             path = f"boxscores/{gid}{suffix}.json"
             if path in existing:
                 skipped += 1
+                continue
+            # Skip tracking/defensive for games < 72h old — they're not
+            # populated yet and would just crash nba_api's parser. The
+            # next run that lands past the 72h window will pick them up.
+            if is_lag_affected_and_too_recent(suffix, game_date):
+                deferred += 1
                 continue
 
             label = suffix[1:] if suffix else "traditional"
@@ -165,7 +201,8 @@ def run():
 
     print(
         f"[league-boxscores] done - "
-        f"uploaded={uploaded} skipped={skipped} failed={failed}"
+        f"uploaded={uploaded} skipped={skipped} "
+        f"deferred={deferred} failed={failed}"
     )
     if failed > 0:
         raise SystemExit(1)
