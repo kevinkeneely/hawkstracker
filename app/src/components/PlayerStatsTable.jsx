@@ -31,7 +31,7 @@ function fieldForKey(key, mode) {
   }[key]
 }
 
-// Advanced stats view — 10 columns in 3 sections, Hawks-red divider
+// Advanced stats view — 10 columns in 3 sections, cobalt-blue divider
 // columns separating them. Each column carries its own value+pctile
 // extractor so stats living in nested blocks (shooting_tracking,
 // defense_tracking) sit alongside flat ones (ast_pct) in one list.
@@ -84,7 +84,7 @@ const ADVANCED_SECTIONS = [
   },
   {
     // "Overall Impact" section placed last. The between-sections divider
-    // logic in the table body auto-inserts a Hawks-red divider between
+    // logic in the table body auto-inserts a cobalt-blue divider between
     // "DFG+/- vs Norm" and the first column here.
     //
     // Three one-number player ratings, each showing something different:

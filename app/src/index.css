@@ -3748,16 +3748,20 @@ header {
    Defense). Rendered as empty <th>/<td> cells with a fixed width and
    the Hawks brand color as background. */
 .player-stats-advanced .adv-section-divider {
-  width: 6px;
-  min-width: 6px;
-  max-width: 6px;
+  /* Dec 26 PM: slimmed from 6px red → 2px cobalt-blue to match the
+     between-column divider used on the Splits tab (border-right:
+     2px solid var(--accent) on .splits-total-col). Same visual
+     language across tabs. */
+  width: 2px;
+  min-width: 2px;
+  max-width: 2px;
   padding: 0;
-  background: #C8102E;
+  background: var(--accent, #1D4ED8);
   border: none;
 }
 /* Also override hover + any inherited cell styling */
 .player-stats-advanced tr:hover .adv-section-divider {
-  background: #C8102E;
+  background: var(--accent, #1D4ED8);
 }
 
 /* Center the stat value in every Advanced-table cell so the number
@@ -3823,8 +3827,9 @@ header {
   background-color: #16171d;  /* explicit opaque, matches --bg dark */
   background-clip: padding-box;   /* Same fix as the # column above — keeps row borders visible on mobile */
   box-sizing: border-box;
-  /* Shadow mask on the right edge masks the red .adv-section-divider
-     (and any colored pctile cell) from peeking through the hairline
+  /* Shadow mask on the right edge masks the .adv-section-divider
+     (now cobalt blue as of Dec 26 PM; was Hawks red) and any colored
+     pctile cell from peeking through the hairline
      seam between the sticky Player column and the first scrolling
      column. */
   box-shadow: 2px 0 0 0 #16171d;
