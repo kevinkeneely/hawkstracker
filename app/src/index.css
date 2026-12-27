@@ -7912,6 +7912,12 @@ body.light-mode .rapm-table th.rapm-col-name,
   .league-sidebar {
     order: 2;
   }
+  /* Dec 27: on phone only, Tonight's Games (the bottom row) should
+     sit above the Team Efficiency Map + Power Ratings pair. Desktop
+     keeps the two-up top row above the full-width bottom row. */
+  .league-bottom-row {
+    order: -1;
+  }
 }
 
 /* ─── League Standings sidebar widget (Session 4 widget 1) ───────
