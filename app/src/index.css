@@ -2940,6 +2940,10 @@ header {
      scroll indicator. */
   .compare-bars {
     overflow: visible;
+    /* Match the header: grow the rows container to fit all N player
+       columns so the row borders / backgrounds extend across the full
+       scrollable width, not just the viewport. */
+    min-width: max-content;
   }
 }
 
@@ -8284,6 +8288,11 @@ body.light-mode .rapm-table th.rapm-col-name,
     grid-template-columns: 56px repeat(var(--compare-n, 2), minmax(95px, 1fr)) !important;
     gap: 8px;
     padding: 10px 10px;
+    /* Grow the shaded header box to fit all N player cards. Without
+       this, only the grid's CONTENT overflows while the visible box
+       stays viewport-width, leaving the 4th/5th headshots rendering
+       outside the shaded area. */
+    min-width: max-content;
   }
   .compare-header-multi .compare-player-card-wrap {
     width: auto;
