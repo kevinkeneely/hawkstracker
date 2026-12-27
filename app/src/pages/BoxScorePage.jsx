@@ -9,6 +9,7 @@ import {
 } from '../data/boxScoreGlossary'
 import UpcomingGamePrediction from '../components/UpcomingGamePrediction'
 import UpcomingGamePlayerProjections from '../components/UpcomingGamePlayerProjections'
+import MatchupPreview from '../components/MatchupPreview'
 import CalibrationDiagram from '../components/CalibrationDiagram'
 import GameRecap from '../components/GameRecap'
 import { SHOW_PROJECTIONS } from '../config/features'
@@ -295,6 +296,18 @@ export default function BoxScorePage({ season, playerData }) {
             Box score will appear here after the game is played.
           </p>
         </header>
+        {/* Matchup preview — the same head-to-head card the Team Stats tab
+            renders for an active team's next game, but driven by this
+            specific game's two teams. Stats pulled from league_team_stats
+            so they refresh every daily pipeline run. Shown whether or not
+            SHOW_PROJECTIONS is on — this card doesn't contain any model
+            output, just current-season team stats + each team's last 5. */}
+        {game.home_team_id && game.away_team_id && (
+          <MatchupPreview
+            awayTeamId={game.away_team_id}
+            homeTeamId={game.home_team_id}
+          />
+        )}
         {/* Pre-game projections hidden behind SHOW_PROJECTIONS flag
             (Dec 22, 2026 — model being perfected in private before a
             paywall rollout). Pipeline keeps generating predictions +

@@ -75,8 +75,18 @@ const STAT_ROWS = [
   { key: 'fta_rate',   label: 'FTr',     format: (v) => fmtNum(v, 3) },
 ]
 
-export default function MatchupPreview({ teamId = HAWKS_TEAM_ID }) {
-  const isHawks = teamId === HAWKS_TEAM_ID
+export default function MatchupPreview({
+  teamId = HAWKS_TEAM_ID,
+  // Optional: specific-game mode (used by BoxScorePage on future-game branch).
+  // When both awayTeamId + homeTeamId are provided, renders that exact matchup
+  // instead of "<teamId's next game>". The "NEXT GAME" eyebrow + the date
+  // byline + the card-as-link all turn off, since the user is already on
+  // that game's page and the box score page already shows the date above.
+  awayTeamId = null,
+  homeTeamId = null,
+}) {
+  const specificGame = awayTeamId != null && homeTeamId != null
+  const isHawks = !specificGame && teamId === HAWKS_TEAM_ID
   const teamTricode = TEAM_ID_TO_TRICODE[teamId] || 'ATL'
 
   const [sched, setSched]           = useState(null)   // Hawks schedule file (Hawks path only)
@@ -87,12 +97,18 @@ export default function MatchupPreview({ teamId = HAWKS_TEAM_ID }) {
 
   useEffect(() => {
     let cancelled = false
-    const scheduleFetch = isHawks
-      ? fetch(`/schedule-${SEASON}.json`).then((r) => (r.ok ? r.json() : null))
-      : Promise.resolve(null)
-    const leagueSchedFetch = isHawks
+    // In specific-game mode we only need team stats + per-team game logs
+    // (for Last 5). Skip the schedule fetches entirely.
+    const scheduleFetch = specificGame
       ? Promise.resolve(null)
-      : fetch(`/league_schedule-${SEASON}.json`).then((r) => (r.ok ? r.json() : null))
+      : isHawks
+        ? fetch(`/schedule-${SEASON}.json`).then((r) => (r.ok ? r.json() : null))
+        : Promise.resolve(null)
+    const leagueSchedFetch = specificGame
+      ? Promise.resolve(null)
+      : isHawks
+        ? Promise.resolve(null)
+        : fetch(`/league_schedule-${SEASON}.json`).then((r) => (r.ok ? r.json() : null))
 
     Promise.all([
       scheduleFetch,
@@ -109,85 +125,110 @@ export default function MatchupPreview({ teamId = HAWKS_TEAM_ID }) {
       })
       .catch((e) => { if (!cancelled) setError(e.message) })
     return () => { cancelled = true }
-  }, [isHawks])
+  }, [isHawks, specificGame])
 
-  // Pull this team's game list from the right source.
+  // ========= Resolve the two teams this card will render =========
+  // Specific-game mode: both ids passed by caller (BoxScorePage).
+  // Next-game mode: look up teamId's schedule, find first non-Final game,
+  //                 render teamId vs that game's opponent.
   const teamGames = useMemo(() => {
+    if (specificGame) return null  // unused in specific-game mode
     if (isHawks) return sched?.games || null
     const entry = leagueSched?.schedules_by_team?.[String(teamId)]
     return entry?.games || null
-  }, [isHawks, sched, leagueSched, teamId])
+  }, [specificGame, isHawks, sched, leagueSched, teamId])
 
   const nextGame = useMemo(() => {
+    if (specificGame) return null
     if (!teamGames) return null
-    // status_code: 1 = upcoming, 2 = live, 3 = Final. First non-Final is next.
     return teamGames.find((g) => g.status_code !== 3) || null
-  }, [teamGames])
+  }, [specificGame, teamGames])
 
   if (error || !stats || !gamesByTeam) return null
-  if (!teamGames) return null
-  if (!nextGame) return null
+  if (!specificGame && (!teamGames || !nextGame)) return null
 
   const { idByTri, teamByTri } = buildTricodeIndex(stats.teams)
-  const teamStats = teamByTri[teamTricode]
-  const oppStats  = teamByTri[nextGame.opp_tricode]
-  if (!teamStats || !oppStats) return null
 
-  const teamIdResolved = idByTri[teamTricode]
-  const oppId          = idByTri[nextGame.opp_tricode]
-  const teamForm = recentForm(gamesByTeam[String(teamIdResolved)])
-  const oppForm  = recentForm(gamesByTeam[String(oppId)])
+  // In specific-game mode the caller passes both team ids directly.
+  // Convert to tricodes via the shared TEAM_ID_TO_TRICODE map, then look
+  // up each team's stats + id-resolved-by-tricode (for recent-form games).
+  const leftTricode  = specificGame ? TEAM_ID_TO_TRICODE[awayTeamId] : teamTricode
+  const rightTricode = specificGame ? TEAM_ID_TO_TRICODE[homeTeamId] : nextGame.opp_tricode
+  const leftStats  = teamByTri[leftTricode]
+  const rightStats = teamByTri[rightTricode]
+  if (!leftStats || !rightStats) return null
 
-  // Pretty-print the game date. The ISO date is in ET (NBA's local). Parse
-  // manually to avoid timezone drift on the client.
-  const [y, m, d] = nextGame.date.split('-').map(Number)
-  const dateObj = new Date(y, m - 1, d)
-  const dateLabel = dateObj.toLocaleDateString(undefined, {
-    weekday: 'short', month: 'short', day: 'numeric',
-  })
-  const vsAt = nextGame.home_away === 'home' ? 'vs' : '@'
+  const leftIdResolved  = idByTri[leftTricode]
+  const rightIdResolved = idByTri[rightTricode]
+  const leftForm  = recentForm(gamesByTeam[String(leftIdResolved)])
+  const rightForm = recentForm(gamesByTeam[String(rightIdResolved)])
 
-  // Team-name header: Hawks keeps "Hawks" for the branded feel; other teams
-  // use their tricode since we don't necessarily have a short name handy.
-  const teamHeaderName = isHawks ? 'Hawks' : teamTricode
+  // ========= Header fields (differ between the two modes) =========
+  let eyebrow = null
+  let title
+  let whenLabel = null
+  if (specificGame) {
+    // "Portland Trail Blazers at Washington Wizards" — away team first,
+    // "at" linking to the home team. No eyebrow, no date (the BoxScorePage
+    // header already carries the date + tipoff above this card).
+    title = `${leftStats.name} at ${rightStats.name}`
+  } else {
+    // Existing TeamHomePage framing — unchanged.
+    const [y, m, d] = nextGame.date.split('-').map(Number)
+    const dateObj = new Date(y, m - 1, d)
+    const dateLabel = dateObj.toLocaleDateString(undefined, {
+      weekday: 'short', month: 'short', day: 'numeric',
+    })
+    const vsAt = nextGame.home_away === 'home' ? 'vs' : '@'
+    const teamHeaderName = isHawks ? 'Hawks' : teamTricode
+    eyebrow = 'Next Game'
+    title = `${teamHeaderName} ${vsAt} ${nextGame.opp_name || nextGame.opp_tricode}`
+    whenLabel = `${dateLabel} · ${nextGame.status || 'TBD'}`
+  }
+
+  // ========= Render (shared layout, wrapper differs by mode) =========
+  // In next-game mode the whole card is a <Link to={game page}>. In
+  // specific-game mode we're already on the game page, so render as a
+  // plain <div>.
+  const Wrapper = specificGame ? 'div' : Link
+  const wrapperProps = specificGame
+    ? { className: 'mp-section' }
+    : { to: `/games/${nextGame.game_id}`, className: 'mp-section mp-link' }
 
   return (
-    <Link to={`/games/${nextGame.game_id}`} className="mp-section mp-link">
+    <Wrapper {...wrapperProps}>
       <header className="mp-head">
         <div className="mp-head-left">
-          <span className="mp-eyebrow">Next Game</span>
-          <h2 className="mp-title">
-            {teamHeaderName} {vsAt} {nextGame.opp_name || nextGame.opp_tricode}
-          </h2>
-          <span className="mp-when">{dateLabel} · {nextGame.status || 'TBD'}</span>
+          {eyebrow && <span className="mp-eyebrow">{eyebrow}</span>}
+          <h2 className="mp-title">{title}</h2>
+          {whenLabel && <span className="mp-when">{whenLabel}</span>}
         </div>
       </header>
 
-      {/* Head-to-head stats */}
       <div className="mp-h2h">
         <table className="mp-table">
           <thead>
             <tr>
-              <th className="mp-col-team" style={{ textAlign: 'right' }}>{teamTricode}</th>
+              <th className="mp-col-team" style={{ textAlign: 'right' }}>{leftTricode}</th>
               <th className="mp-col-stat">Stat</th>
-              <th className="mp-col-team" style={{ textAlign: 'left' }}>{nextGame.opp_tricode}</th>
+              <th className="mp-col-team" style={{ textAlign: 'left' }}>{rightTricode}</th>
             </tr>
           </thead>
           <tbody>
             {STAT_ROWS.map((row) => {
-              const h = teamStats[row.key]
-              const o = oppStats[row.key]
-              const cls = compareCell(h, o, row.key)
+              const l = leftStats[row.key]
+              const r = rightStats[row.key]
+              const cls = compareCell(l, r, row.key)
               return (
                 <tr key={row.key}>
                   <td className={`mp-val ${cls === 'mp-hawks-better' ? 'mp-better' : cls === 'mp-opp-better' ? 'mp-worse' : ''}`}
                       style={{ textAlign: 'right' }}>
-                    {row.format(h)}
+                    {row.format(l)}
                   </td>
                   <td className="mp-label">{row.label}</td>
                   <td className={`mp-val ${cls === 'mp-opp-better' ? 'mp-better' : cls === 'mp-hawks-better' ? 'mp-worse' : ''}`}
                       style={{ textAlign: 'left' }}>
-                    {row.format(o)}
+                    {row.format(r)}
                   </td>
                 </tr>
               )
@@ -196,12 +237,11 @@ export default function MatchupPreview({ teamId = HAWKS_TEAM_ID }) {
         </table>
       </div>
 
-      {/* Recent form — last 5 games each */}
       <div className="mp-form-row">
-        <RecentFormBlock label={`${teamTricode} last 5`} form={teamForm} />
-        <RecentFormBlock label={`${nextGame.opp_tricode} last 5`} form={oppForm} />
+        <RecentFormBlock label={`${leftTricode} last 5`} form={leftForm} />
+        <RecentFormBlock label={`${rightTricode} last 5`} form={rightForm} />
       </div>
-    </Link>
+    </Wrapper>
   )
 }
 
