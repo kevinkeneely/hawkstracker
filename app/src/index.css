@@ -2911,7 +2911,13 @@ header {
        taller than the text). Negative margin + padding keep the
        sticky edge flush with the scroll-wrap's left edge. */
     margin-left: -10px;
-    padding: 20px 10px;
+    padding: 0 10px;
+    /* Dec 27 (3rd attempt): earlier version used padding: 20px 10px
+       which made every row ~40px taller because grid rows size to
+       the tallest cell. Reverted to 0 vertical padding — the big
+       multi-direction box-shadow still paints bg 20px above/below
+       the cell's actual box, so bubble leak is masked without
+       stretching the row. */
     box-shadow:
       6px 0 0 0 var(--bg),
       0 20px 0 0 var(--bg),
