@@ -40,9 +40,20 @@ from pathlib import Path
 
 from pipeline.config import SEASON, RAW_DATA_DIR
 
+# Default paths for the current season (SEASON auto-computes from today's
+# date in config.py). Callers that need a different season pass it to run().
 RAW_DIR = Path(RAW_DATA_DIR) / SEASON / 'rosters'
 OUT_PATH = Path(f'app/public/team_rosters-{SEASON}.json')
 LEAGUE_STATS_PATH = Path(f'app/public/league_team_stats-{SEASON}.json')
+
+
+def _paths_for(season: str):
+    """Return (RAW_DIR, OUT_PATH, LEAGUE_STATS_PATH) for an arbitrary season."""
+    return (
+        Path(RAW_DATA_DIR) / season / 'rosters',
+        Path(f'app/public/team_rosters-{season}.json'),
+        Path(f'app/public/league_team_stats-{season}.json'),
+    )
 
 
 def _parse_birthdate(raw):
@@ -96,9 +107,9 @@ def _slim_roster(raw):
     return players
 
 
-def _team_meta():
+def _team_meta(league_stats_path: Path = LEAGUE_STATS_PATH):
     """Load tricode + display name for each team from league_team_stats."""
-    data = json.loads(LEAGUE_STATS_PATH.read_text())
+    data = json.loads(league_stats_path.read_text())
     return {str(t['id']): {'tricode': t.get('tricode', '?'),
                             'name': t.get('name', '?')}
             for t in data.get('teams', [])}
@@ -144,12 +155,13 @@ def _diagnostic_position_buckets(teams):
     print('=' * 60)
 
 
-def run():
-    meta = _team_meta()
+def run(season: str = SEASON):
+    raw_dir, out_path, league_stats_path = _paths_for(season)
+    meta = _team_meta(league_stats_path)
     teams = {}
     missing = []
     for team_id, info in meta.items():
-        raw_path = RAW_DIR / f'{team_id}.json'
+        raw_path = raw_dir / f'{team_id}.json'
         if not raw_path.exists():
             missing.append(info['tricode'])
             continue
@@ -161,15 +173,15 @@ def run():
         }
 
     payload = {
-        'season': SEASON,
+        'season': season,
         'generated_at': datetime.datetime.now().astimezone().isoformat(timespec='seconds'),
         'teams': teams,
     }
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text(json.dumps(payload, indent=2))
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(payload, indent=2))
 
     total_players = sum(len(t['players']) for t in teams.values())
-    print(f'[team-rosters-transform] wrote {OUT_PATH}')
+    print(f'[team-rosters-transform] wrote {out_path}')
     print(f'[team-rosters-transform] {len(teams)} teams, {total_players} players')
     if missing:
         print(f'[team-rosters-transform] WARNING: raw file missing for teams: '
@@ -179,4 +191,11 @@ def run():
 
 
 if __name__ == '__main__':
-    run()
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--season', default=SEASON,
+                    help=f'Season to transform (default: {SEASON}). '
+                         f'Expects raw data at data/raw/<SEASON>/rosters/ and '
+                         f'app/public/league_team_stats-<SEASON>.json to exist.')
+    args = ap.parse_args()
+    run(season=args.season)
