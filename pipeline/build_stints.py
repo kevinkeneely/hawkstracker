@@ -36,7 +36,7 @@ from datetime import date, datetime
 from pathlib import Path
 
 from pipeline.config import SEASON as DEFAULT_SEASON
-from pipeline import league_pbp_cache, league_box_cache
+from pipeline import league_box_cache
 from pipeline.pbp_events import (
     parse_clock,
     get_starters,
@@ -174,7 +174,23 @@ def _is_last_ft_of_trip(sub: str) -> bool:
     return False
 
 
-def _walk_pbp_game(game_id: str, rosters: dict, today: date, game_date_str: str | None) -> list[dict]:
+def _load_pbp_local(game_id: str, season: str) -> dict:
+    """Read a PBP v3 JSON from the season's local cache directory.
+
+    Bypasses pipeline.league_pbp_cache because that module is hardcoded to
+    the current SEASON (its docstring explicitly says 'Namespaced by season').
+    For multi-season stint building, we route each game to its own season
+    folder. The file is assumed to exist locally — fetch_league_pbp.py in the
+    daily cron keeps every played game's PBP mirrored to disk under
+    data/raw/league_pbp/<season>/<game_id>.json.
+    """
+    p = Path("data/raw/league_pbp") / season / f"{game_id}.json"
+    if not p.exists():
+        raise FileNotFoundError(f"{p} not on disk — did fetch_league_pbp run for {season}?")
+    return json.loads(p.read_text())
+
+
+def _walk_pbp_game(game_id: str, season: str, rosters: dict, today: date, game_date_str: str | None) -> list[dict]:
     """Walk one game's PBP, emit one stint per contiguous on_floor state.
 
     Possession counter rules (Decision 3 Option B):
@@ -192,7 +208,7 @@ def _walk_pbp_game(game_id: str, rosters: dict, today: date, game_date_str: str 
         whichever team had the ball.
     """
     try:
-        pbp = league_pbp_cache.load(game_id)
+        pbp = _load_pbp_local(game_id, season)
         box = league_box_cache.load(game_id)
     except Exception as e:
         print(f"[stints] {game_id} SKIPPED: {e}")
@@ -451,7 +467,7 @@ def build_for_season(season: str, today: date) -> dict:
     for i, (gid, gdate) in enumerate(pbp_targets, 1):
         if i % 50 == 0:
             print(f"[stints]   PBP: {i}/{len(pbp_targets)} games processed")
-        stints = _walk_pbp_game(gid, rosters, today, gdate)
+        stints = _walk_pbp_game(gid, season, rosters, today, gdate)
         if stints:
             pbp_stints.extend(stints)
             pbp_games_processed += 1
