@@ -35,6 +35,7 @@ position source.
 
 import datetime
 import json
+from datetime import datetime as _dt
 from pathlib import Path
 
 from pipeline.config import SEASON, RAW_DATA_DIR
@@ -44,19 +45,40 @@ OUT_PATH = Path(f'app/public/team_rosters-{SEASON}.json')
 LEAGUE_STATS_PATH = Path(f'app/public/league_team_stats-{SEASON}.json')
 
 
+def _parse_birthdate(raw):
+    """NBA.com's CommonTeamRoster returns birthdates as 'APR 19, 1999'.
+    Convert to ISO 'YYYY-MM-DD' so downstream code doesn't have to parse.
+    Returns None if the raw value is missing or unparseable."""
+    if not raw:
+        return None
+    try:
+        return _dt.strptime(raw.strip(), '%b %d, %Y').strftime('%Y-%m-%d')
+    except (ValueError, AttributeError):
+        return None
+
+
 def _slim_roster(raw):
     """Convert one raw CommonTeamRoster response to a slim list of
-    {player_id, name, position, number}."""
+    {player_id, name, position, number, birthdate, height, weight}.
+
+    Dec 28, 2026: added birthdate/height/weight pass-through so the HIM
+    metric pipeline can compute age (and age^2) per player-game without
+    an extra CommonPlayerInfo fetch — the raw CommonTeamRoster response
+    already carries these fields, this transform just wasn't keeping
+    them in the slimmed output."""
     result_sets = raw.get('resultSets', [])
     if not result_sets:
         return []
     rs = result_sets[0]  # "CommonTeamRoster"
     headers = rs.get('headers', [])
     try:
-        pid_idx  = headers.index('PLAYER_ID')
-        name_idx = headers.index('PLAYER')
-        pos_idx  = headers.index('POSITION')
-        num_idx  = headers.index('NUM')
+        pid_idx    = headers.index('PLAYER_ID')
+        name_idx   = headers.index('PLAYER')
+        pos_idx    = headers.index('POSITION')
+        num_idx    = headers.index('NUM')
+        birth_idx  = headers.index('BIRTH_DATE')
+        height_idx = headers.index('HEIGHT')
+        weight_idx = headers.index('WEIGHT')
     except ValueError as e:
         print(f'  [warn] roster shape unexpected: {e}')
         return []
@@ -67,6 +89,9 @@ def _slim_roster(raw):
             'name': row[name_idx],
             'position': row[pos_idx] or '',
             'number': row[num_idx] or '',
+            'birthdate': _parse_birthdate(row[birth_idx]),  # ISO YYYY-MM-DD, None if missing
+            'height': row[height_idx] or '',                 # NBA-style "6-4"
+            'weight': row[weight_idx] or '',                 # NBA-style "220" (lbs, string)
         })
     return players
 
