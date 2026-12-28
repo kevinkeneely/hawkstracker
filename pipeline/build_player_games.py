@@ -379,6 +379,14 @@ def build_for_season(season: str, today: date) -> dict:
 
     # Decision 2 Option B: impute missing deflections and astd_fgm with
     # season-level league average over rows that DO have the value.
+    # Age imputation (Dec 28, 2026): fill missing `age` with 26.0 so
+    # `age - 26` in the SPM centering = 0 (league-average aged). Prevents
+    # the SPM Ridge fit from erroring on NaN input for the ~2% of rows
+    # where birthdate is unknown. FLAGGED in /projects/.../topics/
+    # metrics-research.md to revisit once HIM is live — ideally we'd
+    # resolve the remaining birthdates via nba_api.CommonPlayerInfo
+    # rather than impute, since league-average age for a 20-year-old
+    # G-League callup is a misleading prior.
     if rows:
         defl_vals = [r["deflections"] for r in rows if r["deflections"] is not None]
         astd_vals = [r["astd_fgm"]    for r in rows if r["astd_fgm"]    is not None]
@@ -387,6 +395,7 @@ def build_for_season(season: str, today: date) -> dict:
         for r in rows:
             if r["deflections"] is None: r["deflections"] = avg_defl
             if r["astd_fgm"]    is None: r["astd_fgm"]    = avg_astd
+            if r["age"]         is None: r["age"]         = 26.0  # SPM-centering midpoint
 
     print(f"\n[player-games] {season} summary:")
     print(f"   rows emitted:                 {len(rows):,}")
