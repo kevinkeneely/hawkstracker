@@ -192,6 +192,16 @@ def run():
             try:
                 data = fetch_one(endpoint_cls, gid)
                 upload_json(path, data)
+                # Dec 28, 2026: also write a local copy to app/public/ so
+                # transforms like build_player_games.py can read box scores
+                # directly off disk instead of pulling from Blob at build
+                # time. One-line side-effect; Blob stays the authoritative
+                # store for the frontend. See the matching backfill at
+                # scripts/backfill_boxscores_from_blob.py for the historical
+                # catch-up pull.
+                local_path = Path("app/public") / path
+                local_path.parent.mkdir(parents=True, exist_ok=True)
+                local_path.write_text(json.dumps(data))
                 uploaded += 1
                 time.sleep(SLEEP_BETWEEN_CALLS)
             except Exception as e:
