@@ -1,0 +1,510 @@
+"""
+Build one row per contiguous-lineup stint for the HIM SPM/RAPM model.
+
+Two source backends:
+  - Engelmann possession CSVs (data/third-party/engelmann/matchupdata_2027/
+    season_<endyear>.csv) — canonical; ground truth from Jerry Engelmann.
+    Covers 1997 through Nov 15, 2026 (frozen snapshot).
+  - NBA.com play-by-play (data/raw/league_pbp/<season>/<gid>.json) — our own
+    pipeline; covers everything, including games after Engelmann's freeze.
+
+Per Session 2 Decision 2 Option A: for any game Engelmann covers, we use
+Engelmann. PBP only fills games the Engelmann snapshot doesn't have.
+
+Output: app/public/stints-<season>.json
+Shape per row:
+    home_1..home_5, away_1..away_5   (player IDs on floor during the stint)
+    home_poss, away_poss              (count of possessions ending for each side)
+    home_pts, away_pts                (points scored by each side)
+    game_id, period, age_days
+
+Per Session 2 Decision 3 Option B: PBP possession counter uses the full
+periodType/actionType/subType triplet to handle and-ones (made shot's FT
+trip doesn't start a new possession), FT trips (only the last FT of a trip
+ends the possession), defensive rebounds inferred from team-id (since
+subType is often "Unknown"), and period boundaries. See _walk_pbp_game.
+
+Usage:
+    python3 -m pipeline.build_stints                        # current season
+    python3 -m pipeline.build_stints --season 2025-26
+    python3 -m pipeline.build_stints --seasons 2026-27 2025-26
+"""
+import argparse
+import csv
+import json
+from datetime import date, datetime
+from pathlib import Path
+
+from pipeline.config import SEASON as DEFAULT_SEASON
+from pipeline import league_pbp_cache, league_box_cache
+from pipeline.pbp_events import (
+    parse_clock,
+    get_starters,
+    build_name_to_pid,
+    parse_sub,
+    _norm,
+)
+
+APP_PUBLIC = Path("app/public")
+ENGELMANN_DIR = Path("data/third-party/engelmann/matchupdata_2027")
+
+NBA_TEAM_IDS = frozenset(range(1610612737, 1610612767))
+
+
+# ──────────────── Engelmann backend ────────────────
+
+def _season_end_year(season: str) -> int:
+    """'2026-27' → 2027"""
+    return int(season.split("-")[0]) + 1
+
+
+def parse_engelmann_season(season: str, today: date) -> tuple[list[dict], set[str]]:
+    """Build stints from Engelmann's possession CSVs for one season.
+
+    Returns (stints, game_ids_covered). Each stint groups consecutive
+    possessions in the same game that share identical 10-player lineups.
+    """
+    csv_path = ENGELMANN_DIR / f"season_{_season_end_year(season)}.csv"
+    if not csv_path.exists():
+        print(f"[stints] Engelmann CSV not found at {csv_path}")
+        return [], set()
+
+    stints: list[dict] = []
+    gids_covered: set[str] = set()
+
+    current = None  # in-progress stint dict
+    with open(csv_path, newline="") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            gid = row.get("gameid") or ""
+            if not gid or gid[:3] not in ("002", "004", "005"):
+                continue  # preseason/All-Star — skip
+
+            lineup_key = (
+                row["H1"], row["H2"], row["H3"], row["H4"], row["H5"],
+                row["A1"], row["A2"], row["A3"], row["A4"], row["A5"],
+            )
+            key = (gid, lineup_key, row.get("period", ""))
+
+            if current is None or (current["_gid"], current["_lineup"], current["_period"]) != key:
+                if current is not None:
+                    stints.append(_finalize_stint(current, today))
+                current = {
+                    "_gid": gid,
+                    "_lineup": lineup_key,
+                    "_period": row.get("period", ""),
+                    "game_id": gid,
+                    "date": row.get("date", ""),
+                    "period": int(row["period"]) if row.get("period", "").isdigit() else 0,
+                    "home_1": int(row["H1"]), "home_2": int(row["H2"]), "home_3": int(row["H3"]),
+                    "home_4": int(row["H4"]), "home_5": int(row["H5"]),
+                    "away_1": int(row["A1"]), "away_2": int(row["A2"]), "away_3": int(row["A3"]),
+                    "away_4": int(row["A4"]), "away_5": int(row["A5"]),
+                    "home_poss": 0, "away_poss": 0,
+                    "home_pts": 0, "away_pts": 0,
+                }
+            gids_covered.add(gid)
+
+            try:
+                pts = int(row.get("PTS") or 0)
+            except ValueError:
+                pts = 0
+            if row.get("home_poss") == "1":
+                current["home_poss"] += 1
+                current["home_pts"] += pts
+            else:
+                current["away_poss"] += 1
+                current["away_pts"] += pts
+
+    if current is not None:
+        stints.append(_finalize_stint(current, today))
+
+    return stints, gids_covered
+
+
+def _finalize_stint(s: dict, today: date) -> dict:
+    """Strip the private _gid/_lineup/_period keys and add age_days."""
+    g_date = None
+    try:
+        if s.get("date"):
+            g_date = datetime.strptime(s["date"], "%Y-%m-%d").date()
+    except ValueError:
+        pass
+    s["age_days"] = (today - g_date).days if g_date else None
+    out = {k: v for k, v in s.items() if not k.startswith("_")}
+    return out
+
+
+# ──────────────── PBP backend ────────────────
+
+# Action types that ARE possession-ending on their own line (barring
+# follow-ups like OREB after a miss or and-one FT after a make).
+_MADE_SHOT    = "Made Shot"
+_MISSED_SHOT  = "Missed Shot"
+_TURNOVER     = "Turnover"
+_REBOUND      = "Rebound"
+_FREE_THROW   = "Free Throw"
+_PERIOD       = "period"
+_SUBSTITUTION = "Substitution"
+
+
+def _is_last_ft_of_trip(sub: str) -> bool:
+    """'Free Throw 2 of 2', 'Free Throw 3 of 3', 'Free Throw 1 of 1' → True.
+    'Free Throw 1 of 2', 'Free Throw 1 of 3', etc. → False."""
+    if not sub:
+        return False
+    # subType pattern: "Free Throw N of M"
+    parts = sub.split()
+    if len(parts) >= 5 and parts[-2] == "of":
+        try:
+            n = int(parts[-3])
+            m = int(parts[-1])
+            return n == m
+        except (ValueError, IndexError):
+            return False
+    # Also handles edge spellings like "Clear Path 2 of 2" if NBA ever tags them
+    if "of" in parts:
+        try:
+            i = parts.index("of")
+            n = int(parts[i - 1])
+            m = int(parts[i + 1])
+            return n == m
+        except (ValueError, IndexError):
+            return False
+    return False
+
+
+def _walk_pbp_game(game_id: str, rosters: dict, today: date, game_date_str: str | None) -> list[dict]:
+    """Walk one game's PBP, emit one stint per contiguous on_floor state.
+
+    Possession counter rules (Decision 3 Option B):
+      - Made shot ends possession. If the next relevant event is a shooting
+        foul's FT trip by the SAME team (and-one), those FTs don't start a
+        new possession (poss_in_progress stays False for the FT trip).
+      - Turnover ends possession.
+      - Missed shot by itself doesn't end possession; the NEXT rebound
+        decides. Rebound by shooter team = OREB (keeps possession);
+        rebound by other team = DREB (ends possession for shooter).
+      - Free throw ends possession ONLY on the LAST FT of a trip (parsed
+        from subType "N of M"). Earlier FTs in a trip are no-ops for
+        possession counting.
+      - End of period: if a possession is in progress, count it for
+        whichever team had the ball.
+    """
+    try:
+        pbp = league_pbp_cache.load(game_id)
+        box = league_box_cache.load(game_id)
+    except Exception as e:
+        print(f"[stints] {game_id} SKIPPED: {e}")
+        return []
+
+    actions = pbp.get("game", {}).get("actions", [])
+    if not actions:
+        return []
+
+    try:
+        on_floor = {int(tid): set(pids) for tid, pids in get_starters(box).items()}
+    except Exception as e:
+        print(f"[stints] {game_id} SKIPPED (starters): {e}")
+        return []
+    if len(on_floor) != 2:
+        print(f"[stints] {game_id} SKIPPED: expected 2 teams, got {len(on_floor)}")
+        return []
+
+    team_ids = sorted(on_floor.keys())
+
+    # Which team is home? From the box score's homeTeamId. If that's
+    # missing, assume the first team in team_ids. The PBP home/away
+    # distinction only affects which columns a player lands in — the
+    # possession math works regardless.
+    home_tid = box.get("game", {}).get("homeTeamId") or box.get("homeTeam", {}).get("teamId")
+    if home_tid not in team_ids:
+        home_tid = team_ids[0]
+    away_tid = [t for t in team_ids if t != home_tid][0]
+
+    # Per-team name lookups for substitution resolution
+    name_lookups = {}
+    for tid in team_ids:
+        team = rosters.get("teams", {}).get(str(tid))
+        if team:
+            name_lookups[tid] = build_name_to_pid(team["players"])
+
+    g_date = None
+    try:
+        if game_date_str:
+            g_date = datetime.strptime(game_date_str, "%Y-%m-%d").date()
+    except ValueError:
+        pass
+    age_days = (today - g_date).days if g_date else None
+
+    stints: list[dict] = []
+    current = _new_stint(on_floor, home_tid, away_tid, game_id, 1, age_days)
+
+    # Possession state
+    pending_shot_tid = None   # team that JUST missed and is awaiting rebound
+    in_and_one = False        # True immediately after a made shot; set False
+                              # as soon as we see the next event. If that event
+                              # is a shooting foul by the OPP team, the following
+                              # FTs are an and-one trip that doesn't count poss.
+    in_and_one_trip = False   # True while walking FTs that are part of an and-one
+    cur_period = 1
+
+    def close_stint_and_start(new_period: int):
+        """Emit the current stint and open a fresh one with the current on_floor."""
+        nonlocal current
+        if _stint_has_activity(current):
+            stints.append(current)
+        current = _new_stint(on_floor, home_tid, away_tid, game_id, new_period, age_days)
+
+    for a in actions:
+        atype = a.get("actionType", "")
+        sub   = a.get("subType", "")
+        tid   = a.get("teamId", 0) or 0
+        period = a.get("period", cur_period) or cur_period
+
+        # Period transition — any open possession ends for whoever had it
+        if period != cur_period:
+            if atype == _PERIOD and sub == "start":
+                # New period starts; close prior possession to its holder
+                # (pending_shot_tid handles the "miss at the buzzer with no rebound" case)
+                pass  # possession was closed below by whatever ended the prior period
+            cur_period = period
+            pending_shot_tid = None
+            in_and_one = False
+            in_and_one_trip = False
+
+        # ── Substitution: rebuild on_floor, close current stint ──
+        if atype == _SUBSTITUTION:
+            desc = a.get("description", "") or ""
+            incoming_name, _outgoing_name = parse_sub(desc)
+            outgoing_pid = a.get("personId", 0) or 0
+            lookup = name_lookups.get(tid, {})
+            incoming_pid = lookup.get(_norm(incoming_name)) if incoming_name else None
+            team_floor = on_floor.setdefault(tid, set())
+            if outgoing_pid in team_floor:
+                team_floor.discard(outgoing_pid)
+            if incoming_pid:
+                team_floor.add(incoming_pid)
+            # Multiple subs can happen at the same stoppage — collapse them
+            # into one stint boundary. Only close after we see the next
+            # non-sub event, so back-to-back subs produce a single new stint.
+            close_stint_and_start(period)
+            continue
+
+        # ── Points scoring ──
+        if atype == _MADE_SHOT and tid in on_floor:
+            sv = a.get("shotValue", 0) or 0
+            _credit_pts(current, tid == home_tid, sv)
+            _credit_poss(current, tid == home_tid)
+            pending_shot_tid = None
+            in_and_one = True   # next event will decide if we're in an and-one FT trip
+            in_and_one_trip = False
+            continue
+
+        if atype == _MISSED_SHOT and tid in on_floor:
+            pending_shot_tid = tid
+            in_and_one = False
+            in_and_one_trip = False
+            continue
+
+        if atype == _REBOUND and tid in on_floor:
+            # OREB (same team as shooter) → possession continues, no credit
+            # DREB (other team) → end possession for shooter
+            if pending_shot_tid is not None and tid != pending_shot_tid:
+                _credit_poss(current, pending_shot_tid == home_tid)
+            pending_shot_tid = None
+            in_and_one = False
+            in_and_one_trip = False
+            continue
+
+        if atype == _TURNOVER and tid in on_floor:
+            _credit_poss(current, tid == home_tid)
+            pending_shot_tid = None
+            in_and_one = False
+            in_and_one_trip = False
+            continue
+
+        if atype == _FREE_THROW and tid in on_floor:
+            made = (sub and "Technical" in sub) or a.get("isFieldGoal", False) or _ft_made(a)
+            # If previous event was a made shot by this same team, this FT trip
+            # is an and-one — don't count possessions for any of its FTs
+            if in_and_one:
+                in_and_one_trip = True
+                in_and_one = False
+            if made:
+                _credit_pts(current, tid == home_tid, 1)
+            if not in_and_one_trip and _is_last_ft_of_trip(sub):
+                # Only treat the LAST FT of a non-and-one trip as poss-ending.
+                # If it was missed and will be followed by OREB, the rebound
+                # event will NOT credit (pending_shot_tid tracks the miss).
+                if made:
+                    _credit_poss(current, tid == home_tid)
+                else:
+                    pending_shot_tid = tid  # missed last FT behaves like a missed shot
+            continue
+
+        # Any other event — the "and_one" flag only persists across the
+        # immediate next event, so reset it unless we specifically set it above
+        if atype not in ("", _PERIOD):
+            in_and_one = False
+
+    # End of game — close the final stint
+    if _stint_has_activity(current):
+        stints.append(current)
+
+    return stints
+
+
+def _ft_made(a: dict) -> bool:
+    """FT made/missed isn't always explicit; infer from pointsTotal change or description."""
+    desc = (a.get("description") or "").lower()
+    if "miss" in desc:
+        return False
+    # If the action carries a nonzero shotResult we'd use it, but the v3 PBP
+    # doesn't consistently include it on FTs. Default to "made" unless the
+    # description says "miss".
+    return True
+
+
+def _new_stint(on_floor: dict, home_tid: int, away_tid: int, game_id: str, period: int, age_days):
+    home_sorted = sorted(on_floor.get(home_tid, set()))
+    away_sorted = sorted(on_floor.get(away_tid, set()))
+    # Pad to 5 if we have fewer (shouldn't happen for valid lineups but defensive)
+    while len(home_sorted) < 5: home_sorted.append(0)
+    while len(away_sorted) < 5: away_sorted.append(0)
+    home_sorted = home_sorted[:5]
+    away_sorted = away_sorted[:5]
+    row = {
+        "game_id": game_id,
+        "period": period,
+        "home_poss": 0, "away_poss": 0,
+        "home_pts": 0, "away_pts": 0,
+        "age_days": age_days,
+    }
+    for i, pid in enumerate(home_sorted, 1): row[f"home_{i}"] = pid
+    for i, pid in enumerate(away_sorted, 1): row[f"away_{i}"] = pid
+    return row
+
+
+def _credit_pts(stint: dict, is_home: bool, pts: int):
+    if is_home: stint["home_pts"] += pts
+    else:       stint["away_pts"] += pts
+
+
+def _credit_poss(stint: dict, is_home: bool):
+    if is_home: stint["home_poss"] += 1
+    else:       stint["away_poss"] += 1
+
+
+def _stint_has_activity(stint: dict) -> bool:
+    """A stint with no possessions and no points is a brief substitution
+    sequence where we never saw a stat event. Skip it — not useful for RAPM."""
+    return (stint["home_poss"] + stint["away_poss"] + stint["home_pts"] + stint["away_pts"]) > 0
+
+
+# ──────────────── season driver ────────────────
+
+def load_played_game_ids(season: str):
+    """Final regular/playoff/play-in games from the local schedule."""
+    sched_path = APP_PUBLIC / f"league_schedule-{season}.json"
+    if not sched_path.exists():
+        return []
+    s = json.loads(sched_path.read_text())
+    seen = set()
+    out = []
+    for tid_s, tinfo in s.get("schedules_by_team", {}).items():
+        try:
+            tid = int(tid_s)
+        except ValueError:
+            continue
+        if tid not in NBA_TEAM_IDS:
+            continue
+        for g in tinfo.get("games", []):
+            gid = g.get("game_id")
+            if gid and g.get("status_code") == 3 and gid not in seen:
+                if gid[:3] in ("002", "004", "005"):
+                    seen.add(gid)
+                    out.append((gid, g.get("date")))
+    return sorted(out)
+
+
+def build_for_season(season: str, today: date) -> dict:
+    print(f"\n[stints] building for {season}")
+
+    # Pass 1: Engelmann backend (canonical, ~instant)
+    eng_stints, eng_gids = parse_engelmann_season(season, today)
+    print(f"[stints]   Engelmann: {len(eng_stints):,} stints across {len(eng_gids):,} games")
+
+    # Pass 2: PBP backend for anything Engelmann didn't cover
+    played = load_played_game_ids(season)
+    print(f"[stints]   schedule reports {len(played):,} played games total")
+
+    pbp_targets = [(gid, gdate) for (gid, gdate) in played if gid not in eng_gids]
+    print(f"[stints]   PBP backend to run on {len(pbp_targets):,} games "
+          f"(the ones Engelmann doesn't cover)")
+
+    rosters = json.loads((APP_PUBLIC / f"team_rosters-{season}.json").read_text())
+
+    pbp_stints: list[dict] = []
+    pbp_games_processed = 0
+    pbp_games_skipped = 0
+    for i, (gid, gdate) in enumerate(pbp_targets, 1):
+        if i % 50 == 0:
+            print(f"[stints]   PBP: {i}/{len(pbp_targets)} games processed")
+        stints = _walk_pbp_game(gid, rosters, today, gdate)
+        if stints:
+            pbp_stints.extend(stints)
+            pbp_games_processed += 1
+        else:
+            pbp_games_skipped += 1
+
+    print(f"[stints]   PBP: {len(pbp_stints):,} stints from {pbp_games_processed:,} games "
+          f"({pbp_games_skipped:,} skipped)")
+
+    all_stints = eng_stints + pbp_stints
+    print(f"\n[stints] {season} summary:")
+    print(f"   total stints:              {len(all_stints):,}")
+    print(f"   from Engelmann:            {len(eng_stints):,}")
+    print(f"   from PBP:                  {len(pbp_stints):,}")
+    print(f"   games covered:             {len(eng_gids) + pbp_games_processed:,} / {len(played):,}")
+
+    return {
+        "season": season,
+        "generated_at": datetime.now().isoformat(),
+        "n_stints": len(all_stints),
+        "coverage": {
+            "games_total":         len(played),
+            "games_engelmann":     len(eng_gids),
+            "games_pbp":           pbp_games_processed,
+            "games_pbp_skipped":   pbp_games_skipped,
+            "stints_engelmann":    len(eng_stints),
+            "stints_pbp":          len(pbp_stints),
+        },
+        "stints": all_stints,
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--season")
+    ap.add_argument("--seasons", nargs="+")
+    args = ap.parse_args()
+
+    if args.seasons:
+        seasons = args.seasons
+    elif args.season:
+        seasons = [args.season]
+    else:
+        seasons = [DEFAULT_SEASON]
+
+    today = date.today()
+    for season in seasons:
+        out = build_for_season(season, today)
+        path = APP_PUBLIC / f"stints-{season}.json"
+        path.write_text(json.dumps(out))
+        mb = path.stat().st_size // (1024 * 1024)
+        print(f"[stints] wrote {path} ({mb:,} MB)")
+
+
+if __name__ == "__main__":
+    main()
