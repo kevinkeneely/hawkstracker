@@ -2,35 +2,64 @@
   "season": "2026-27",
   "team_id": 1610612746,
   "team_abbr": "LAC",
-  "generated_at": "2026-12-28T07:41:34Z",
+  "generated_at": "2026-12-28T17:43:02Z",
   "min_gp": 10,
   "players": [
     {
       "id": 201572,
       "name": "Brook Lopez",
       "pos": "C",
-      "gp": 30,
+      "gp": 31,
       "mpg": 24.2,
       "defense_tracking": {
         "d_fgm": {
-          "value": 5.37,
-          "pctile": 0.888
+          "value": 5.48,
+          "pctile": 0.9098
         },
         "d_fga": {
-          "value": 11.47,
-          "pctile": 0.8728
+          "value": 11.65,
+          "pctile": 0.8847
         },
         "d_fg_pct": {
-          "value": 0.468,
-          "pctile": 0.5674
+          "value": 0.471,
+          "pctile": 0.5714
         },
         "normal_fg_pct": {
-          "value": 0.492,
-          "pctile": 0.9593
+          "value": 0.489,
+          "pctile": 0.9499
         },
         "pct_plusminus": {
-          "value": -0.024,
-          "pctile": 0.2697
+          "value": -0.018,
+          "pctile": 0.3108
+        }
+      }
+    },
+    {
+      "id": 1643413,
+      "name": "Keaton Wagler",
+      "pos": "G",
+      "gp": 29,
+      "mpg": 21.5,
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 3.31,
+          "pctile": 0.4461
+        },
+        "d_fga": {
+          "value": 6.59,
+          "pctile": 0.3885
+        },
+        "d_fg_pct": {
+          "value": 0.503,
+          "pctile": 0.792
+        },
+        "normal_fg_pct": {
+          "value": 0.448,
+          "pctile": 0.2406
+        },
+        "pct_plusminus": {
+          "value": 0.054,
+          "pctile": 0.8271
         }
       }
     },
@@ -43,52 +72,23 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 5.21,
-          "pctile": 0.8651
+          "pctile": 0.8647
         },
         "d_fga": {
           "value": 10.36,
-          "pctile": 0.7557
+          "pctile": 0.7594
         },
         "d_fg_pct": {
           "value": 0.503,
-          "pctile": 0.7939
+          "pctile": 0.792
         },
         "normal_fg_pct": {
           "value": 0.449,
-          "pctile": 0.2723
+          "pctile": 0.2607
         },
         "pct_plusminus": {
-          "value": 0.054,
-          "pctile": 0.8142
-        }
-      }
-    },
-    {
-      "id": 1643413,
-      "name": "Keaton Wagler",
-      "pos": "G",
-      "gp": 28,
-      "mpg": 21.5,
-      "defense_tracking": {
-        "d_fgm": {
-          "value": 3.39,
-          "pctile": 0.4606
-        },
-        "d_fga": {
-          "value": 6.71,
-          "pctile": 0.3995
-        },
-        "d_fg_pct": {
-          "value": 0.505,
-          "pctile": 0.7964
-        },
-        "normal_fg_pct": {
-          "value": 0.448,
-          "pctile": 0.2417
-        },
-        "pct_plusminus": {
-          "value": 0.058,
-          "pctile": 0.8372
+          "value": 0.055,
+          "pctile": 0.8346
         }
       }
     },
@@ -96,28 +96,28 @@
       "id": 1642920,
       "name": "Kobe Sanders",
       "pos": "G",
-      "gp": 27,
+      "gp": 28,
       "mpg": 19.7,
       "defense_tracking": {
         "d_fgm": {
-          "value": 3.3,
-          "pctile": 0.4453
+          "value": 3.29,
+          "pctile": 0.4361
         },
         "d_fga": {
-          "value": 6.3,
-          "pctile": 0.3562
+          "value": 6.43,
+          "pctile": 0.3684
         },
         "d_fg_pct": {
-          "value": 0.524,
-          "pctile": 0.9008
+          "value": 0.511,
+          "pctile": 0.8271
         },
         "normal_fg_pct": {
-          "value": 0.458,
-          "pctile": 0.5725
+          "value": 0.457,
+          "pctile": 0.5514
         },
         "pct_plusminus": {
-          "value": 0.066,
-          "pctile": 0.8753
+          "value": 0.054,
+          "pctile": 0.8271
         }
       }
     },
@@ -125,28 +125,57 @@
       "id": 203932,
       "name": "Aaron Gordon",
       "pos": "F",
-      "gp": 26,
+      "gp": 27,
       "mpg": 28.0,
       "defense_tracking": {
         "d_fgm": {
-          "value": 4.85,
-          "pctile": 0.7761
+          "value": 4.93,
+          "pctile": 0.792
         },
         "d_fga": {
           "value": 11.04,
           "pctile": 0.8346
         },
         "d_fg_pct": {
-          "value": 0.439,
-          "pctile": 0.285
+          "value": 0.446,
+          "pctile": 0.3484
         },
         "normal_fg_pct": {
-          "value": 0.471,
-          "pctile": 0.7863
+          "value": 0.47,
+          "pctile": 0.7794
         },
         "pct_plusminus": {
-          "value": -0.032,
-          "pctile": 0.2137
+          "value": -0.024,
+          "pctile": 0.2782
+        }
+      }
+    },
+    {
+      "id": 1629622,
+      "name": "Max Strus",
+      "pos": "G-F",
+      "gp": 25,
+      "mpg": 25.2,
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 4.8,
+          "pctile": 0.7644
+        },
+        "d_fga": {
+          "value": 10.08,
+          "pctile": 0.7393
+        },
+        "d_fg_pct": {
+          "value": 0.476,
+          "pctile": 0.6316
+        },
+        "normal_fg_pct": {
+          "value": 0.456,
+          "pctile": 0.5113
+        },
+        "pct_plusminus": {
+          "value": 0.02,
+          "pctile": 0.6391
         }
       }
     },
@@ -159,52 +188,23 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 3.67,
-          "pctile": 0.5344
+          "pctile": 0.5363
         },
         "d_fga": {
           "value": 7.13,
-          "pctile": 0.4478
+          "pctile": 0.4511
         },
         "d_fg_pct": {
           "value": 0.515,
-          "pctile": 0.855
+          "pctile": 0.8571
         },
         "normal_fg_pct": {
-          "value": 0.491,
-          "pctile": 0.9491
+          "value": 0.49,
+          "pctile": 0.9524
         },
         "pct_plusminus": {
           "value": 0.024,
-          "pctile": 0.6565
-        }
-      }
-    },
-    {
-      "id": 1629622,
-      "name": "Max Strus",
-      "pos": "G-F",
-      "gp": 24,
-      "mpg": 25.2,
-      "defense_tracking": {
-        "d_fgm": {
-          "value": 4.71,
-          "pctile": 0.7328
-        },
-        "d_fga": {
-          "value": 10.08,
-          "pctile": 0.7354
-        },
-        "d_fg_pct": {
-          "value": 0.467,
-          "pctile": 0.5471
-        },
-        "normal_fg_pct": {
-          "value": 0.454,
-          "pctile": 0.4402
-        },
-        "pct_plusminus": {
-          "value": 0.013,
-          "pctile": 0.57
+          "pctile": 0.6642
         }
       }
     },
@@ -217,23 +217,23 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 3.5,
-          "pctile": 0.4885
+          "pctile": 0.4862
         },
         "d_fga": {
           "value": 6.68,
-          "pctile": 0.3944
+          "pctile": 0.396
         },
         "d_fg_pct": {
           "value": 0.524,
-          "pctile": 0.9008
+          "pctile": 0.9073
         },
         "normal_fg_pct": {
-          "value": 0.489,
-          "pctile": 0.944
+          "value": 0.488,
+          "pctile": 0.9449
         },
         "pct_plusminus": {
-          "value": 0.035,
-          "pctile": 0.7201
+          "value": 0.036,
+          "pctile": 0.7318
         }
       }
     },
@@ -241,28 +241,28 @@
       "id": 1641711,
       "name": "Gradey Dick",
       "pos": "G-F",
-      "gp": 21,
+      "gp": 22,
       "mpg": 15.4,
       "defense_tracking": {
         "d_fgm": {
-          "value": 2.29,
-          "pctile": 0.1883
+          "value": 2.18,
+          "pctile": 0.1604
         },
         "d_fga": {
-          "value": 4.52,
-          "pctile": 0.1425
+          "value": 4.41,
+          "pctile": 0.1278
         },
         "d_fg_pct": {
-          "value": 0.505,
-          "pctile": 0.7964
+          "value": 0.495,
+          "pctile": 0.7393
         },
         "normal_fg_pct": {
           "value": 0.442,
-          "pctile": 0.112
+          "pctile": 0.1153
         },
         "pct_plusminus": {
-          "value": 0.063,
-          "pctile": 0.8626
+          "value": 0.053,
+          "pctile": 0.8246
         }
       }
     },
@@ -275,23 +275,23 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 4.43,
-          "pctile": 0.6768
+          "pctile": 0.6767
         },
         "d_fga": {
           "value": 8.86,
-          "pctile": 0.6285
+          "pctile": 0.6341
         },
         "d_fg_pct": {
           "value": 0.5,
-          "pctile": 0.7634
+          "pctile": 0.7719
         },
         "normal_fg_pct": {
-          "value": 0.466,
-          "pctile": 0.743
+          "value": 0.465,
+          "pctile": 0.7318
         },
         "pct_plusminus": {
-          "value": 0.034,
-          "pctile": 0.7099
+          "value": 0.035,
+          "pctile": 0.7243
         }
       }
     },
@@ -299,28 +299,28 @@
       "id": 1642949,
       "name": "Yanic Konan Niederh\u00e4user",
       "pos": "C",
-      "gp": 9,
+      "gp": 10,
       "mpg": 14.5,
       "defense_tracking": {
         "d_fgm": {
-          "value": 2.78,
-          "pctile": 0.3104
+          "value": 2.9,
+          "pctile": 0.3258
         },
         "d_fga": {
-          "value": 7.0,
-          "pctile": 0.4326
+          "value": 7.2,
+          "pctile": 0.4612
         },
         "d_fg_pct": {
-          "value": 0.397,
-          "pctile": 0.0687
+          "value": 0.403,
+          "pctile": 0.1053
         },
         "normal_fg_pct": {
-          "value": 0.484,
-          "pctile": 0.9186
+          "value": 0.477,
+          "pctile": 0.8571
         },
         "pct_plusminus": {
-          "value": -0.087,
-          "pctile": 0.0356
+          "value": -0.074,
+          "pctile": 0.0602
         }
       }
     },
@@ -328,28 +328,28 @@
       "id": 1642353,
       "name": "Cam Christie",
       "pos": "G",
-      "gp": 8,
+      "gp": 9,
       "mpg": 8.0,
       "defense_tracking": {
         "d_fgm": {
-          "value": 1.0,
-          "pctile": 0.0102
+          "value": 1.67,
+          "pctile": 0.0727
         },
         "d_fga": {
-          "value": 3.25,
-          "pctile": 0.0483
+          "value": 4.33,
+          "pctile": 0.1228
         },
         "d_fg_pct": {
-          "value": 0.308,
-          "pctile": 0.0076
+          "value": 0.385,
+          "pctile": 0.0551
         },
         "normal_fg_pct": {
-          "value": 0.411,
-          "pctile": 0.0
+          "value": 0.429,
+          "pctile": 0.0276
         },
         "pct_plusminus": {
-          "value": -0.103,
-          "pctile": 0.028
+          "value": -0.044,
+          "pctile": 0.1454
         }
       }
     },
@@ -357,28 +357,28 @@
       "id": 1629618,
       "name": "Jalen Pickett",
       "pos": "G",
-      "gp": 8,
+      "gp": 9,
       "mpg": 11.4,
       "defense_tracking": {
         "d_fgm": {
-          "value": 1.63,
-          "pctile": 0.0662
+          "value": 1.89,
+          "pctile": 0.1078
         },
         "d_fga": {
-          "value": 4.25,
-          "pctile": 0.1069
+          "value": 4.78,
+          "pctile": 0.1805
         },
         "d_fg_pct": {
-          "value": 0.382,
-          "pctile": 0.0483
+          "value": 0.395,
+          "pctile": 0.0727
         },
         "normal_fg_pct": {
-          "value": 0.45,
-          "pctile": 0.3053
+          "value": 0.447,
+          "pctile": 0.2231
         },
         "pct_plusminus": {
-          "value": -0.068,
-          "pctile": 0.0662
+          "value": -0.052,
+          "pctile": 0.1228
         }
       }
     },
@@ -386,28 +386,28 @@
       "id": 1643568,
       "name": "Nick Martinelli",
       "pos": "F",
-      "gp": 7,
+      "gp": 8,
       "mpg": 5.6,
       "defense_tracking": {
         "d_fgm": {
-          "value": 1.43,
-          "pctile": 0.0407
+          "value": 1.38,
+          "pctile": 0.0351
         },
         "d_fga": {
-          "value": 2.43,
-          "pctile": 0.0076
+          "value": 2.38,
+          "pctile": 0.01
         },
         "d_fg_pct": {
-          "value": 0.588,
-          "pctile": 0.9949
+          "value": 0.579,
+          "pctile": 0.99
         },
         "normal_fg_pct": {
           "value": 0.453,
-          "pctile": 0.4097
+          "pctile": 0.4085
         },
         "pct_plusminus": {
-          "value": 0.135,
-          "pctile": 0.9924
+          "value": 0.125,
+          "pctile": 0.9875
         }
       }
     },
@@ -420,7 +420,7 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 1.2,
-          "pctile": 0.0102
+          "pctile": 0.015
         },
         "d_fga": {
           "value": 2.2,
@@ -428,15 +428,15 @@
         },
         "d_fg_pct": {
           "value": 0.545,
-          "pctile": 0.9567
+          "pctile": 0.9524
         },
         "normal_fg_pct": {
           "value": 0.492,
-          "pctile": 0.9593
+          "pctile": 0.9624
         },
         "pct_plusminus": {
-          "value": 0.054,
-          "pctile": 0.8142
+          "value": 0.053,
+          "pctile": 0.8246
         }
       }
     }
