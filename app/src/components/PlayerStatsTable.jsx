@@ -1,6 +1,8 @@
 import { Fragment, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ADVANCED_GLOSSARY } from '../lib/advancedGlossary'
+import PctileCell from './PctileCell'
+import { colorForPctile } from '../lib/pctileColor'
 
 // Canonical sort keys (what the <th> click sends) mapped to the underlying
 // field name for each display mode. Keeps the sort stable when the user
@@ -435,48 +437,6 @@ function SortableTh({ k, label, activeKey, activeDir, onSort }) {
   )
 }
 
-// A single colored cell. `invert` flips the gradient (used for TOV where
-// lower is better: low TOV = Torch Red, high TOV = blue).
-function PctileCell({ value, pctile, faded, invert = false, showPctile = false, badge = null }) {
-  const colorPctile = invert && pctile != null ? 1 - pctile : pctile
-  const bg = colorForPctile(colorPctile)
-  const className = ['pctile-cell', faded].filter(Boolean).join(' ')
-  // Pctile badge: round to int, prefix with "p" (e.g. p93) so the user
-  // can tell the number is a percentile rank, not another stat value.
-  // Hidden if the pctile is missing or if showPctile is false (non-Per-Game).
-  const showBadge = showPctile && pctile != null
-  return (
-    <td className={className} style={{ backgroundColor: bg }}>
-      <div className="pctile-cell-value">
-        {value}
-        {badge && (
-          <span className="tracking-full-season-badge" title={badge.title} aria-label={badge.title}>
-            {badge.symbol}
-          </span>
-        )}
-      </div>
-      {showBadge && (
-        <div className="pctile-cell-badge">{Math.round(colorPctile * 100)}</div>
-      )}
-    </td>
-  )
-}
-
-function colorForPctile(pctile) {
-  if (pctile == null) return 'transparent'
-  const BLUE = [63, 81, 181]    // 0th percentile
-  const MID  = [138, 130, 144]  // 50th percentile
-  const RED  = [200, 16, 46]    // 100th percentile (Hawks Torch Red)
-
-  const [r1, g1, b1] = pctile <= 0.5 ? BLUE : MID
-  const [r2, g2, b2] = pctile <= 0.5 ? MID  : RED
-  const t = pctile <= 0.5 ? pctile * 2 : (pctile - 0.5) * 2
-
-  const r = Math.round(r1 + (r2 - r1) * t)
-  const g = Math.round(g1 + (g2 - g1) * t)
-  const b = Math.round(b1 + (b2 - b1) * t)
-  return `rgb(${r}, ${g}, ${b})`
-}
 
 function fmt(value) {
   if (value == null) return '—'

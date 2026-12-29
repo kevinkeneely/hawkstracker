@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import InfoTip from '../components/InfoTip'
 import TeamLogo from '../components/TeamLogo'
+import PctileCell from '../components/PctileCell'
 import CustomDropdown from '../components/CustomDropdown'
 import { TRICODE_TO_TEAM_ID } from '../lib/teamIds'
 
@@ -37,6 +38,12 @@ const COLUMNS = [
 
 // 30 NBA teams, alphabetical by tricode, plus an 'All teams' placeholder.
 // Reused the same alphabetize convention TeamPicker + Insights pill row use.
+// Qualifying threshold for percentile shading — players below this MP
+// floor are still rendered (with values visible) but excluded from the
+// pool that percentiles are computed against, and their shaded cells get
+// the 'faded' hatched treatment to signal small-sample noise.
+const MIN_MP_QUALIFY = 200
+
 const TEAM_OPTIONS = [
   { value: '', label: 'All teams' },
   ...Object.keys(TRICODE_TO_TEAM_ID).sort().map((t) => ({ value: t, label: t })),
@@ -92,6 +99,28 @@ export default function HimPage({ himData, season }) {
     })
     return r
   }, [himData, sortKey, sortDir, teamFilter])
+
+  // Percentiles for shaded columns (HIM / O-HIM / D-HIM / hWins), computed
+  // over the full file's qualified players (MP >= MIN_MP_QUALIFY). Not over
+  // the currently-filtered team — "percentile" means "where this player ranks
+  // among qualifying NBA players", so the team filter can't change it.
+  const pctileByPid = useMemo(() => {
+    if (!himData?.players) return {}
+    const qualified = himData.players.filter((p) => (p.mp_total ?? 0) >= MIN_MP_QUALIFY)
+    const n = qualified.length
+    if (n < 2) return {}
+    const out = {}
+    const fields = ['him_tot', 'him_off', 'him_def', 'hWins']
+    for (const f of fields) {
+      const sorted = [...qualified].sort((a, b) => (a[f] ?? 0) - (b[f] ?? 0))
+      sorted.forEach((p, i) => {
+        if (!out[p.player_id]) out[p.player_id] = {}
+        out[p.player_id][f] = i / (n - 1)
+      })
+    }
+    return out
+  }, [himData])
+
 
   function handleSort(key) {
     const col = COLUMNS.find((c) => c.key === key)
@@ -176,14 +205,13 @@ export default function HimPage({ himData, season }) {
           </thead>
           <tbody>
             {rows.map((p, i) => {
-              // Reuse the shared `faded` class for low-sample rows so they
-              // visually read as "number is from thin data" without being
-              // hidden. "partial" dims less than "thin".
-              const rowClass = p.sample_quality === 'thin'
-                ? 'faded'
-                : p.sample_quality === 'partial'
-                  ? 'faded-partial'
-                  : ''
+              // Qualified = enough MP that percentile shading is meaningful.
+              // Unqualified rows still render values, but their HIM-column
+              // cells get the shared `faded` class (hatched/muted) to signal
+              // small-sample noise — same visual treatment PlayerStatsTable
+              // uses for unqualified rows.
+              const qualified = (p.mp_total ?? 0) >= MIN_MP_QUALIFY
+              const rowClass = qualified ? '' : 'faded'
               return (
                 <tr key={p.player_id} className={rowClass}>
                   <td>{i + 1}</td>
@@ -209,10 +237,30 @@ export default function HimPage({ himData, season }) {
                   <td>{fmt(p.games_played, COLUMNS[2])}</td>
                   <td>{fmt(p.mp_total,     COLUMNS[3])}</td>
                   <td>{fmt(p.poss_total,   COLUMNS[4])}</td>
-                  <td>{fmt(p.him_tot,      COLUMNS[5])}</td>
-                  <td>{fmt(p.him_off,      COLUMNS[6])}</td>
-                  <td>{fmt(p.him_def,      COLUMNS[7])}</td>
-                  <td>{fmt(p.hWins,        COLUMNS[8])}</td>
+                  <PctileCell
+                    value={fmt(p.him_tot, COLUMNS[5])}
+                    pctile={pctileByPid[p.player_id]?.him_tot ?? null}
+                    faded={qualified ? '' : 'faded'}
+                    showPctile
+                  />
+                  <PctileCell
+                    value={fmt(p.him_off, COLUMNS[6])}
+                    pctile={pctileByPid[p.player_id]?.him_off ?? null}
+                    faded={qualified ? '' : 'faded'}
+                    showPctile
+                  />
+                  <PctileCell
+                    value={fmt(p.him_def, COLUMNS[7])}
+                    pctile={pctileByPid[p.player_id]?.him_def ?? null}
+                    faded={qualified ? '' : 'faded'}
+                    showPctile
+                  />
+                  <PctileCell
+                    value={fmt(p.hWins, COLUMNS[8])}
+                    pctile={pctileByPid[p.player_id]?.hWins ?? null}
+                    faded={qualified ? '' : 'faded'}
+                    showPctile
+                  />
                 </tr>
               )
             })}

@@ -31,6 +31,8 @@ import json
 from datetime import datetime, date
 from pathlib import Path
 
+from pipeline.league_box_cache import ensure_local as _ensure_local_box
+
 from pipeline.config import SEASON as DEFAULT_SEASON
 
 APP_PUBLIC = Path("app/public")
@@ -167,8 +169,17 @@ def load_played_game_ids(season: str) -> list:
 # ──────────────── per-game extractors ────────────────
 
 def extract_playerstats_per_game(gid: str) -> dict:
-    """{player_id: {oreb, dreb, pf, mp_parsed}} from the raw NBA PlayerStats row."""
-    d = _load_json(RAW_BOXES / f"{gid}.json")
+    """{player_id: {oreb, dreb, pf, mp_parsed}} from the raw NBA PlayerStats row.
+
+    Routes through league_box_cache.ensure_local so Hawks games (whose
+    traditional boxes live in the legacy app/public/boxscores/ dir) are
+    found via the fallback and don't silently drop out of the output.
+    Session 5 fix (#8)."""
+    try:
+        box_path = _ensure_local_box(gid)
+    except Exception:
+        return {}
+    d = _load_json(box_path)
     if not d:
         return {}
     for rs in d.get("resultSets", []):
@@ -196,8 +207,15 @@ def extract_playerstats_per_game(gid: str) -> dict:
 
 
 def extract_teamstats_per_game(gid: str) -> dict:
-    """{team_id: {mp, fgm, oreb, dreb, fga, fg3a}} for both teams in this game."""
-    d = _load_json(RAW_BOXES / f"{gid}.json")
+    """{team_id: {mp, fgm, oreb, dreb, fga, fg3a}} for both teams in this game.
+
+    Same cache/legacy routing as extract_playerstats_per_game — see that
+    function's docstring. Session 5 fix (#8)."""
+    try:
+        box_path = _ensure_local_box(gid)
+    except Exception:
+        return {}
+    d = _load_json(box_path)
     if not d:
         return {}
     for rs in d.get("resultSets", []):

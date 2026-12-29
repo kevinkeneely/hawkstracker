@@ -139,31 +139,6 @@ def main() -> None:
         r["player_id"]: r.get("player_name") or str(r["player_id"]) for r in pg_rows
     }
 
-    # Secondary source: hawksData-{season}.json. The league-wide player_games
-    # file excludes the Atlanta Hawks as of Dec 2026 (Hawks still ship through
-    # the original hawks-only data pipeline). Load that file and merge name /
-    # gp / min_total into our maps so Hawks players get labeled correctly in
-    # the output JSON. Session 5 followup: fix build_player_games.py to
-    # include ATL and remove this merge.
-    hawks_path = APP_PUBLIC / f"hawksData-{season}.json"
-    hawks_names: dict[int, str] = {}
-    hawks_gp: dict[int, int] = {}
-    hawks_mp: dict[int, float] = {}
-    if hawks_path.exists():
-        try:
-            hawks = json.loads(hawks_path.read_text())
-            for pl in hawks.get("players", []):
-                pid = int(pl["id"])
-                if pl.get("name"):
-                    hawks_names[pid] = pl["name"]
-                if pl.get("gp") is not None:
-                    hawks_gp[pid] = int(pl["gp"])
-                if pl.get("min_total") is not None:
-                    hawks_mp[pid] = float(pl["min_total"])
-            if hawks_names:
-                print(f"  loaded {len(hawks_names):,} Hawks players from hawksData for name/gp/mp fallback")
-        except Exception as e:
-            print(f"  WARN: failed to read {hawks_path}: {e}")
 
     # ------------------------------------------------------------------
     # Possessions per (player, team) from stints — same method as the
@@ -211,42 +186,25 @@ def main() -> None:
     # ------------------------------------------------------------------
     # Assemble output rows
     # ------------------------------------------------------------------
-    # Hawks-pid set from hawksData is the source of truth for "who is a Hawk"
-    # as long as build_player_games.py excludes Atlanta (Session 5 bug #8).
-    # For any player in this set we force team_id=1610612737 and tricode=ATL,
-    # regardless of what primary_team says. This also fixes traded Hawks
-    # whose primary_team (from league player_games) now points to their new
-    # team — if the Hawks still carry them in hawksData, they're a Hawk here.
-    # Players NOT in hawks_pids fall back to primary_team only; no stint
-    # heuristic (which generated noise from the PBP game_id bug).
-    HAWKS_TID = 1610612737
-    hawks_pids = set(hawks_names.keys()) | set(hawks_gp.keys()) | set(hawks_mp.keys())
-
     out_players = []
-    hawks_forced = 0
     for _, r in ratings.iterrows():
         pid = int(r["player_id"])
-        gp = int(games_played.get(pid, 0)) or hawks_gp.get(pid, 0)
-        mp = float(mp_total.get(pid, 0.0)) or hawks_mp.get(pid, 0.0)
+        gp = int(games_played.get(pid, 0))
+        mp = float(mp_total.get(pid, 0.0))
         poss = float(poss_total_by_pid.get(pid, 0.0))
         him_tot = float(r["total_impact"])
         him_off = float(r["o_impact"])
         him_def = float(r["d_impact"])
-        if pid in hawks_pids:
-            tid_int = HAWKS_TID
-            tri = "ATL"
-            hawks_forced += 1
-        else:
-            tid = primary_team.get(pid)
-            tid_int = int(tid) if pd.notna(tid) else None
-            tri = tri_by_tid.get(tid_int, "?") if tid_int is not None else "?"
+        tid = primary_team.get(pid)
+        tid_int = int(tid) if pd.notna(tid) else None
+        tri = tri_by_tid.get(tid_int, "?") if tid_int is not None else "?"
 
         hwins = (him_tot - REPLACEMENT_LEVEL) * (poss / 100.0) / PTS_PER_WIN
 
         out_players.append(
             {
                 "player_id": pid,
-                "player_name": names_map.get(pid) or hawks_names.get(pid, str(pid)),
+                "player_name": names_map.get(pid, str(pid)),
                 "team_id": tid_int,
                 "team_tricode": tri,
                 "games_played": gp,
@@ -276,9 +234,6 @@ def main() -> None:
         "players": out_players,
     }
 
-    if hawks_forced:
-        print(f"  tricode forced to ATL for {hawks_forced:,} Hawks players via hawksData "
-              f"— pending Session 5 player_games fix (#8)")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(out, separators=(",", ":")))
     size_kb = out_path.stat().st_size / 1024.0

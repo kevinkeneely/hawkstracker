@@ -279,11 +279,21 @@ def _walk_pbp_game(game_id: str, season: str, rosters: dict, today: date, game_d
 
     team_ids = sorted(on_floor.keys())
 
-    # Which team is home? From the box score's homeTeamId. If that's
-    # missing, assume the first team in team_ids. The PBP home/away
-    # distinction only affects which columns a player lands in — the
-    # possession math works regardless.
-    home_tid = box.get("game", {}).get("homeTeamId") or box.get("homeTeam", {}).get("teamId")
+    # Which team is home? Load the v3 summary box, which carries
+    # homeTeamId as a top-level field. The traditional box we loaded
+    # above (for get_starters) is a stats-endpoint JSON (resultSets
+    # format) and has no homeTeamId at the top, so the previous "or"
+    # chain used to silently fall back to team_ids[0] — i.e., the
+    # LOWEST team_id. That picked the wrong home team on ~50% of games
+    # (any game where the away team happened to have a lower team_id
+    # than the home team). See Session 5 bug #1.
+    home_tid = None
+    try:
+        summary = league_box_cache.load(game_id, "-summary")
+        home_tid = summary.get("boxScoreSummary", {}).get("homeTeamId")
+    except Exception as e:
+        print(f"[stints] {game_id} WARN: couldn't load -summary box ({e}); "
+              f"falling back to lowest-team-id heuristic (may be wrong)")
     if home_tid not in team_ids:
         home_tid = team_ids[0]
     away_tid = [t for t in team_ids if t != home_tid][0]
