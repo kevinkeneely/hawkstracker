@@ -2,35 +2,35 @@
   "season": "2026-27",
   "team_id": 1610612750,
   "team_abbr": "MIN",
-  "generated_at": "2026-12-29T07:38:27Z",
+  "generated_at": "2026-12-29T19:05:10Z",
   "min_gp": 10,
   "players": [
     {
       "id": 1630245,
       "name": "Ayo Dosunmu",
       "pos": "G",
-      "gp": 33,
+      "gp": 34,
       "mpg": 33.2,
       "defense_tracking": {
         "d_fgm": {
-          "value": 4.67,
-          "pctile": 0.7318
+          "value": 4.62,
+          "pctile": 0.73
         },
         "d_fga": {
           "value": 10.18,
-          "pctile": 0.7444
+          "pctile": 0.75
         },
         "d_fg_pct": {
-          "value": 0.458,
-          "pctile": 0.4612
+          "value": 0.454,
+          "pctile": 0.4275
         },
         "normal_fg_pct": {
-          "value": 0.452,
-          "pctile": 0.3734
+          "value": 0.454,
+          "pctile": 0.4375
         },
         "pct_plusminus": {
-          "value": 0.006,
-          "pctile": 0.5313
+          "value": 0.0,
+          "pctile": 0.4775
         }
       }
     },
@@ -38,28 +38,28 @@
       "id": 1626168,
       "name": "Trey Lyles",
       "pos": "F",
-      "gp": 33,
+      "gp": 34,
       "mpg": 21.1,
       "defense_tracking": {
         "d_fgm": {
-          "value": 3.7,
-          "pctile": 0.5489
+          "value": 3.65,
+          "pctile": 0.5325
         },
         "d_fga": {
-          "value": 8.06,
-          "pctile": 0.5464
+          "value": 8.09,
+          "pctile": 0.5475
         },
         "d_fg_pct": {
-          "value": 0.459,
-          "pctile": 0.4762
+          "value": 0.451,
+          "pctile": 0.4025
         },
         "normal_fg_pct": {
-          "value": 0.454,
-          "pctile": 0.4336
+          "value": 0.455,
+          "pctile": 0.475
         },
         "pct_plusminus": {
-          "value": 0.005,
-          "pctile": 0.5263
+          "value": -0.004,
+          "pctile": 0.4325
         }
       }
     },
@@ -67,28 +67,57 @@
       "id": 1630183,
       "name": "Jaden McDaniels",
       "pos": "F",
-      "gp": 32,
+      "gp": 33,
       "mpg": 34.3,
       "defense_tracking": {
         "d_fgm": {
-          "value": 6.53,
-          "pctile": 0.9749
+          "value": 6.58,
+          "pctile": 0.975
         },
         "d_fga": {
-          "value": 14.75,
-          "pctile": 0.9724
+          "value": 14.88,
+          "pctile": 0.975
         },
         "d_fg_pct": {
-          "value": 0.443,
-          "pctile": 0.3183
+          "value": 0.442,
+          "pctile": 0.305
         },
         "normal_fg_pct": {
-          "value": 0.458,
-          "pctile": 0.5789
+          "value": 0.46,
+          "pctile": 0.625
         },
         "pct_plusminus": {
-          "value": -0.015,
-          "pctile": 0.3308
+          "value": -0.018,
+          "pctile": 0.31
+        }
+      }
+    },
+    {
+      "id": 203497,
+      "name": "Rudy Gobert",
+      "pos": "C",
+      "gp": 32,
+      "mpg": 31.1,
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 5.5,
+          "pctile": 0.9125
+        },
+        "d_fga": {
+          "value": 13.81,
+          "pctile": 0.965
+        },
+        "d_fg_pct": {
+          "value": 0.398,
+          "pctile": 0.0775
+        },
+        "normal_fg_pct": {
+          "value": 0.484,
+          "pctile": 0.9175
+        },
+        "pct_plusminus": {
+          "value": -0.085,
+          "pctile": 0.04
         }
       }
     },
@@ -101,52 +130,23 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 4.55,
-          "pctile": 0.7093
+          "pctile": 0.7075
         },
         "d_fga": {
           "value": 10.52,
-          "pctile": 0.7794
+          "pctile": 0.7775
         },
         "d_fg_pct": {
           "value": 0.433,
-          "pctile": 0.2356
+          "pctile": 0.2375
         },
         "normal_fg_pct": {
           "value": 0.461,
-          "pctile": 0.6416
+          "pctile": 0.6525
         },
         "pct_plusminus": {
           "value": -0.029,
-          "pctile": 0.2381
-        }
-      }
-    },
-    {
-      "id": 203497,
-      "name": "Rudy Gobert",
-      "pos": "C",
-      "gp": 31,
-      "mpg": 31.1,
-      "defense_tracking": {
-        "d_fgm": {
-          "value": 5.42,
-          "pctile": 0.8947
-        },
-        "d_fga": {
-          "value": 13.52,
-          "pctile": 0.9624
-        },
-        "d_fg_pct": {
-          "value": 0.401,
-          "pctile": 0.1003
-        },
-        "normal_fg_pct": {
-          "value": 0.482,
-          "pctile": 0.9023
-        },
-        "pct_plusminus": {
-          "value": -0.081,
-          "pctile": 0.0476
+          "pctile": 0.235
         }
       }
     },
@@ -159,23 +159,52 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 2.54,
-          "pctile": 0.2556
+          "pctile": 0.2625
         },
         "d_fga": {
           "value": 5.82,
-          "pctile": 0.2832
+          "pctile": 0.285
         },
         "d_fg_pct": {
           "value": 0.436,
-          "pctile": 0.2682
+          "pctile": 0.265
         },
         "normal_fg_pct": {
-          "value": 0.432,
-          "pctile": 0.0351
+          "value": 0.431,
+          "pctile": 0.035
         },
         "pct_plusminus": {
           "value": 0.004,
-          "pctile": 0.5163
+          "pctile": 0.515
+        }
+      }
+    },
+    {
+      "id": 1630163,
+      "name": "LaMelo Ball",
+      "pos": "G",
+      "gp": 26,
+      "mpg": 29.6,
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 3.62,
+          "pctile": 0.5275
+        },
+        "d_fga": {
+          "value": 7.35,
+          "pctile": 0.485
+        },
+        "d_fg_pct": {
+          "value": 0.492,
+          "pctile": 0.73
+        },
+        "normal_fg_pct": {
+          "value": 0.449,
+          "pctile": 0.265
+        },
+        "pct_plusminus": {
+          "value": 0.043,
+          "pctile": 0.765
         }
       }
     },
@@ -188,52 +217,23 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 4.52,
-          "pctile": 0.6992
+          "pctile": 0.7
         },
         "d_fga": {
           "value": 10.44,
-          "pctile": 0.7719
+          "pctile": 0.7725
         },
         "d_fg_pct": {
           "value": 0.433,
-          "pctile": 0.2356
+          "pctile": 0.2375
         },
         "normal_fg_pct": {
           "value": 0.471,
-          "pctile": 0.7845
+          "pctile": 0.79
         },
         "pct_plusminus": {
-          "value": -0.038,
-          "pctile": 0.1679
-        }
-      }
-    },
-    {
-      "id": 1630163,
-      "name": "LaMelo Ball",
-      "pos": "G",
-      "gp": 25,
-      "mpg": 29.6,
-      "defense_tracking": {
-        "d_fgm": {
-          "value": 3.6,
-          "pctile": 0.5188
-        },
-        "d_fga": {
-          "value": 7.28,
-          "pctile": 0.4737
-        },
-        "d_fg_pct": {
-          "value": 0.495,
-          "pctile": 0.7393
-        },
-        "normal_fg_pct": {
-          "value": 0.447,
-          "pctile": 0.2206
-        },
-        "pct_plusminus": {
-          "value": 0.048,
-          "pctile": 0.7995
+          "value": -0.039,
+          "pctile": 0.1575
         }
       }
     },
@@ -246,23 +246,52 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 2.96,
-          "pctile": 0.3559
+          "pctile": 0.35
         },
         "d_fga": {
           "value": 6.91,
-          "pctile": 0.4211
+          "pctile": 0.4225
         },
         "d_fg_pct": {
           "value": 0.428,
-          "pctile": 0.2005
+          "pctile": 0.205
         },
         "normal_fg_pct": {
-          "value": 0.436,
-          "pctile": 0.0551
+          "value": 0.437,
+          "pctile": 0.0625
         },
         "pct_plusminus": {
           "value": -0.009,
-          "pctile": 0.396
+          "pctile": 0.3925
+        }
+      }
+    },
+    {
+      "id": 1642389,
+      "name": "Zyon Pullin",
+      "pos": "G",
+      "gp": 17,
+      "mpg": 12.4,
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 2.41,
+          "pctile": 0.2275
+        },
+        "d_fga": {
+          "value": 5.24,
+          "pctile": 0.215
+        },
+        "d_fg_pct": {
+          "value": 0.461,
+          "pctile": 0.495
+        },
+        "normal_fg_pct": {
+          "value": 0.452,
+          "pctile": 0.3675
+        },
+        "pct_plusminus": {
+          "value": 0.008,
+          "pctile": 0.545
         }
       }
     },
@@ -275,52 +304,23 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 2.38,
-          "pctile": 0.2206
+          "pctile": 0.2175
         },
         "d_fga": {
           "value": 5.31,
-          "pctile": 0.2206
+          "pctile": 0.225
         },
         "d_fg_pct": {
           "value": 0.447,
-          "pctile": 0.3634
+          "pctile": 0.3725
         },
         "normal_fg_pct": {
           "value": 0.459,
-          "pctile": 0.599
+          "pctile": 0.605
         },
         "pct_plusminus": {
           "value": -0.012,
-          "pctile": 0.3609
-        }
-      }
-    },
-    {
-      "id": 1642389,
-      "name": "Zyon Pullin",
-      "pos": "G",
-      "gp": 16,
-      "mpg": 12.4,
-      "defense_tracking": {
-        "d_fgm": {
-          "value": 2.56,
-          "pctile": 0.2657
-        },
-        "d_fga": {
-          "value": 5.44,
-          "pctile": 0.2281
-        },
-        "d_fg_pct": {
-          "value": 0.471,
-          "pctile": 0.5689
-        },
-        "normal_fg_pct": {
-          "value": 0.452,
-          "pctile": 0.3734
-        },
-        "pct_plusminus": {
-          "value": 0.019,
-          "pctile": 0.6316
+          "pctile": 0.3625
         }
       }
     },
@@ -328,28 +328,28 @@
       "id": 1642262,
       "name": "Cody Williams",
       "pos": "F",
-      "gp": 10,
+      "gp": 11,
       "mpg": 7.0,
       "defense_tracking": {
         "d_fgm": {
-          "value": 1.5,
-          "pctile": 0.0501
+          "value": 1.45,
+          "pctile": 0.045
         },
         "d_fga": {
-          "value": 2.8,
-          "pctile": 0.0201
+          "value": 3.0,
+          "pctile": 0.025
         },
         "d_fg_pct": {
-          "value": 0.536,
-          "pctile": 0.9398
+          "value": 0.485,
+          "pctile": 0.6875
         },
         "normal_fg_pct": {
-          "value": 0.447,
-          "pctile": 0.2206
+          "value": 0.45,
+          "pctile": 0.305
         },
         "pct_plusminus": {
-          "value": 0.089,
-          "pctile": 0.9524
+          "value": 0.035,
+          "pctile": 0.725
         }
       }
     },
@@ -357,28 +357,28 @@
       "id": 1641780,
       "name": "Johni Broome",
       "pos": "F",
-      "gp": 7,
+      "gp": 8,
       "mpg": 7.6,
       "defense_tracking": {
         "d_fgm": {
-          "value": 1.71,
-          "pctile": 0.0777
+          "value": 2.0,
+          "pctile": 0.1075
         },
         "d_fga": {
-          "value": 4.43,
-          "pctile": 0.1353
+          "value": 4.75,
+          "pctile": 0.18
         },
         "d_fg_pct": {
-          "value": 0.387,
-          "pctile": 0.0501
+          "value": 0.421,
+          "pctile": 0.17
         },
         "normal_fg_pct": {
-          "value": 0.504,
+          "value": 0.503,
           "pctile": 0.995
         },
         "pct_plusminus": {
-          "value": -0.117,
-          "pctile": 0.015
+          "value": -0.082,
+          "pctile": 0.0475
         }
       }
     },
@@ -386,28 +386,28 @@
       "id": 1642912,
       "name": "Isaiah Evans",
       "pos": "F",
-      "gp": 5,
+      "gp": 6,
       "mpg": 5.2,
       "defense_tracking": {
         "d_fgm": {
-          "value": 1.2,
+          "value": 1.17,
           "pctile": 0.015
         },
         "d_fga": {
-          "value": 2.8,
-          "pctile": 0.0201
+          "value": 2.5,
+          "pctile": 0.0125
         },
         "d_fg_pct": {
-          "value": 0.429,
-          "pctile": 0.2105
+          "value": 0.467,
+          "pctile": 0.5425
         },
         "normal_fg_pct": {
-          "value": 0.443,
-          "pctile": 0.1278
+          "value": 0.449,
+          "pctile": 0.265
         },
         "pct_plusminus": {
-          "value": -0.014,
-          "pctile": 0.3434
+          "value": 0.018,
+          "pctile": 0.6175
         }
       }
     },
@@ -420,23 +420,52 @@
       "defense_tracking": {
         "d_fgm": {
           "value": 3.0,
-          "pctile": 0.3634
+          "pctile": 0.3625
         },
         "d_fga": {
           "value": 9.75,
-          "pctile": 0.7043
+          "pctile": 0.705
         },
         "d_fg_pct": {
           "value": 0.308,
-          "pctile": 0.0075
+          "pctile": 0.005
         },
         "normal_fg_pct": {
-          "value": 0.449,
-          "pctile": 0.2707
+          "value": 0.45,
+          "pctile": 0.305
         },
         "pct_plusminus": {
-          "value": -0.141,
-          "pctile": 0.005
+          "value": -0.142,
+          "pctile": 0.0025
+        }
+      }
+    },
+    {
+      "id": 1628978,
+      "name": "Donte DiVincenzo",
+      "pos": "G",
+      "gp": 2,
+      "mpg": 22.3,
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 3.5,
+          "pctile": 0.485
+        },
+        "d_fga": {
+          "value": 8.0,
+          "pctile": 0.54
+        },
+        "d_fg_pct": {
+          "value": 0.438,
+          "pctile": 0.285
+        },
+        "normal_fg_pct": {
+          "value": 0.456,
+          "pctile": 0.5075
+        },
+        "pct_plusminus": {
+          "value": -0.019,
+          "pctile": 0.305
         }
       }
     },
@@ -457,44 +486,15 @@
         },
         "d_fg_pct": {
           "value": 0.5,
-          "pctile": 0.7694
+          "pctile": 0.7675
         },
         "normal_fg_pct": {
           "value": 0.453,
-          "pctile": 0.411
+          "pctile": 0.41
         },
         "pct_plusminus": {
           "value": 0.047,
-          "pctile": 0.792
-        }
-      }
-    },
-    {
-      "id": 1628978,
-      "name": "Donte DiVincenzo",
-      "pos": "G",
-      "gp": 1,
-      "mpg": 22.3,
-      "defense_tracking": {
-        "d_fgm": {
-          "value": 2.0,
-          "pctile": 0.1078
-        },
-        "d_fga": {
-          "value": 9.0,
-          "pctile": 0.6466
-        },
-        "d_fg_pct": {
-          "value": 0.222,
-          "pctile": 0.0
-        },
-        "normal_fg_pct": {
-          "value": 0.471,
-          "pctile": 0.7845
-        },
-        "pct_plusminus": {
-          "value": -0.248,
-          "pctile": 0.0
+          "pctile": 0.7925
         }
       }
     }
