@@ -343,7 +343,7 @@ def build_for_season(season: str, today: date) -> dict:
 
                 rows.append({
                     "player_id": pid,
-                    "player_name": base.get("name"),
+                    "player_name": base.get("player_name"),
                     "game_id": gid,
                     "game_date": gdate_str,
                     "team_id": team_id,

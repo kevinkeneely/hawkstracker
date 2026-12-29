@@ -263,9 +263,12 @@ def _team_game_entry(sched_entry, trad_team, adv_team, opp_poss, opp_fga_2pt):
 # Main
 # ---------------------------------------------------------------------------
 def run(season: str = SEASON) -> None:
-    if not SCHEDULE_PATH.exists():
-        raise FileNotFoundError(f"{SCHEDULE_PATH} missing")
-    schedule = json.loads(SCHEDULE_PATH.read_text())
+    # Resolve schedule path from the season arg, not the module-level constant
+    # (which hardcodes config.SEASON and breaks for historical seasons).
+    schedule_path = Path(f"app/public/league_schedule-{season}.json")
+    if not schedule_path.exists():
+        raise FileNotFoundError(f"{schedule_path} missing")
+    schedule = json.loads(schedule_path.read_text())
     schedules_by_team = schedule.get("schedules_by_team", {})
 
     # Build: (team_id_int, game_id) -> own-perspective schedule entry

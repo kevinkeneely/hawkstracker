@@ -50,6 +50,17 @@ ENGELMANN_DIR = Path("data/third-party/engelmann/matchupdata_2027")
 
 NBA_TEAM_IDS = frozenset(range(1610612737, 1610612767))
 
+# Period lengths for time_remaining_sec computation
+PERIOD_SEC_REG = 720   # 12 minutes (regulation)
+PERIOD_SEC_OT  = 300   # 5 minutes (overtime)
+
+def _regulation_time_remaining(period: int, clock_sec_remaining_in_period: float) -> float:
+    """Seconds left in regulation at (period, clock_remaining_in_period).
+    OT periods return 0.0 (regulation is already over)."""
+    if period >= 4:
+        return max(0.0, clock_sec_remaining_in_period if period == 4 else 0.0)
+    return (4 - period) * PERIOD_SEC_REG + max(0.0, clock_sec_remaining_in_period)
+
 
 # ──────────────── Engelmann backend ────────────────
 
@@ -63,6 +74,15 @@ def parse_engelmann_season(season: str, today: date) -> tuple[list[dict], set[st
 
     Returns (stints, game_ids_covered). Each stint groups consecutive
     possessions in the same game that share identical 10-player lineups.
+
+    Also captures per-stint game-state for leverage weighting:
+      - margin_start:        home_score - away_score at the first possession
+                             of the stint (BEFORE that possession's PTS)
+      - time_remaining_sec:  estimated seconds left in regulation at the
+                             start of the stint. Engelmann CSVs don't carry
+                             a clock, so this is approximated by treating
+                             possessions as evenly distributed within each
+                             period (see /topics/metrics-research.md audit TODO).
     """
     csv_path = ENGELMANN_DIR / f"season_{_season_end_year(season)}.csv"
     if not csv_path.exists():
@@ -72,6 +92,11 @@ def parse_engelmann_season(season: str, today: date) -> tuple[list[dict], set[st
     stints: list[dict] = []
     gids_covered: set[str] = set()
 
+    # Running state for margin + time estimation
+    running_home_score: dict[str, int] = {}
+    running_away_score: dict[str, int] = {}
+    running_poss_in_period: dict[tuple[str, int], int] = {}   # (gid, period) -> count
+
     current = None  # in-progress stint dict
     with open(csv_path, newline="") as f:
         reader = csv.DictReader(f)
@@ -80,28 +105,36 @@ def parse_engelmann_season(season: str, today: date) -> tuple[list[dict], set[st
             if not gid or gid[:3] not in ("002", "004", "005"):
                 continue  # preseason/All-Star — skip
 
+            period_str = row.get("period", "")
+            period = int(period_str) if period_str.isdigit() else 0
             lineup_key = (
                 row["H1"], row["H2"], row["H3"], row["H4"], row["H5"],
                 row["A1"], row["A2"], row["A3"], row["A4"], row["A5"],
             )
-            key = (gid, lineup_key, row.get("period", ""))
+            key = (gid, lineup_key, period_str)
 
             if current is None or (current["_gid"], current["_lineup"], current["_period"]) != key:
                 if current is not None:
                     stints.append(_finalize_stint(current, today))
+                # Snapshot running state BEFORE this possession's PTS land
+                margin_start = running_home_score.get(gid, 0) - running_away_score.get(gid, 0)
+                poss_idx_at_start = running_poss_in_period.get((gid, period), 0)
                 current = {
                     "_gid": gid,
                     "_lineup": lineup_key,
-                    "_period": row.get("period", ""),
+                    "_period": period_str,
+                    "_poss_idx_at_start": poss_idx_at_start,
                     "game_id": gid,
                     "date": row.get("date", ""),
-                    "period": int(row["period"]) if row.get("period", "").isdigit() else 0,
+                    "period": period,
                     "home_1": int(row["H1"]), "home_2": int(row["H2"]), "home_3": int(row["H3"]),
                     "home_4": int(row["H4"]), "home_5": int(row["H5"]),
                     "away_1": int(row["A1"]), "away_2": int(row["A2"]), "away_3": int(row["A3"]),
                     "away_4": int(row["A4"]), "away_5": int(row["A5"]),
                     "home_poss": 0, "away_poss": 0,
                     "home_pts": 0, "away_pts": 0,
+                    "margin_start": margin_start,
+                    # time_remaining_sec filled in post-pass
                 }
             gids_covered.add(gid)
 
@@ -112,12 +145,29 @@ def parse_engelmann_season(season: str, today: date) -> tuple[list[dict], set[st
             if row.get("home_poss") == "1":
                 current["home_poss"] += 1
                 current["home_pts"] += pts
+                running_home_score[gid] = running_home_score.get(gid, 0) + pts
             else:
                 current["away_poss"] += 1
                 current["away_pts"] += pts
+                running_away_score[gid] = running_away_score.get(gid, 0) + pts
+            running_poss_in_period[(gid, period)] = running_poss_in_period.get((gid, period), 0) + 1
 
     if current is not None:
         stints.append(_finalize_stint(current, today))
+
+    # Post-pass: compute time_remaining_sec using final per-period poss counts.
+    for s in stints:
+        gid = s["game_id"]
+        period = s["period"]
+        poss_idx = s.pop("_poss_idx_at_start", 0)
+        total_poss = running_poss_in_period.get((gid, period), 0)
+        if period == 0 or total_poss == 0:
+            s["time_remaining_sec"] = 0.0
+            continue
+        period_len = PERIOD_SEC_REG if period <= 4 else PERIOD_SEC_OT
+        frac_elapsed = poss_idx / total_poss if total_poss > 0 else 0.0
+        clock_sec_in_period = (1.0 - frac_elapsed) * period_len
+        s["time_remaining_sec"] = float(_regulation_time_remaining(period, clock_sec_in_period))
 
     return stints, gids_covered
 
@@ -254,7 +304,11 @@ def _walk_pbp_game(game_id: str, season: str, rosters: dict, today: date, game_d
     age_days = (today - g_date).days if g_date else None
 
     stints: list[dict] = []
-    current = _new_stint(on_floor, home_tid, away_tid, game_id, 1, age_days)
+    # Game state tracked through the walk; initial stint starts at 0-0 with full regulation
+    cur_margin = 0            # scoreHome - scoreAway at the latest parseable action
+    cur_time_remaining = float(4 * PERIOD_SEC_REG)  # start of game = 48:00 left
+    current = _new_stint(on_floor, home_tid, away_tid, game_id, 1, age_days,
+                         margin_start=cur_margin, time_remaining_sec=cur_time_remaining)
 
     # Possession state
     pending_shot_tid = None   # team that JUST missed and is awaiting rebound
@@ -270,13 +324,34 @@ def _walk_pbp_game(game_id: str, season: str, rosters: dict, today: date, game_d
         nonlocal current
         if _stint_has_activity(current):
             stints.append(current)
-        current = _new_stint(on_floor, home_tid, away_tid, game_id, new_period, age_days)
+        current = _new_stint(on_floor, home_tid, away_tid, game_id, new_period, age_days,
+                             margin_start=cur_margin, time_remaining_sec=cur_time_remaining)
 
     for a in actions:
         atype = a.get("actionType", "")
         sub   = a.get("subType", "")
         tid   = a.get("teamId", 0) or 0
         period = a.get("period", cur_period) or cur_period
+
+        # Update current game state (margin + time remaining) from this action's fields.
+        # Score and clock are strings on the v3 PBP; defensive parse.
+        try:
+            sh = int(a.get("scoreHome"))
+            sa = int(a.get("scoreAway"))
+            cur_margin = sh - sa
+        except (TypeError, ValueError):
+            pass
+        clk = a.get("clock") or ""
+        if clk.startswith("PT"):
+            try:
+                body = clk[2:]
+                m_idx = body.index("M")
+                minutes = float(body[:m_idx])
+                seconds = float(body[m_idx + 1:].rstrip("S"))
+                clock_sec_in_period = minutes * 60.0 + seconds
+                cur_time_remaining = _regulation_time_remaining(period, clock_sec_in_period)
+            except (ValueError, IndexError):
+                pass
 
         # Period transition — any open possession ends for whoever had it
         if period != cur_period:
@@ -382,7 +457,8 @@ def _ft_made(a: dict) -> bool:
     return True
 
 
-def _new_stint(on_floor: dict, home_tid: int, away_tid: int, game_id: str, period: int, age_days):
+def _new_stint(on_floor: dict, home_tid: int, away_tid: int, game_id: str, period: int, age_days,
+               margin_start: int = 0, time_remaining_sec: float = 0.0):
     home_sorted = sorted(on_floor.get(home_tid, set()))
     away_sorted = sorted(on_floor.get(away_tid, set()))
     # Pad to 5 if we have fewer (shouldn't happen for valid lineups but defensive)
@@ -396,6 +472,8 @@ def _new_stint(on_floor: dict, home_tid: int, away_tid: int, game_id: str, perio
         "home_poss": 0, "away_poss": 0,
         "home_pts": 0, "away_pts": 0,
         "age_days": age_days,
+        "margin_start": int(margin_start),
+        "time_remaining_sec": float(time_remaining_sec),
     }
     for i, pid in enumerate(home_sorted, 1): row[f"home_{i}"] = pid
     for i, pid in enumerate(away_sorted, 1): row[f"away_{i}"] = pid

@@ -14,6 +14,8 @@ import { SHOW_PROJECTIONS } from './config/features'
 import PlayerProfilePage from './pages/PlayerProfilePage'
 import TeamHomePage from './pages/TeamHomePage'
 import LeadersPage from './pages/LeadersPage'
+import HimPage from './pages/HimPage'
+import MethodologyHimPage from './pages/MethodologyHimPage'
 import TrendsPage from './pages/TrendsPage'
 import LineupsPage from './pages/LineupsPage'
 import SplitsPage from './pages/SplitsPage'
@@ -80,6 +82,7 @@ function App() {
   const [standingsData, setStandingsData] = useState(null)
   const [leagueBaseline, setLeagueBaseline] = useState(null)
   const [leaderboards, setLeaderboards] = useState(null)
+  const [himData, setHimData] = useState(null)
   const [gameLogs, setGameLogs] = useState(null)
   const [onoff, setOnoff] = useState(null)
   const [error, setError] = useState(null)
@@ -143,6 +146,7 @@ function App() {
     setStandingsData(null)
     setLeagueBaseline(null)
     setLeaderboards(null)
+    setHimData(null)
     setGameLogs(null)
     setOnoff(null)
     setError(null)
@@ -179,8 +183,12 @@ function App() {
       fetch(`/lineups/${season}/latest-onoff.json`)
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null),
+      // HIM leaderboard — optional; HimPage handles null gracefully.
+      fetch(`/him-${season}.json`)
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null),
     ])
-      .then(([players, teams, standings, baseline, lboards, logs, oo]) => {
+      .then(([players, teams, standings, baseline, lboards, logs, oo, him]) => {
         setPlayerData(players)
         setTeamData(teams)
         setStandingsData(standings)
@@ -188,6 +196,7 @@ function App() {
         setLeaderboards(lboards)
         setGameLogs(logs)
         setOnoff(oo)
+        setHimData(him)
       })
       .catch((err) => setError(err.message))
   }, [season])
@@ -263,6 +272,10 @@ function App() {
               to={`/${activeTricode || 'ATL'}/lineups`}
               className={({ isActive }) => `tab${isActive ? ' active' : ''}`}
             >Lineups</NavLink>
+            <NavLink
+              to="/him"
+              className={({ isActive }) => `tab${isActive ? ' active' : ''}`}
+            >HIM</NavLink>
             <NavLink
               to="/splits"
               className={({ isActive }) => {
@@ -343,6 +356,8 @@ function App() {
             <Route path="/splits" element={<SplitsPage season={season} />} />
             {SHOW_PROJECTIONS && <Route path="/results" element={<ResultsPage season={season} />} />}
             <Route path="/leaders" element={<LeadersPage leaderboards={leaderboards} playerData={playerData} />} />
+            <Route path="/him" element={<HimPage himData={himData} season={season} />} />
+            <Route path="/methodology/him" element={<MethodologyHimPage />} />
             <Route path="/players/:id" element={<PlayerProfilePage playerData={playerData} season={season} leagueBaseline={leagueBaseline} gameLogs={gameLogs} onoff={onoff} />} />
             <Route path="/compare/:ids" element={<ComparePage playerData={playerData} season={season} leagueBaseline={leagueBaseline} />} />
             <Route path="/career/:playerId" element={<CareerPage playerData={playerData} season={season} />} />
@@ -500,6 +515,7 @@ function MobileHamburgerMenu({ showTeamChrome, activeTricode, theme, toggleTheme
       } },
     { to: `/${teamTricode}/players`, label: 'Player Stats', match: (p) => p.endsWith('/players') },
     { to: `/${teamTricode}/lineups`, label: 'Lineups',      match: (p) => p.endsWith('/lineups') },
+    { to: '/him',       label: 'HIM',       match: (p) => p === '/him' || p === '/methodology/him' },
     { to: '/splits',    label: 'Splits',    match: (p) => p === '/splits' || /^\/[A-Za-z]{3}\/splits$/.test(p) },
     { to: '/standings', label: 'Standings', match: (p) => p === '/standings' },
     { to: '/insights',  label: 'Insights',  match: (p) => p === '/insights' },
