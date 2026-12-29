@@ -1,0 +1,22 @@
+{
+  "model": "logistic_regression_v1",
+  "trained_on_seasons": [
+    "2025-26"
+  ],
+  "n_games": 1392,
+  "n_training_rows": 353216,
+  "features": [
+    "margin_home",
+    "time_remaining_sec",
+    "lead_per_sqrt_time"
+  ],
+  "intercept": -0.0016035664376550832,
+  "coef": [
+    0.004664459486823796,
+    1.851646555349527e-07,
+    4.7143404703963565
+  ],
+  "val_log_loss": 0.4833094567603843,
+  "val_brier": 0.16442974727595683,
+  "generated_at_utc": "2026-12-28T23:30:33.037469Z"
+}
