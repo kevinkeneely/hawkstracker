@@ -108,7 +108,15 @@ def build_point_in_time_features(
     mp_safe = np.maximum(agg["mp"], 1e-6)
     tm_mp_slot = np.maximum(agg["tm_mp"] / 5.0, 1e-6)
 
-    tsa_per_100 = 100.0 * agg["tsa"] / poss_safe
+    # Session 9 (Dec 30 2026) fix: Lester Quinones bug.
+    # Old formula `100 * tsa / poss_safe` with poss_safe=max(poss, 1e-6)
+    # exploded to tsa_per_100 = 2.1e9 for a player with ~0 recorded possessions
+    # but non-zero shot attempts. That outlier poisoned np.mean(off_preds) in
+    # downstream SPM inference, which demeaned every other player to ~-91,236.
+    # Fix: empirical-Bayes smoothing toward league avg (~21 TSA / 100 poss),
+    # k=100 pseudo-possessions. Matches the pattern used by pf_per_100 and
+    # deflections_per_100 on neighboring lines.
+    tsa_per_100 = 100.0 * (agg["tsa"] + 21.0) / (np.maximum(agg["poss"], 0.0) + 100.0)
     ts_pct = _shrink_rate(agg["pts"], 2.0 * agg["tsa"], lg_ts, prior_strength=120.0)
     scoring_value_added = tsa_per_100 * (ts_pct - lg_ts)
 
@@ -144,7 +152,16 @@ def build_point_in_time_features(
     pf_per_100 = 100.0 * (agg["pf"] + 3.2) / (poss_safe + 100.0)
     deflections_per_100 = 100.0 * (agg["deflections"] + 2.4) / (poss_safe + 100.0)
 
-    mpg = agg["mp"] / np.maximum(agg["w"], 1e-6)
+    # Session 9 (Dec 30 2026) fix: mpg was 4-8x inflated for older seasons.
+    # Root cause: `sum_cols` includes "w", so `weighted["w"] = w * w = w²` after
+    # the .mul(hist["w"]) step. Dividing weighted-mp (sum of mp*w) by agg["w"]
+    # (sum of w²) gave inflated values whenever w<1 (older games). Example: Luka
+    # 2023-24 mpg = 286 (should be ~36). Fix: compute mpg from raw unweighted
+    # per-game minutes over game count, then clip to [0, 48].
+    _n_games = player_games.loc[player_games["age_days"] >= cutoff_days].groupby("player_id").size()
+    _raw_mp = player_games.loc[player_games["age_days"] >= cutoff_days].groupby("player_id")["mp"].sum()
+    _mpg_series = (_raw_mp / _n_games.replace(0, 1)).reindex(agg["player_id"]).fillna(0.0)
+    mpg = np.clip(_mpg_series.to_numpy(dtype=float), 0.0, 48.0)
     age = agg["age_w"] / np.maximum(agg["w"], 1e-6)
     age_centered = age - 26.0
 
@@ -610,6 +627,18 @@ def fit_split_prior_rapm_multiyear(
     all_rows = pd.DataFrame(feats_doc["rows"])
     prior_rows = all_rows.loc[all_rows["season"] == prior_season].copy()
     prior_rows = prior_rows.drop_duplicates(subset=["player_id"], keep="last")
+    # Session 9 (Dec 30 2026) fix: skip players with weighted_poss < 100 to
+    # zero_fallback. Prevents low-sample explosions (e.g., Lester Quinones with
+    # near-zero poss producing tsa_per_100 in the billions) from poisoning
+    # np.mean(off_preds) in the demean step downstream. Paired with the EB
+    # smoothing on tsa_per_100 upstream in build_point_in_time_features.
+    _WEIGHTED_POSS_FLOOR = 100.0
+    _n_before = len(prior_rows)
+    prior_rows = prior_rows.loc[prior_rows["weighted_poss"].fillna(0.0) >= _WEIGHTED_POSS_FLOOR]
+    _n_after = len(prior_rows)
+    if _n_before != _n_after:
+        print(f"[multiyear-fit] dropped {_n_before - _n_after} low-sample players "
+              f"(weighted_poss < {_WEIGHTED_POSS_FLOOR}) from prior_season={prior_season}")
     prior_feats_by_pid: dict[int, pd.Series] = {
         int(r["player_id"]): pd.Series({k: r.get(k) for k in FEATURE_COLS})
         for _, r in prior_rows.iterrows()
@@ -625,6 +654,13 @@ def fit_split_prior_rapm_multiyear(
     current_feats_df = build_point_in_time_features(
         player_games, cutoff_days=0.0, stat_half_life_days=stat_half_life_days,
     )
+    # Session 9: same guard for rookie_fallback.
+    _n_cur_before = len(current_feats_df)
+    current_feats_df = current_feats_df.loc[current_feats_df["weighted_poss"].fillna(0.0) >= _WEIGHTED_POSS_FLOOR]
+    _n_cur_after = len(current_feats_df)
+    if _n_cur_before != _n_cur_after:
+        print(f"[multiyear-fit] dropped {_n_cur_before - _n_cur_after} low-sample "
+              f"players (weighted_poss < {_WEIGHTED_POSS_FLOOR}) from rookie_fallback pool")
     current_feats_by_pid = {
         int(r["player_id"]): pd.Series({k: r.get(k) for k in FEATURE_COLS})
         for _, r in current_feats_df.iterrows()
@@ -869,6 +905,13 @@ def fit_split_prior_rapm_v3_blended(
     current_feats_df = build_point_in_time_features(
         player_games, cutoff_days=0.0, stat_half_life_days=stat_half_life_days,
     )
+    # Session 9: same guard for rookie_fallback.
+    _n_cur_before = len(current_feats_df)
+    current_feats_df = current_feats_df.loc[current_feats_df["weighted_poss"].fillna(0.0) >= _WEIGHTED_POSS_FLOOR]
+    _n_cur_after = len(current_feats_df)
+    if _n_cur_before != _n_cur_after:
+        print(f"[multiyear-fit] dropped {_n_cur_before - _n_cur_after} low-sample "
+              f"players (weighted_poss < {_WEIGHTED_POSS_FLOOR}) from rookie_fallback pool")
     current_feats_by_pid = {
         int(r["player_id"]): pd.Series({k: r.get(k) for k in FEATURE_COLS})
         for _, r in current_feats_df.iterrows()
