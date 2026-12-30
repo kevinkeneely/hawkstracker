@@ -59,7 +59,13 @@ def main() -> None:
         required=True,
         help="Prior season for Bayesian-pure feature prior, e.g. 2025-26",
     )
-    ap.add_argument("--alpha", type=float, default=2500.0)
+    ap.add_argument("--alpha", type=float, default=2500.0,
+                    help="Shared Ridge alpha (legacy). Overridden by --alpha-off/--alpha-def if those are set.")
+    ap.add_argument("--alpha-off", type=float, default=12000.0,
+                    help="HIM v3 Night 2 (Dec 30 2026): decoupled offensive Ridge alpha. "
+                         "Reviewer-picked via sweep_decoupled_alphas.py.")
+    ap.add_argument("--alpha-def", type=float, default=10000.0,
+                    help="HIM v3 Night 2 (Dec 30 2026): decoupled defensive Ridge alpha.")
     ap.add_argument("--half-life-days", type=float, default=30.0)  # HIM v3 Night 1: CV-tuned
     ap.add_argument("--hca-prior", type=float, default=1.25)
     ap.add_argument(
@@ -107,6 +113,8 @@ def main() -> None:
         player_games,
         prior_season=args.prior_season,
         alpha=args.alpha,
+        alpha_off=args.alpha_off,
+        alpha_def=args.alpha_def,
         half_life_days=args.half_life_days,
         hca_prior=args.hca_prior,
         use_leverage=use_lev,
@@ -227,6 +235,8 @@ def main() -> None:
             "replacement_wins": None,  # per-player hWins; team replacement fitted separately
             "replacement_level": REPLACEMENT_LEVEL,
             "alpha": args.alpha,
+            "alpha_off": args.alpha_off,
+            "alpha_def": args.alpha_def,
             "half_life_days": args.half_life_days,
             "prior_season": args.prior_season,
             "spm_source": "spm_multiyear (trained on 2025-26 + 2026-27)",

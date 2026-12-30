@@ -93,7 +93,11 @@ def main():
     ratings = fit_split_prior_rapm_multiyear(
         stints, player_games,
         prior_season=prior_season,
-        alpha=2500.0, half_life_days=540.0, hca_prior=1.25,
+        alpha=2500.0,
+        alpha_off=12000.0,  # HIM v3 Night 2
+        alpha_def=10000.0,
+        half_life_days=30.0,  # HIM v3 Night 1
+        hca_prior=1.25,
         use_leverage=use_lev,
     )
     print(f"  ✓ fit in {time.time()-t0:.1f}s ({len(ratings):,} players rated)")

@@ -432,6 +432,8 @@ def fit_split_prior_rapm(
     stints: pd.DataFrame,
     player_games: pd.DataFrame,
     alpha: float = 2500.0,
+    alpha_off: float | None = None,  # HIM v3 Night 2: if set, overrides alpha for offensive Ridge
+    alpha_def: float | None = None,  # HIM v3 Night 2: if set, overrides alpha for defensive Ridge
     half_life_days: float = 30.0,  # HIM v3 Night 1: CV-tuned via sweep_half_life.py (Pearson_tot peaks at 30d)
     spm_alpha: float = 25.0,
     base_rapm_alpha: float = 4000.0,
@@ -471,9 +473,27 @@ def fit_split_prior_rapm(
     if use_leverage:
         sample_weight = sample_weight * lev_vec
 
-    model = Ridge(alpha=alpha, fit_intercept=False, solver="lsqr")
+    # HIM v3 Night 2: decoupled alpha_off / alpha_def per external reviewer.
+    # Backward-compat: alpha_off/alpha_def default None → use shared `alpha`.
+    # When effective alphas differ, run two Ridge fits on the same X and
+    # concatenate: off+hca from off model, def from def model.
+    eff_alpha_off = alpha if alpha_off is None else alpha_off
+    eff_alpha_def = alpha if alpha_def is None else alpha_def
+    _np = len(player_ids)  # n_players (local; original var defined later in some fns)
+    model = Ridge(alpha=eff_alpha_off, fit_intercept=False, solver="lsqr")
     model.fit(X, y_residual, sample_weight=sample_weight)
-    beta_hat = beta_prior + model.coef_
+    if eff_alpha_off == eff_alpha_def:
+        _combined_coef = model.coef_
+    else:
+        _model_def = Ridge(alpha=eff_alpha_def, fit_intercept=False, solver="lsqr")
+        _model_def.fit(X, y_residual, sample_weight=sample_weight)
+        _n2 = 2 * _np
+        _combined_coef = np.concatenate([
+            model.coef_[:_np],                # offensive coefs (alpha_off)
+            _model_def.coef_[_np:_n2],        # defensive coefs (alpha_def)
+            model.coef_[_n2:],                # HCA / trailing (alpha_off)
+        ])
+    beta_hat = beta_prior + _combined_coef
 
     o_prior = beta_prior[:n_players]
     d_prior = beta_prior[n_players : 2 * n_players]
@@ -503,6 +523,8 @@ def fit_split_prior_rapm_multiyear(
     multiyear_features_path: str = "app/public/spm_multiyear_features.json",
     prior_season: str | None = None,
     alpha: float = 2500.0,
+    alpha_off: float | None = None,  # HIM v3 Night 2: if set, overrides alpha for offensive Ridge
+    alpha_def: float | None = None,  # HIM v3 Night 2: if set, overrides alpha for defensive Ridge
     half_life_days: float = 30.0,  # HIM v3 Night 1: CV-tuned via sweep_half_life.py (Pearson_tot peaks at 30d)
     hca_prior: float = 1.25,
     use_leverage: bool = False,
@@ -624,9 +646,27 @@ def fit_split_prior_rapm_multiyear(
     if use_leverage:
         sample_weight = sample_weight * lev_vec
 
-    model = Ridge(alpha=alpha, fit_intercept=False, solver="lsqr")
+    # HIM v3 Night 2: decoupled alpha_off / alpha_def per external reviewer.
+    # Backward-compat: alpha_off/alpha_def default None → use shared `alpha`.
+    # When effective alphas differ, run two Ridge fits on the same X and
+    # concatenate: off+hca from off model, def from def model.
+    eff_alpha_off = alpha if alpha_off is None else alpha_off
+    eff_alpha_def = alpha if alpha_def is None else alpha_def
+    _np = len(player_ids)  # n_players (local; original var defined later in some fns)
+    model = Ridge(alpha=eff_alpha_off, fit_intercept=False, solver="lsqr")
     model.fit(X, y_residual, sample_weight=sample_weight)
-    beta_hat = beta_prior + model.coef_
+    if eff_alpha_off == eff_alpha_def:
+        _combined_coef = model.coef_
+    else:
+        _model_def = Ridge(alpha=eff_alpha_def, fit_intercept=False, solver="lsqr")
+        _model_def.fit(X, y_residual, sample_weight=sample_weight)
+        _n2 = 2 * _np
+        _combined_coef = np.concatenate([
+            model.coef_[:_np],                # offensive coefs (alpha_off)
+            _model_def.coef_[_np:_n2],        # defensive coefs (alpha_def)
+            model.coef_[_n2:],                # HCA / trailing (alpha_off)
+        ])
+    beta_hat = beta_prior + _combined_coef
 
     n_players = len(player_ids)
     o_prior = beta_prior[:n_players]
@@ -732,6 +772,8 @@ def fit_split_prior_rapm_v3_blended(
     spm_def_path: str = "app/public/spm_def_multiyear.joblib",
     multiyear_features_path: str = "app/public/spm_multiyear_features.json",
     alpha: float = 2500.0,
+    alpha_off: float | None = None,  # HIM v3 Night 2: if set, overrides alpha for offensive Ridge
+    alpha_def: float | None = None,  # HIM v3 Night 2: if set, overrides alpha for defensive Ridge
     half_life_days: float = 30.0,  # HIM v3 Night 1: CV-tuned via sweep_half_life.py (Pearson_tot peaks at 30d)
     hca_prior: float = 1.25,
     use_leverage: bool = False,
@@ -830,9 +872,27 @@ def fit_split_prior_rapm_v3_blended(
     if use_leverage:
         sample_weight = sample_weight * lev_vec
 
-    model = Ridge(alpha=alpha, fit_intercept=False, solver="lsqr")
+    # HIM v3 Night 2: decoupled alpha_off / alpha_def per external reviewer.
+    # Backward-compat: alpha_off/alpha_def default None → use shared `alpha`.
+    # When effective alphas differ, run two Ridge fits on the same X and
+    # concatenate: off+hca from off model, def from def model.
+    eff_alpha_off = alpha if alpha_off is None else alpha_off
+    eff_alpha_def = alpha if alpha_def is None else alpha_def
+    _np = len(player_ids)  # n_players (local; original var defined later in some fns)
+    model = Ridge(alpha=eff_alpha_off, fit_intercept=False, solver="lsqr")
     model.fit(X, y_residual, sample_weight=sample_weight)
-    beta_hat = beta_prior + model.coef_
+    if eff_alpha_off == eff_alpha_def:
+        _combined_coef = model.coef_
+    else:
+        _model_def = Ridge(alpha=eff_alpha_def, fit_intercept=False, solver="lsqr")
+        _model_def.fit(X, y_residual, sample_weight=sample_weight)
+        _n2 = 2 * _np
+        _combined_coef = np.concatenate([
+            model.coef_[:_np],                # offensive coefs (alpha_off)
+            _model_def.coef_[_np:_n2],        # defensive coefs (alpha_def)
+            model.coef_[_n2:],                # HCA / trailing (alpha_off)
+        ])
+    beta_hat = beta_prior + _combined_coef
 
     n_players = len(player_ids)
     return (
