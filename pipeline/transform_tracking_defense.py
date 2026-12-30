@@ -8,6 +8,10 @@ of fields we need, and writes:
 
   app/public/league_defense_tracking-<SEASON>.json
 
+Season handling: defaults to pipeline.config.SEASON (the daily cron's
+current season). Pass --season 2024-25 to process a historical season.
+Dec 29, 2026: added --season for HIM v3 feature backfill.
+
 Shape of output:
 {
   "season": "2026-27",
@@ -24,7 +28,7 @@ Shape of output:
         "d_fgm":          <per-game FGM allowed>,
         "d_fg_pct":       <opponent FG% against this defender>,
         "normal_fg_pct":  <what those shooters normally shoot overall>,
-        "pct_plusminus":  <d_fg_pct - normal_fg_pct — negative is good>
+        "pct_plusminus":  <d_fg_pct - normal_fg_pct, negative is good>
       }
     },
     ...
@@ -32,22 +36,20 @@ Shape of output:
 }
 """
 
+import argparse
 import json
 from datetime import datetime
 from pathlib import Path
 
-from pipeline.config import SEASON
-
-RAW_DIR = Path("data/raw") / SEASON
-OUT_PATH = Path("app/public") / f"league_defense_tracking-{SEASON}.json"
+from pipeline.config import SEASON as DEFAULT_SEASON
 
 
-def load_minutes_from_base() -> dict:
+def load_minutes_from_base(raw_dir: Path) -> dict:
     """Return {pid: {"mpg": float, "min_total": int}} from the latest base
-    (leaguedashplayerstats) file. MIN in that endpoint is per-game, so season
-    total = MIN × GP. Used to apply minutes-based player floors on the
-    frontend Defense page."""
-    files = sorted(RAW_DIR.glob("league_base_*.json"))
+    (leaguedashplayerstats) file in raw_dir. MIN in that endpoint is per-game,
+    so season total = MIN x GP. Used to apply minutes-based player floors on
+    the frontend Defense page."""
+    files = sorted(raw_dir.glob("league_base_*.json"))
     if not files:
         return {}
     data = json.loads(files[-1].read_text())
@@ -65,7 +67,7 @@ def load_minutes_from_base() -> dict:
 
 
 # Which raw-file columns to carry through, mapped to output field names.
-# Keep this list in one place — add more fields here if the frontend
+# Keep this list in one place, add more fields here if the frontend
 # needs them later; no re-fetch required.
 FIELD_MAP = {
     "D_FGM":          "d_fgm",
@@ -76,17 +78,20 @@ FIELD_MAP = {
 }
 
 
-def latest_file(pattern: str) -> Path | None:
-    """Most recent file matching the glob pattern in RAW_DIR, or None."""
-    files = sorted(RAW_DIR.glob(pattern))
+def latest_file(raw_dir: Path, pattern: str) -> Path | None:
+    """Most recent file matching the glob pattern in raw_dir, or None."""
+    files = sorted(raw_dir.glob(pattern))
     return files[-1] if files else None
 
 
-def run():
-    src = latest_file("league_defense_tracking_*.json")
+def run(season: str = DEFAULT_SEASON):
+    raw_dir = Path("data/raw") / season
+    out_path = Path("app/public") / f"league_defense_tracking-{season}.json"
+
+    src = latest_file(raw_dir, "league_defense_tracking_*.json")
     if src is None:
         raise FileNotFoundError(
-            f"No league_defense_tracking_*.json in {RAW_DIR} — "
+            f"No league_defense_tracking_*.json in {raw_dir}, "
             "run fetch_tracking_defense.py first"
         )
 
@@ -100,7 +105,7 @@ def run():
     # changes the column order.
     idx = {h: i for i, h in enumerate(headers)}
 
-    minutes_by_pid = load_minutes_from_base()
+    minutes_by_pid = load_minutes_from_base(raw_dir)
 
     players = []
     for row in rows:
@@ -127,18 +132,22 @@ def run():
     players.sort(key=lambda p: p["name"])
 
     out = {
-        "season":        SEASON,
+        "season":        season,
         "generated_at":  datetime.now().astimezone().isoformat(),
         "source_file":   src.name,
         "players":       players,
     }
 
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text(json.dumps(out, indent=2))
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(out, indent=2))
 
-    size_kb = OUT_PATH.stat().st_size / 1024
-    print(f"[tracking-defense] wrote {OUT_PATH} ({len(players)} players, {size_kb:.1f} KB)")
+    size_kb = out_path.stat().st_size / 1024
+    print(f"[tracking-defense] wrote {out_path} ({len(players)} players, {size_kb:.1f} KB)")
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--season", default=DEFAULT_SEASON,
+                        help=f"Season to transform (default: {DEFAULT_SEASON})")
+    args = parser.parse_args()
+    run(season=args.season)
