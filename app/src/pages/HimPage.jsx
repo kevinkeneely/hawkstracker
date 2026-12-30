@@ -81,11 +81,22 @@ export default function HimPage({ himData, season }) {
   const [sortKey, setSortKey] = useState('him_tot')
   const [sortDir, setSortDir] = useState('desc')
   const [teamFilter, setTeamFilter] = useState('')  // '' = all teams
+  // Session 10: rotation-only toggle. Hides low-MP backup bigs (Paul Reed,
+  // Queta, etc.) from the public top-10 by default. Threshold scales with
+  // games played so it works consistently on a partial 2026-27 (~32 games)
+  // or a full 2025-26 (82 games). 22 is a reasonable "~22 MPG rotation" bar.
+  const [rotationOnly, setRotationOnly] = useState(true)
+  const seasonGamesPlayed = useMemo(() => {
+    if (!himData?.players?.length) return 32
+    return himData.players.reduce((m, p) => Math.max(m, p.games_played ?? 0), 0) || 32
+  }, [himData])
+  const minMp = Math.round(22 * seasonGamesPlayed)
 
   const rows = useMemo(() => {
     if (!himData?.players) return []
     let r = himData.players
     if (teamFilter) r = r.filter((p) => p.team_tricode === teamFilter)
+    if (rotationOnly) r = r.filter((p) => (p.mp_total ?? 0) >= minMp)
     r = [...r]
     r.sort((a, b) => {
       const av = a[sortKey]
@@ -98,7 +109,7 @@ export default function HimPage({ himData, season }) {
       return sortDir === 'asc' ? av - bv : bv - av
     })
     return r
-  }, [himData, sortKey, sortDir, teamFilter])
+  }, [himData, sortKey, sortDir, teamFilter, rotationOnly, minMp])
 
   // Percentiles for shaded columns (HIM / O-HIM / D-HIM / hWins), computed
   // over the full file's qualified players (MP >= MIN_MP_QUALIFY). Not over
@@ -183,6 +194,15 @@ export default function HimPage({ himData, season }) {
               Clear
             </button>
           )}
+          <label style={{ fontSize: '0.9em', opacity: 0.8, marginLeft: '1rem', cursor: 'pointer' }}>
+            <input
+              type="checkbox"
+              checked={rotationOnly}
+              onChange={(e) => setRotationOnly(e.target.checked)}
+              style={{ marginRight: '0.3rem', verticalAlign: 'middle' }}
+            />
+            Rotation only (≥{minMp} MP)
+          </label>
         </div>
       </header>
 
