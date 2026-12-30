@@ -35,7 +35,7 @@ export default function MethodologyHimPage() {
         quickly to meaningful changes, and doesn't overreact to small
         samples. <strong>hWins</strong> converts HIM into cumulative wins
         above replacement using an empirically-fitted conversion factor
-        (pts_per_win ≈ 41.5, replacement level = −2.0 HIM).
+        (pts_per_win ≈ 41.2, replacement level = −2.0 HIM).
       </p>
 
       <p>

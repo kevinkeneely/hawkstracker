@@ -11,7 +11,7 @@ Usage:
 
 Design decisions (locked in Session 4 kickoff):
   - pts_per_win and replacement_wins are applied as fixed constants
-    (fitted on 2025-26 in Session 3): pts_per_win=41.54, replacement=-2.0.
+    (re-fitted on 2025-26 for v3): pts_per_win=41.18, replacement=-2.0.
     Not re-fit per season (would require per-season validation pass).
   - Primary team per player = team with most on-floor possessions this season.
   - sample_quality thresholds: >=40 GP "full", 15-39 "partial", <15 "thin".
@@ -39,7 +39,7 @@ APP_PUBLIC = Path("app/public")
 # Fitted in Session 3 via scripts/validate_him_hwins on 2025-26
 # (Pearson team-sum vs actual wins = +0.970, MAE 5.88 wins).
 # Applied as fixed constants across seasons; see build_him_ratings docstring.
-PTS_PER_WIN = 41.54
+PTS_PER_WIN = 41.18  # HIM v3 (Dec 30 2026): re-fit after split O/D + 30d half-life
 REPLACEMENT_LEVEL = -2.0
 
 
