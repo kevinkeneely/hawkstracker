@@ -7,25 +7,29 @@ from sklearn.linear_model import Ridge
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-FEATURE_COLS = [
-    "tsa_per_100",
-    "ts_pct",
-    "scoring_value_added",
-    "ast_pct",
-    "tov_pct",
-    "stl_pct",
-    "blk_pct",
-    "dreb_pct",
-    "oreb_pct",
-    "three_par",
-    "ftr",
-    "astd_fg_pct",
-    "pf_per_100",
-    "deflections_per_100",
+# HIM v3 (Dec 29 2026): split O/D feature columns, zone shooting, defensive tracking.
+# Age removed per design principle (HIM is descriptive, not predictive — a 36-yo
+# who actually played at All-NBA level this season shouldn't get nudged down).
+O_FEATURE_COLS = [
+    "tsa_per_100", "ts_pct", "scoring_value_added",
+    "ast_pct", "tov_pct", "oreb_pct",
+    "three_par", "ftr", "astd_fg_pct",
+    "at_rim_rate", "corner_3_rate", "midrange_rate",
+    "at_rim_pct", "corner_3_pct",
     "mpg",
-    "age",
-    "age_sq",
-]
+]  # 15 features
+
+D_FEATURE_COLS = [
+    "stl_pct", "blk_pct", "dreb_pct",
+    "pf_per_100", "deflections_per_100",
+    "d_fga_per_100", "pct_plusminus",
+    "mpg",
+]  # 8 features
+
+# Union for backward-compat (downstream code that iterates "all features").
+# Preserves order: O first, then D-only additions.
+_D_ONLY = [c for c in D_FEATURE_COLS if c not in O_FEATURE_COLS]
+FEATURE_COLS = O_FEATURE_COLS + _D_ONLY
 
 
 def _shrink_rate(
@@ -58,7 +62,18 @@ def build_point_in_time_features(
         "astd_fgm", "fgm", "deflections",
         "tm_mp", "tm_fgm", "tm_oreb", "opp_dreb", "tm_dreb", "opp_oreb",
         "opp_fga", "opp_fg3a",
+        # HIM v3: zone shooting + defensive tracking columns
+        "rim_fga", "rim_fgm", "corner3_fga", "corner3_fgm", "midrange_fga",
+        "d_fga", "d_fgm", "d_exp_fgm",
     ]
+    # Fill any missing new columns with 0 for defensive safety
+    # (old player_games files without zone/tracking joined in)
+    for _c in ["rim_fga", "rim_fgm", "corner3_fga", "corner3_fgm", "midrange_fga",
+               "d_fga", "d_fgm", "d_exp_fgm"]:
+        if _c not in hist.columns:
+            hist[_c] = 0.0
+        else:
+            hist[_c] = hist[_c].fillna(0.0)
     weighted = hist[sum_cols].mul(hist["w"], axis=0)
     weighted["player_id"] = hist["player_id"].to_numpy()
     weighted["age_w"] = hist["age"].to_numpy(dtype=float) * hist["w"].to_numpy(dtype=float)
@@ -114,6 +129,39 @@ def build_point_in_time_features(
     age = agg["age_w"] / np.maximum(agg["w"], 1e-6)
     age_centered = age - 26.0
 
+    # HIM v3: zone shooting derived features
+    # Rates are relative to total FGA. Shrinkage priors tuned to league avgs.
+    lg_rim_rate = float(agg["rim_fga"].sum() / np.maximum(agg["fga"].sum(), 1e-6))
+    lg_corner3_rate = float(agg["corner3_fga"].sum() / np.maximum(agg["fga"].sum(), 1e-6))
+    lg_mid_rate = float(agg["midrange_fga"].sum() / np.maximum(agg["fga"].sum(), 1e-6))
+    at_rim_rate = _shrink_rate(agg["rim_fga"], agg["fga"], lg_rim_rate, prior_strength=60.0)
+    corner_3_rate = _shrink_rate(agg["corner3_fga"], agg["fga"], lg_corner3_rate, prior_strength=60.0)
+    midrange_rate = _shrink_rate(agg["midrange_fga"], agg["fga"], lg_mid_rate, prior_strength=60.0)
+
+    # Zone FG% — corner3 needs heavier shrinkage (small sample per player).
+    lg_rim_pct = float(agg["rim_fgm"].sum() / np.maximum(agg["rim_fga"].sum(), 1e-6))
+    lg_corner3_pct = float(agg["corner3_fgm"].sum() / np.maximum(agg["corner3_fga"].sum(), 1e-6))
+    at_rim_pct = _shrink_rate(agg["rim_fgm"], agg["rim_fga"], lg_rim_pct, prior_strength=200.0)
+    corner_3_pct = _shrink_rate(agg["corner3_fgm"], agg["corner3_fga"], lg_corner3_pct, prior_strength=600.0)
+
+    # HIM v3: defensive tracking derived features
+    # d_fga is per-game constant per player; weighted-summed with poss, their
+    # ratio gives per-100-poss. pct_plusminus derived from d_fgm and d_exp_fgm
+    # (both already added to player_games via add_defense_tracking_to_player_games).
+    d_fga_per_100 = 100.0 * agg["d_fga"] / poss_safe
+    # pct_plusminus shrunk toward 0 by sample size (total d_fga). A player with
+    # ~400 total weighted d_fga (~70 games x 6 per game) gets 50% shrinkage;
+    # low-MP defensive specialists get pulled much harder toward league avg.
+    # Dec 29 2026 Night 1 fix: Session 6 v3's initial version used unshrunk
+    # pct_plusminus, which over-rewarded small-sample specialists (Essengue,
+    # Thybulle, Edey) in the top-10. This shrinkage restores sanity.
+    pct_plusminus = _shrink_rate(
+        agg["d_fgm"] - agg["d_exp_fgm"],
+        agg["d_fga"],
+        0.0,
+        prior_strength=400.0,
+    )
+
     return pd.DataFrame(
         {
             "player_id": agg["player_id"],
@@ -135,6 +183,14 @@ def build_point_in_time_features(
             "mpg": mpg,
             "age": age_centered,
             "age_sq": age_centered ** 2,
+            # HIM v3 additions
+            "at_rim_rate": at_rim_rate,
+            "corner_3_rate": corner_3_rate,
+            "midrange_rate": midrange_rate,
+            "at_rim_pct": at_rim_pct,
+            "corner_3_pct": corner_3_pct,
+            "d_fga_per_100": d_fga_per_100,
+            "pct_plusminus": pct_plusminus,
         }
     )
 
@@ -168,20 +224,21 @@ def fit_spm_split_priors(
     off_model = make_pipeline(StandardScaler(), Ridge(alpha=spm_alpha, fit_intercept=True))
     def_model = make_pipeline(StandardScaler(), Ridge(alpha=spm_alpha, fit_intercept=True))
 
+    # HIM v3: split O/D — each model trains on its own feature subset.
     off_model.fit(
-        train_df[FEATURE_COLS],
+        train_df[O_FEATURE_COLS],
         train_df["target_off"],
         ridge__sample_weight=train_df["weighted_poss"],
     )
     def_model.fit(
-        train_df[FEATURE_COLS],
+        train_df[D_FEATURE_COLS],
         train_df["target_def"],
         ridge__sample_weight=train_df["weighted_poss"],
     )
 
     weights = np.maximum(feats["weighted_poss"].to_numpy(dtype=float), 1.0)
-    off_preds = off_model.predict(feats[FEATURE_COLS])
-    def_preds = def_model.predict(feats[FEATURE_COLS])
+    off_preds = off_model.predict(feats[O_FEATURE_COLS])
+    def_preds = def_model.predict(feats[D_FEATURE_COLS])
     off_preds = off_preds - np.average(off_preds, weights=weights)
     def_preds = def_preds - np.average(def_preds, weights=weights)
 
@@ -375,7 +432,7 @@ def fit_split_prior_rapm(
     stints: pd.DataFrame,
     player_games: pd.DataFrame,
     alpha: float = 2500.0,
-    half_life_days: float = 540.0,
+    half_life_days: float = 30.0,  # HIM v3 Night 1: CV-tuned via sweep_half_life.py (Pearson_tot peaks at 30d)
     spm_alpha: float = 25.0,
     base_rapm_alpha: float = 4000.0,
     hca_prior: float = 1.25,
@@ -446,7 +503,7 @@ def fit_split_prior_rapm_multiyear(
     multiyear_features_path: str = "app/public/spm_multiyear_features.json",
     prior_season: str | None = None,
     alpha: float = 2500.0,
-    half_life_days: float = 540.0,
+    half_life_days: float = 30.0,  # HIM v3 Night 1: CV-tuned via sweep_half_life.py (Pearson_tot peaks at 30d)
     hca_prior: float = 1.25,
     use_leverage: bool = False,
     stat_half_life_days: float = 365.0,
@@ -536,9 +593,9 @@ def fit_split_prior_rapm_multiyear(
     # Any missing values (e.g. feature columns absent in old data) → 0
     feat_matrix = feat_matrix.fillna(0.0)
 
-    # Apply SPM to get priors
-    off_preds = off_model.predict(feat_matrix)
-    def_preds = def_model.predict(feat_matrix)
+    # HIM v3: SPM models were trained on split O/D feature subsets.
+    off_preds = off_model.predict(feat_matrix[O_FEATURE_COLS])
+    def_preds = def_model.predict(feat_matrix[D_FEATURE_COLS])
 
     # Demean: priors should average to zero across the league
     off_preds = off_preds - np.mean(off_preds)
@@ -675,7 +732,7 @@ def fit_split_prior_rapm_v3_blended(
     spm_def_path: str = "app/public/spm_def_multiyear.joblib",
     multiyear_features_path: str = "app/public/spm_multiyear_features.json",
     alpha: float = 2500.0,
-    half_life_days: float = 540.0,
+    half_life_days: float = 30.0,  # HIM v3 Night 1: CV-tuned via sweep_half_life.py (Pearson_tot peaks at 30d)
     hca_prior: float = 1.25,
     use_leverage: bool = False,
     stat_half_life_days: float = 365.0,
@@ -747,8 +804,9 @@ def fit_split_prior_rapm_v3_blended(
             source_tags.append("zero_fallback")
     feat_matrix = pd.DataFrame(rows, columns=FEATURE_COLS).fillna(0.0)
 
-    off_preds = off_model.predict(feat_matrix)
-    def_preds = def_model.predict(feat_matrix)
+    # HIM v3: SPM models were trained on split O/D feature subsets.
+    off_preds = off_model.predict(feat_matrix[O_FEATURE_COLS])
+    def_preds = def_model.predict(feat_matrix[D_FEATURE_COLS])
     off_preds = off_preds - np.mean(off_preds)
     def_preds = def_preds - np.mean(def_preds)
     off_priors = dict(zip(player_ids, off_preds.astype(float)))

@@ -123,7 +123,7 @@ def main():
     v1 = fit_split_prior_rapm(
         stints, player_games,
         alpha=args.alpha, base_rapm_alpha=args.base_rapm_alpha,
-        half_life_days=540.0, spm_alpha=25.0, hca_prior=1.25,
+        half_life_days=30.0,  # HIM v3 Night 1: CV-tuned default spm_alpha=25.0, hca_prior=1.25,
         use_leverage=use_lev,
     )
     print(f"  ✓ v1 fit in {time.time()-t0:.1f}s")
@@ -135,7 +135,7 @@ def main():
     try:
         v2 = fit_split_prior_rapm_multiyear(
             stints, player_games,
-            alpha=args.alpha, half_life_days=540.0, hca_prior=1.25,
+            alpha=args.alpha, half_life_days=30.0,  # HIM v3 Night 1: CV-tuned default hca_prior=1.25,
             use_leverage=use_lev,
         )
     except FileNotFoundError as e:

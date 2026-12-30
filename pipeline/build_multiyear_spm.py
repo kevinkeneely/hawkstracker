@@ -49,6 +49,8 @@ import joblib
 
 from pipeline.nba_split_prior_rapm import (
     FEATURE_COLS,
+    O_FEATURE_COLS,
+    D_FEATURE_COLS,
     build_point_in_time_features,
     build_split_stint_design,
 )
@@ -182,21 +184,22 @@ def main():
     off_model = make_pipeline(StandardScaler(), Ridge(alpha=args.spm_alpha, fit_intercept=True))
     def_model = make_pipeline(StandardScaler(), Ridge(alpha=args.spm_alpha, fit_intercept=True))
 
+    # HIM v3: split O/D — train each model on its own feature subset
     off_model.fit(
-        combined[FEATURE_COLS],
+        combined[O_FEATURE_COLS],
         combined["target_off"],
         ridge__sample_weight=combined["final_weight"],
     )
     def_model.fit(
-        combined[FEATURE_COLS],
+        combined[D_FEATURE_COLS],
         combined["target_def"],
         ridge__sample_weight=combined["final_weight"],
     )
     print(f"  ✓ SPM fit in {time.time()-t0:.1f}s")
 
     # Sanity: in-sample predictions, correlations with targets
-    off_pred = off_model.predict(combined[FEATURE_COLS])
-    def_pred = def_model.predict(combined[FEATURE_COLS])
+    off_pred = off_model.predict(combined[O_FEATURE_COLS])
+    def_pred = def_model.predict(combined[D_FEATURE_COLS])
     r_off = float(np.corrcoef(off_pred, combined["target_off"])[0, 1])
     r_def = float(np.corrcoef(def_pred, combined["target_def"])[0, 1])
     print(f"  in-sample r(pred, target): off={r_off:+.3f}  def={r_def:+.3f}")

@@ -60,7 +60,7 @@ def main() -> None:
         help="Prior season for Bayesian-pure feature prior, e.g. 2025-26",
     )
     ap.add_argument("--alpha", type=float, default=2500.0)
-    ap.add_argument("--half-life-days", type=float, default=540.0)
+    ap.add_argument("--half-life-days", type=float, default=30.0)  # HIM v3 Night 1: CV-tuned
     ap.add_argument("--hca-prior", type=float, default=1.25)
     ap.add_argument(
         "--out",

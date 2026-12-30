@@ -45,10 +45,13 @@ def load_players_from_rosters() -> list[dict]:
 
 
 def run():
-    assert SEASON == "2025-26", (
-        f"Expected HAWKSTRACKER_SEASON=2025-26, got SEASON={SEASON}. "
-        f"Set the env var and re-run."
-    )
+    # Dec 29 2026: removed hardcoded assert SEASON == '2025-26'. The script
+    # now works for any historical season — set HAWKSTRACKER_SEASON env var
+    # and pipeline.config.SEASON routes RAW_DIR + ROSTERS_PATH accordingly.
+    # Needed for HIM v3 zone shooting backfill on 2023-24 and 2024-25.
+    if not SEASON:
+        raise RuntimeError("SEASON is empty. Set HAWKSTRACKER_SEASON=YYYY-YY.")
+    print(f"[backfill-shots] season={SEASON}")
     assert ROSTERS_PATH.exists(), f"Missing {ROSTERS_PATH}"
 
     RAW_DIR.mkdir(parents=True, exist_ok=True)
