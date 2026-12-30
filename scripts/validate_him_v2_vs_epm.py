@@ -48,6 +48,10 @@ def main():
     ap.add_argument("--min-mp", type=int, default=300)
     ap.add_argument("--alpha", type=float, default=2500.0)
     ap.add_argument("--base-rapm-alpha", type=float, default=4000.0)
+    # Session 8: variant comparison. --extra may be repeated. Each "LABEL:spm_off_path:spm_def_path"
+    # adds a v2 fit using those saved joblibs under the given label.
+    ap.add_argument("--extra", action="append", default=[],
+                    help='Extra v2 variant: "LABEL:spm_off_path:spm_def_path" (may repeat)')
     args = ap.parse_args()
     season = args.season
 
@@ -149,11 +153,44 @@ def main():
         print("Run `python3 -m pipeline.build_multiyear_spm` first.")
         sys.exit(1)
     print(f"  ✓ v2 fit in {time.time()-t0:.1f}s")
-    r_v2 = _report(v2, "HIM v2")
+    r_v2 = _report(v2, "HIM v2 (prod)")
 
-    # Head-to-head
-    print(f"\n━━━━━ HEAD-TO-HEAD: v1 vs v2 ━━━━━")
-    print(f"  Metric            v1         v2         Δ")
+    # Session 8: fit extra variants supplied via --extra LABEL:spm_off_path:spm_def_path
+    variant_reports = []  # [(label, r)]
+    for extra in args.extra:
+        try:
+            label, off_path, def_path = extra.split(":", 2)
+        except ValueError:
+            print(f"\n[extra] skipping malformed --extra {extra!r} (expected LABEL:OFF_PATH:DEF_PATH)")
+            continue
+        print(f"\n━━━━━ FITTING HIM v2 variant: {label} ━━━━━")
+        print(f"  spm_off_path = {off_path}")
+        print(f"  spm_def_path = {def_path}")
+        t0 = time.time()
+        try:
+            v_extra = fit_split_prior_rapm_multiyear(
+                stints, player_games,
+                spm_off_path=off_path,
+                spm_def_path=def_path,
+                alpha=args.alpha,
+                alpha_off=12000.0,
+                alpha_def=10000.0,
+                half_life_days=30.0,
+                hca_prior=1.25,
+                use_leverage=use_lev,
+            )
+        except Exception as e:
+            print(f"  ERROR fitting {label}: {e}")
+            continue
+        print(f"  ✓ {label} fit in {time.time()-t0:.1f}s")
+        r_extra = _report(v_extra, f"HIM v2 {label}")
+        variant_reports.append((label, r_extra))
+
+    # Head-to-head (4-way when extras provided)
+    print(f"\n━━━━━ HEAD-TO-HEAD ━━━━━")
+    all_variants = [("v1", r_v1), ("prod", r_v2)] + variant_reports
+    header = "  Metric         " + "".join(f"{lbl:>12s}" for lbl, _ in all_variants)
+    print(header)
     for key, pretty in [
         ("pearson_tot",  "Pearson tot "),
         ("spearman_tot", "Spearman tot"),
@@ -162,9 +199,23 @@ def main():
         ("him_max",      "HIM max     "),
         ("him_min",      "HIM min     "),
     ]:
-        v1_v = r_v1[key]
-        v2_v = r_v2[key]
-        print(f"  {pretty}  {v1_v:+7.3f}   {v2_v:+7.3f}   {v2_v - v1_v:+7.3f}")
+        row = f"  {pretty}  "
+        for _, r in all_variants:
+            row += f"{r[key]:+11.3f} "
+        print(row)
+    # Deltas vs prod for Pearson/Spearman
+    if variant_reports:
+        print(f"\n  Δ vs prod:")
+        for key, pretty in [
+            ("pearson_tot",  "Pearson tot "),
+            ("pearson_off",  "Pearson off "),
+            ("pearson_def",  "Pearson def "),
+        ]:
+            prod_v = r_v2[key]
+            row = f"  {pretty}  "
+            for lbl, r in variant_reports:
+                row += f"{lbl}: {r[key] - prod_v:+7.3f}   "
+            print(row)
 
 
 if __name__ == "__main__":

@@ -53,6 +53,8 @@ from pipeline.nba_split_prior_rapm import (
     D_FEATURE_COLS,
     build_point_in_time_features,
     build_split_stint_design,
+    D_SIGN_FLIP,
+    _apply_def_sign_flip,
 )
 
 APP_PUBLIC = Path("app/public")
@@ -118,6 +120,18 @@ def main():
                     help="within-season feature half-life (pass to build_point_in_time_features)")
     ap.add_argument("--min-weighted-poss", type=float, default=250.0,
                     help="min weighted possessions to include a player-season row in training")
+    # Session 8 (Dec 30 2026) — sign-constrained defensive SPM
+    ap.add_argument("--def-positive", action="store_true",
+                    help="Fit def_model with Ridge(positive=True) after applying D_SIGN_FLIP so "
+                         "every defensive feature contributes in its true direction")
+    ap.add_argument("--spm-alpha-def", type=float, default=None,
+                    help="Override spm_alpha for def_model only (keeps off_model at --spm-alpha). "
+                         "Defaults to --spm-alpha when unset.")
+    ap.add_argument("--drop-d-fga", action="store_true",
+                    help="Drop d_fga_per_100 from D_FEATURE_COLS before fitting def_model")
+    ap.add_argument("--out-suffix", type=str, default="",
+                    help="Suffix appended to output joblib paths (e.g. _runA) so experimental "
+                         "models don't overwrite production")
     args = ap.parse_args()
 
     today = pd.Timestamp.today().normalize()
@@ -179,10 +193,18 @@ def main():
     combined["final_weight"] = combined["weighted_poss"] * combined["recency_weight"]
 
     # ── Step 3: fit SPM on combined dataset ──
-    print(f"\n[multiyear-spm] fitting SPM (alpha={args.spm_alpha})...")
+    # Session 8: resolve effective def params
+    eff_spm_alpha_def = args.spm_alpha if args.spm_alpha_def is None else args.spm_alpha_def
+    eff_d_cols = [c for c in D_FEATURE_COLS if not (args.drop_d_fga and c == "d_fga_per_100")]
+    print(f"\n[multiyear-spm] fitting SPM (off alpha={args.spm_alpha}, def alpha={eff_spm_alpha_def}, "
+          f"def_positive={args.def_positive}, def_features={len(eff_d_cols)}/{len(D_FEATURE_COLS)}"
+          + (" [dropped d_fga_per_100]" if args.drop_d_fga else "") + ")...")
     t0 = time.time()
     off_model = make_pipeline(StandardScaler(), Ridge(alpha=args.spm_alpha, fit_intercept=True))
-    def_model = make_pipeline(StandardScaler(), Ridge(alpha=args.spm_alpha, fit_intercept=True))
+    def_model = make_pipeline(
+        StandardScaler(),
+        Ridge(alpha=eff_spm_alpha_def, fit_intercept=True, positive=args.def_positive),
+    )
 
     # HIM v3: split O/D — train each model on its own feature subset
     off_model.fit(
@@ -190,8 +212,11 @@ def main():
         combined["target_off"],
         ridge__sample_weight=combined["final_weight"],
     )
+    # Session 8: sign-flip def features before fit when def_positive so positive=True enforces
+    # true defensive direction on every column
+    def_X_train = _apply_def_sign_flip(combined[eff_d_cols]) if args.def_positive else combined[eff_d_cols]
     def_model.fit(
-        combined[D_FEATURE_COLS],
+        def_X_train,
         combined["target_def"],
         ridge__sample_weight=combined["final_weight"],
     )
@@ -199,7 +224,8 @@ def main():
 
     # Sanity: in-sample predictions, correlations with targets
     off_pred = off_model.predict(combined[O_FEATURE_COLS])
-    def_pred = def_model.predict(combined[D_FEATURE_COLS])
+    def_X_pred = _apply_def_sign_flip(combined[eff_d_cols]) if args.def_positive else combined[eff_d_cols]
+    def_pred = def_model.predict(def_X_pred)
     r_off = float(np.corrcoef(off_pred, combined["target_off"])[0, 1])
     r_def = float(np.corrcoef(def_pred, combined["target_def"])[0, 1])
     print(f"  in-sample r(pred, target): off={r_off:+.3f}  def={r_def:+.3f}")
@@ -226,8 +252,9 @@ def main():
                   f"(target was O={r['target_off']:+.2f}, D={r['target_def']:+.2f})")
 
     # ── Step 4: save models + per-season features ──
-    off_path = APP_PUBLIC / "spm_off_multiyear.joblib"
-    def_path = APP_PUBLIC / "spm_def_multiyear.joblib"
+    suffix = args.out_suffix or ""
+    off_path = APP_PUBLIC / f"spm_off_multiyear{suffix}.joblib"
+    def_path = APP_PUBLIC / f"spm_def_multiyear{suffix}.joblib"
     joblib.dump(off_model, off_path)
     joblib.dump(def_model, def_path)
     print(f"\n[multiyear-spm] wrote {off_path}")
@@ -247,6 +274,9 @@ def main():
         "hyperparams": {
             "season_decay_half_life_days": args.season_decay_half_life_days,
             "spm_alpha": args.spm_alpha,
+            "spm_alpha_def": eff_spm_alpha_def,
+            "def_positive": args.def_positive,
+            "d_feature_cols_used": eff_d_cols,
             "base_rapm_alpha": args.base_rapm_alpha,
             "stat_half_life_days": args.stat_half_life_days,
             "min_weighted_poss": args.min_weighted_poss,

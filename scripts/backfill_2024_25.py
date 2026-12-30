@@ -281,6 +281,8 @@ def phase_boxes(args, played: list[tuple[str, str]]) -> None:
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--season", type=str, default="2024-25",
+                    help="NBA season like 2023-24 (default: 2024-25 — the season this script was originally written for)")
     ap.add_argument("--sleep", type=float, default=1.0,
                     help="seconds between API calls (default 1.0)")
     ap.add_argument("--max-games", type=int, default=0,
@@ -292,6 +294,9 @@ def main():
     ap.add_argument("--only-boxes", action="store_true",
                     help="skip phases 1-3, only do box scores (requires schedule on disk)")
     args = ap.parse_args()
+    global SEASON, RAW_DIR
+    SEASON = args.season
+    RAW_DIR = Path("data/raw") / SEASON
 
     print(f"\n[backfill-{SEASON}] starting  sleep={args.sleep}s  max_games={args.max_games or 'all'}\n")
     t0 = time.time()

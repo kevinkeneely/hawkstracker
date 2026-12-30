@@ -36,11 +36,32 @@ from pipeline.stint_attribution import (
 
 APP_PUBLIC = Path("app/public")
 
-# Fitted in Session 3 via scripts/validate_him_hwins on 2025-26
-# (Pearson team-sum vs actual wins = +0.970, MAE 5.88 wins).
-# Applied as fixed constants across seasons; see build_him_ratings docstring.
-PTS_PER_WIN = 41.18  # HIM v3 (Dec 30 2026): re-fit after split O/D + 30d half-life
-REPLACEMENT_LEVEL = -2.0
+# Session 8 (Dec 30 2026): Calibration is now computed per-season via
+# fit_hwins_calibration (reviewer's prescription). The hardcoded constants
+# below are kept as fallback values only; the actual pts_per_win and
+# REPLACEMENT_LEVEL used in the output are fit against the current season's
+# actual team wins at each rebuild.
+PTS_PER_WIN_FALLBACK = 41.18   # Pre-Session 8 constant (Night 2 ship value)
+REPLACEMENT_LEVEL_FALLBACK = -2.0
+
+
+def _derive_team_wins_from_pg(pg_rows: list[dict]) -> dict[int, int]:
+    """Derive wins per team_id from player_games by comparing per-game team pts."""
+    from collections import defaultdict
+    team_pts_per_game: dict = defaultdict(lambda: defaultdict(float))
+    for r in pg_rows:
+        gid = r.get("game_id")
+        tid = r.get("team_id")
+        if gid is None or tid is None:
+            continue
+        team_pts_per_game[gid][tid] += float(r.get("pts", 0) or 0)
+    wins: dict[int, int] = defaultdict(int)
+    for gid, teams in team_pts_per_game.items():
+        if len(teams) != 2:
+            continue  # skip malformed games (shouldn't happen)
+        winner = max(teams.items(), key=lambda kv: kv[1])[0]
+        wins[winner] += 1
+    return dict(wins)
 
 
 def sample_quality(gp: int) -> str:
@@ -192,9 +213,11 @@ def main() -> None:
         tri_by_tid[int(tid_s)] = tinfo.get("team_tricode", "?")
 
     # ------------------------------------------------------------------
-    # Assemble output rows
+    # Session 8: build intermediate rows with HIM + poss + team, then run
+    # per-season fit_hwins_calibration against this season's actual team wins
+    # before computing hWins. Reviewer guardrail #1: fit per-season, never across.
     # ------------------------------------------------------------------
-    out_players = []
+    pre_rows = []
     for _, r in ratings.iterrows():
         pid = int(r["player_id"])
         gp = int(games_played.get(pid, 0))
@@ -206,34 +229,94 @@ def main() -> None:
         tid = primary_team.get(pid)
         tid_int = int(tid) if pd.notna(tid) else None
         tri = tri_by_tid.get(tid_int, "?") if tid_int is not None else "?"
+        pre_rows.append({
+            "player_id": pid,
+            "player_name": names_map.get(pid, str(pid)),
+            "team_id": tid_int,
+            "team_tricode": tri,
+            "games_played": gp,
+            "mp_total": mp,
+            "poss_total": poss,
+            "him_tot": him_tot,
+            "him_off": him_off,
+            "him_def": him_def,
+            "prior_source": r.get("prior_source", None),
+        })
 
-        hwins = (him_tot - REPLACEMENT_LEVEL) * (poss / 100.0) / PTS_PER_WIN
-
-        out_players.append(
-            {
-                "player_id": pid,
-                "player_name": names_map.get(pid, str(pid)),
-                "team_id": tid_int,
-                "team_tricode": tri,
-                "games_played": gp,
-                "mp_total": mp,
-                "poss_total": poss,
-                "him_tot": him_tot,
-                "him_off": him_off,
-                "him_def": him_def,
-                "hWins": hwins,
-                "prior_source": r.get("prior_source", None),
-                "sample_quality": sample_quality(gp),
-            }
+    # Session 8 calibration: fit (REPLACEMENT_LEVEL, pts_per_win) against actuals.
+    from scripts.session8_helpers import fit_hwins_calibration
+    team_wins_by_id = _derive_team_wins_from_pg(player_games.to_dict("records"))
+    # Convert to tricode-keyed dict for fit_hwins_calibration
+    team_wins_by_tri = {}
+    for tid_int, w in team_wins_by_id.items():
+        tri = tri_by_tid.get(tid_int)
+        if tri and tri != "?":
+            team_wins_by_tri[tri] = w
+    cal_df = pd.DataFrame(pre_rows).rename(columns={
+        "him_tot": "total_impact", "poss_total": "poss",
+        "mp_total": "mp", "team_tricode": "team",
+    })
+    cal_df = cal_df.loc[cal_df["team"].notna() & (cal_df["team"] != "?")]
+    try:
+        fit_repl, fit_ppw, fit_team_totals = fit_hwins_calibration(
+            cal_df,
+            him_col="total_impact", poss_col="poss", team_col="team",
+            actual_team_wins=team_wins_by_tri,
+            min_rotation_mp=200.0, repl_quantile=0.10,
         )
+        fit_team_totals_m = fit_team_totals.merge(
+            pd.DataFrame(list(team_wins_by_tri.items()), columns=["team", "actual"]),
+            on="team",
+        )
+        fit_mae = float((fit_team_totals_m["pred_hwins"] - fit_team_totals_m["actual"]).abs().mean())
+        fit_league_sum = float(fit_team_totals_m["pred_hwins"].sum())
+        cal_source = "mode_1_actual_team_wins"
+        print(f"  [calibration] REPLACEMENT_LEVEL={fit_repl:+.3f}  pts_per_win={fit_ppw:.3f}  "
+              f"MAE={fit_mae:.2f}  league_sum={fit_league_sum:.1f} "
+              f"(vs {sum(team_wins_by_tri.values())} actual YTD)")
+    except Exception as e:
+        print(f"  [calibration] FAILED — falling back to pre-Session 8 constants: {e}")
+        fit_repl = REPLACEMENT_LEVEL_FALLBACK
+        fit_ppw = PTS_PER_WIN_FALLBACK
+        fit_mae = None
+        fit_league_sum = None
+        cal_source = "fallback_fixed_constants"
+
+    # Session 8 sanity guard (reviewer Dec 30 2026): a healthy pts_per_win lies in
+    # [4.0, 60.0] regardless of season length. Anything outside that range is a
+    # degenerate fit (e.g., team-key mismatch produced dot(x,y) ≈ 0). Fall back
+    # to pre-Session 8 constants rather than ship a nonsense calibration.
+    if not (4.0 <= fit_ppw <= 60.0):
+        print(f"  [calibration] WARNING: pts_per_win={fit_ppw:.3f} outside [4.0, 60.0]; "
+              f"using fallback constants (sanity guard tripped)")
+        fit_repl = REPLACEMENT_LEVEL_FALLBACK
+        fit_ppw = PTS_PER_WIN_FALLBACK
+        fit_mae = None
+        fit_league_sum = None
+        cal_source = "fallback_sanity_guard"
+
+    out_players = []
+    for pr in pre_rows:
+        hwins = (pr["him_tot"] - fit_repl) * (pr["poss_total"] / 100.0) / fit_ppw
+        out_players.append({
+            **{k: pr[k] for k in ("player_id", "player_name", "team_id", "team_tricode",
+                                   "games_played", "mp_total", "poss_total",
+                                   "him_tot", "him_off", "him_def", "prior_source")},
+            "hWins": hwins,
+            "sample_quality": sample_quality(pr["games_played"]),
+        })
 
     out = {
         "season": season,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "fitted_params": {
-            "pts_per_win": PTS_PER_WIN,
+            "pts_per_win": fit_ppw,
             "replacement_wins": None,  # per-player hWins; team replacement fitted separately
-            "replacement_level": REPLACEMENT_LEVEL,
+            "replacement_level": fit_repl,
+            "calibration_source": cal_source,
+            "calibration_mae_wins": fit_mae,
+            "calibration_league_sum_pred": fit_league_sum,
+            "calibration_league_sum_actual": sum(team_wins_by_tri.values()) if team_wins_by_tri else None,
             "alpha": args.alpha,
             "alpha_off": args.alpha_off,
             "alpha_def": args.alpha_def,

@@ -23,8 +23,11 @@ v = fit_split_prior_rapm_multiyear(
     use_leverage=True,
 )
 
-targets = ['Neemias Queta', 'Paul Reed', 'Victor Wembanyama', 'Walker Kessler',
-           'Cam Spencer', 'Nikola Jokić', 'Luka Dončić', 'Matisse Thybulle']
+targets = ['Dyson Daniels', 'Victor Wembanyama', 'Matisse Thybulle',
+           'Jaren Jackson Jr.', 'Herbert Jones', 'Bam Adebayo',
+           'OG Anunoby', 'Alex Caruso',
+           'Neemias Queta', 'Paul Reed', 'Walker Kessler', 'Nikola Jokić',
+           'Day\'Ron Sharpe', 'Donovan Clingan', 'Isaiah Hartenstein']
 print(f"{'Player':25s} {'o_prior':>8s} {'o_imp':>8s} {'o_delt':>8s} | "
       f"{'d_prior':>8s} {'d_imp':>8s} {'d_delt':>8s} | {'TOTAL':>8s} | {'MP':>6s}")
 print('-' * 115)

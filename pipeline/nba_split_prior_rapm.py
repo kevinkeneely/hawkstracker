@@ -26,6 +26,25 @@ D_FEATURE_COLS = [
     "mpg",
 ]  # 8 features
 
+# Session 8: sign-constrained defensive Ridge (reviewer prescription Dec 30 2026).
+# Flip "lower = better defense" features so every D-feature contributes
+# in the +direction after Ridge(positive=True) constrains coefficients >= 0.
+# This prevents pct_plusminus (39% weight pre-fix) from hoarding the L2 budget
+# and nulling out blk_pct (-0.0054) via collinearity + noise.
+D_SIGN_FLIP = {
+    "pct_plusminus": -1.0,   # opponents shooting below expected = positive D
+    "pf_per_100": -1.0,      # fewer fouls = positive D
+    "d_fga_per_100": -1.0,   # targeted less often = positive D (A/B drop candidate)
+}
+
+def _apply_def_sign_flip(X):
+    """Apply D_SIGN_FLIP to a DataFrame's defensive feature columns in place of a copy."""
+    X_out = X.copy()
+    for col, sign in D_SIGN_FLIP.items():
+        if col in X_out.columns:
+            X_out[col] = X_out[col] * sign
+    return X_out
+
 # Union for backward-compat (downstream code that iterates "all features").
 # Preserves order: O first, then D-only additions.
 _D_ONLY = [c for c in D_FEATURE_COLS if c not in O_FEATURE_COLS]
@@ -201,8 +220,11 @@ def fit_spm_split_priors(
     pure_def_targets: dict[str, float],
     cutoff_days: float = 0.0,
     spm_alpha: float = 25.0,
+    spm_alpha_def: float | None = None,
     stat_half_life_days: float = 365.0,
     min_weighted_poss: float = 250.0,
+    d_feature_cols: list[str] | None = None,
+    def_positive: bool = False,
 ) -> tuple[dict[str, float], dict[str, float], object, object]:
     """Fit separate offensive and defensive SPM Ridge priors strictly before cutoff_days."""
     feats = build_point_in_time_features(
@@ -221,8 +243,15 @@ def fit_spm_split_priors(
     if train_df.empty:
         raise ValueError("No players met min_weighted_poss with split RAPM targets.")
 
+    # Session 8: resolve effective params.
+    eff_alpha_def = spm_alpha if spm_alpha_def is None else spm_alpha_def
+    eff_d_cols = list(D_FEATURE_COLS) if d_feature_cols is None else list(d_feature_cols)
+
     off_model = make_pipeline(StandardScaler(), Ridge(alpha=spm_alpha, fit_intercept=True))
-    def_model = make_pipeline(StandardScaler(), Ridge(alpha=spm_alpha, fit_intercept=True))
+    def_model = make_pipeline(
+        StandardScaler(),
+        Ridge(alpha=eff_alpha_def, fit_intercept=True, positive=def_positive),
+    )
 
     # HIM v3: split O/D — each model trains on its own feature subset.
     off_model.fit(
@@ -230,15 +259,19 @@ def fit_spm_split_priors(
         train_df["target_off"],
         ridge__sample_weight=train_df["weighted_poss"],
     )
+    # Session 8: sign-flip def features before fit so positive=True enforces
+    # true defensive direction on every column.
+    def_X_train = _apply_def_sign_flip(train_df[eff_d_cols]) if def_positive else train_df[eff_d_cols]
     def_model.fit(
-        train_df[D_FEATURE_COLS],
+        def_X_train,
         train_df["target_def"],
         ridge__sample_weight=train_df["weighted_poss"],
     )
 
     weights = np.maximum(feats["weighted_poss"].to_numpy(dtype=float), 1.0)
     off_preds = off_model.predict(feats[O_FEATURE_COLS])
-    def_preds = def_model.predict(feats[D_FEATURE_COLS])
+    def_X_pred = _apply_def_sign_flip(feats[eff_d_cols]) if def_positive else feats[eff_d_cols]
+    def_preds = def_model.predict(def_X_pred)
     off_preds = off_preds - np.average(off_preds, weights=weights)
     def_preds = def_preds - np.average(def_preds, weights=weights)
 
@@ -616,8 +649,19 @@ def fit_split_prior_rapm_multiyear(
     feat_matrix = feat_matrix.fillna(0.0)
 
     # HIM v3: SPM models were trained on split O/D feature subsets.
+    # Session 8: read trained feature list from model (handles Run B's 7-feature variant without KeyError).
+    # Also if def_model uses sign-constrained Ridge (positive=True), apply same sign flip at inference.
+    _def_scaler = def_model.named_steps.get("standardscaler") if hasattr(def_model, "named_steps") else None
+    _def_cols_trained = (
+        list(_def_scaler.feature_names_in_) if _def_scaler is not None and hasattr(_def_scaler, "feature_names_in_")
+        else list(D_FEATURE_COLS)
+    )
+    _def_ridge = def_model.named_steps["ridge"] if hasattr(def_model, "named_steps") else None
+    _def_needs_flip = bool(getattr(_def_ridge, "positive", False)) if _def_ridge is not None else False
     off_preds = off_model.predict(feat_matrix[O_FEATURE_COLS])
-    def_preds = def_model.predict(feat_matrix[D_FEATURE_COLS])
+    _def_X_raw = feat_matrix[_def_cols_trained]
+    _def_X = _apply_def_sign_flip(_def_X_raw) if _def_needs_flip else _def_X_raw
+    def_preds = def_model.predict(_def_X)
 
     # Demean: priors should average to zero across the league
     off_preds = off_preds - np.mean(off_preds)
@@ -847,8 +891,19 @@ def fit_split_prior_rapm_v3_blended(
     feat_matrix = pd.DataFrame(rows, columns=FEATURE_COLS).fillna(0.0)
 
     # HIM v3: SPM models were trained on split O/D feature subsets.
+    # Session 8: read trained feature list from model (handles Run B's 7-feature variant without KeyError).
+    # Also if def_model uses sign-constrained Ridge (positive=True), apply same sign flip at inference.
+    _def_scaler = def_model.named_steps.get("standardscaler") if hasattr(def_model, "named_steps") else None
+    _def_cols_trained = (
+        list(_def_scaler.feature_names_in_) if _def_scaler is not None and hasattr(_def_scaler, "feature_names_in_")
+        else list(D_FEATURE_COLS)
+    )
+    _def_ridge = def_model.named_steps["ridge"] if hasattr(def_model, "named_steps") else None
+    _def_needs_flip = bool(getattr(_def_ridge, "positive", False)) if _def_ridge is not None else False
     off_preds = off_model.predict(feat_matrix[O_FEATURE_COLS])
-    def_preds = def_model.predict(feat_matrix[D_FEATURE_COLS])
+    _def_X_raw = feat_matrix[_def_cols_trained]
+    _def_X = _apply_def_sign_flip(_def_X_raw) if _def_needs_flip else _def_X_raw
+    def_preds = def_model.predict(_def_X)
     off_preds = off_preds - np.mean(off_preds)
     def_preds = def_preds - np.mean(def_preds)
     off_priors = dict(zip(player_ids, off_preds.astype(float)))
