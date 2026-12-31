@@ -46,6 +46,36 @@ def _apply_def_sign_flip(X):
             X_out[col] = X_out[col] * sign
     return X_out
 
+
+# Session 13 (Dec 31 2026): possession-based shrinkage for d_prior.
+# Targets the Paul Reed / backup-big false-positive problem (#6 in Session
+# 12 top-10). Reviewer prescription: prior_adj = prior * poss / (poss + k_prior)
+# with k ≈ 400-600. Applied only to d_prior; o_prior is left alone.
+K_PRIOR_DEF = 300.0
+
+
+def _apply_kprior_taper_def(def_preds, player_ids, current_feats_df, k_prior=K_PRIOR_DEF):
+    """Shrink d_prior toward 0 for players with few current-season possessions.
+
+    Uses CURRENT-season weighted_poss (not prior season), so:
+      - Starters (poss >> k_prior): taper ≈ 1, prior stays strong
+      - Backup bigs (poss ≈ k_prior): taper ≈ 0.5, prior halved
+      - Returning players not yet playing (poss = 0): taper = 0, prior zeroed
+
+    Caller MUST re-demean after this (so tapering doesn't shift the league
+    average and bump REPLACEMENT_LEVEL at calibration time).
+    """
+    current_poss_by_pid = dict(zip(
+        current_feats_df["player_id"].astype(int),
+        current_feats_df["weighted_poss"].astype(float),
+    ))
+    player_poss = np.array(
+        [current_poss_by_pid.get(int(pid), 0.0) for pid in player_ids],
+        dtype=float,
+    )
+    taper = player_poss / (player_poss + k_prior)
+    return def_preds * taper
+
 # Union for backward-compat (downstream code that iterates "all features").
 # Preserves order: O first, then D-only additions.
 _D_ONLY = [c for c in D_FEATURE_COLS if c not in O_FEATURE_COLS]
@@ -711,6 +741,12 @@ def fit_split_prior_rapm_multiyear(
     _def_X = _apply_def_sign_flip(_def_X_raw) if _def_needs_flip else _def_X_raw
     def_preds = def_model.predict(_def_X)
 
+    # Session 13 (Dec 31 2026): k_prior possession taper on d_prior only.
+    # Shrinks d_prior toward 0 for low-possession players (Paul Reed slot).
+    # Must come BEFORE the demean so the post-taper demean compensates for
+    # the shift and keeps league-avg d_prior = 0.
+    def_preds = _apply_kprior_taper_def(def_preds, player_ids, current_feats_df)
+
     # Demean: priors should average to zero across the league
     off_preds = off_preds - np.mean(off_preds)
     def_preds = def_preds - np.mean(def_preds)
@@ -960,6 +996,8 @@ def fit_split_prior_rapm_v3_blended(
     _def_X_raw = feat_matrix[_def_cols_trained]
     _def_X = _apply_def_sign_flip(_def_X_raw) if _def_needs_flip else _def_X_raw
     def_preds = def_model.predict(_def_X)
+    # Session 13 (Dec 31 2026): same k_prior taper as fit_split_prior_rapm_multiyear.
+    def_preds = _apply_kprior_taper_def(def_preds, player_ids, current_feats_df)
     off_preds = off_preds - np.mean(off_preds)
     def_preds = def_preds - np.mean(def_preds)
     off_priors = dict(zip(player_ids, off_preds.astype(float)))
