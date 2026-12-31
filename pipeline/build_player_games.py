@@ -247,7 +247,12 @@ def extract_teamstats_per_game(gid: str) -> dict:
 
 
 def extract_hustle_per_game(gid: str) -> dict:
-    """{player_id: deflections_count} from the hustle box score, or {} if missing."""
+    """{player_id: {"deflections": N, "charges_drawn": N}} from the hustle box
+    score, or {} if missing. Added charges_drawn Dec 31 2026 for the HIM
+    disruption_per_100 feature experiment (Session 12). Pulled from the same
+    NBA.com Hustle box score at boxScoreHustle.{homeTeam|awayTeam}.players[].
+    statistics.chargesDrawn — same source and shape as deflections, so
+    availability tracks deflections (both present or both missing per game)."""
     d = _load_json(LOCAL_BOX / f"{gid}-hustle.json")
     if not d:
         return {}
@@ -258,7 +263,10 @@ def extract_hustle_per_game(gid: str) -> dict:
             pid = p.get("personId")
             stats = p.get("statistics") or {}
             if pid is not None:
-                out[pid] = stats.get("deflections") or 0
+                out[pid] = {
+                    "deflections":   stats.get("deflections")   or 0,
+                    "charges_drawn": stats.get("chargesDrawn")  or 0,
+                }
     return out
 
 
@@ -297,6 +305,7 @@ def build_for_season(season: str, today: date) -> dict:
     rows = []
     games_with_hustle = games_with_scoring = 0
     rows_missing_deflections = rows_missing_astd = 0
+    rows_missing_charges = 0
     rows_missing_birthdate = 0
 
     for i, (gid, gdate_str) in enumerate(played, 1):
@@ -345,9 +354,15 @@ def build_for_season(season: str, today: date) -> dict:
                 if age is None:
                     rows_missing_birthdate += 1
 
-                deflections = hus.get(pid)
-                if deflections is None:
+                hus_row = hus.get(pid)
+                if hus_row is None:
+                    deflections = None
+                    charges_drawn = None
                     rows_missing_deflections += 1
+                    rows_missing_charges += 1
+                else:
+                    deflections   = hus_row.get("deflections")
+                    charges_drawn = hus_row.get("charges_drawn")
 
                 fgm = base.get("fgm") or 0
                 pct_astd = sc.get(pid)
@@ -383,6 +398,7 @@ def build_for_season(season: str, today: date) -> dict:
                     "pf":   ps_row["pf"],
                     "astd_fgm":    astd_fgm,      # may be None → imputed below
                     "deflections": deflections,   # may be None → imputed below
+                    "charges_drawn": charges_drawn,   # may be None → imputed below (Session 12)
                     "tm_mp":   tm_block["tm_mp"],
                     "tm_fgm":  tm_block["tm_fgm"],
                     "tm_oreb": tm_block["tm_oreb"],
@@ -406,20 +422,24 @@ def build_for_season(season: str, today: date) -> dict:
     # rather than impute, since league-average age for a 20-year-old
     # G-League callup is a misleading prior.
     if rows:
-        defl_vals = [r["deflections"] for r in rows if r["deflections"] is not None]
-        astd_vals = [r["astd_fgm"]    for r in rows if r["astd_fgm"]    is not None]
+        defl_vals = [r["deflections"]   for r in rows if r["deflections"]   is not None]
+        astd_vals = [r["astd_fgm"]      for r in rows if r["astd_fgm"]      is not None]
+        chrg_vals = [r["charges_drawn"] for r in rows if r["charges_drawn"] is not None]
         avg_defl = sum(defl_vals) / len(defl_vals) if defl_vals else 0.0
         avg_astd = sum(astd_vals) / len(astd_vals) if astd_vals else 0.0
+        avg_chrg = sum(chrg_vals) / len(chrg_vals) if chrg_vals else 0.0
         for r in rows:
-            if r["deflections"] is None: r["deflections"] = avg_defl
-            if r["astd_fgm"]    is None: r["astd_fgm"]    = avg_astd
-            if r["age"]         is None: r["age"]         = 26.0  # SPM-centering midpoint
+            if r["deflections"]   is None: r["deflections"]   = avg_defl
+            if r["astd_fgm"]      is None: r["astd_fgm"]      = avg_astd
+            if r["charges_drawn"] is None: r["charges_drawn"] = avg_chrg  # Session 12
+            if r["age"]           is None: r["age"]           = 26.0  # SPM-centering midpoint
 
     print(f"\n[player-games] {season} summary:")
     print(f"   rows emitted:                 {len(rows):,}")
     print(f"   games with hustle file:       {games_with_hustle:,} / {len(played):,}")
     print(f"   games with scoring file:      {games_with_scoring:,} / {len(played):,}")
     print(f"   rows missing deflections:     {rows_missing_deflections:,} (imputed)")
+    print(f"   rows missing charges_drawn:   {rows_missing_charges:,} (imputed)")
     print(f"   rows missing astd_fgm:        {rows_missing_astd:,} (imputed)")
     print(f"   rows missing birthdate:       {rows_missing_birthdate:,} (age=null)")
 
@@ -431,8 +451,9 @@ def build_for_season(season: str, today: date) -> dict:
             "games_with_hustle":  games_with_hustle,
             "games_with_scoring": games_with_scoring,
             "games_total":        len(played),
-            "rows_imputed_deflections": rows_missing_deflections,
-            "rows_imputed_astd_fgm":    rows_missing_astd,
+            "rows_imputed_deflections":   rows_missing_deflections,
+            "rows_imputed_charges_drawn": rows_missing_charges,
+            "rows_imputed_astd_fgm":      rows_missing_astd,
             "rows_missing_birthdate":   rows_missing_birthdate,
         },
         "rows": rows,

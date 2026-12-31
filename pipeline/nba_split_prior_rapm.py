@@ -22,9 +22,10 @@ O_FEATURE_COLS = [
 D_FEATURE_COLS = [
     "stl_pct", "blk_pct", "dreb_pct",
     "pf_per_100", "deflections_per_100",
+    "disruption_per_100",  # Session 12 (Dec 31 2026): (stl + charges + 0.35*defl) / opp_poss
     "d_fga_per_100", "pct_plusminus",
     "mpg",
-]  # 8 features
+]  # 9 features
 
 # Session 8: sign-constrained defensive Ridge (reviewer prescription Dec 30 2026).
 # Flip "lower = better defense" features so every D-feature contributes
@@ -78,7 +79,7 @@ def build_point_in_time_features(
     sum_cols = [
         "w", "mp", "poss", "opp_poss", "pts", "fga", "fg3a", "fta", "tsa",
         "ast", "tov", "stl", "blk", "dreb", "oreb", "pf",
-        "astd_fgm", "fgm", "deflections",
+        "astd_fgm", "fgm", "deflections", "charges_drawn",
         "tm_mp", "tm_fgm", "tm_oreb", "opp_dreb", "tm_dreb", "opp_oreb",
         "opp_fga", "opp_fg3a",
         # HIM v3: zone shooting + defensive tracking columns
@@ -86,9 +87,9 @@ def build_point_in_time_features(
         "d_fga", "d_fgm", "d_exp_fgm",
     ]
     # Fill any missing new columns with 0 for defensive safety
-    # (old player_games files without zone/tracking joined in)
+    # (old player_games files without zone/tracking/charges joined in)
     for _c in ["rim_fga", "rim_fgm", "corner3_fga", "corner3_fgm", "midrange_fga",
-               "d_fga", "d_fgm", "d_exp_fgm"]:
+               "d_fga", "d_fgm", "d_exp_fgm", "charges_drawn"]:
         if _c not in hist.columns:
             hist[_c] = 0.0
         else:
@@ -151,6 +152,16 @@ def build_point_in_time_features(
     astd_fg_pct = _shrink_rate(agg["astd_fgm"], agg["fgm"], lg_astd, prior_strength=40.0)
     pf_per_100 = 100.0 * (agg["pf"] + 3.2) / (poss_safe + 100.0)
     deflections_per_100 = 100.0 * (agg["deflections"] + 2.4) / (poss_safe + 100.0)
+    # Session 12 (Dec 31 2026): disruption_per_100 per reviewer prescription.
+    # Compound ball-hawk feature: (stl + charges + 0.35*deflections) per 100
+    # OPPONENT possessions (defensive events happen on opp poss). EB smoothing
+    # matches deflections_per_100/pf_per_100 pattern — adds 100 pseudo-poss
+    # with ~2.4 prior events (~2.4/100 = league-average disruption rate: stl
+    # ~1.5 + 0.35*defl ~0.84 + charges ~0.08 = ~2.4). Prior prevents the same
+    # class of outlier-poisoning bug fixed on tsa_per_100 in Session 9.
+    disruption_per_100 = 100.0 * (
+        agg["stl"] + agg["charges_drawn"] + 0.35 * agg["deflections"] + 2.4
+    ) / (np.maximum(agg["opp_poss"], 0.0) + 100.0)
 
     # Session 9 (Dec 30 2026) fix: mpg was 4-8x inflated for older seasons.
     # Root cause: `sum_cols` includes "w", so `weighted["w"] = w * w = w²` after
@@ -216,6 +227,7 @@ def build_point_in_time_features(
             "astd_fg_pct": astd_fg_pct,
             "pf_per_100": pf_per_100,
             "deflections_per_100": deflections_per_100,
+            "disruption_per_100": disruption_per_100,  # Session 12
             "mpg": mpg,
             "age": age_centered,
             "age_sq": age_centered ** 2,
@@ -778,6 +790,7 @@ _RATE_FEATURES_BLEND = [
     "tsa_per_100", "ts_pct", "scoring_value_added", "ast_pct", "tov_pct",
     "stl_pct", "blk_pct", "dreb_pct", "oreb_pct", "three_par", "ftr",
     "astd_fg_pct", "pf_per_100", "deflections_per_100",
+    "disruption_per_100",  # Session 12 (Dec 31 2026)
 ]
 # Features that should NOT blend across seasons (context that changes
 # meaningfully year-to-year — use the most recent prior season only)
