@@ -227,6 +227,28 @@ run_step transform_pbp_team_clutch    python3 -m pipeline.transform_pbp_team_clu
 run_step transform_pbp_team_quarters  python3 -m pipeline.transform_pbp_team_quarters
 run_step transform_pbp_team_sequences python3 -m pipeline.transform_pbp_team_sequences
 
+# ---- HIM (Hustle Impact Metric) daily refit (Dec 30 2026) ----------------
+# Rebuild the multi-year SPM prior and HIM ratings for the current season
+# every day so the HIM tab stays current with last night's games.
+# Previously HIM lagged because the refit only ran when a methodology
+# change shipped; flagged Dec 30 when HIM showed 31 GP vs Player Stats'
+# 32 GP the morning after games. Adds ~25-30 min to the daily run —
+# fine since launchd is headless.
+#
+# AM slot only: ratings barely move between 2 AM and 12:30 PM, and PM
+# is mostly stat-correction territory. If PM HIM freshness ever matters,
+# drop the if-guard.
+#
+# Only refits the current season (2026-27). Historical seasons (2024-25,
+# 2025-26) don't change and are refit manually if the methodology changes.
+if [ "$LOG_SLOT" = "am" ]; then
+    run_step build_multiyear_spm      python3 -m pipeline.build_multiyear_spm
+    run_step build_him_ratings_2026   python3 -m pipeline.build_him_ratings --season 2026-27 --prior-season 2025-26
+else
+    echo ""
+    echo ">>> build_multiyear_spm / build_him_ratings — skipped (PM slot; HIM refits AM only)"
+fi
+
 # Transform per-game box scores into the game_logs JSON the Trends tab and
 # Form Watch read. Runs after all fetch_boxscore_* steps so every column
 # (traditional + advanced) is available for the newest games.
