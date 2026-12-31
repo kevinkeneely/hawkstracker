@@ -180,7 +180,9 @@ export default function ShootingPage({ playerData, season }) {
       .catch((e) => setError(e.message))
   }, [season])
 
-  if (error) return <div className="advanced-placeholder"><p>Error loading shooting data: {error}</p></div>
+  // Session 11: friendly fallback for seasons where league_shooting_tracking or
+  // league_leaderboards file is missing (e.g. 2024-25 pre-backfill).
+  if (error) return <div className="advanced-placeholder"><p>Shooting data isn't available for this season yet.</p></div>
   if (!leagueData || !leaderboardsFile || !playerData) return <div className="advanced-placeholder"><p>Loading…</p></div>
 
   // Merge: attach top-level stats + zones from leaderboards onto each

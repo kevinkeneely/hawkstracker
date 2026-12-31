@@ -36,7 +36,7 @@ const HAWKS_TEAM_ID = 1610612737
 
 // Seasons the dashboard knows about. Auto-computed from today's date
 // — July 1 flip, matching the pipeline's SEASON cutover. Oldest season
-// in the list is 2025-26 (the first season this site covered); newest
+// in the list is 2024-25 (extended Session 11); newest
 // is whatever today's date resolves to. Newest-first for dropdown order.
 //
 // No manual edit needed at season flip. The existing data-exists guard
@@ -51,7 +51,9 @@ function computeSeasons() {
   const fmt = (y) => `${y}-${String(y + 1).slice(-2)}`
   const current = startYear
   const list = []
-  for (let y = current; y >= 2025; y--) list.push(fmt(y))
+  // Session 11 (Dec 30 2026): extended back to 2024-25 after building
+  // hawksData-2024-25.json from the 20-file resumable backfill.
+  for (let y = current; y >= 2024; y--) list.push(fmt(y))
   return list
 }
 const SEASONS = computeSeasons()

@@ -153,7 +153,9 @@ export default function PlaymakingPage({ playerData, season }) {
       .catch((e) => setError(e.message))
   }, [season])
 
-  if (error) return <div className="advanced-placeholder"><p>Error loading playmaking data: {error}</p></div>
+  // Session 11: friendly fallback when league_playmaking_tracking or league_leaderboards
+  // is missing for the season (e.g. 2024-25 pre-backfill).
+  if (error) return <div className="advanced-placeholder"><p>Playmaking data isn't available for this season yet.</p></div>
   if (!leagueData || !leaderboardsFile || !playerData) return <div className="advanced-placeholder"><p>Loading…</p></div>
 
   // Merge leaderboards top-level fields onto playmaking tracking players

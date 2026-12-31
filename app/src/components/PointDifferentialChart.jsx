@@ -68,7 +68,9 @@ export default function PointDifferentialChart({ season, teamId = HAWKS_ID }) {
   }, [season])
 
   if (error) {
-    return <div className="pdiff-chart-error">Point differential unavailable: {error}</div>
+    // Session 11: friendly fallback when league_team_games-{season}.json is missing
+    // (e.g. 2024-25 historical season not yet fully backfilled).
+    return <div className="pdiff-chart-error">Point differential data isn't available for this season yet.</div>
   }
   if (!leagueGames) {
     return <div className="pdiff-chart-loading">Loading…</div>

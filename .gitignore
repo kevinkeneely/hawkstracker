@@ -21,3 +21,9 @@ data/backtest/
 # Local env — holds secrets like Vercel Blob token
 .env
 .env.local
+
+# Backup files from editing sessions
+*.bak
+
+# Local derived scratch (logs, intermediate team-level aggregates)
+data/derived/
