@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import InfoTip from '../components/InfoTip'
 import TeamLogo from '../components/TeamLogo'
 import PctileCell from '../components/PctileCell'
+import { buildPercentileMap } from '../lib/pctileColor'
 import CustomDropdown from '../components/CustomDropdown'
 import { TRICODE_TO_TEAM_ID } from '../lib/teamIds'
 
@@ -116,18 +117,23 @@ export default function HimPage({ himData, season }) {
   // the currently-filtered team — "percentile" means "where this player ranks
   // among qualifying NBA players", so the team filter can't change it.
   const pctileByPid = useMemo(() => {
+    // Session 13 PM fix: compute percentiles over the FULL player pool
+    // (N ~ 501) not the MIN_MP_QUALIFY-filtered subset (N ~ 346). Wider
+    // pool + the new buildPercentileMap helper (floor + sole-top-gets-100)
+    // kills the multiple-100 bug that pre-existed for rank-2 players and
+    // matches EPM's convention of including low-minute players in the
+    // percentile denominator. Display still shows only qualifying players
+    // with the existing MP threshold (no UI change needed here).
     if (!himData?.players) return {}
-    const qualified = himData.players.filter((p) => (p.mp_total ?? 0) >= MIN_MP_QUALIFY)
-    const n = qualified.length
-    if (n < 2) return {}
+    if (himData.players.length < 2) return {}
     const out = {}
     const fields = ['him_tot', 'him_off', 'him_def', 'hWins']
     for (const f of fields) {
-      const sorted = [...qualified].sort((a, b) => (a[f] ?? 0) - (b[f] ?? 0))
-      sorted.forEach((p, i) => {
-        if (!out[p.player_id]) out[p.player_id] = {}
-        out[p.player_id][f] = i / (n - 1)
-      })
+      const m = buildPercentileMap(himData.players, (p) => p[f], { higherIsBetter: true })
+      for (const [pid, pct] of m) {
+        if (!out[pid]) out[pid] = {}
+        out[pid][f] = pct
+      }
     }
     return out
   }, [himData])

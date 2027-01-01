@@ -33,7 +33,7 @@ export default function PctileCell({ value, pctile, faded = '', invert = false, 
         )}
       </div>
       {showBadge && (
-        <div className="pctile-cell-badge">{Math.round(colorPctile * 100)}</div>
+        <div className="pctile-cell-badge">{Math.floor(colorPctile * 100 + 1e-9)}</div>
       )}
     </td>
   )
