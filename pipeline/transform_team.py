@@ -9,8 +9,11 @@ Run from the project root:
     python3 -m pipeline.transform_team
 """
 
+import argparse
+import glob
 import json
 import os
+import re
 from datetime import date
 
 from nba_api.stats.static import teams as nba_teams
@@ -127,8 +130,37 @@ TEAM_FIELDS = {
 }
 
 
+_DATE_RE = re.compile(r"_(\d{4}-\d{2}-\d{2})\.json$")
+
+
+def resolve_latest_as_of(season=SEASON):
+    """Find the newest snapshot date present in the raw folder for `season`.
+
+    Scans for files matching `*_YYYY-MM-DD.json` under
+    data/raw/<season>/ and returns the lexicographically-newest date
+    (which is also chronologically newest for ISO dates). Returns today's
+    date if nothing is found — the subsequent load_raw call will then
+    fail with a clear FileNotFoundError.
+    """
+    folder = os.path.join(RAW_DATA_DIR, season)
+    dates: set[str] = set()
+    for path in glob.glob(os.path.join(folder, "*.json")):
+        m = _DATE_RE.search(os.path.basename(path))
+        if m:
+            dates.add(m.group(1))
+    if not dates:
+        return date.today().isoformat()
+    return sorted(dates)[-1]
+
+
 def load_raw(endpoint_name, season=SEASON, as_of=None):
-    """Load today's raw JSON for one endpoint. Returns the parsed dict."""
+    """Load raw JSON for one endpoint at a given snapshot date.
+
+    `as_of` defaults to today; pass an explicit ISO date to load an older
+    snapshot. The Jan 1 2027 change (transform_team snapshot-date fallback)
+    routes callers through build_teams(as_of=...), which auto-picks the
+    newest snapshot date present in the raw folder via resolve_latest_as_of.
+    """
     if as_of is None:
         as_of = date.today().isoformat()
     filename = f"{endpoint_name}_{as_of}.json"
@@ -314,14 +346,14 @@ def _assign_ranks(teams, field_name, rank_field_name, ascending):
         team[rank_field_name] = i
 
 
-def build_teams():
+def build_teams(as_of=None):
     """Read all raw team endpoints, merge by TEAM_ID, return list of team dicts."""
     # teams maps TEAM_ID → merged team dict
     teams = {}
 
     # Regular endpoints — follow the TEAM_FIELDS mapping
     for endpoint_name, field_map in TEAM_FIELDS.items():
-        raw = load_raw(endpoint_name)
+        raw = load_raw(endpoint_name, as_of=as_of)
         for row in rows_as_dicts(raw):
             team_id = row["TEAM_ID"]
             if team_id not in teams:
@@ -335,12 +367,12 @@ def build_teams():
         team["abbr"] = TEAM_ABBREVIATIONS.get(team_id, "")
 
     # Shot location endpoints — custom parse, merged into existing team dicts
-    shot_off = parse_shot_locations(load_raw("team_shot_locations"), prefix="")
+    shot_off = parse_shot_locations(load_raw("team_shot_locations", as_of=as_of), prefix="")
     for team_id, fields in shot_off.items():
         if team_id in teams:
             teams[team_id].update(fields)
 
-    shot_def = parse_shot_locations(load_raw("team_shot_locations_opp"), prefix="opp_")
+    shot_def = parse_shot_locations(load_raw("team_shot_locations_opp", as_of=as_of), prefix="opp_")
     for team_id, fields in shot_def.items():
         if team_id in teams:
             teams[team_id].update(fields)
@@ -352,18 +384,25 @@ def build_teams():
     return sorted(teams.values(), key=lambda t: t.get("w_pct", 0), reverse=True)
 
 
-def run():
-    """Build the merged team data and write it to disk."""
-    print(f"Transforming raw team data for {SEASON}")
+def run(as_of=None):
+    """Build the merged team data and write it to disk.
 
-    teams = build_teams()
+    `as_of` selects which daily snapshot to read. When None, the newest
+    date present in data/raw/<SEASON>/ is used (falls back to today's
+    date if the folder is empty).
+    """
+    if as_of is None:
+        as_of = resolve_latest_as_of()
+    print(f"Transforming raw team data for {SEASON} (as-of {as_of})")
+
+    teams = build_teams(as_of=as_of)
     # 6 regular endpoints + 2 shot_locations = 8
     endpoints_count = len(TEAM_FIELDS) + 2
     print(f"  merged {len(teams)} teams across {endpoints_count} endpoints")
 
     output = {
         "season": SEASON,
-        "updated": date.today().isoformat(),
+        "updated": as_of,
         "teams": teams,
     }
 
@@ -377,4 +416,13 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--as-of",
+        default=None,
+        metavar="YYYY-MM-DD",
+        help="Snapshot date to read from data/raw/<season>/. "
+             "Default: newest date found in that folder.",
+    )
+    args = parser.parse_args()
+    run(as_of=args.as_of)
