@@ -2,7 +2,7 @@
   "season": "2026-27",
   "team_id": 1610612744,
   "team_abbr": "GSW",
-  "generated_at": "2026-12-31T17:42:00Z",
+  "generated_at": "2027-01-01T07:42:34Z",
   "min_gp": 10,
   "players": [
     {
@@ -238,6 +238,35 @@
       }
     },
     {
+      "id": 203076,
+      "name": "Anthony Davis",
+      "pos": "F-C",
+      "gp": 26,
+      "mpg": 34.5,
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 6.12,
+          "pctile": 0.9629
+        },
+        "d_fga": {
+          "value": 14.92,
+          "pctile": 0.9777
+        },
+        "d_fg_pct": {
+          "value": 0.41,
+          "pctile": 0.1213
+        },
+        "normal_fg_pct": {
+          "value": 0.471,
+          "pctile": 0.7946
+        },
+        "pct_plusminus": {
+          "value": -0.061,
+          "pctile": 0.0891
+        }
+      }
+    },
+    {
       "id": 1630314,
       "name": "Brandon Williams",
       "pos": "G",
@@ -292,35 +321,6 @@
         "pct_plusminus": {
           "value": 0.061,
           "pctile": 0.8663
-        }
-      }
-    },
-    {
-      "id": 203110,
-      "name": "Draymond Green",
-      "pos": "F-C",
-      "gp": 24,
-      "mpg": 25.9,
-      "defense_tracking": {
-        "d_fgm": {
-          "value": 4.5,
-          "pctile": 0.698
-        },
-        "d_fga": {
-          "value": 10.67,
-          "pctile": 0.802
-        },
-        "d_fg_pct": {
-          "value": 0.422,
-          "pctile": 0.1757
-        },
-        "normal_fg_pct": {
-          "value": 0.482,
-          "pctile": 0.9059
-        },
-        "pct_plusminus": {
-          "value": -0.06,
-          "pctile": 0.0941
         }
       }
     },
