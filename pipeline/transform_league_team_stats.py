@@ -30,7 +30,7 @@ Downstream consumers:
 """
 
 import json
-from datetime import datetime, date
+from datetime import datetime, date, timezone
 from glob import glob
 from pathlib import Path
 
@@ -147,7 +147,7 @@ def transform() -> None:
 
     out = {
         "season": SEASON,
-        "generated_at": datetime.utcnow().isoformat(timespec="seconds"),
+        "generated_at": datetime.now(timezone.utc).replace(tzinfo=None).isoformat(timespec="seconds"),
         "teams": teams,
     }
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)

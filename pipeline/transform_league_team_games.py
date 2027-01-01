@@ -37,7 +37,7 @@ Output shape:
 
 import json
 from collections import defaultdict
-from datetime import datetime
+from datetime import datetime, timezone
 from glob import glob
 from pathlib import Path
 
@@ -103,7 +103,7 @@ def transform() -> None:
 
     out = {
         "season": SEASON,
-        "generated_at": datetime.utcnow().isoformat(timespec="seconds"),
+        "generated_at": datetime.now(timezone.utc).replace(tzinfo=None).isoformat(timespec="seconds"),
         "games_by_team": games_by_team,
     }
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)

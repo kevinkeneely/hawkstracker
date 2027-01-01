@@ -35,7 +35,7 @@ import argparse
 import json
 import sys
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 from nba_api.stats.endpoints import (
@@ -147,7 +147,7 @@ def phase_schedule(args) -> list[tuple[str, str]]:
 
         schedule = {
             "season": SEASON,
-            "generated_at": datetime.utcnow().isoformat() + "Z",
+            "generated_at": datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z",
             "schedules_by_team": schedules_by_team,
         }
         _safe_write_json(out_path, schedule)

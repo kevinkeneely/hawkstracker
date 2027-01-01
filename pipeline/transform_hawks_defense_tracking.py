@@ -31,7 +31,7 @@ read) and after transform.py (writes the hawksData file we enrich).
 
 import json
 from collections import defaultdict
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 from pipeline.config import SEASON, HAWKS_DATA_FILENAME
@@ -98,7 +98,7 @@ def write_per_team_files(all_players: list[dict], pool_by_field: dict) -> None:
             "defense_tracking": build_block(defense, pool_by_field),
         })
 
-    generated_at = datetime.utcnow().isoformat(timespec="seconds") + "Z"
+    generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     for team_id, players_list in by_team.items():
         # Sort by GP desc (established players first), then name
         players_list.sort(key=lambda p: (-(p.get("gp") or 0), p.get("name") or ""))

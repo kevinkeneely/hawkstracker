@@ -44,7 +44,7 @@ Nov 26: added per-season `seasons` array for the Career Comparison view.
 """
 
 import json
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 from pipeline.config import (
@@ -1049,7 +1049,7 @@ def write_per_player_files(raw_dir: Path, pools=None, adv_pools=None,
     current_pctile_lookup = current_pctile_lookup or {}
     current_hustle_lookup = current_hustle_lookup or {}
 
-    generated_at = datetime.utcnow().isoformat(timespec="seconds") + "Z"
+    generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     written = 0
     missing = 0
     for pid, name in roster:

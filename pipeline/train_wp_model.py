@@ -198,7 +198,7 @@ def main():
         "coef": [float(c) for c in model.coef_[0]],
         "val_log_loss": float(ll),
         "val_brier": float(br),
-        "generated_at_utc": __import__("datetime").datetime.utcnow().isoformat() + "Z",
+        "generated_at_utc": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).replace(tzinfo=None).isoformat() + "Z",
     }
     Path(args.out).write_text(json.dumps(out, indent=2))
     print(f"[wp] wrote {args.out}")
