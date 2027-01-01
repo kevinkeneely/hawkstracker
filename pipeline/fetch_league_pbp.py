@@ -31,6 +31,7 @@ Phase 1 of claude/pbp-pipeline-plan.md — see that doc for the full
 multi-session arc this fetcher opens up (per-quarter / lineup / clutch
 / event-sequence analytics on top of the raw events this stores).
 """
+import argparse
 import json
 import time
 from pathlib import Path
@@ -41,7 +42,8 @@ from pipeline.fetch import TIMEOUT, fetch_with_retries
 from pipeline.config import SEASON
 from pipeline.blob_storage import upload_json, list_blob_paths
 
-LEAGUE_SCHEDULE_PATH = Path(f"app/public/league_schedule-{SEASON}.json")
+# LEAGUE_SCHEDULE_PATH and the R2 prefix are now computed inside run()
+# from the --season argument (default: pipeline.config.SEASON).
 SLEEP_BETWEEN_CALLS = 1.0
 
 # The 30 real NBA team IDs (standard NBA.com encoding). Keys in the
@@ -91,19 +93,27 @@ def collect_played_games(schedule: dict) -> list[dict]:
     return out
 
 
-def run():
-    if not LEAGUE_SCHEDULE_PATH.exists():
+def run(season: str = SEASON, limit: int | None = None):
+    """Fetch PBP v3 for all played games in `season` and upload to R2.
+
+    Idempotent: bulk-lists existing blobs under pbp/<season>/ once and
+    skips games already present. `limit` caps how many NEW games are
+    fetched this run (useful for pre-flight smoke tests — does not count
+    skipped-already-uploaded games against the limit).
+    """
+    schedule_path = Path(f"app/public/league_schedule-{season}.json")
+    if not schedule_path.exists():
         raise FileNotFoundError(
-            f"{LEAGUE_SCHEDULE_PATH} missing - the league schedule fetch "
+            f"{schedule_path} missing - the league schedule fetch "
             f"must run first (fetch_schedule.py / transform_league_schedule.py)."
         )
-    schedule = json.loads(LEAGUE_SCHEDULE_PATH.read_text())
+    schedule = json.loads(schedule_path.read_text())
     played = collect_played_games(schedule)
-    print(f"[league-pbp] {len(played)} unique played games (30 real teams)")
+    print(f"[league-pbp] season={season}: {len(played)} unique played games (30 real teams)")
 
     # Bulk listing: one paginated query returns every existing blob under
     # the prefix, then set membership locally (no per-blob HEAD requests).
-    prefix = f"pbp/{SEASON}/"
+    prefix = f"pbp/{season}/"
     print(f"[league-pbp] listing existing blobs under {prefix} ...")
     existing = list_blob_paths(prefix)
     print(f"[league-pbp] {len(existing)} PBP files already uploaded")
@@ -118,6 +128,11 @@ def run():
         if path in existing:
             skipped += 1
             continue
+
+        if limit is not None and uploaded >= limit:
+            print(f"[league-pbp] --limit {limit} reached; stopping early "
+                  f"(skipped={skipped} already-uploaded, {len(played) - i + 1 - (uploaded if False else 0)} remaining to check)")
+            break
 
         print(f"[league-pbp] ({i}/{len(played)}) {gid}")
         try:
@@ -139,4 +154,20 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser(description="Fetch NBA PBP v3 for a season and upload to R2.")
+    parser.add_argument(
+        "--season",
+        default=SEASON,
+        metavar="YYYY-YY",
+        help=f"Season to fetch (default: {SEASON} from pipeline.config).",
+    )
+    parser.add_argument(
+        "--limit",
+        type=int,
+        default=None,
+        metavar="N",
+        help="Cap NEW uploads this run (does not count already-uploaded skips). "
+             "Useful for pre-flight: --limit 2 uploads at most 2 games.",
+    )
+    args = parser.parse_args()
+    run(season=args.season, limit=args.limit)
