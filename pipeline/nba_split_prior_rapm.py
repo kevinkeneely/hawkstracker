@@ -11,13 +11,15 @@ from sklearn.preprocessing import StandardScaler
 # Age removed per design principle (HIM is descriptive, not predictive — a 36-yo
 # who actually played at All-NBA level this season shouldn't get nudged down).
 O_FEATURE_COLS = [
-    "tsa_per_100", "ts_pct", "scoring_value_added",
+    "tsa_per_100", "scoring_value_added",
     "ast_pct", "tov_pct", "oreb_pct",
     "three_par", "ftr", "astd_fg_pct",
-    "at_rim_rate", "corner_3_rate", "midrange_rate",
-    "at_rim_pct", "corner_3_pct",
     "mpg",
-]  # 15 features
+]  # 9 features — Session 14 pruned 6 zero-weight features per
+   # Session 13 SPM coef diagnostic: ts_pct (−0.0010, subsumed by
+   # scoring_value_added), at_rim_rate / corner_3_rate / midrange_rate
+   # (0.0000 — multicollinear: rates sum to 1.0 with three_par),
+   # at_rim_pct / corner_3_pct (0.0000 — subsumed by ts_pct components).
 
 D_FEATURE_COLS = [
     "stl_pct", "blk_pct", "dreb_pct",
@@ -823,10 +825,13 @@ def fit_split_prior_rapm_multiyear(
 # Features that benefit from cross-season blending (rate-based stats that
 # measure a player's intrinsic skill — stabilizes injury-shortened seasons)
 _RATE_FEATURES_BLEND = [
-    "tsa_per_100", "ts_pct", "scoring_value_added", "ast_pct", "tov_pct",
+    "tsa_per_100", "scoring_value_added", "ast_pct", "tov_pct",
     "stl_pct", "blk_pct", "dreb_pct", "oreb_pct", "three_par", "ftr",
     "astd_fg_pct", "pf_per_100", "deflections_per_100",
     "disruption_per_100",  # Session 12 (Dec 31 2026)
+    # Session 14 (Dec 31 2026 PM): removed ts_pct (subsumed by
+    # scoring_value_added which already contains ts_pct's signal as
+    # scoring_value_added = tsa_per_100 * (ts_pct - lg_ts)).
 ]
 # Features that should NOT blend across seasons (context that changes
 # meaningfully year-to-year — use the most recent prior season only)
