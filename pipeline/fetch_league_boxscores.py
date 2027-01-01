@@ -205,8 +205,22 @@ def run():
                 uploaded += 1
                 time.sleep(SLEEP_BETWEEN_CALLS)
             except Exception as e:
-                print(f"[league-boxscores]   FAILED {label}: {e}")
-                failed += 1
+                # NBA.com returning empty/null for a not-yet-populated game
+                # crashes nba_api's parser with exactly this message. The
+                # existing LAG_AFFECTED_SUFFIXES + is_lag_affected_and_too_recent
+                # handles it proactively for -player-track and -defensive, but
+                # -hustle (and rarely other types on very-recent late-night
+                # games) can hit the same pattern without being in that list.
+                # Classify as deferred (will retry next cron) rather than
+                # failed so a single late West Coast game doesn't tag the
+                # whole daily-refresh commit as [partial]. Flagged Jan 1 2027
+                # AM cron — game 0022600483 hustle not yet populated.
+                if "'NoneType' object has no attribute 'get'" in str(e):
+                    print(f"[league-boxscores]   DEFERRED {label}: NBA data not yet populated (will retry next cron)")
+                    deferred += 1
+                else:
+                    print(f"[league-boxscores]   FAILED {label}: {e}")
+                    failed += 1
                 # keep going - one bad game-type should not stall the batch
 
     print(
