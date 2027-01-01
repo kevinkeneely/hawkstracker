@@ -93,6 +93,41 @@ def parse_sub(description: str):
 
 # ---- Roster lookup ----
 
+# Particles that commonly appear in the token before the surname core
+# (PBP spells "Tristan da Silva" as "da Silva", not "Silva"). Session 14
+# port from scripts/build_on_off_rim_share.py._build_name_to_pid_robust
+# which validated the fix on Session 12 ex#2 rim-share work.
+_LC_NAME_PARTICLES = frozenset({"da", "de", "del", "della", "di", "du",
+                                 "la", "le", "van", "von", "der", "den"})
+# Suffixes typically appended to the surname (PBP spells "Wendell Carter Jr."
+# as "Carter Jr.", not "Jr.").
+_NAME_SUFFIXES = frozenset({"jr.", "jr", "sr.", "sr", "ii", "iii", "iv", "v"})
+
+
+def _last_name_variants(full_name: str) -> list[str]:
+    """Return every plausible "last-name" string PBP might use for this player.
+
+    Handles multi-word last names that the old one-word split broke on:
+        "Dyson Daniels"           -> ["Daniels"]
+        "Tristan da Silva"        -> ["Silva", "da Silva"]
+        "Wendell Carter Jr."      -> ["Jr.", "Carter Jr."]
+        "Nikola Vucevic"          -> ["Vucevic"]
+    """
+    parts = _norm(full_name).split()
+    if not parts:
+        return []
+    variants = [parts[-1]]  # always include the raw last word (old behavior)
+    if len(parts) >= 2:
+        prev = parts[-2]
+        # Case A: previous token is a lowercase particle → include "particle last"
+        if prev.lower() in _LC_NAME_PARTICLES:
+            variants.append(f"{prev} {parts[-1]}")
+        # Case B: last token is a suffix → include "name suffix"
+        if parts[-1].lower() in _NAME_SUFFIXES:
+            variants.append(f"{prev} {parts[-1]}")
+    return variants
+
+
 def build_name_to_pid(roster: list) -> dict:
     """
     Build a lookup from PBP-style name (last name alone, or 'I. Lastname'
@@ -101,26 +136,45 @@ def build_name_to_pid(roster: list) -> dict:
     Both forms are indexed. Names are ASCII-normalized so accented
     roster names match the ASCII forms PBP uses.
 
-    Returns: {"Daniels": 1630700, "D. Daniels": 1630700, ...}
-    """
-    # Group by last name to detect duplicates.
-    by_last = {}
-    for p in roster:
-        last = _norm(p["name"].split()[-1])
-        by_last.setdefault(last, []).append(p)
+    Session 14 fix (Jan 1 2027): handles multi-word last names like
+    "da Silva" and "Carter Jr." via _last_name_variants. The old code
+    keyed on `name.split()[-1]` which mapped "Tristan da Silva" to
+    "Silva" and "Wendell Carter Jr." to "Jr." — both mismatches with
+    how PBP spells the name. Discovered in Session 12 ex#2 where sub
+    tracking dropped players whose PBP name included a particle or
+    suffix. Original local helper lived in
+    scripts/build_on_off_rim_share.py._build_name_to_pid_robust.
 
-    lookup = {}
-    for last, players in by_last.items():
-        if len(players) == 1:
-            p = players[0]
-            lookup[last] = p["player_id"]
-            initial = _norm(p["name"][0])
-            lookup[f"{initial}. {last}"] = p["player_id"]
-        else:
-            # Ambiguous: only resolve via initial + last
-            for p in players:
-                initial = _norm(p["name"][0])
-                lookup[f"{initial}. {last}"] = p["player_id"]
+    Returns: {"Daniels": 1630700, "D. Daniels": 1630700,
+              "da Silva": <pid>, "Carter Jr.": <pid>, ...}
+    """
+    lookup: dict[str, int] = {}
+    collisions: set[str] = set()
+
+    for p in roster:
+        pid = p["player_id"]
+        pname = p["name"]
+        initial = _norm(pname[0]) if pname else ""
+        for variant in _last_name_variants(pname):
+            # Bare variant
+            if variant in lookup and lookup[variant] != pid:
+                collisions.add(variant)
+            else:
+                lookup[variant] = pid
+            # Initial + variant
+            if initial:
+                i_variant = f"{initial}. {variant}"
+                if i_variant in lookup and lookup[i_variant] != pid:
+                    collisions.add(i_variant)
+                else:
+                    lookup[i_variant] = pid
+
+    # Remove ambiguous BARE variants (keep initial+variant forms for
+    # disambiguation — matches the upstream behavior for same-last-name
+    # teammates like "Jonathan Kuminga" vs "Trayce Jackson-Davis").
+    for v in collisions:
+        if v in lookup and not (len(v) >= 3 and v[1] == "." and v[2] == " "):
+            lookup.pop(v, None)
     return lookup
 
 
