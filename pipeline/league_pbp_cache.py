@@ -33,30 +33,36 @@ import requests
 from pipeline.blob_storage import R2_PUBLIC_URL_BASE
 from pipeline.config import SEASON
 
+# Default CACHE_DIR kept for back-compat (unused internally; some callers
+# import it). All API functions now accept an optional season=... kwarg.
 CACHE_DIR = Path("data/raw/league_pbp") / SEASON
 _SESSION = requests.Session()  # reuse TCP connection across calls
 
 
-def _blob_path(game_id: str) -> str:
+def _cache_dir(season: str) -> Path:
+    return Path("data/raw/league_pbp") / season
+
+
+def _blob_path(game_id: str, season: str = SEASON) -> str:
     """R2 key for this game's PBP. Mirrors fetch_league_pbp.py layout."""
-    return f"pbp/{SEASON}/{game_id}.json"
+    return f"pbp/{season}/{game_id}.json"
 
 
-def local_path(game_id: str) -> Path:
+def local_path(game_id: str, season: str = SEASON) -> Path:
     """Where this PBP lives (or will live) in our cache."""
-    return CACHE_DIR / f"{game_id}.json"
+    return _cache_dir(season) / f"{game_id}.json"
 
 
-def ensure_local(game_id: str) -> Path:
+def ensure_local(game_id: str, season: str = SEASON) -> Path:
     """Return a local Path to this PBP JSON, downloading from R2 if needed.
 
     Raises on download failure. Caller gets no silent cache miss.
     """
-    p = local_path(game_id)
+    p = local_path(game_id, season=season)
     if p.exists():
         return p
 
-    url = f"{R2_PUBLIC_URL_BASE}/{_blob_path(game_id)}"
+    url = f"{R2_PUBLIC_URL_BASE}/{_blob_path(game_id, season=season)}"
     resp = _SESSION.get(url, timeout=30)
     if resp.status_code != 200:
         raise RuntimeError(
@@ -74,6 +80,6 @@ def ensure_local(game_id: str) -> Path:
     return p
 
 
-def load(game_id: str) -> dict:
+def load(game_id: str, season: str = SEASON) -> dict:
     """Convenience: ensure_local + json.load. Most callers want this."""
-    return json.loads(ensure_local(game_id).read_text())
+    return json.loads(ensure_local(game_id, season=season).read_text())

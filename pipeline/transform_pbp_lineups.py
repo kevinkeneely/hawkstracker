@@ -54,6 +54,7 @@ Qualified flag: soft threshold (300s for general, 60s for clutch) so
 the frontend can filter without needing a pipeline rerun to change
 the display cutoff.
 """
+import argparse
 import json
 import re
 from datetime import datetime, timezone
@@ -106,12 +107,12 @@ def new_bucket():
     }
 
 
-def process_game(game_id, rosters, lineups_clutch):
+def process_game(game_id, rosters, lineups_clutch, season):
     """Walk one game's PBP, update lineups + lineups_clutch dicts in place.
     Both dicts are keyed {team_id: {lineup_id: bucket}}.
     Returns True on success, False on skip."""
     try:
-        pbp = league_pbp_cache.load(game_id)
+        pbp = league_pbp_cache.load(game_id, season=season)
         box = league_box_cache.load(game_id)
     except Exception as e:
         print(f"[lineups] {game_id} SKIPPED: {e}")
@@ -365,14 +366,19 @@ def finalize(lineups_raw, rosters, min_qualified_seconds):
     return out_teams
 
 
-def run():
-    if not LEAGUE_SCHEDULE_PATH.exists():
-        raise FileNotFoundError(f"{LEAGUE_SCHEDULE_PATH} missing")
-    if not ROSTERS_PATH.exists():
-        raise FileNotFoundError(f"{ROSTERS_PATH} missing")
+def run(season: str = SEASON):
+    # Session 14: per-call season override so --season can backfill 2024-25.
+    # Module-level paths above still default to config.SEASON for back-compat.
+    league_schedule_path = Path(f"app/public/league_schedule-{season}.json")
+    out_lineup_clutch = Path(f"app/public/lineup_clutch-{season}.json")
+    rosters_path = Path(f"app/public/team_rosters-{season}.json")
+    if not league_schedule_path.exists():
+        raise FileNotFoundError(f"{league_schedule_path} missing")
+    if not rosters_path.exists():
+        raise FileNotFoundError(f"{rosters_path} missing")
 
-    schedule = json.loads(LEAGUE_SCHEDULE_PATH.read_text())
-    rosters = json.loads(ROSTERS_PATH.read_text())
+    schedule = json.loads(league_schedule_path.read_text())
+    rosters = json.loads(rosters_path.read_text())
     game_ids = [g["game_id"] for g in collect_played_games(schedule)]
     print(f"[lineups] {len(game_ids)} games to process")
 
@@ -385,7 +391,7 @@ def run():
     for i, gid in enumerate(game_ids, 1):
         if i % 50 == 0:
             print(f"[lineups] ({i}/{len(game_ids)})")
-        if process_game(gid, rosters, lineups_clutch):
+        if process_game(gid, rosters, lineups_clutch, season):
             processed += 1
         else:
             skipped += 1
@@ -394,18 +400,26 @@ def run():
     total_lineups = sum(len(v) for v in finalized.values())
     qualified = sum(sum(1 for e in v if e["qualified"]) for v in finalized.values())
     output = {
-        "season": SEASON,
+        "season": season,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "games_processed": processed,
         "games_skipped": skipped,
         "qualified_min_seconds": MIN_CLUTCH_QUALIFIED_SECONDS,
         "teams": finalized,
     }
-    OUT_LINEUP_CLUTCH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_LINEUP_CLUTCH.write_text(json.dumps(output, indent=2))
-    print(f"[lineups] wrote {OUT_LINEUP_CLUTCH} — "
+    out_lineup_clutch.parent.mkdir(parents=True, exist_ok=True)
+    out_lineup_clutch.write_text(json.dumps(output, indent=2))
+    print(f"[lineups] wrote {out_lineup_clutch} — "
           f"{total_lineups} lineups ({qualified} qualified)")
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser(description="Transform PBP for a season.")
+    parser.add_argument(
+        "--season",
+        default=SEASON,
+        metavar="YYYY-YY",
+        help=f"Season to transform (default: {SEASON} from pipeline.config).",
+    )
+    args = parser.parse_args()
+    run(season=args.season)

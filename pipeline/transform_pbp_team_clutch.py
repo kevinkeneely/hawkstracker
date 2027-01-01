@@ -39,6 +39,7 @@ frontend widget. Would need a parallel per-stat distribution in the
 output, OR frontend computes pctiles across the 30 teams at render time.
 Not blocking for v1.
 """
+import argparse
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -78,11 +79,11 @@ def new_team_bucket():
     }
 
 
-def process_game(game_id, teams):
+def process_game(game_id, teams, season):
     """Walk one game's PBP, update team buckets in place for both teams.
     Returns True on success, False on skip."""
     try:
-        pbp = league_pbp_cache.load(game_id)
+        pbp = league_pbp_cache.load(game_id, season=season)
         box = league_box_cache.load(game_id)
     except Exception as e:
         print(f"[team-clutch] {game_id} SKIPPED: {e}")
@@ -313,11 +314,15 @@ def finalize(teams, rosters):
     return out
 
 
-def run():
-    if not LEAGUE_SCHEDULE_PATH.exists():
-        raise FileNotFoundError(f"{LEAGUE_SCHEDULE_PATH} missing")
+def run(season: str = SEASON):
+    # Session 14: per-call season override so --season can backfill 2024-25.
+    # Module-level paths above still default to config.SEASON for back-compat.
+    league_schedule_path = Path(f"app/public/league_schedule-{season}.json")
+    out_path = Path(f"app/public/team_clutch-{season}.json")
+    if not league_schedule_path.exists():
+        raise FileNotFoundError(f"{league_schedule_path} missing")
 
-    schedule = json.loads(LEAGUE_SCHEDULE_PATH.read_text())
+    schedule = json.loads(league_schedule_path.read_text())
     game_ids = [g["game_id"] for g in collect_played_games(schedule)]
     print(f"[team-clutch] {len(game_ids)} games to process")
 
@@ -327,24 +332,32 @@ def run():
     for i, gid in enumerate(game_ids, 1):
         if i % 100 == 0:
             print(f"[team-clutch] ({i}/{len(game_ids)})")
-        if process_game(gid, teams):
+        if process_game(gid, teams, season):
             processed += 1
         else:
             skipped += 1
 
     finalized = finalize(teams, None)
     output = {
-        "season": SEASON,
+        "season": season,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "games_processed": processed,
         "games_skipped": skipped,
         "definition": "NBA standard: last 5:00 of Q4/OT, |margin| <= 5",
         "teams": finalized,
     }
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text(json.dumps(output, indent=2))
-    print(f"[team-clutch] wrote {OUT_PATH} — {len(finalized)} teams")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(output, indent=2))
+    print(f"[team-clutch] wrote {out_path} — {len(finalized)} teams")
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser(description="Transform PBP for a season.")
+    parser.add_argument(
+        "--season",
+        default=SEASON,
+        metavar="YYYY-YY",
+        help=f"Season to transform (default: {SEASON} from pipeline.config).",
+    )
+    args = parser.parse_args()
+    run(season=args.season)
