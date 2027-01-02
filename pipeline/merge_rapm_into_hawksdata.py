@@ -71,9 +71,20 @@ hawks_data = load(HAWKS_PATH)
 
 # --- 1. Current-snapshot RAPM (1yr + 3yr) ---------------------------------
 rapm_1yr = load(RAPM_1YR_CURRENT)
-rapm_3yr = load(RAPM_3YR_CURRENT)
+# Jan 2 2027: 3yr is optional — engelmann_rapm-3yr-<season>.json only
+# exists for seasons where a 3-year window has been built. Older
+# historical seasons (e.g. 2024-25) have the 1yr file but no 3yr file;
+# the frontend RapmTab already handles null 3yr gracefully (Hawks path
+# uses the same pattern the NonHawksRapmView uses at PlayerStatsPage.jsx
+# line 237). Skip the 3yr part of the merge when the file is missing.
+if RAPM_3YR_CURRENT.exists():
+    rapm_3yr = load(RAPM_3YR_CURRENT)
+    idx_3 = {p["player_id"]: p for p in rapm_3yr["players"]}
+else:
+    rapm_3yr = None
+    idx_3 = {}
+    print(f"[merge-rapm] 3yr file not found ({RAPM_3YR_CURRENT.name}); attaching 1yr only")
 idx_1 = {p["player_id"]: p for p in rapm_1yr["players"]}
-idx_3 = {p["player_id"]: p for p in rapm_3yr["players"]}
 
 attached_current = 0
 for player in hawks_data["players"]:
@@ -122,7 +133,7 @@ hawks_data["rapm_meta"] = {
     "snapshot_end": "2026-11-15",
     "windows":      {
         "1yr": {"seasons": [SEASON],                                                 "n_players": rapm_1yr["n_players"], "n_poss": rapm_1yr["n_possessions"]},
-        "3yr": {"seasons": [_prior_season(SEASON, 2), _prior_season(SEASON, 1), SEASON], "n_players": rapm_3yr["n_players"], "n_poss": rapm_3yr["n_possessions"]},
+        **({"3yr": {"seasons": [_prior_season(SEASON, 2), _prior_season(SEASON, 1), SEASON], "n_players": rapm_3yr["n_players"], "n_poss": rapm_3yr["n_possessions"]}} if rapm_3yr else {}),
     },
     "history_seasons": seasons_sorted_desc,
 }
