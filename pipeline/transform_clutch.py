@@ -16,6 +16,7 @@ Must run AFTER transform.py (writes hawksData.json) and
 fetch_league_clutch.py.
 """
 
+import argparse
 import json
 from pathlib import Path
 
@@ -68,21 +69,22 @@ ADV_FIELDS = {
 }
 
 
-def latest_file(pattern: str) -> Path | None:
-    files = sorted(RAW_DIR.glob(pattern))
+def latest_file(pattern: str, season: str = SEASON) -> Path | None:
+    raw_dir = Path("data/raw") / season
+    files = sorted(raw_dir.glob(pattern))
     return files[-1] if files else None
 
 
-def load_rows(pattern: str) -> list[dict]:
+def load_rows(pattern: str, season: str = SEASON) -> list[dict]:
     """Load latest raw clutch file matching pattern, return rows as dicts."""
-    f = latest_file(pattern)
+    f = latest_file(pattern, season=season)
     if f is None:
         raise FileNotFoundError(
             f"No {pattern} in data/raw — run fetch_league_clutch.py first"
         )
     data = json.loads(f.read_text())
     # Nov 20 (#12 hardening): catch stale raw file before enriching hawksData.
-    assert_raw_season_matches(data, str(f))
+    assert_raw_season_matches(data, str(f), expected_season=season)
     rs = data["resultSets"][0]
     headers = rs["headers"]
     return [dict(zip(headers, row)) for row in rs["rowSet"]]
@@ -109,23 +111,28 @@ def compute_percentile(value, pool: list, invert: bool = False) -> float | None:
     return round(rank / len(valid), 4)
 
 
-def run():
+def run(season: str = SEASON):
+    # Session 14 (Jan 2 2027): season-aware so historical backfills can run.
+    # Module-level RAW_DIR / HAWKS_DATA kept for back-compat (defaults still
+    # resolve to config.SEASON at import time).
+    raw_dir = Path("data/raw") / season
+    hawks_data_path = Path("app/public") / f"hawksData-{season}.json"
     # Base file matches league_clutch_<date>.json but NOT league_clutch_adv_<date>.json.
     # The adv glob is more specific, so we filter base manually to avoid overlap.
     base_rows = [
-        r for r in load_rows("league_clutch_*.json")
+        r for r in load_rows("league_clutch_*.json", season=season)
     ]
     # Re-glob narrowly: pick latest base-only file (filename does NOT contain "_adv_")
     base_file = sorted(
-        f for f in RAW_DIR.glob("league_clutch_*.json")
+        f for f in raw_dir.glob("league_clutch_*.json")
         if "_adv_" not in f.name
     )[-1]
     base_data = json.loads(base_file.read_text())
-    assert_raw_season_matches(base_data, str(base_file))  # Nov 20 (#12 hardening)
+    assert_raw_season_matches(base_data, str(base_file), expected_season=season)  # Nov 20 (#12 hardening)
     base_rs = base_data["resultSets"][0]
     base_rows = [dict(zip(base_rs["headers"], row)) for row in base_rs["rowSet"]]
 
-    adv_rows = load_rows("league_clutch_adv_*.json")
+    adv_rows = load_rows("league_clutch_adv_*.json", season=season)
     print(f"[clutch] loaded base={len(base_rows)} players, advanced={len(adv_rows)} players")
 
     # Qualifying pools: each file gates on its own GP column
@@ -145,7 +152,7 @@ def run():
     adv_by_pid = {r["PLAYER_ID"]: r for r in adv_rows}
 
     # Load hawksData.json, add clutch to each Hawks player
-    hawks = json.loads(HAWKS_DATA.read_text())
+    hawks = json.loads(hawks_data_path.read_text())
     players = hawks.get("players", [])
 
     updated = 0
@@ -168,7 +175,7 @@ def run():
         player["clutch"] = clutch
         updated += 1
 
-    HAWKS_DATA.write_text(json.dumps(hawks, indent=2))
+    hawks_data_path.write_text(json.dumps(hawks, indent=2))
     print(
         f"[clutch] updated {updated} Hawks players "
         f"({missing} missing — no clutch time this season)"
@@ -176,4 +183,12 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser(description="Compute clutch stats for a season and merge into hawksData.")
+    parser.add_argument(
+        "--season",
+        default=SEASON,
+        metavar="YYYY-YY",
+        help=f"Season to transform (default: {SEASON} from pipeline.config).",
+    )
+    args = parser.parse_args()
+    run(season=args.season)

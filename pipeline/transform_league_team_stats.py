@@ -29,6 +29,7 @@ Downstream consumers:
   - C1 Rolling power rating (season baselines)
 """
 
+import argparse
 import json
 from datetime import datetime, date, timezone
 from glob import glob
@@ -58,26 +59,27 @@ TRICODE_BY_NAME = {
 }
 
 
-def _latest(pattern: str) -> Path:
-    files = sorted(glob(str(RAW_DIR / pattern)))
+def _latest(pattern: str, season: str = SEASON) -> Path:
+    raw_dir = Path("data/raw") / season
+    files = sorted(glob(str(raw_dir / pattern)))
     if not files:
-        raise FileNotFoundError(f"No file matching {pattern} in {RAW_DIR}")
+        raise FileNotFoundError(f"No file matching {pattern} in {raw_dir}")
     return Path(files[-1])
 
 
-def transform() -> None:
+def transform(season: str = SEASON) -> None:
     # The Advanced measure type has everything EXCEPT FTA_RATE; the Four
     # Factors measure gives us FTA_RATE (and the opponent's, which we don't
     # keep yet). Join by TEAM_ID to produce one merged row per team.
-    src_adv = _latest("league_team_stats_*.json")
-    src_ff  = _latest("league_team_four_factors_*.json")
+    src_adv = _latest("league_team_stats_*.json", season=season)
+    src_ff  = _latest("league_team_four_factors_*.json", season=season)
     print(f"[league-team-stats] reading {src_adv}")
     print(f"[league-team-stats] reading {src_ff}")
     raw = json.loads(src_adv.read_text())
     raw_ff = json.loads(src_ff.read_text())
     # Nov 20 (#12 hardening): confirm both raw files are from the current season.
-    assert_raw_season_matches(raw,    str(src_adv))
-    assert_raw_season_matches(raw_ff, str(src_ff))
+    assert_raw_season_matches(raw,    str(src_adv), expected_season=season)
+    assert_raw_season_matches(raw_ff, str(src_ff), expected_season=season)
 
     rs = raw["resultSets"][0]
     headers = rs["headers"]
@@ -95,10 +97,10 @@ def transform() -> None:
     # These are "what the team allows per 100 possessions": high OPP_PTS =
     # bad defense = projections boost our player's scoring against them.
     # Used by lib/playerProjections.js for per-stat opponent adjustments.
-    src_opp = _latest("league_team_opponent_*.json")
+    src_opp = _latest("league_team_opponent_*.json", season=season)
     print(f"[league-team-stats] reading {src_opp}")
     opp_raw = json.loads(src_opp.read_text())
-    assert_raw_season_matches(opp_raw, str(src_opp))  # Nov 20 (#12 hardening)
+    assert_raw_season_matches(opp_raw, str(src_opp), expected_season=season)  # Nov 20 (#12 hardening)
     opp_rs = opp_raw["resultSets"][0]
     opp_col = {h: i for i, h in enumerate(opp_rs["headers"])}
     opp_cols_to_keep = [
@@ -146,13 +148,14 @@ def transform() -> None:
         })
 
     out = {
-        "season": SEASON,
+        "season": season,
         "generated_at": datetime.now(timezone.utc).replace(tzinfo=None).isoformat(timespec="seconds"),
         "teams": teams,
     }
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text(json.dumps(out, separators=(",", ":")))
-    print(f"[league-team-stats] wrote {OUT_PATH} — {len(teams)} teams")
+    out_path = Path("app/public") / f"league_team_stats-{season}.json"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(out, separators=(",", ":")))
+    print(f"[league-team-stats] wrote {out_path} — {len(teams)} teams")
 
     # Point-in-time history snapshot. One dated file per daily cron run so
     # the backtest can reconstruct opponent defensive context for games
@@ -161,11 +164,19 @@ def transform() -> None:
     # kept forever — each is ~10 KB and the season has ~180 game days,
     # so the folder stays under ~2 MB per season.
     today_iso = date.today().isoformat()
-    history_path = Path("app/public") / f"league_team_stats_history/{SEASON}/{today_iso}.json"
+    history_path = Path("app/public") / f"league_team_stats_history/{season}/{today_iso}.json"
     history_path.parent.mkdir(parents=True, exist_ok=True)
     history_path.write_text(json.dumps(out, separators=(",", ":")))
     print(f"[league-team-stats] wrote snapshot {history_path}")
 
 
 if __name__ == "__main__":
-    transform()
+    parser = argparse.ArgumentParser(description="Transform league team stats for a season.")
+    parser.add_argument(
+        "--season",
+        default=SEASON,
+        metavar="YYYY-YY",
+        help=f"Season to transform (default: {SEASON} from pipeline.config).",
+    )
+    args = parser.parse_args()
+    transform(season=args.season)
