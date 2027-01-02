@@ -476,6 +476,54 @@ def main():
     today = date.today()
     for season in seasons:
         out = build_for_season(season, today)
+
+        # Session 15 (Jan 2 2027): sanity gate before writing.
+        # build_player_games depends on traditional box scores via
+        # league_box_cache.ensure_local, which silently falls back to
+        # {} in extract_playerstats_per_game/extract_teamstats_per_game
+        # if the R2 download 404s. That failure mode was only discovered
+        # by luck during the 2024-25 parity pass, so lock it out here.
+        rows = out.get("rows", [])
+        games_total = out.get("coverage", {}).get("games_total") or 0
+        if games_total > 0:
+            rows_per_game = len(rows) / games_total
+            mp_vals = [r.get("mp") or 0 for r in rows]
+            dreb_vals = [r.get("dreb") or 0 for r in rows]
+            mean_mp   = sum(mp_vals)   / len(mp_vals)   if mp_vals   else 0
+            mean_dreb = sum(dreb_vals) / len(dreb_vals) if dreb_vals else 0
+
+            # Thresholds: a healthy season averages ~19.5 rows/game, ~23 mp,
+            # ~3.5 dreb. Floors picked well below that so only silent-empty
+            # fallbacks trip — not normal variance (short-rotation games,
+            # mid-season small samples).
+            MIN_ROWS_PER_GAME = 15.0
+            MIN_MEAN_MP       = 10.0
+            MIN_MEAN_DREB     = 1.0
+            problems = []
+            if rows_per_game < MIN_ROWS_PER_GAME:
+                problems.append(
+                    f"rows/game = {rows_per_game:.1f} < {MIN_ROWS_PER_GAME} "
+                    f"(have {len(rows):,} rows across {games_total:,} games)"
+                )
+            if mean_mp < MIN_MEAN_MP:
+                problems.append(f"mean mp = {mean_mp:.2f} < {MIN_MEAN_MP} "
+                                f"(likely missing traditional box scores)")
+            if mean_dreb < MIN_MEAN_DREB:
+                problems.append(f"mean dreb = {mean_dreb:.2f} < {MIN_MEAN_DREB} "
+                                f"(likely missing traditional box scores)")
+            if problems:
+                raise RuntimeError(
+                    f"[player-games] SANITY CHECK FAILED for {season}:\n  - "
+                    + "\n  - ".join(problems)
+                    + "\nNOT writing output. Likely cause: R2 is missing "
+                      f"traditional box scores for {season}. Run "
+                      f"`python -m pipeline.fetch_league_boxscores --season {season} "
+                      f"--types traditional` before retrying."
+                )
+            print(f"[player-games] sanity check OK: {len(rows):,} rows "
+                  f"({rows_per_game:.1f}/game), mean mp={mean_mp:.1f}, "
+                  f"mean dreb={mean_dreb:.2f}")
+
         path = APP_PUBLIC / f"player_games-{season}.json"
         path.write_text(json.dumps(out))
         kb = path.stat().st_size // 1024
