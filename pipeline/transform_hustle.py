@@ -11,6 +11,7 @@ Writes:
 Must run AFTER transform.py (writes hawksData.json) and fetch_hustle.py.
 """
 
+import argparse
 import json
 from collections import defaultdict
 from datetime import datetime, timezone
@@ -40,14 +41,15 @@ HUSTLE_FIELDS = {
 }
 
 
-def latest_file(pattern: str) -> Path | None:
-    files = sorted(RAW_DIR.glob(pattern))
+def latest_file(pattern: str, season: str = SEASON) -> Path | None:
+    raw_dir = Path("data/raw") / season
+    files = sorted(raw_dir.glob(pattern))
     return files[-1] if files else None
 
 
-def load_rows() -> tuple[list[dict], list[str]]:
+def load_rows(season: str = SEASON) -> tuple[list[dict], list[str]]:
     """Load latest league hustle file. Return (rows as dicts, headers)."""
-    hustle_file = latest_file("league_hustle_*.json")
+    hustle_file = latest_file("league_hustle_*.json", season=season)
     if hustle_file is None:
         raise FileNotFoundError("No league_hustle_*.json in data/raw — run fetch_hustle.py first")
     data = json.loads(hustle_file.read_text())
@@ -86,7 +88,7 @@ def build_hustle_block(row: dict, pool_by_stat: dict) -> dict:
     return block
 
 
-def write_per_team_files(rows: list[dict], gp_key: str, pool_by_stat: dict) -> None:
+def write_per_team_files(rows: list[dict], gp_key: str, pool_by_stat: dict, season: str = SEASON) -> None:
     """Group all league players by team and write one file per team.
 
     Phase 1 of the league-wide pivot (Dec 2 2026). These files back the
@@ -137,9 +139,9 @@ def write_per_team_files(rows: list[dict], gp_key: str, pool_by_stat: dict) -> N
     for team_id, players_list in by_team.items():
         # Sort by games played desc (most established first), then name
         players_list.sort(key=lambda p: (-(p.get("gp") or 0), p.get("name") or ""))
-        out_path = PER_TEAM_DIR / f"{team_id}-{SEASON}.json"
+        out_path = PER_TEAM_DIR / f"{team_id}-{season}.json"
         out_path.write_text(json.dumps({
-            "season": SEASON,
+            "season": season,
             "team_id": team_id,
             "team_abbr": team_abbr_by_id.get(team_id),
             "generated_at": generated_at,
@@ -151,8 +153,9 @@ def write_per_team_files(rows: list[dict], gp_key: str, pool_by_stat: dict) -> N
     print(f"[hustle] wrote {len(by_team)} per-team files ({total_players} players) to {PER_TEAM_DIR}")
 
 
-def run():
-    rows, headers = load_rows()
+def run(season: str = SEASON):
+    hawks_data_path = Path("app/public") / f"hawksData-{season}.json"
+    rows, headers = load_rows(season=season)
     print(f"[hustle] loaded {len(rows)} players from latest league hustle file")
 
     # NBA endpoints use G or GP depending on which one — detect which
@@ -172,7 +175,7 @@ def run():
     by_pid = {r["PLAYER_ID"]: r for r in rows}
 
     # ---- Hawks merge (unchanged behavior, still writes hawksData.json) ----
-    hawks = json.loads(HAWKS_DATA.read_text())
+    hawks = json.loads(hawks_data_path.read_text())
     players = hawks.get("players", [])
 
     updated = 0
@@ -217,12 +220,20 @@ def run():
 
         updated += 1
 
-    HAWKS_DATA.write_text(json.dumps(hawks, indent=2))
+    hawks_data_path.write_text(json.dumps(hawks, indent=2))
     print(f"[hustle] updated {updated} Hawks players ({missing} missing from league file)")
 
     # ---- Phase 1 (Dec 2 2026): write per-team files for all 30 teams ----
-    write_per_team_files(rows, gp_key, pool_by_stat)
+    write_per_team_files(rows, gp_key, pool_by_stat, season=season)
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser(description="Transform hustle stats for a season.")
+    parser.add_argument(
+        "--season",
+        default=SEASON,
+        metavar="YYYY-YY",
+        help=f"Season to transform (default: {SEASON} from pipeline.config).",
+    )
+    args = parser.parse_args()
+    run(season=args.season)
