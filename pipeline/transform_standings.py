@@ -8,7 +8,7 @@ from pathlib import Path
 from nba_api.stats.static import teams
 
 RAW_DIR = Path("data/raw")
-from pipeline.config import STANDINGS_FILENAME, assert_raw_season_matches
+from pipeline.config import SEASON, STANDINGS_FILENAME, assert_raw_season_matches
 OUT_DATA = Path("data") / STANDINGS_FILENAME
 OUT_PUBLIC = Path("app/public") / STANDINGS_FILENAME
 
@@ -35,7 +35,7 @@ def build_abbr_lookup():
     return {t["id"]: t["abbreviation"] for t in teams.get_teams()}
 
 
-def transform_standings():
+def transform_standings(season: str = SEASON):
     today = date.today().isoformat()
     raw_path = RAW_DIR / f"standings_{today}.json"
 
@@ -45,7 +45,7 @@ def transform_standings():
         raw = json.load(f)
     # Nov 20 (#12 hardening): refuse to continue if the raw file is from
     # the wrong season. See pipeline/config.py:assert_raw_season_matches.
-    assert_raw_season_matches(raw, str(raw_path))
+    assert_raw_season_matches(raw, str(raw_path), expected_season=season)
 
     result_set = raw["resultSets"][0]
     headers = result_set["headers"]

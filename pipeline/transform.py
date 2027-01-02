@@ -232,7 +232,7 @@ def load_raw(endpoint_name, season=SEASON, as_of=None):
         raw = json.load(f)
     # Nov 20 (#12 hardening): refuse to continue if the raw file is from
     # the wrong season. See pipeline/config.py:assert_raw_season_matches.
-    assert_raw_season_matches(raw, path)
+    assert_raw_season_matches(raw, path, expected_season=season)
     return raw
 
 
