@@ -32,6 +32,7 @@ Must run AFTER transform.py (writes hawksData.json) and after fetch.py
 (writes the league_base, team_base, team_opponent raw files).
 """
 
+import argparse
 import json
 from pathlib import Path
 
@@ -46,15 +47,16 @@ RAW_DIR = Path("data/raw") / SEASON
 MIN_PLAYED_THRESHOLD = 200
 
 
-def latest_file(pattern: str) -> Path:
-    files = sorted(RAW_DIR.glob(pattern))
+def latest_file(pattern: str, season: str = SEASON) -> Path:
+    raw_dir = Path("data/raw") / season
+    files = sorted(raw_dir.glob(pattern))
     if not files:
-        raise FileNotFoundError(f"No {pattern} in {RAW_DIR} — run fetch.py first")
+        raise FileNotFoundError(f"No {pattern} in {raw_dir} — run fetch.py first")
     return files[-1]
 
 
-def load_rows(pattern: str) -> list[dict]:
-    data = json.loads(latest_file(pattern).read_text())
+def load_rows(pattern: str, season: str = SEASON) -> list[dict]:
+    data = json.loads(latest_file(pattern, season=season).read_text())
     rs = data["resultSets"][0]
     return [dict(zip(rs["headers"], row)) for row in rs["rowSet"]]
 
@@ -118,7 +120,7 @@ def compute_percentile(value, pool: list) -> float | None:
     return below / len(valid)
 
 
-def build_league_stl_blk_rates(verbose: bool = False):
+def build_league_stl_blk_rates(verbose: bool = False, season: str = SEASON):
     """Compute STL%/BLK% for every league player and return the qualified pools.
 
     Returns (rates_by_pid, stl_pool, blk_pool):
@@ -132,9 +134,9 @@ def build_league_stl_blk_rates(verbose: bool = False):
     player-stats transform can share the exact same rate values and pool
     with the Hawks path rather than duplicating the formula.
     """
-    league   = load_rows("league_base_*.json")
-    tm_base  = load_rows("team_base_*.json")
-    tm_opp   = load_rows("team_opponent_*.json")
+    league   = load_rows("league_base_*.json", season=season)
+    tm_base  = load_rows("team_base_*.json", season=season)
+    tm_opp   = load_rows("team_opponent_*.json", season=season)
     if verbose:
         print(f"[def_rates] loaded {len(league)} league players, "
               f"{len(tm_base)} team_base, {len(tm_opp)} team_opponent rows")
@@ -159,10 +161,12 @@ def build_league_stl_blk_rates(verbose: bool = False):
     return rates_by_pid, stl_pool, blk_pool
 
 
-def run():
-    rates_by_pid, stl_pool, blk_pool = build_league_stl_blk_rates(verbose=True)
+def run(season: str = SEASON):
+    hawks_data_path = Path("app/public") / f"hawksData-{season}.json"
+    leaderboards_path = Path("app/public") / f"league_leaderboards-{season}.json"
+    rates_by_pid, stl_pool, blk_pool = build_league_stl_blk_rates(verbose=True, season=season)
 
-    hawks = json.loads(HAWKS_DATA.read_text())
+    hawks = json.loads(hawks_data_path.read_text())
     updated = 0
     for player in hawks.get("players", []):
         stl_pct, blk_pct = rates_by_pid.get(player["id"], (None, None))
@@ -183,7 +187,7 @@ def run():
     medians["stl_pct"] = _median(stl_pool)
     medians["blk_pct"] = _median(blk_pool)
 
-    HAWKS_DATA.write_text(json.dumps(hawks, indent=2))
+    hawks_data_path.write_text(json.dumps(hawks, indent=2))
     # Store is 0-1 decimal; multiply by 100 for the human-readable log line.
     def _fmt(v): return f"{v*100:.2f}" if v is not None else "n/a"
     print(f"[def_rates] wrote stl_pct/blk_pct onto {updated} Hawks players "
@@ -194,12 +198,12 @@ def run():
     # on these three advanced percentages (the Hawks already have them from
     # the loop above). reb_pct comes straight from NBA.com's league_advanced
     # REB_PCT column; stl_pct and blk_pct are the values we just computed.
-    if not LEADERBOARDS.exists():
-        print(f"[def_rates] skipped league leaderboards update — {LEADERBOARDS} missing")
+    if not leaderboards_path.exists():
+        print(f"[def_rates] skipped league leaderboards update — {leaderboards_path} missing")
         return
-    advanced = load_rows("league_advanced_*.json")
+    advanced = load_rows("league_advanced_*.json", season=season)
     reb_pct_by_pid = {r["PLAYER_ID"]: r.get("REB_PCT") for r in advanced}
-    lb = json.loads(LEADERBOARDS.read_text())
+    lb = json.loads(leaderboards_path.read_text())
     lb_updated = 0
     for lp in lb.get("players", []):
         pid = lp["id"]
@@ -209,10 +213,18 @@ def run():
         defense["blk_pct"] = blk_pct
         defense["reb_pct"] = reb_pct_by_pid.get(pid)
         lb_updated += 1
-    LEADERBOARDS.write_text(json.dumps(lb, indent=2))
+    leaderboards_path.write_text(json.dumps(lb, indent=2))
     print(f"[def_rates] wrote stl_pct/blk_pct/reb_pct onto {lb_updated} "
           f"league leaderboards players")
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser(description="Compute defensive rate stats for a season.")
+    parser.add_argument(
+        "--season",
+        default=SEASON,
+        metavar="YYYY-YY",
+        help=f"Season to transform (default: {SEASON} from pipeline.config).",
+    )
+    args = parser.parse_args()
+    run(season=args.season)
