@@ -12,6 +12,7 @@ Writes:
                         .per (NBA.com's Player Impact Estimate)
 """
 
+import argparse
 import json
 import glob
 from pathlib import Path
@@ -19,8 +20,8 @@ from pathlib import Path
 from pipeline.config import SEASON, RAW_DATA_DIR, HAWKS_DATA_FILENAME
 
 
-def _latest(pattern):
-    files = sorted(glob.glob(f"{RAW_DATA_DIR}/{SEASON}/{pattern}"))
+def _latest(pattern, season=SEASON):
+    files = sorted(glob.glob(f"{RAW_DATA_DIR}/{season}/{pattern}"))
     return files[-1] if files else None
 
 
@@ -192,18 +193,18 @@ def compute_per(players_headers, players_rows, teams_base_headers, teams_base_ro
     return {pid: {"per": per_by_pid[pid], "per_pctile": pctile(per_by_pid[pid])} for pid in per_by_pid}
 
 
-def run():
-    raw_dir = Path(RAW_DATA_DIR) / SEASON
+def run(season: str = SEASON):
+    raw_dir = Path(RAW_DATA_DIR) / season
 
-    pb_path = _latest("league_base_*.json")
-    tb_path = _latest("team_base_*.json")
+    pb_path = _latest("league_base_*.json", season=season)
+    tb_path = _latest("team_base_*.json", season=season)
     # Dec 22, 2026: glob narrowed from "team_advanced_*.json" to match
     # dated league-wide files only. The broader pattern was picking up
     # per-team-PLAYER advanced splits files
     # (team_advanced_splits_<team_id>_<date>.json) introduced by #46,
     # which have a different resultSet schema and caused compute_per to
     # silently return 0 entries. See followups note on #46.
-    ta_path = _latest("team_advanced_2[0-9][0-9][0-9]-*.json")
+    ta_path = _latest("team_advanced_2[0-9][0-9][0-9]-*.json", season=season)
     if not all([pb_path, tb_path, ta_path]):
         print("[per] missing one of league_base/team_base/team_advanced — skipping")
         return
@@ -216,7 +217,7 @@ def run():
     print(f"[per] computed PER for {len(per_by_pid)} players")
 
     # Merge onto Hawks players in hawksData
-    data_path = Path("app/public") / HAWKS_DATA_FILENAME
+    data_path = Path("app/public") / f"hawksData-{season}.json"
     with open(data_path) as f:
         hawks = json.load(f)
 
@@ -237,7 +238,7 @@ def run():
     print(f"[per] enriched {enriched} Hawks players in {data_path}")
 
     # Also stamp onto league leaderboards (so leaderboard pages can rank by PER)
-    lb_path = Path("app/public") / f"league_leaderboards-{SEASON}.json"
+    lb_path = Path("app/public") / f"league_leaderboards-{season}.json"
     if lb_path.exists():
         with open(lb_path) as f:
             lb = json.load(f)
@@ -256,4 +257,12 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser(description="Compute PER for a season and merge into hawksData + league leaderboards.")
+    parser.add_argument(
+        "--season",
+        default=SEASON,
+        metavar="YYYY-YY",
+        help=f"Season to transform (default: {SEASON} from pipeline.config).",
+    )
+    args = parser.parse_args()
+    run(season=args.season)
