@@ -22,6 +22,7 @@ Must run AFTER transform_tracking_playmaking.py (writes the league file
 we read) and after transform.py (writes the hawksData file we enrich).
 """
 
+import argparse
 import json
 from collections import defaultdict
 from datetime import datetime, timezone
@@ -76,7 +77,7 @@ def build_block(league_player: dict, pool_by_field: dict) -> dict:
     return block
 
 
-def write_per_team_files(all_players: list[dict], pool_by_field: dict) -> None:
+def write_per_team_files(all_players: list[dict], pool_by_field: dict, season: str = SEASON) -> None:
     """Group all league players by team_id and write one file per team.
 
     Phase 1 of the league-wide pivot (Dec 2 2026). Same pattern as
@@ -102,9 +103,9 @@ def write_per_team_files(all_players: list[dict], pool_by_field: dict) -> None:
     generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     for team_id, players_list in by_team.items():
         players_list.sort(key=lambda p: (-(p.get("gp") or 0), p.get("name") or ""))
-        out_path = PER_TEAM_DIR / f"{team_id}-{SEASON}.json"
+        out_path = PER_TEAM_DIR / f"{team_id}-{season}.json"
         out_path.write_text(json.dumps({
-            "season": SEASON,
+            "season": season,
             "team_id": team_id,
             "team_abbr": team_abbr_by_id.get(team_id),
             "generated_at": generated_at,
@@ -116,13 +117,15 @@ def write_per_team_files(all_players: list[dict], pool_by_field: dict) -> None:
     print(f"[hawks-playmaking-tracking] wrote {len(by_team)} per-team files ({total_players} players) to {PER_TEAM_DIR}")
 
 
-def run():
-    if not LEAGUE_FILE.exists():
+def run(season: str = SEASON):
+    league_file = Path("app/public") / f"league_playmaking_tracking-{season}.json"
+    hawks_data_path = Path("app/public") / f"hawksData-{season}.json"
+    if not league_file.exists():
         raise FileNotFoundError(
-            f"{LEAGUE_FILE} missing — run transform_tracking_playmaking.py first"
+            f"{league_file} missing — run transform_tracking_playmaking.py first"
         )
 
-    league = json.loads(LEAGUE_FILE.read_text())
+    league = json.loads(league_file.read_text())
     all_players = league.get("players", [])
 
     pool = [p for p in all_players if (p.get("gp") or 0) >= MIN_GP]
@@ -139,7 +142,7 @@ def run():
     by_pid = {p["id"]: p for p in all_players}
 
     # ---- Hawks merge (unchanged behavior, still writes hawksData.json) ----
-    hawks = json.loads(HAWKS_DATA.read_text())
+    hawks = json.loads(hawks_data_path.read_text())
     players = hawks.get("players", [])
 
     updated = 0
@@ -152,12 +155,20 @@ def run():
         player["playmaking_tracking"] = build_block(league_player, pool_by_field)
         updated += 1
 
-    HAWKS_DATA.write_text(json.dumps(hawks, indent=2))
+    hawks_data_path.write_text(json.dumps(hawks, indent=2))
     print(f"[hawks-playmaking-tracking] updated {updated} Hawks players ({missing} missing from league file)")
 
     # ---- Phase 1 (Dec 2 2026): write per-team files for all 30 teams ----
-    write_per_team_files(all_players, pool_by_field)
+    write_per_team_files(all_players, pool_by_field, season=season)
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser(description="Merge playmaking tracking into hawksData for a season.")
+    parser.add_argument(
+        "--season",
+        default=SEASON,
+        metavar="YYYY-YY",
+        help=f"Season to transform (default: {SEASON} from pipeline.config).",
+    )
+    args = parser.parse_args()
+    run(season=args.season)
