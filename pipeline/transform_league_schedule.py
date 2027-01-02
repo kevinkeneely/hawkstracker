@@ -43,6 +43,7 @@ reads this file to show a next-game card on every /teams/:tricode page.
 Downstream consumer: app/src/components/MatchupPreview.jsx
 """
 
+import argparse
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -53,9 +54,10 @@ RAW_DIR = Path("data/raw") / SEASON
 OUT_PATH = Path("app/public") / f"league_schedule-{SEASON}.json"
 
 
-def latest_upcoming_file() -> Path | None:
+def latest_upcoming_file(season: str = SEASON) -> Path | None:
     """Pick the most recent schedule_upcoming_*.json raw dump."""
-    files = sorted(RAW_DIR.glob("schedule_upcoming_*.json"))
+    raw_dir = Path("data/raw") / season
+    files = sorted(raw_dir.glob("schedule_upcoming_*.json"))
     return files[-1] if files else None
 
 
@@ -97,10 +99,12 @@ def extract_national_tv(game: dict) -> list[str]:
     return out
 
 
-def run():
-    raw_path = latest_upcoming_file()
+def run(season: str = SEASON):
+    raw_dir = Path("data/raw") / season
+    out_path = Path("app/public") / f"league_schedule-{season}.json"
+    raw_path = latest_upcoming_file(season=season)
     if raw_path is None:
-        print(f"[league_schedule] no raw upcoming schedule at {RAW_DIR}; nothing to do")
+        print(f"[league_schedule] no raw upcoming schedule at {raw_dir}; nothing to do")
         return
 
     data = json.loads(raw_path.read_text())
@@ -171,16 +175,20 @@ def run():
 
     # Serialize with string keys (JSON requires string keys anyway).
     out = {
-        "season": SEASON,
+        "season": season,
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "schedules_by_team": {str(k): v for k, v in sorted(schedules.items())},
     }
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text(json.dumps(out))
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(out))
     team_count = len(schedules)
     game_total = sum(len(v["games"]) for v in schedules.values())
-    print(f"[league_schedule] wrote {OUT_PATH} ({team_count} teams, {game_total} team-game rows)")
+    print(f"[league_schedule] wrote {out_path} ({team_count} teams, {game_total} team-game rows)")
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser(description="Build app/public/league_schedule-<SEASON>.json for a season.")
+    parser.add_argument("--season", default=SEASON, metavar="YYYY-YY",
+                        help=f"Season to transform (default: {SEASON} from pipeline.config).")
+    args = parser.parse_args()
+    run(season=args.season)
