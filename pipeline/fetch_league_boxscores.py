@@ -32,6 +32,7 @@ already right).
 REPLACES the 5 Hawks-only fetch_boxscore*.py scripts in the cron chain.
 The old scripts remain in the repo as rollback safety for ~1 week.
 """
+import argparse
 import json
 import time
 from datetime import date, timedelta
@@ -51,7 +52,9 @@ from pipeline.fetch import TIMEOUT, fetch_with_retries
 from pipeline.config import SEASON
 from pipeline.blob_storage import upload_json, list_blob_paths
 
-LEAGUE_SCHEDULE_PATH = Path(f"app/public/league_schedule-{SEASON}.json")
+# LEAGUE_SCHEDULE_PATH and which box types to fetch are now computed
+# inside run() from --season and --types arguments (defaults: config.SEASON
+# and all 7 types).
 SLEEP_BETWEEN_CALLS = 1.0
 
 # The 30 real NBA team IDs (standard NBA.com encoding). Keys in the
@@ -149,15 +152,38 @@ def collect_played_games(schedule: dict) -> list[dict]:
     return out
 
 
-def run():
-    if not LEAGUE_SCHEDULE_PATH.exists():
+def run(season: str = SEASON, types: list[str] | None = None):
+    """Fetch and upload league-wide box scores for `season`.
+
+    Args:
+        season: e.g. "2024-25". Defaults to config.SEASON (today's cron).
+        types: list of box-type SUFFIX strings to fetch. Empty string "" means
+            traditional (no suffix). Default (None) = every type in BOX_TYPES.
+            Use the CLI --types flag to restrict a backfill run (e.g. just
+            "traditional" to fix a broken box-score view without the full
+            4-hour per-season backfill).
+    """
+    schedule_path = Path(f"app/public/league_schedule-{season}.json")
+    if not schedule_path.exists():
         raise FileNotFoundError(
-            f"{LEAGUE_SCHEDULE_PATH} missing - the league schedule fetch "
+            f"{schedule_path} missing - the league schedule fetch "
             f"must run first (fetch_schedule.py / transform_league_schedule.py)."
         )
-    schedule = json.loads(LEAGUE_SCHEDULE_PATH.read_text())
+
+    # Filter BOX_TYPES by --types if given
+    if types is None:
+        box_types = BOX_TYPES
+    else:
+        requested = set(types)
+        box_types = [(s, cls) for s, cls in BOX_TYPES if (s[1:] if s else "traditional") in requested]
+        if not box_types:
+            raise ValueError(f"--types {types} matched none of {[s[1:] if s else 'traditional' for s, _ in BOX_TYPES]}")
+
+    schedule = json.loads(schedule_path.read_text())
     played = collect_played_games(schedule)
-    print(f"[league-boxscores] {len(played)} unique played games (30 real teams)")
+    print(f"[league-boxscores] season={season}, {len(played)} unique played games (30 real teams), "
+          f"{len(box_types)} of {len(BOX_TYPES)} box types: "
+          f"{[s[1:] if s else 'traditional' for s, _ in box_types]}")
 
     # One bulk listing instead of per-blob HEAD checks: Vercel rate-limits
     # around 2k+ sequential HEAD requests, which the daily cron hits on
@@ -175,7 +201,7 @@ def run():
     for i, game in enumerate(played, 1):
         gid = game["game_id"]
         game_date = game.get("date")
-        for suffix, endpoint_cls in BOX_TYPES:
+        for suffix, endpoint_cls in box_types:
             path = f"boxscores/{gid}{suffix}.json"
             if path in existing:
                 skipped += 1
@@ -233,4 +259,23 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    all_type_labels = [s[1:] if s else "traditional" for s, _ in BOX_TYPES]
+    parser = argparse.ArgumentParser(description="Fetch NBA box scores for a season and upload to R2.")
+    parser.add_argument(
+        "--season",
+        default=SEASON,
+        metavar="YYYY-YY",
+        help=f"Season to fetch (default: {SEASON} from pipeline.config).",
+    )
+    parser.add_argument(
+        "--types",
+        nargs="+",
+        default=None,
+        metavar="TYPE",
+        choices=all_type_labels,
+        help=f"Which box types to fetch. Choices: {all_type_labels}. "
+             f"Default: all. Use 'traditional' alone to fix a broken "
+             f"box-score view without the full 4-hour per-season backfill.",
+    )
+    args = parser.parse_args()
+    run(season=args.season, types=args.types)
