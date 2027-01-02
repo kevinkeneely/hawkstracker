@@ -13,6 +13,7 @@ when rendering each leaderboard.
 Must run AFTER fetch.py (base stats) and fetch_league_shots.py (shot files).
 """
 
+import argparse
 import json
 from collections import defaultdict
 from datetime import date, datetime
@@ -81,22 +82,23 @@ MIN_OVERALL = {
 }
 
 
-def latest_file(pattern: str) -> Path | None:
-    """Most recent file matching the glob pattern in RAW_DIR, or None."""
-    files = sorted(RAW_DIR.glob(pattern))
+def latest_file(pattern: str, season: str = SEASON) -> Path | None:
+    """Most recent file matching the glob pattern in data/raw/<season>/, or None."""
+    raw_dir = Path("data/raw") / season
+    files = sorted(raw_dir.glob(pattern))
     return files[-1] if files else None
 
 
-def load_overall_stats() -> dict:
+def load_overall_stats(season: str = SEASON) -> dict:
     """Return {pid: {fg_pct, efg_pct, ts_pct, ft_pct, fga, fta}} for every
     player with a row in league_base + league_advanced."""
-    base_file = latest_file("league_base_*.json")
-    adv_file  = latest_file("league_advanced_*.json")
+    base_file = latest_file("league_base_*.json", season=season)
+    adv_file  = latest_file("league_advanced_*.json", season=season)
     if base_file is None or adv_file is None:
         return {}
 
     base = json.loads(base_file.read_text())
-    assert_raw_season_matches(base, str(base_file))  # Nov 20 (#12 hardening)
+    assert_raw_season_matches(base, str(base_file), expected_season=season)  # Nov 20 (#12 hardening)
     rs = next(r for r in base["resultSets"] if r["name"] == "LeagueDashPlayerStats")
     bh = rs["headers"]
     pid_i = bh.index("PLAYER_ID")
@@ -155,7 +157,7 @@ def load_overall_stats() -> dict:
     # percent number (11.1) — rescale to a 0–1 decimal (0.111) to match the
     # Hawks pipeline's tov_pct convention (see pipeline/transform.py).
     adv = json.loads(adv_file.read_text())
-    assert_raw_season_matches(adv, str(adv_file))  # Nov 20 (#12 hardening)
+    assert_raw_season_matches(adv, str(adv_file), expected_season=season)  # Nov 20 (#12 hardening)
     rs = next(r for r in adv["resultSets"] if r["name"] == "LeagueDashPlayerStats")
     ah = rs["headers"]
     pid_i = ah.index("PLAYER_ID")
@@ -178,14 +180,14 @@ def load_overall_stats() -> dict:
             }
     return out
 
-def load_defense_stats() -> dict:
+def load_defense_stats(season: str = SEASON) -> dict:
     """Return {pid: {spg, bpg, rpg, orpg, drpg}} for every player with a league_base row.
     All values are per-game — leaguedashplayerstats uses PerMode=PerGame by default."""
-    base_file = latest_file("league_base_*.json")
+    base_file = latest_file("league_base_*.json", season=season)
     if base_file is None:
         return {}
     data = json.loads(base_file.read_text())
-    assert_raw_season_matches(data, str(base_file))  # Nov 20 (#12 hardening)
+    assert_raw_season_matches(data, str(base_file), expected_season=season)  # Nov 20 (#12 hardening)
     rs = next(r for r in data["resultSets"] if r["name"] == "LeagueDashPlayerStats")
     h = rs["headers"]
     pid_i = h.index("PLAYER_ID")
@@ -206,16 +208,16 @@ def load_defense_stats() -> dict:
     return out
 
 
-def load_hustle_stats() -> dict:
+def load_hustle_stats(season: str = SEASON) -> dict:
     """Return {pid: {contested_shots, deflections, box_outs, loose_balls_recovered,
     charges_drawn, screen_assists}} per-game, from the latest league_hustle file.
     Values are stored flat (not {value, pctile} wrapped like the Hawks-only hustle
     file) — the frontend adapter handles both shapes."""
-    hustle_file = latest_file("league_hustle_*.json")
+    hustle_file = latest_file("league_hustle_*.json", season=season)
     if hustle_file is None:
         return {}
     data = json.loads(hustle_file.read_text())
-    assert_raw_season_matches(data, str(hustle_file))  # Nov 20 (#12 hardening)
+    assert_raw_season_matches(data, str(hustle_file), expected_season=season)  # Nov 20 (#12 hardening)
     rs = data["resultSets"][0]
     h = rs["headers"]
     pid_i = h.index("PLAYER_ID")
@@ -247,10 +249,11 @@ def load_hustle_stats() -> dict:
         }
     return out
 
-def latest_shot_file_per_player() -> dict[int, Path]:
+def latest_shot_file_per_player(season: str = SEASON) -> dict[int, Path]:
     """One file per player per day accumulates — keep the most recent per player."""
     by_player = {}
-    for path in SHOTS_DIR.glob("shots_*.json"):
+    shots_dir = Path("data/raw") / season
+    for path in shots_dir.glob("shots_*.json"):
         parts = path.stem.split("_")  # shots_<pid>_<YYYY-MM-DD>
         if len(parts) != 3:
             continue
@@ -265,14 +268,14 @@ def latest_shot_file_per_player() -> dict[int, Path]:
     return by_player
 
 
-def load_player_bios() -> dict[int, dict]:
+def load_player_bios(season: str = SEASON) -> dict[int, dict]:
     """From the latest base_<date>.json, build {player_id: {name, team, gp}}."""
-    base_file = latest_file("league_base_*.json")
+    base_file = latest_file("league_base_*.json", season=season)
     if base_file is None:
          raise FileNotFoundError("No league_base_*.json in data/raw — run fetch.py first")
 
     data = json.loads(base_file.read_text())
-    assert_raw_season_matches(data, str(base_file))  # Nov 20 (#12 hardening)
+    assert_raw_season_matches(data, str(base_file), expected_season=season)  # Nov 20 (#12 hardening)
     # Raw NBA.com shape: resultSets is a list; each has name, headers, rowSet (list of lists)
     rs = next(r for r in data["resultSets"] if r["name"] == "LeagueDashPlayerStats")
     headers = rs["headers"]
@@ -294,10 +297,10 @@ def load_player_bios() -> dict[int, dict]:
     return bios
 
 
-def compute_zones(shot_file: Path) -> dict:
+def compute_zones(shot_file: Path, season: str = SEASON) -> dict:
     """Aggregate one player's shots into zone totals (reads raw NBA.com field names)."""
     data = json.loads(shot_file.read_text())
-    assert_raw_season_matches(data, str(shot_file))  # Nov 20 (#12 hardening)
+    assert_raw_season_matches(data, str(shot_file), expected_season=season)  # Nov 20 (#12 hardening)
     shots = extract_shot_rows(data)  # handles both pre/post-Dec-6 shot file formats
 
     totals = defaultdict(lambda: {"fga": 0, "fgm": 0})
@@ -324,18 +327,20 @@ def compute_zones(shot_file: Path) -> dict:
     return zones
 
 
-def run():
-    bios = load_player_bios()
-    shot_files = latest_shot_file_per_player()
+def run(season: str = SEASON):
+    # Session 14: compute output path from season (module-level out_path kept for back-compat).
+    out_path = Path("app/public") / f"league_leaderboards-{season}.json"
+    bios = load_player_bios(season=season)
+    shot_files = latest_shot_file_per_player(season=season)
     print(f"[leaderboards] {len(bios)} players in stats, {len(shot_files)} with shot files")
 
-    overall_by_pid = load_overall_stats()
+    overall_by_pid = load_overall_stats(season=season)
     print(f"[leaderboards] loaded overall shooting stats for {len(overall_by_pid)} players")
 
-    defense_by_pid = load_defense_stats()
+    defense_by_pid = load_defense_stats(season=season)
     print(f"[leaderboards] loaded defense stats for {len(defense_by_pid)} players")
 
-    hustle_by_pid = load_hustle_stats()
+    hustle_by_pid = load_hustle_stats(season=season)
     print(f"[leaderboards] loaded hustle stats for {len(hustle_by_pid)} players")
 
     players = []
@@ -349,7 +354,7 @@ def run():
         if bio["gp"] < MIN_GP:
             below_gp += 1
             continue
-        zones = compute_zones(path)
+        zones = compute_zones(path, season=season)
         ov = overall_by_pid.get(pid, {})
         players.append({
             "id": pid,
@@ -378,7 +383,7 @@ def run():
     players.sort(key=lambda p: p["name"])
 
     out = {
-        "season": SEASON,
+        "season": season,
         "generated_at": datetime.now().astimezone().isoformat(),
         "min_gp": MIN_GP,
         "min_fga_per_zone": MIN_FGA,
@@ -386,15 +391,23 @@ def run():
         "players": players,
     }
 
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text(json.dumps(out, indent=2))
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(out, indent=2))
 
-    size_kb = OUT_PATH.stat().st_size / 1024
+    size_kb = out_path.stat().st_size / 1024
     print(
-        f"[leaderboards] wrote {OUT_PATH} ({len(players)} qualified, "
+        f"[leaderboards] wrote {out_path} ({len(players)} qualified, "
         f"{below_gp} below {MIN_GP} GP, {missing_bio} missing bios, {size_kb:.1f} KB)"
     )
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser(description="Build league leaderboards for a season.")
+    parser.add_argument(
+        "--season",
+        default=SEASON,
+        metavar="YYYY-YY",
+        help=f"Season to transform (default: {SEASON} from pipeline.config).",
+    )
+    args = parser.parse_args()
+    run(season=args.season)

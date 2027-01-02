@@ -16,6 +16,7 @@ l_corner_3 / r_corner_3 split-out variants reserved for the league
 leaderboards (where left-vs-right asymmetry becomes a sortable stat).
 """
 
+import argparse
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -57,9 +58,9 @@ OUTPUT_KEYS = [
 ]
 
 
-def compute_zones_for_player(player_id: int) -> dict | None:
+def compute_zones_for_player(player_id: int, season: str = SEASON) -> dict | None:
     """Read one player's shot file, return {zone_key: {fga, fgm, pct}} or None."""
-    shot_file = SHOTS_DIR / f"{player_id}-{SEASON}.json"
+    shot_file = SHOTS_DIR / f"{player_id}-{season}.json"
     if not shot_file.exists():
         return None
 
@@ -91,11 +92,12 @@ def compute_zones_for_player(player_id: int) -> dict | None:
     return zones
 
 
-def build_league_pools():
+def build_league_pools(season: str = SEASON):
     """Read league leaderboards and return {zone: sorted list of pcts}."""
-    if not LEAGUE_LEADERBOARDS.exists():
+    league_leaderboards_path = Path("app/public") / f"league_leaderboards-{season}.json"
+    if not league_leaderboards_path.exists():
         return {z: [] for z in PCTILE_ZONES}
-    league = json.loads(LEAGUE_LEADERBOARDS.read_text())
+    league = json.loads(league_leaderboards_path.read_text())
     pools = {z: [] for z in PCTILE_ZONES}
     for p in league.get("players", []):
         zones = p.get("zones") or {}
@@ -119,16 +121,18 @@ def compute_pctile(value, pool):
     return below / len(pool)
 
 
-def run():
-    data = json.loads(HAWKS_DATA.read_text())
+def run(season: str = SEASON):
+    hawks_data_path = Path("app/public") / f"hawksData-{season}.json"
+    league_leaderboards_path = Path("app/public") / f"league_leaderboards-{season}.json"
+    data = json.loads(hawks_data_path.read_text())
     players = data.get("players", [])
 
-    pools = build_league_pools()
+    pools = build_league_pools(season=season)
 
     updated = 0
     skipped = 0
     for player in players:
-        zones = compute_zones_for_player(player["id"])
+        zones = compute_zones_for_player(player["id"], season=season)
         if zones is None:
             skipped += 1
             continue
@@ -139,7 +143,7 @@ def run():
         player["zones"] = zones
         updated += 1
 
-    HAWKS_DATA.write_text(json.dumps(data, indent=2))
+    hawks_data_path.write_text(json.dumps(data, indent=2))
     pool_sizes = {z: len(pools[z]) for z in PCTILE_ZONES}
     print(f"[shot-zones] updated {updated} players ({skipped} skipped — no shot file)")
     print(f"[shot-zones] league pools: {pool_sizes}")
@@ -151,8 +155,8 @@ def run():
     # all 437+ players' 5 ranked zones. Idempotent: the next run reads the
     # already-enriched file and computes identical pctiles against the
     # same pcts. See post-launch followup for Dec 7 Shot Zones fix.
-    if LEAGUE_LEADERBOARDS.exists():
-        league = json.loads(LEAGUE_LEADERBOARDS.read_text())
+    if league_leaderboards_path.exists():
+        league = json.loads(league_leaderboards_path.read_text())
         enriched = 0
         for lp in league.get("players", []):
             zones = lp.get("zones") or {}
@@ -162,11 +166,19 @@ def run():
                     continue
                 zd["pctile"] = compute_pctile(zd.get("pct"), pools[z])
             enriched += 1
-        LEAGUE_LEADERBOARDS.write_text(json.dumps(league, indent=2))
-        print(f"[shot-zones] enriched {enriched} players in {LEAGUE_LEADERBOARDS.name}")
+        league_leaderboards_path.write_text(json.dumps(league, indent=2))
+        print(f"[shot-zones] enriched {enriched} players in {league_leaderboards_path.name}")
     else:
-        print(f"[shot-zones] skipped league enrichment — {LEAGUE_LEADERBOARDS.name} not found")
+        print(f"[shot-zones] skipped league enrichment — {league_leaderboards_path.name} not found")
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser(description="Transform shot zones for a season.")
+    parser.add_argument(
+        "--season",
+        default=SEASON,
+        metavar="YYYY-YY",
+        help=f"Season to transform (default: {SEASON} from pipeline.config).",
+    )
+    args = parser.parse_args()
+    run(season=args.season)
