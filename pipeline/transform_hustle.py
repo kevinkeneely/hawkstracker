@@ -55,7 +55,7 @@ def load_rows(season: str = SEASON) -> tuple[list[dict], list[str]]:
     data = json.loads(hustle_file.read_text())
     # Nov 20 (#12 hardening): catch a stale raw file before we overwrite
     # hawksData enrichment with wrong-season numbers.
-    assert_raw_season_matches(data, str(hustle_file))
+    assert_raw_season_matches(data, str(hustle_file), expected_season=season)
     rs = data["resultSets"][0]
     headers = rs["headers"]
     # Convert each row (a flat list) into a dict for easy field access
