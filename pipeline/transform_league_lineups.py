@@ -30,6 +30,7 @@ as a backward-compat safety net; the old Hawks-only
 switches to the per-team paths in the Phase 2 Lineups-tab frontend swap).
 """
 
+import argparse
 import json
 import time
 from datetime import datetime, date, timezone
@@ -46,17 +47,18 @@ TEAM_ROSTERS_PATH = Path("app/public") / f"team_rosters-{SEASON}.json"
 GROUP_SIZES = [5, 4, 3, 2]
 
 
-def _load_team_ids():
+def _load_team_ids(season: str = SEASON):
     """Return list of (team_id, tricode, name) for all 30 teams.
 
-    Reads from team_rosters-<SEASON>.json (built by transform_team_rosters);
+    Reads from team_rosters-<season>.json (built by transform_team_rosters);
     keyed by team_id string with {tricode, name, players} values.
     """
-    if not TEAM_ROSTERS_PATH.exists():
+    rosters_path = Path("app/public") / f"team_rosters-{season}.json"
+    if not rosters_path.exists():
         raise FileNotFoundError(
-            f"{TEAM_ROSTERS_PATH} not found - run transform_team_rosters first"
+            f"{rosters_path} not found - run transform_team_rosters first"
         )
-    d = json.load(open(TEAM_ROSTERS_PATH))
+    d = json.load(open(rosters_path))
     out = []
     for team_id_str, team in d.get("teams", {}).items():
         tid = int(team_id_str)
@@ -73,13 +75,13 @@ def _parse_player_ids(group_id: str):
     return [int(x) for x in group_id.strip("-").split("-") if x]
 
 
-def fetch_team_lineups(team_id: int, group_quantity: int) -> list[dict]:
+def fetch_team_lineups(team_id: int, group_quantity: int, season: str = SEASON) -> list[dict]:
     """Advanced measure for one team + one group size. Returns clean dicts.
     Mirrors transform_lineups.fetch_lineups() shape exactly."""
     endpoint = fetch_with_retries(
         teamdashlineups.TeamDashLineups,
         team_id=team_id,
-        season=SEASON,
+        season=season,
         measure_type_detailed_defense="Advanced",
         group_quantity=group_quantity,
         timeout=TIMEOUT,
@@ -114,13 +116,13 @@ def fetch_team_lineups(team_id: int, group_quantity: int) -> list[dict]:
     return out
 
 
-def enrich_team_with_base_stats(team_id: int, lineups: list[dict], group_quantity: int) -> None:
+def enrich_team_with_base_stats(team_id: int, lineups: list[dict], group_quantity: int, season: str = SEASON) -> None:
     """Merge Base-measure FG/3P/FT splits keyed by GROUP_ID. Mutates in place.
     Mirrors transform_lineups.enrich_with_base_stats()."""
     endpoint = fetch_with_retries(
         teamdashlineups.TeamDashLineups,
         team_id=team_id,
-        season=SEASON,
+        season=season,
         measure_type_detailed_defense="Base",
         group_quantity=group_quantity,
         timeout=TIMEOUT,
@@ -145,12 +147,12 @@ def enrich_team_with_base_stats(team_id: int, lineups: list[dict], group_quantit
         lineup.update(extras)
 
 
-def fetch_team_onoff(team_id: int) -> list[dict]:
+def fetch_team_onoff(team_id: int, season: str = SEASON) -> list[dict]:
     """On/off splits for one team. Mirrors transform_onoff.fetch_onoff() shape."""
     endpoint = fetch_with_retries(
         teamplayeronoffsummary.TeamPlayerOnOffSummary,
         team_id=team_id,
-        season=SEASON,
+        season=season,
         measure_type_detailed_defense="Advanced",
         timeout=TIMEOUT,
     )
@@ -194,12 +196,12 @@ def fetch_team_onoff(team_id: int) -> list[dict]:
     return players
 
 
-def write_team_lineups(team_id: int, group_quantity: int, lineups: list[dict]):
+def write_team_lineups(team_id: int, group_quantity: int, lineups: list[dict], season: str = SEASON):
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    team_dir = OUT_BASE / str(team_id)
+    team_dir = Path("app/public/lineups") / season / str(team_id)
     team_dir.mkdir(parents=True, exist_ok=True)
     payload = {
-        "season":       SEASON,
+        "season":       season,
         "generated_at": now,
         "group_size":   group_quantity,
         "min_min":      0,
@@ -209,12 +211,12 @@ def write_team_lineups(team_id: int, group_quantity: int, lineups: list[dict]):
     (team_dir / f"latest-{group_quantity}man.json").write_text(json.dumps(payload))
 
 
-def write_team_onoff(team_id: int, players: list[dict]):
+def write_team_onoff(team_id: int, players: list[dict], season: str = SEASON):
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    team_dir = OUT_BASE / str(team_id)
+    team_dir = Path("app/public/lineups") / season / str(team_id)
     team_dir.mkdir(parents=True, exist_ok=True)
     payload = {
-        "season":       SEASON,
+        "season":       season,
         "generated_at": now,
         "team_id":      team_id,
         "players":      players,
@@ -222,9 +224,9 @@ def write_team_onoff(team_id: int, players: list[dict]):
     (team_dir / "latest-onoff.json").write_text(json.dumps(payload))
 
 
-def run():
-    teams = _load_team_ids()
-    print(f"[league_lineups] season={SEASON}, {len(teams)} teams, ~270 API calls total")
+def run(season: str = SEASON):
+    teams = _load_team_ids(season=season)
+    print(f"[league_lineups] season={season}, {len(teams)} teams, ~270 API calls total")
     start = time.time()
 
     # Dec 4 fix (3:40 AM): wrap each team's fetches in try/except.
@@ -238,16 +240,16 @@ def run():
         try:
             # Group sizes 5/4/3/2 — each needs Advanced + Base calls
             for gq in GROUP_SIZES:
-                lineups = fetch_team_lineups(team_id, gq)
+                lineups = fetch_team_lineups(team_id, gq, season=season)
                 time.sleep(RATE_LIMIT_SLEEP)
-                enrich_team_with_base_stats(team_id, lineups, gq)
+                enrich_team_with_base_stats(team_id, lineups, gq, season=season)
                 time.sleep(RATE_LIMIT_SLEEP)
-                write_team_lineups(team_id, gq, lineups)
+                write_team_lineups(team_id, gq, lineups, season=season)
 
             # On/off for this team
-            players = fetch_team_onoff(team_id)
+            players = fetch_team_onoff(team_id, season=season)
             time.sleep(RATE_LIMIT_SLEEP)
-            write_team_onoff(team_id, players)
+            write_team_onoff(team_id, players, season=season)
         except Exception as e:
             print(f"    FAILED {tricode}: {type(e).__name__}: {e}")
             failed.append(tricode)
@@ -260,4 +262,12 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser(description="Fetch league-wide lineups + on/off for a season.")
+    parser.add_argument(
+        "--season",
+        default=SEASON,
+        metavar="YYYY-YY",
+        help=f"Season to fetch (default: {SEASON} from pipeline.config).",
+    )
+    args = parser.parse_args()
+    run(season=args.season)
