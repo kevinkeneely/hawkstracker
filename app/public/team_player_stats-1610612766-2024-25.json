@@ -1,0 +1,5001 @@
+{
+  "season": "2024-25",
+  "updated": "2027-01-02",
+  "team_id": 1610612766,
+  "team_tricode": "CHA",
+  "team_name": "Charlotte Hornets",
+  "players": [
+    {
+      "id": 1641706,
+      "name": "Brandon Miller",
+      "team_id": 1610612766,
+      "team_tricode": "CHA",
+      "age": 22.0,
+      "gp": 27,
+      "w": 8,
+      "l": 19,
+      "mpg": 34.2,
+      "ppg": 21.0,
+      "rpg": 4.9,
+      "orpg": 0.9,
+      "drpg": 3.9,
+      "apg": 3.6,
+      "spg": 1.1,
+      "bpg": 0.7,
+      "tov": 2.8,
+      "fg_pct": 0.403,
+      "fg3_pct": 0.355,
+      "ft_pct": 0.861,
+      "off_rating": 106.9,
+      "def_rating": 113.8,
+      "net_rating": -6.8,
+      "ts_pct": 0.54,
+      "efg_pct": 0.509,
+      "usg_pct": 0.27,
+      "ast_pct": 0.182,
+      "tov_pct": 0.109,
+      "reb_pct": 0.068,
+      "pace": 98.76,
+      "pie": 0.1,
+      "min_total": 923.715,
+      "pts_total": 568,
+      "reb_total": 131,
+      "oreb_total": 25,
+      "dreb_total": 106,
+      "ast_total": 98,
+      "stl_total": 29,
+      "blk_total": 20,
+      "tov_total": 76,
+      "fgm_total": 198,
+      "fga_total": 491,
+      "fg3m_total": 104,
+      "fg3a_total": 293,
+      "ftm_total": 68,
+      "fta_total": 79,
+      "fta_rate": 0.16089613034623218,
+      "pos": "F",
+      "qualified": true,
+      "ppg_pctile": 0.9226713532513181,
+      "rpg_pctile": 0.7627416520210897,
+      "orpg_pctile": 0.5711775043936731,
+      "drpg_pctile": 0.804920913884007,
+      "apg_pctile": 0.8224956063268892,
+      "spg_pctile": 0.843585237258348,
+      "bpg_pctile": 0.820738137082601,
+      "tov_pctile": 0.050966608084358524,
+      "fg_pct_pctile": 0.23022847100175747,
+      "fg3_pct_pctile": 0.5992970123022847,
+      "ft_pct_pctile": 0.8383128295254832,
+      "ast_pct_pctile": 0.7117750439367311,
+      "tov_pct_pctile": 0.3409490333919156,
+      "efg_pct_pctile": 0.35500878734622143,
+      "ts_pct_pctile": 0.3409490333919156,
+      "reb_pct_pctile": 0.35500878734622143,
+      "fta_rate_pctile": 0.30212014134275617,
+      "usg_pct_pctile": 0.9279437609841827,
+      "off_rating_pctile": 0.30052724077328646,
+      "def_rating_pctile": 0.3321616871704745,
+      "net_rating_pctile": 0.26362038664323373,
+      "ppg_p36": 22.105263157894736,
+      "ppg_p36_pctile": 0.8875219683655536,
+      "rpg_p36": 5.157894736842105,
+      "rpg_p36_pctile": 0.37785588752196836,
+      "orpg_p36": 0.9473684210526314,
+      "orpg_p36_pctile": 0.27240773286467485,
+      "drpg_p36": 4.105263157894736,
+      "drpg_p36_pctile": 0.4094903339191564,
+      "apg_p36": 3.7894736842105257,
+      "apg_p36_pctile": 0.616871704745167,
+      "spg_p36": 1.1578947368421053,
+      "spg_p36_pctile": 0.4973637961335677,
+      "bpg_p36": 0.7368421052631579,
+      "bpg_p36_pctile": 0.6309314586994728,
+      "tov_p36": 2.9473684210526314,
+      "tov_p36_pctile": 0.13181019332161686,
+      "per": 13.89,
+      "per_pctile": 0.485,
+      "stl_pct": 0.01584352872946091,
+      "blk_pct": 0.020174840646264604,
+      "stl_pct_pctile": 0.49015317286652077,
+      "blk_pct_pctile": 0.6455142231947484,
+      "shooting_tracking": {
+        "cs": {
+          "fgm": {
+            "value": 4.35,
+            "pctile": 0.9469
+          },
+          "fga": {
+            "value": 9.96,
+            "pctile": 0.9862
+          },
+          "fg_pct": {
+            "value": 0.436,
+            "pctile": 0.3858
+          },
+          "efg_pct": {
+            "value": 0.591,
+            "pctile": 0.5925
+          },
+          "fg3m": {
+            "value": 3.08,
+            "pctile": 0.9961
+          },
+          "fg3a": {
+            "value": 8.04,
+            "pctile": 0.998
+          },
+          "fg3_pct": {
+            "value": 0.383,
+            "pctile": 0.6884
+          }
+        },
+        "pullup": {
+          "fgm": {
+            "value": 2.31,
+            "pctile": 0.8735
+          },
+          "fga": {
+            "value": 5.46,
+            "pctile": 0.8893
+          },
+          "fg_pct": {
+            "value": 0.423,
+            "pctile": 0.3577
+          },
+          "efg_pct": {
+            "value": 0.479,
+            "pctile": 0.498
+          },
+          "fg3m": {
+            "value": 0.62,
+            "pctile": 0.9289
+          },
+          "fg3a": {
+            "value": 1.85,
+            "pctile": 0.9348
+          },
+          "fg3_pct": {
+            "value": 0.333,
+            "pctile": 0.5698
+          }
+        },
+        "contested": {
+          "fgm": {
+            "value": 3.27,
+            "pctile": 0.8602
+          },
+          "fga": {
+            "value": 7.34,
+            "pctile": 0.9016
+          },
+          "fg_pct": {
+            "value": 0.4455,
+            "pctile": 0.3051
+          },
+          "efg_pct": {
+            "value": 0.4925,
+            "pctile": 0.4114
+          },
+          "fg3m": {
+            "value": 0.69,
+            "pctile": 0.9665
+          },
+          "fg3a": {
+            "value": 2.0,
+            "pctile": 0.9587
+          },
+          "fg3_pct": {
+            "value": 0.345,
+            "pctile": 0.7483
+          }
+        },
+        "uncontested": {
+          "fgm": {
+            "value": 4.04,
+            "pctile": 0.9449
+          },
+          "fga": {
+            "value": 10.62,
+            "pctile": 0.9823
+          },
+          "fg_pct": {
+            "value": 0.3804,
+            "pctile": 0.2008
+          },
+          "efg_pct": {
+            "value": 0.5306,
+            "pctile": 0.3169
+          },
+          "fg3m": {
+            "value": 3.19,
+            "pctile": 0.9921
+          },
+          "fg3a": {
+            "value": 8.69,
+            "pctile": 0.9941
+          },
+          "fg3_pct": {
+            "value": 0.3671,
+            "pctile": 0.5735
+          }
+        }
+      },
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 5.31,
+          "pctile": 0.8543
+        },
+        "d_fga": {
+          "value": 11.08,
+          "pctile": 0.8462
+        },
+        "d_fg_pct": {
+          "value": 0.479,
+          "pctile": 0.6356
+        },
+        "normal_fg_pct": {
+          "value": 0.464,
+          "pctile": 0.6073
+        },
+        "pct_plusminus": {
+          "value": 0.015,
+          "pctile": 0.6174
+        }
+      }
+    },
+    {
+      "id": 1630163,
+      "name": "LaMelo Ball",
+      "team_id": 1610612766,
+      "team_tricode": "CHA",
+      "age": 23.0,
+      "gp": 47,
+      "w": 16,
+      "l": 31,
+      "mpg": 32.0,
+      "ppg": 25.2,
+      "rpg": 5.0,
+      "orpg": 1.0,
+      "drpg": 3.9,
+      "apg": 7.4,
+      "spg": 1.1,
+      "bpg": 0.3,
+      "tov": 3.6,
+      "fg_pct": 0.405,
+      "fg3_pct": 0.339,
+      "ft_pct": 0.843,
+      "off_rating": 112.7,
+      "def_rating": 116.5,
+      "net_rating": -3.9,
+      "ts_pct": 0.536,
+      "efg_pct": 0.494,
+      "usg_pct": 0.342,
+      "ast_pct": 0.39,
+      "tov_pct": 0.10400000000000001,
+      "reb_pct": 0.073,
+      "pace": 101.31,
+      "pie": 0.127,
+      "min_total": 1504.7583333333334,
+      "pts_total": 1184,
+      "reb_total": 233,
+      "oreb_total": 48,
+      "dreb_total": 185,
+      "ast_total": 346,
+      "stl_total": 54,
+      "blk_total": 13,
+      "tov_total": 167,
+      "fgm_total": 406,
+      "fga_total": 1003,
+      "fg3m_total": 179,
+      "fg3a_total": 528,
+      "ftm_total": 193,
+      "fta_total": 229,
+      "fta_rate": 0.22831505483549352,
+      "pos": "G",
+      "qualified": true,
+      "ppg_pctile": 0.9771528998242531,
+      "rpg_pctile": 0.7697715289982425,
+      "orpg_pctile": 0.6362038664323374,
+      "drpg_pctile": 0.804920913884007,
+      "apg_pctile": 0.9824253075571178,
+      "spg_pctile": 0.843585237258348,
+      "bpg_pctile": 0.4446397188049209,
+      "tov_pctile": 0.01054481546572935,
+      "fg_pct_pctile": 0.23550087873462214,
+      "fg3_pct_pctile": 0.5043936731107206,
+      "ft_pct_pctile": 0.7926186291739895,
+      "ast_pct_pctile": 0.9876977152899824,
+      "tov_pct_pctile": 0.3936731107205624,
+      "efg_pct_pctile": 0.27943760984182775,
+      "ts_pct_pctile": 0.3181019332161687,
+      "reb_pct_pctile": 0.421792618629174,
+      "fta_rate_pctile": 0.5300353356890459,
+      "usg_pct_pctile": 0.9929701230228472,
+      "off_rating_pctile": 0.655536028119508,
+      "def_rating_pctile": 0.1546572934973638,
+      "net_rating_pctile": 0.36731107205623903,
+      "ppg_p36": 28.349999999999998,
+      "ppg_p36_pctile": 0.984182776801406,
+      "rpg_p36": 5.625,
+      "rpg_p36_pctile": 0.45166959578207383,
+      "orpg_p36": 1.125,
+      "orpg_p36_pctile": 0.3655536028119508,
+      "drpg_p36": 4.3875,
+      "drpg_p36_pctile": 0.4868189806678383,
+      "apg_p36": 8.325000000000001,
+      "apg_p36_pctile": 0.961335676625659,
+      "spg_p36": 1.2375,
+      "spg_p36_pctile": 0.5782073813708261,
+      "bpg_p36": 0.33749999999999997,
+      "bpg_p36_pctile": 0.29525483304042177,
+      "tov_p36": 4.05,
+      "tov_p36_pctile": 0.026362038664323375,
+      "per": 18.92,
+      "per_pctile": 0.84,
+      "stl_pct": 0.01693277132961135,
+      "blk_pct": 0.009240797546012269,
+      "stl_pct_pctile": 0.5711159737417943,
+      "blk_pct_pctile": 0.2735229759299781,
+      "shooting_tracking": {
+        "cs": {
+          "fgm": {
+            "value": 2.66,
+            "pctile": 0.7146
+          },
+          "fga": {
+            "value": 6.87,
+            "pctile": 0.8819
+          },
+          "fg_pct": {
+            "value": 0.387,
+            "pctile": 0.1516
+          },
+          "efg_pct": {
+            "value": 0.531,
+            "pctile": 0.2756
+          },
+          "fg3m": {
+            "value": 1.98,
+            "pctile": 0.9291
+          },
+          "fg3a": {
+            "value": 5.6,
+            "pctile": 0.9685
+          },
+          "fg3_pct": {
+            "value": 0.354,
+            "pctile": 0.5132
+          }
+        },
+        "pullup": {
+          "fgm": {
+            "value": 3.36,
+            "pctile": 0.9585
+          },
+          "fga": {
+            "value": 7.79,
+            "pctile": 0.9783
+          },
+          "fg_pct": {
+            "value": 0.432,
+            "pctile": 0.4051
+          },
+          "efg_pct": {
+            "value": 0.499,
+            "pctile": 0.583
+          },
+          "fg3m": {
+            "value": 1.04,
+            "pctile": 0.9862
+          },
+          "fg3a": {
+            "value": 3.04,
+            "pctile": 0.9901
+          },
+          "fg3_pct": {
+            "value": 0.343,
+            "pctile": 0.6396
+          }
+        },
+        "contested": {
+          "fgm": {
+            "value": 3.7,
+            "pctile": 0.8996
+          },
+          "fga": {
+            "value": 8.28,
+            "pctile": 0.9311
+          },
+          "fg_pct": {
+            "value": 0.4469,
+            "pctile": 0.3091
+          },
+          "efg_pct": {
+            "value": 0.4674,
+            "pctile": 0.2835
+          },
+          "fg3m": {
+            "value": 0.34,
+            "pctile": 0.8898
+          },
+          "fg3a": {
+            "value": 1.13,
+            "pctile": 0.8858
+          },
+          "fg3_pct": {
+            "value": 0.3009,
+            "pctile": 0.6014
+          }
+        },
+        "uncontested": {
+          "fgm": {
+            "value": 4.88,
+            "pctile": 0.9843
+          },
+          "fga": {
+            "value": 12.85,
+            "pctile": 0.998
+          },
+          "fg_pct": {
+            "value": 0.3798,
+            "pctile": 0.1988
+          },
+          "efg_pct": {
+            "value": 0.5148,
+            "pctile": 0.2598
+          },
+          "fg3m": {
+            "value": 3.47,
+            "pctile": 0.9961
+          },
+          "fg3a": {
+            "value": 10.08,
+            "pctile": 0.998
+          },
+          "fg3_pct": {
+            "value": 0.3442,
+            "pctile": 0.4286
+          }
+        }
+      },
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 4.02,
+          "pctile": 0.5709
+        },
+        "d_fga": {
+          "value": 8.32,
+          "pctile": 0.5445
+        },
+        "d_fg_pct": {
+          "value": 0.483,
+          "pctile": 0.6741
+        },
+        "normal_fg_pct": {
+          "value": 0.451,
+          "pctile": 0.1498
+        },
+        "pct_plusminus": {
+          "value": 0.033,
+          "pctile": 0.7955
+        }
+      }
+    },
+    {
+      "id": 1628970,
+      "name": "Miles Bridges",
+      "team_id": 1610612766,
+      "team_tricode": "CHA",
+      "age": 27.0,
+      "gp": 64,
+      "w": 16,
+      "l": 48,
+      "mpg": 31.7,
+      "ppg": 20.3,
+      "rpg": 7.5,
+      "orpg": 1.1,
+      "drpg": 6.4,
+      "apg": 3.9,
+      "spg": 0.7,
+      "bpg": 0.7,
+      "tov": 2.1,
+      "fg_pct": 0.431,
+      "fg3_pct": 0.313,
+      "ft_pct": 0.87,
+      "off_rating": 108.2,
+      "def_rating": 113.6,
+      "net_rating": -5.5,
+      "ts_pct": 0.541,
+      "efg_pct": 0.495,
+      "usg_pct": 0.273,
+      "ast_pct": 0.203,
+      "tov_pct": 0.086,
+      "reb_pct": 0.11,
+      "pace": 100.58,
+      "pie": 0.135,
+      "min_total": 2028.8016666666667,
+      "pts_total": 1300,
+      "reb_total": 481,
+      "oreb_total": 72,
+      "dreb_total": 409,
+      "ast_total": 248,
+      "stl_total": 44,
+      "blk_total": 45,
+      "tov_total": 136,
+      "fgm_total": 469,
+      "fga_total": 1089,
+      "fg3m_total": 141,
+      "fg3a_total": 450,
+      "ftm_total": 221,
+      "fta_total": 254,
+      "fta_rate": 0.23324150596877868,
+      "pos": "F",
+      "qualified": true,
+      "ppg_pctile": 0.9156414762741653,
+      "rpg_pctile": 0.9191564147627417,
+      "orpg_pctile": 0.6959578207381371,
+      "drpg_pctile": 0.9525483304042179,
+      "apg_pctile": 0.843585237258348,
+      "spg_pctile": 0.5149384885764499,
+      "bpg_pctile": 0.820738137082601,
+      "tov_pctile": 0.11247803163444639,
+      "fg_pct_pctile": 0.3954305799648506,
+      "fg3_pct_pctile": 0.37785588752196836,
+      "ft_pct_pctile": 0.8541300527240774,
+      "ast_pct_pctile": 0.7697715289982425,
+      "tov_pct_pctile": 0.6379613356766256,
+      "efg_pct_pctile": 0.28295254833040423,
+      "ts_pct_pctile": 0.34797891036906853,
+      "reb_pct_pctile": 0.7381370826010545,
+      "fta_rate_pctile": 0.549469964664311,
+      "usg_pct_pctile": 0.9349736379613357,
+      "off_rating_pctile": 0.36379613356766255,
+      "def_rating_pctile": 0.3427065026362039,
+      "net_rating_pctile": 0.3233743409490334,
+      "ppg_p36": 23.05362776025237,
+      "ppg_p36_pctile": 0.9156414762741653,
+      "rpg_p36": 8.517350157728707,
+      "rpg_p36_pctile": 0.7539543057996485,
+      "orpg_p36": 1.249211356466877,
+      "orpg_p36_pctile": 0.4077328646748682,
+      "drpg_p36": 7.26813880126183,
+      "drpg_p36_pctile": 0.8699472759226714,
+      "apg_p36": 4.429022082018927,
+      "apg_p36_pctile": 0.7082601054481547,
+      "spg_p36": 0.7949526813880126,
+      "spg_p36_pctile": 0.18804920913884007,
+      "bpg_p36": 0.7949526813880126,
+      "bpg_p36_pctile": 0.6608084358523726,
+      "tov_p36": 2.384858044164038,
+      "tov_p36_pctile": 0.2513181019332162,
+      "per": 17.72,
+      "per_pctile": 0.784,
+      "stl_pct": 0.010877375330751197,
+      "blk_pct": 0.021765916407011025,
+      "stl_pct_pctile": 0.13785557986870897,
+      "blk_pct_pctile": 0.6630196936542669,
+      "shooting_tracking": {
+        "cs": {
+          "fgm": {
+            "value": 3.43,
+            "pctile": 0.8799
+          },
+          "fga": {
+            "value": 7.11,
+            "pctile": 0.8976
+          },
+          "fg_pct": {
+            "value": 0.482,
+            "pctile": 0.6417
+          },
+          "efg_pct": {
+            "value": 0.6,
+            "pctile": 0.6535
+          },
+          "fg3m": {
+            "value": 1.68,
+            "pctile": 0.8602
+          },
+          "fg3a": {
+            "value": 4.62,
+            "pctile": 0.8858
+          },
+          "fg3_pct": {
+            "value": 0.364,
+            "pctile": 0.5601
+          }
+        },
+        "pullup": {
+          "fgm": {
+            "value": 2.84,
+            "pctile": 0.917
+          },
+          "fga": {
+            "value": 7.25,
+            "pctile": 0.9644
+          },
+          "fg_pct": {
+            "value": 0.392,
+            "pctile": 0.2292
+          },
+          "efg_pct": {
+            "value": 0.423,
+            "pctile": 0.2431
+          },
+          "fg3m": {
+            "value": 0.46,
+            "pctile": 0.8893
+          },
+          "fg3a": {
+            "value": 1.86,
+            "pctile": 0.9368
+          },
+          "fg3_pct": {
+            "value": 0.248,
+            "pctile": 0.3266
+          }
+        },
+        "contested": {
+          "fgm": {
+            "value": 4.07,
+            "pctile": 0.9291
+          },
+          "fga": {
+            "value": 8.46,
+            "pctile": 0.935
+          },
+          "fg_pct": {
+            "value": 0.4811,
+            "pctile": 0.4508
+          },
+          "efg_pct": {
+            "value": 0.4888,
+            "pctile": 0.3898
+          },
+          "fg3m": {
+            "value": 0.13,
+            "pctile": 0.7362
+          },
+          "fg3a": {
+            "value": 0.77,
+            "pctile": 0.8425
+          },
+          "fg3_pct": {
+            "value": 0.1688,
+            "pctile": 0.3054
+          }
+        },
+        "uncontested": {
+          "fgm": {
+            "value": 3.22,
+            "pctile": 0.8642
+          },
+          "fga": {
+            "value": 8.36,
+            "pctile": 0.9193
+          },
+          "fg_pct": {
+            "value": 0.3852,
+            "pctile": 0.2106
+          },
+          "efg_pct": {
+            "value": 0.5096,
+            "pctile": 0.2303
+          },
+          "fg3m": {
+            "value": 2.08,
+            "pctile": 0.9094
+          },
+          "fg3a": {
+            "value": 6.22,
+            "pctile": 0.9488
+          },
+          "fg3_pct": {
+            "value": 0.3344,
+            "pctile": 0.3755
+          }
+        }
+      },
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 5.25,
+          "pctile": 0.8381
+        },
+        "d_fga": {
+          "value": 12.27,
+          "pctile": 0.8927
+        },
+        "d_fg_pct": {
+          "value": 0.428,
+          "pctile": 0.1356
+        },
+        "normal_fg_pct": {
+          "value": 0.477,
+          "pctile": 0.836
+        },
+        "pct_plusminus": {
+          "value": -0.049,
+          "pctile": 0.081
+        }
+      }
+    },
+    {
+      "id": 1629684,
+      "name": "Grant Williams",
+      "team_id": 1610612766,
+      "team_tricode": "CHA",
+      "age": 26.0,
+      "gp": 16,
+      "w": 6,
+      "l": 10,
+      "mpg": 30.0,
+      "ppg": 10.4,
+      "rpg": 5.1,
+      "orpg": 1.1,
+      "drpg": 4.0,
+      "apg": 2.3,
+      "spg": 1.1,
+      "bpg": 0.8,
+      "tov": 1.8,
+      "fg_pct": 0.439,
+      "fg3_pct": 0.365,
+      "ft_pct": 0.838,
+      "off_rating": 114.9,
+      "def_rating": 113.3,
+      "net_rating": 1.6,
+      "ts_pct": 0.596,
+      "efg_pct": 0.549,
+      "usg_pct": 0.146,
+      "ast_pct": 0.107,
+      "tov_pct": 0.136,
+      "reb_pct": 0.083,
+      "pace": 99.91,
+      "pie": 0.076,
+      "min_total": 479.2083333333333,
+      "pts_total": 166,
+      "reb_total": 82,
+      "oreb_total": 18,
+      "dreb_total": 64,
+      "ast_total": 37,
+      "stl_total": 18,
+      "blk_total": 13,
+      "tov_total": 28,
+      "fgm_total": 54,
+      "fga_total": 123,
+      "fg3m_total": 27,
+      "fg3a_total": 74,
+      "ftm_total": 31,
+      "fta_total": 37,
+      "fta_rate": 0.3008130081300813,
+      "pos": "F",
+      "qualified": true,
+      "ppg_pctile": 0.6906854130052724,
+      "rpg_pctile": 0.7855887521968365,
+      "orpg_pctile": 0.6959578207381371,
+      "drpg_pctile": 0.8172231985940246,
+      "apg_pctile": 0.6783831282952548,
+      "spg_pctile": 0.843585237258348,
+      "bpg_pctile": 0.8664323374340949,
+      "tov_pctile": 0.1634446397188049,
+      "fg_pct_pctile": 0.44991212653778556,
+      "fg3_pct_pctile": 0.6608084358523726,
+      "ft_pct_pctile": 0.7803163444639719,
+      "ast_pct_pctile": 0.40421792618629176,
+      "tov_pct_pctile": 0.11599297012302284,
+      "efg_pct_pctile": 0.6010544815465729,
+      "ts_pct_pctile": 0.7223198594024605,
+      "reb_pct_pctile": 0.5166959578207382,
+      "fta_rate_pctile": 0.7579505300353356,
+      "usg_pct_pctile": 0.29525483304042177,
+      "off_rating_pctile": 0.7803163444639719,
+      "def_rating_pctile": 0.37434094903339193,
+      "net_rating_pctile": 0.6520210896309314,
+      "ppg_p36": 12.48,
+      "ppg_p36_pctile": 0.3251318101933216,
+      "rpg_p36": 6.12,
+      "rpg_p36_pctile": 0.5219683655536028,
+      "orpg_p36": 1.32,
+      "orpg_p36_pctile": 0.437609841827768,
+      "drpg_p36": 4.8,
+      "drpg_p36_pctile": 0.5764499121265377,
+      "apg_p36": 2.76,
+      "apg_p36_pctile": 0.4253075571177504,
+      "spg_p36": 1.32,
+      "spg_p36_pctile": 0.6309314586994728,
+      "bpg_p36": 0.9600000000000001,
+      "bpg_p36_pctile": 0.7328646748681898,
+      "tov_p36": 2.1599999999999997,
+      "tov_p36_pctile": 0.3374340949033392,
+      "per": 11.31,
+      "per_pctile": 0.229,
+      "stl_pct": 0.01806162275158544,
+      "blk_pct": 0.026284935241990454,
+      "stl_pct_pctile": 0.6323851203501094,
+      "blk_pct_pctile": 0.7461706783369803,
+      "shooting_tracking": {
+        "cs": {
+          "fgm": {
+            "value": 2.69,
+            "pctile": 0.7224
+          },
+          "fga": {
+            "value": 5.69,
+            "pctile": 0.7264
+          },
+          "fg_pct": {
+            "value": 0.473,
+            "pctile": 0.5906
+          },
+          "efg_pct": {
+            "value": 0.61,
+            "pctile": 0.7028
+          },
+          "fg3m": {
+            "value": 1.56,
+            "pctile": 0.8209
+          },
+          "fg3a": {
+            "value": 3.88,
+            "pctile": 0.7972
+          },
+          "fg3_pct": {
+            "value": 0.403,
+            "pctile": 0.8065
+          }
+        },
+        "pullup": {
+          "fgm": {
+            "value": 0.69,
+            "pctile": 0.4862
+          },
+          "fga": {
+            "value": 1.94,
+            "pctile": 0.5692
+          },
+          "fg_pct": {
+            "value": 0.355,
+            "pctile": 0.1186
+          },
+          "efg_pct": {
+            "value": 0.387,
+            "pctile": 0.1522
+          },
+          "fg3m": {
+            "value": 0.13,
+            "pctile": 0.6146
+          },
+          "fg3a": {
+            "value": 0.75,
+            "pctile": 0.7925
+          },
+          "fg3_pct": {
+            "value": 0.167,
+            "pctile": 0.2252
+          }
+        },
+        "contested": {
+          "fgm": {
+            "value": 1.12,
+            "pctile": 0.4252
+          },
+          "fga": {
+            "value": 2.25,
+            "pctile": 0.4094
+          },
+          "fg_pct": {
+            "value": 0.4978,
+            "pctile": 0.5335
+          },
+          "efg_pct": {
+            "value": 0.5111,
+            "pctile": 0.5236
+          },
+          "fg3m": {
+            "value": 0.06,
+            "pctile": 0.5295
+          },
+          "fg3a": {
+            "value": 0.25,
+            "pctile": 0.5709
+          },
+          "fg3_pct": {
+            "value": 0.24,
+            "pctile": 0.4266
+          }
+        },
+        "uncontested": {
+          "fgm": {
+            "value": 2.13,
+            "pctile": 0.6693
+          },
+          "fga": {
+            "value": 5.31,
+            "pctile": 0.7244
+          },
+          "fg_pct": {
+            "value": 0.4011,
+            "pctile": 0.2933
+          },
+          "efg_pct": {
+            "value": 0.5546,
+            "pctile": 0.4469
+          },
+          "fg3m": {
+            "value": 1.63,
+            "pctile": 0.7795
+          },
+          "fg3a": {
+            "value": 4.38,
+            "pctile": 0.8091
+          },
+          "fg3_pct": {
+            "value": 0.3721,
+            "pctile": 0.6061
+          }
+        }
+      },
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 6.75,
+          "pctile": 0.9534
+        },
+        "d_fga": {
+          "value": 14.75,
+          "pctile": 0.9575
+        },
+        "d_fg_pct": {
+          "value": 0.458,
+          "pctile": 0.3947
+        },
+        "normal_fg_pct": {
+          "value": 0.486,
+          "pctile": 0.915
+        },
+        "pct_plusminus": {
+          "value": -0.028,
+          "pctile": 0.1943
+        }
+      }
+    },
+    {
+      "id": 1630182,
+      "name": "Josh Green",
+      "team_id": 1610612766,
+      "team_tricode": "CHA",
+      "age": 24.0,
+      "gp": 68,
+      "w": 17,
+      "l": 51,
+      "mpg": 27.8,
+      "ppg": 7.4,
+      "rpg": 2.5,
+      "orpg": 0.8,
+      "drpg": 1.7,
+      "apg": 1.6,
+      "spg": 1.1,
+      "bpg": 0.2,
+      "tov": 1.0,
+      "fg_pct": 0.428,
+      "fg3_pct": 0.391,
+      "ft_pct": 0.681,
+      "off_rating": 105.3,
+      "def_rating": 114.2,
+      "net_rating": -8.9,
+      "ts_pct": 0.559,
+      "efg_pct": 0.543,
+      "usg_pct": 0.115,
+      "ast_pct": 0.081,
+      "tov_pct": 0.111,
+      "reb_pct": 0.043,
+      "pace": 100.07,
+      "pie": 0.043,
+      "min_total": 1887.77,
+      "pts_total": 506,
+      "reb_total": 172,
+      "oreb_total": 56,
+      "dreb_total": 116,
+      "ast_total": 108,
+      "stl_total": 74,
+      "blk_total": 15,
+      "tov_total": 70,
+      "fgm_total": 180,
+      "fga_total": 421,
+      "fg3m_total": 97,
+      "fg3a_total": 248,
+      "ftm_total": 49,
+      "fta_total": 72,
+      "fta_rate": 0.171021377672209,
+      "pos": "G",
+      "qualified": true,
+      "ppg_pctile": 0.5114235500878734,
+      "rpg_pctile": 0.35676625659050965,
+      "orpg_pctile": 0.5131810193321616,
+      "drpg_pctile": 0.31985940246045697,
+      "apg_pctile": 0.507908611599297,
+      "spg_pctile": 0.843585237258348,
+      "bpg_pctile": 0.2671353251318102,
+      "tov_pctile": 0.4147627416520211,
+      "fg_pct_pctile": 0.3655536028119508,
+      "fg3_pct_pctile": 0.8031634446397188,
+      "ft_pct_pctile": 0.2530755711775044,
+      "ast_pct_pctile": 0.23725834797891038,
+      "tov_pct_pctile": 0.31985940246045697,
+      "efg_pct_pctile": 0.5606326889279437,
+      "ts_pct_pctile": 0.45869947275922673,
+      "reb_pct_pctile": 0.050966608084358524,
+      "fta_rate_pctile": 0.3286219081272085,
+      "usg_pct_pctile": 0.08260105448154657,
+      "off_rating_pctile": 0.23022847100175747,
+      "def_rating_pctile": 0.29701230228471004,
+      "net_rating_pctile": 0.19859402460456943,
+      "ppg_p36": 9.582733812949641,
+      "ppg_p36_pctile": 0.12302284710017575,
+      "rpg_p36": 3.237410071942446,
+      "rpg_p36_pctile": 0.056239015817223195,
+      "orpg_p36": 1.0359712230215827,
+      "orpg_p36_pctile": 0.3391915641476274,
+      "drpg_p36": 2.201438848920863,
+      "drpg_p36_pctile": 0.03866432337434095,
+      "apg_p36": 2.0719424460431655,
+      "apg_p36_pctile": 0.24077328646748683,
+      "spg_p36": 1.4244604316546763,
+      "spg_p36_pctile": 0.687170474516696,
+      "bpg_p36": 0.2589928057553957,
+      "bpg_p36_pctile": 0.20738137082601055,
+      "tov_p36": 1.2949640287769784,
+      "tov_p36_pctile": 0.7627416520210897,
+      "per": 7.59,
+      "per_pctile": 0.021,
+      "stl_pct": 0.019490959803869178,
+      "blk_pct": 0.007091259507731237,
+      "stl_pct_pctile": 0.7133479212253829,
+      "blk_pct_pctile": 0.17067833698030635,
+      "shooting_tracking": {
+        "cs": {
+          "fgm": {
+            "value": 2.06,
+            "pctile": 0.5335
+          },
+          "fga": {
+            "value": 4.67,
+            "pctile": 0.5669
+          },
+          "fg_pct": {
+            "value": 0.441,
+            "pctile": 0.4114
+          },
+          "efg_pct": {
+            "value": 0.589,
+            "pctile": 0.5846
+          },
+          "fg3m": {
+            "value": 1.39,
+            "pctile": 0.7618
+          },
+          "fg3a": {
+            "value": 3.49,
+            "pctile": 0.7205
+          },
+          "fg3_pct": {
+            "value": 0.397,
+            "pctile": 0.7658
+          }
+        },
+        "pullup": {
+          "fgm": {
+            "value": 0.52,
+            "pctile": 0.3972
+          },
+          "fga": {
+            "value": 1.34,
+            "pctile": 0.4387
+          },
+          "fg_pct": {
+            "value": 0.389,
+            "pctile": 0.2154
+          },
+          "efg_pct": {
+            "value": 0.406,
+            "pctile": 0.1917
+          },
+          "fg3m": {
+            "value": 0.04,
+            "pctile": 0.3775
+          },
+          "fg3a": {
+            "value": 0.12,
+            "pctile": 0.3498
+          },
+          "fg3_pct": {
+            "value": 0.375,
+            "pctile": 0.7275
+          }
+        },
+        "contested": {
+          "fgm": {
+            "value": 0.76,
+            "pctile": 0.2559
+          },
+          "fga": {
+            "value": 1.82,
+            "pctile": 0.313
+          },
+          "fg_pct": {
+            "value": 0.4176,
+            "pctile": 0.185
+          },
+          "efg_pct": {
+            "value": 0.4588,
+            "pctile": 0.25
+          },
+          "fg3m": {
+            "value": 0.15,
+            "pctile": 0.7697
+          },
+          "fg3a": {
+            "value": 0.46,
+            "pctile": 0.7343
+          },
+          "fg3_pct": {
+            "value": 0.3261,
+            "pctile": 0.676
+          }
+        },
+        "uncontested": {
+          "fgm": {
+            "value": 1.89,
+            "pctile": 0.6004
+          },
+          "fga": {
+            "value": 4.28,
+            "pctile": 0.5945
+          },
+          "fg_pct": {
+            "value": 0.4416,
+            "pctile": 0.5571
+          },
+          "efg_pct": {
+            "value": 0.5911,
+            "pctile": 0.6614
+          },
+          "fg3m": {
+            "value": 1.28,
+            "pctile": 0.6634
+          },
+          "fg3a": {
+            "value": 3.17,
+            "pctile": 0.6161
+          },
+          "fg3_pct": {
+            "value": 0.4038,
+            "pctile": 0.802
+          }
+        }
+      },
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 4.22,
+          "pctile": 0.6296
+        },
+        "d_fga": {
+          "value": 8.78,
+          "pctile": 0.6113
+        },
+        "d_fg_pct": {
+          "value": 0.481,
+          "pctile": 0.6579
+        },
+        "normal_fg_pct": {
+          "value": 0.455,
+          "pctile": 0.3036
+        },
+        "pct_plusminus": {
+          "value": 0.026,
+          "pctile": 0.7287
+        }
+      }
+    },
+    {
+      "id": 1631109,
+      "name": "Mark Williams",
+      "team_id": 1610612766,
+      "team_tricode": "CHA",
+      "age": 23.0,
+      "gp": 44,
+      "w": 9,
+      "l": 35,
+      "mpg": 26.6,
+      "ppg": 15.3,
+      "rpg": 10.2,
+      "orpg": 3.0,
+      "drpg": 7.2,
+      "apg": 2.5,
+      "spg": 0.7,
+      "bpg": 1.2,
+      "tov": 1.6,
+      "fg_pct": 0.604,
+      "fg3_pct": 0.0,
+      "ft_pct": 0.804,
+      "off_rating": 106.3,
+      "def_rating": 118.9,
+      "net_rating": -12.7,
+      "ts_pct": 0.647,
+      "efg_pct": 0.604,
+      "usg_pct": 0.21,
+      "ast_pct": 0.154,
+      "tov_pct": 0.102,
+      "reb_pct": 0.178,
+      "pace": 100.77,
+      "pie": 0.156,
+      "min_total": 1171.045,
+      "pts_total": 671,
+      "reb_total": 447,
+      "oreb_total": 132,
+      "dreb_total": 315,
+      "ast_total": 109,
+      "stl_total": 32,
+      "blk_total": 54,
+      "tov_total": 71,
+      "fgm_total": 270,
+      "fga_total": 447,
+      "fg3m_total": 0,
+      "fg3a_total": 4,
+      "ftm_total": 131,
+      "fta_total": 163,
+      "fta_rate": 0.36465324384787473,
+      "pos": "C",
+      "qualified": true,
+      "ppg_pctile": 0.836555360281195,
+      "rpg_pctile": 0.9753954305799648,
+      "orpg_pctile": 0.9648506151142355,
+      "drpg_pctile": 0.9701230228471002,
+      "apg_pctile": 0.7152899824253075,
+      "spg_pctile": 0.5149384885764499,
+      "bpg_pctile": 0.945518453427065,
+      "tov_pctile": 0.20210896309314588,
+      "fg_pct_pctile": 0.9332161687170475,
+      "fg3_pct_pctile": 0.0,
+      "ft_pct_pctile": 0.632688927943761,
+      "ast_pct_pctile": 0.6239015817223199,
+      "tov_pct_pctile": 0.4235500878734622,
+      "efg_pct_pctile": 0.8664323374340949,
+      "ts_pct_pctile": 0.929701230228471,
+      "reb_pct_pctile": 0.961335676625659,
+      "fta_rate_pctile": 0.872791519434629,
+      "usg_pct_pctile": 0.7469244288224957,
+      "off_rating_pctile": 0.27768014059753954,
+      "def_rating_pctile": 0.0632688927943761,
+      "net_rating_pctile": 0.09490333919156414,
+      "ppg_p36": 20.706766917293233,
+      "ppg_p36_pctile": 0.8488576449912126,
+      "rpg_p36": 13.804511278195488,
+      "rpg_p36_pctile": 0.9630931458699473,
+      "orpg_p36": 4.060150375939849,
+      "orpg_p36_pctile": 0.9156414762741653,
+      "drpg_p36": 9.744360902255638,
+      "drpg_p36_pctile": 0.9595782073813708,
+      "apg_p36": 3.3834586466165413,
+      "apg_p36_pctile": 0.5413005272407733,
+      "spg_p36": 0.9473684210526315,
+      "spg_p36_pctile": 0.3233743409490334,
+      "bpg_p36": 1.6240601503759395,
+      "bpg_p36_pctile": 0.8892794376098418,
+      "tov_p36": 2.1654135338345863,
+      "tov_p36_pctile": 0.335676625659051,
+      "per": 23.82,
+      "per_pctile": 0.976,
+      "stl_pct": 0.0129628871422862,
+      "blk_pct": 0.044466995710134224,
+      "stl_pct_pctile": 0.28227571115973743,
+      "blk_pct_pctile": 0.9080962800875274,
+      "shooting_tracking": {
+        "cs": {
+          "fgm": {
+            "value": 5.7,
+            "pctile": 0.9843
+          },
+          "fga": {
+            "value": 9.14,
+            "pctile": 0.9685
+          },
+          "fg_pct": {
+            "value": 0.623,
+            "pctile": 0.9232
+          },
+          "efg_pct": {
+            "value": 0.623,
+            "pctile": 0.7913
+          },
+          "fg3m": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3a": {
+            "value": 0.07,
+            "pctile": 0.065
+          },
+          "fg3_pct": {
+            "value": 0.0,
+            "pctile": 0.0
+          }
+        },
+        "pullup": {
+          "fgm": {
+            "value": 0.44,
+            "pctile": 0.3399
+          },
+          "fga": {
+            "value": 1.07,
+            "pctile": 0.3617
+          },
+          "fg_pct": {
+            "value": 0.413,
+            "pctile": 0.3103
+          },
+          "efg_pct": {
+            "value": 0.413,
+            "pctile": 0.2075
+          },
+          "fg3m": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3a": {
+            "value": 0.02,
+            "pctile": 0.1364
+          },
+          "fg3_pct": {
+            "value": 0.0,
+            "pctile": 0.0
+          }
+        },
+        "contested": {
+          "fgm": {
+            "value": 4.68,
+            "pctile": 0.9528
+          },
+          "fga": {
+            "value": 7.89,
+            "pctile": 0.9173
+          },
+          "fg_pct": {
+            "value": 0.5932,
+            "pctile": 0.8543
+          },
+          "efg_pct": {
+            "value": 0.5932,
+            "pctile": 0.8445
+          },
+          "fg3m": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3a": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3_pct": {
+            "value": null,
+            "pctile": null
+          }
+        },
+        "uncontested": {
+          "fgm": {
+            "value": 1.37,
+            "pctile": 0.437
+          },
+          "fga": {
+            "value": 2.14,
+            "pctile": 0.2854
+          },
+          "fg_pct": {
+            "value": 0.6402,
+            "pctile": 0.9508
+          },
+          "efg_pct": {
+            "value": 0.6402,
+            "pctile": 0.8681
+          },
+          "fg3m": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3a": {
+            "value": 0.09,
+            "pctile": 0.0669
+          },
+          "fg3_pct": {
+            "value": 0.0,
+            "pctile": 0.0
+          }
+        }
+      },
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 7.74,
+          "pctile": 0.9858
+        },
+        "d_fga": {
+          "value": 15.98,
+          "pctile": 0.9737
+        },
+        "d_fg_pct": {
+          "value": 0.485,
+          "pctile": 0.7024
+        },
+        "normal_fg_pct": {
+          "value": 0.494,
+          "pctile": 0.9777
+        },
+        "pct_plusminus": {
+          "value": -0.01,
+          "pctile": 0.3462
+        }
+      }
+    },
+    {
+      "id": 1641878,
+      "name": "Damion Baugh",
+      "team_id": 1610612766,
+      "team_tricode": "CHA",
+      "age": 24.0,
+      "gp": 15,
+      "w": 1,
+      "l": 14,
+      "mpg": 24.7,
+      "ppg": 7.3,
+      "rpg": 3.3,
+      "orpg": 0.9,
+      "drpg": 2.4,
+      "apg": 3.7,
+      "spg": 1.0,
+      "bpg": 0.1,
+      "tov": 2.1,
+      "fg_pct": 0.323,
+      "fg3_pct": 0.214,
+      "ft_pct": 0.867,
+      "off_rating": 99.5,
+      "def_rating": 121.8,
+      "net_rating": -22.3,
+      "ts_pct": 0.399,
+      "efg_pct": 0.369,
+      "usg_pct": 0.186,
+      "ast_pct": 0.235,
+      "tov_pct": 0.138,
+      "reb_pct": 0.064,
+      "pace": 99.5,
+      "pie": 0.051,
+      "min_total": 370.48833333333334,
+      "pts_total": 109,
+      "reb_total": 50,
+      "oreb_total": 14,
+      "dreb_total": 36,
+      "ast_total": 56,
+      "stl_total": 15,
+      "blk_total": 2,
+      "tov_total": 31,
+      "fgm_total": 42,
+      "fga_total": 130,
+      "fg3m_total": 12,
+      "fg3a_total": 56,
+      "ftm_total": 13,
+      "fta_total": 15,
+      "fta_rate": 0.11538461538461539,
+      "pos": "G",
+      "qualified": true,
+      "ppg_pctile": 0.5043936731107206,
+      "rpg_pctile": 0.5149384885764499,
+      "orpg_pctile": 0.5711775043936731,
+      "drpg_pctile": 0.48857644991212656,
+      "apg_pctile": 0.8260105448154658,
+      "spg_pctile": 0.7803163444639719,
+      "bpg_pctile": 0.10896309314586995,
+      "tov_pctile": 0.11247803163444639,
+      "fg_pct_pctile": 0.07557117750439367,
+      "fg3_pct_pctile": 0.17750439367311072,
+      "ft_pct_pctile": 0.8506151142355008,
+      "ast_pct_pctile": 0.843585237258348,
+      "tov_pct_pctile": 0.10369068541300527,
+      "efg_pct_pctile": 0.07908611599297012,
+      "ts_pct_pctile": 0.070298769771529,
+      "reb_pct_pctile": 0.29701230228471004,
+      "fta_rate_pctile": 0.16431095406360424,
+      "usg_pct_pctile": 0.6063268892794376,
+      "off_rating_pctile": 0.10017574692442882,
+      "def_rating_pctile": 0.033391915641476276,
+      "net_rating_pctile": 0.0210896309314587,
+      "ppg_p36": 10.639676113360325,
+      "ppg_p36_pctile": 0.18101933216168717,
+      "rpg_p36": 4.809716599190283,
+      "rpg_p36_pctile": 0.3093145869947276,
+      "orpg_p36": 1.311740890688259,
+      "orpg_p36_pctile": 0.43409490333919154,
+      "drpg_p36": 3.497975708502024,
+      "drpg_p36_pctile": 0.28471001757469244,
+      "apg_p36": 5.392712550607288,
+      "apg_p36_pctile": 0.8172231985940246,
+      "spg_p36": 1.45748987854251,
+      "spg_p36_pctile": 0.718804920913884,
+      "bpg_p36": 0.14574898785425103,
+      "bpg_p36_pctile": 0.1335676625659051,
+      "tov_p36": 3.0607287449392717,
+      "tov_p36_pctile": 0.11247803163444639,
+      "per": 6.09,
+      "per_pctile": 0.008,
+      "stl_pct": 0.01994290329582492,
+      "blk_pct": 0.003990627820140251,
+      "stl_pct_pctile": 0.7396061269146609,
+      "blk_pct_pctile": 0.05908096280087528,
+      "shooting_tracking": {
+        "cs": {
+          "fgm": {
+            "value": 1.27,
+            "pctile": 0.2972
+          },
+          "fga": {
+            "value": 4.73,
+            "pctile": 0.5827
+          },
+          "fg_pct": {
+            "value": 0.268,
+            "pctile": 0.0197
+          },
+          "efg_pct": {
+            "value": 0.338,
+            "pctile": 0.0197
+          },
+          "fg3m": {
+            "value": 0.67,
+            "pctile": 0.4232
+          },
+          "fg3a": {
+            "value": 3.33,
+            "pctile": 0.689
+          },
+          "fg3_pct": {
+            "value": 0.2,
+            "pctile": 0.0815
+          }
+        },
+        "pullup": {
+          "fgm": {
+            "value": 1.07,
+            "pctile": 0.6403
+          },
+          "fga": {
+            "value": 2.33,
+            "pctile": 0.6304
+          },
+          "fg_pct": {
+            "value": 0.457,
+            "pctile": 0.5632
+          },
+          "efg_pct": {
+            "value": 0.486,
+            "pctile": 0.5296
+          },
+          "fg3m": {
+            "value": 0.13,
+            "pctile": 0.6146
+          },
+          "fg3a": {
+            "value": 0.33,
+            "pctile": 0.5889
+          },
+          "fg3_pct": {
+            "value": 0.4,
+            "pctile": 0.795
+          }
+        },
+        "contested": {
+          "fgm": {
+            "value": 1.74,
+            "pctile": 0.6024
+          },
+          "fga": {
+            "value": 4.13,
+            "pctile": 0.6811
+          },
+          "fg_pct": {
+            "value": 0.4213,
+            "pctile": 0.1988
+          },
+          "efg_pct": {
+            "value": 0.4213,
+            "pctile": 0.1378
+          },
+          "fg3m": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3a": {
+            "value": 0.2,
+            "pctile": 0.5157
+          },
+          "fg3_pct": {
+            "value": 0.0,
+            "pctile": 0.0
+          }
+        },
+        "uncontested": {
+          "fgm": {
+            "value": 1.07,
+            "pctile": 0.3425
+          },
+          "fga": {
+            "value": 4.33,
+            "pctile": 0.6043
+          },
+          "fg_pct": {
+            "value": 0.2471,
+            "pctile": 0.0256
+          },
+          "efg_pct": {
+            "value": 0.3395,
+            "pctile": 0.0315
+          },
+          "fg3m": {
+            "value": 0.8,
+            "pctile": 0.4449
+          },
+          "fg3a": {
+            "value": 3.4,
+            "pctile": 0.6516
+          },
+          "fg3_pct": {
+            "value": 0.2353,
+            "pctile": 0.1163
+          }
+        }
+      },
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 5.13,
+          "pctile": 0.8239
+        },
+        "d_fga": {
+          "value": 9.2,
+          "pctile": 0.6559
+        },
+        "d_fg_pct": {
+          "value": 0.558,
+          "pctile": 0.9798
+        },
+        "normal_fg_pct": {
+          "value": 0.46,
+          "pctile": 0.4939
+        },
+        "pct_plusminus": {
+          "value": 0.098,
+          "pctile": 0.9777
+        }
+      }
+    },
+    {
+      "id": 1630544,
+      "name": "Tre Mann",
+      "team_id": 1610612766,
+      "team_tricode": "CHA",
+      "age": 24.0,
+      "gp": 13,
+      "w": 6,
+      "l": 7,
+      "mpg": 24.6,
+      "ppg": 14.1,
+      "rpg": 2.9,
+      "orpg": 0.9,
+      "drpg": 2.0,
+      "apg": 3.0,
+      "spg": 0.5,
+      "bpg": 0.3,
+      "tov": 1.9,
+      "fg_pct": 0.435,
+      "fg3_pct": 0.4,
+      "ft_pct": 0.905,
+      "off_rating": 107.0,
+      "def_rating": 114.4,
+      "net_rating": -7.3,
+      "ts_pct": 0.537,
+      "efg_pct": 0.509,
+      "usg_pct": 0.25,
+      "ast_pct": 0.219,
+      "tov_pct": 0.107,
+      "reb_pct": 0.056,
+      "pace": 98.96,
+      "pie": 0.098,
+      "min_total": 319.1616666666667,
+      "pts_total": 183,
+      "reb_total": 38,
+      "oreb_total": 12,
+      "dreb_total": 26,
+      "ast_total": 39,
+      "stl_total": 7,
+      "blk_total": 4,
+      "tov_total": 25,
+      "fgm_total": 70,
+      "fga_total": 161,
+      "fg3m_total": 24,
+      "fg3a_total": 60,
+      "ftm_total": 19,
+      "fta_total": 21,
+      "fta_rate": 0.13043478260869565,
+      "pos": "G",
+      "qualified": true,
+      "ppg_pctile": 0.804920913884007,
+      "rpg_pctile": 0.4288224956063269,
+      "orpg_pctile": 0.5711775043936731,
+      "drpg_pctile": 0.39015817223198596,
+      "apg_pctile": 0.773286467486819,
+      "spg_pctile": 0.3286467486818981,
+      "bpg_pctile": 0.4446397188049209,
+      "tov_pctile": 0.140597539543058,
+      "fg_pct_pctile": 0.4147627416520211,
+      "fg3_pct_pctile": 0.8488576449912126,
+      "ft_pct_pctile": 0.9332161687170475,
+      "ast_pct_pctile": 0.8172231985940246,
+      "tov_pct_pctile": 0.3585237258347979,
+      "efg_pct_pctile": 0.35500878734622143,
+      "ts_pct_pctile": 0.3251318101933216,
+      "reb_pct_pctile": 0.19156414762741653,
+      "fta_rate_pctile": 0.2067137809187279,
+      "usg_pct_pctile": 0.8892794376098418,
+      "off_rating_pctile": 0.30579964850615116,
+      "def_rating_pctile": 0.28295254833040423,
+      "net_rating_pctile": 0.2478031634446397,
+      "ppg_p36": 20.634146341463413,
+      "ppg_p36_pctile": 0.8471001757469244,
+      "rpg_p36": 4.24390243902439,
+      "rpg_p36_pctile": 0.1968365553602812,
+      "orpg_p36": 1.3170731707317072,
+      "orpg_p36_pctile": 0.4358523725834798,
+      "drpg_p36": 2.926829268292683,
+      "drpg_p36_pctile": 0.13532513181019332,
+      "apg_p36": 4.390243902439024,
+      "apg_p36_pctile": 0.70298769771529,
+      "spg_p36": 0.7317073170731707,
+      "spg_p36_pctile": 0.15289982425307558,
+      "bpg_p36": 0.4390243902439024,
+      "bpg_p36_pctile": 0.37609841827768015,
+      "tov_p36": 2.780487804878048,
+      "tov_p36_pctile": 0.17398945518453426,
+      "per": 13.3,
+      "per_pctile": 0.435,
+      "stl_pct": 0.010011986004204788,
+      "blk_pct": 0.012020549653349291,
+      "stl_pct_pctile": 0.0962800875273523,
+      "blk_pct_pctile": 0.38074398249452956,
+      "shooting_tracking": {
+        "cs": {
+          "fgm": {
+            "value": 1.54,
+            "pctile": 0.3839
+          },
+          "fga": {
+            "value": 3.62,
+            "pctile": 0.4213
+          },
+          "fg_pct": {
+            "value": 0.426,
+            "pctile": 0.3346
+          },
+          "efg_pct": {
+            "value": 0.574,
+            "pctile": 0.4902
+          },
+          "fg3m": {
+            "value": 1.08,
+            "pctile": 0.6299
+          },
+          "fg3a": {
+            "value": 2.46,
+            "pctile": 0.5276
+          },
+          "fg3_pct": {
+            "value": 0.438,
+            "pctile": 0.9389
+          }
+        },
+        "pullup": {
+          "fgm": {
+            "value": 2.54,
+            "pctile": 0.8913
+          },
+          "fga": {
+            "value": 5.38,
+            "pctile": 0.8794
+          },
+          "fg_pct": {
+            "value": 0.471,
+            "pctile": 0.6403
+          },
+          "efg_pct": {
+            "value": 0.529,
+            "pctile": 0.7628
+          },
+          "fg3m": {
+            "value": 0.62,
+            "pctile": 0.9289
+          },
+          "fg3a": {
+            "value": 1.46,
+            "pctile": 0.8992
+          },
+          "fg3_pct": {
+            "value": 0.421,
+            "pctile": 0.8288
+          }
+        },
+        "contested": {
+          "fgm": {
+            "value": 2.54,
+            "pctile": 0.7441
+          },
+          "fga": {
+            "value": 5.84,
+            "pctile": 0.8228
+          },
+          "fg_pct": {
+            "value": 0.4349,
+            "pctile": 0.2579
+          },
+          "efg_pct": {
+            "value": 0.4418,
+            "pctile": 0.1791
+          },
+          "fg3m": {
+            "value": 0.08,
+            "pctile": 0.6161
+          },
+          "fg3a": {
+            "value": 0.39,
+            "pctile": 0.6949
+          },
+          "fg3_pct": {
+            "value": 0.2051,
+            "pctile": 0.3566
+          }
+        },
+        "uncontested": {
+          "fgm": {
+            "value": 2.85,
+            "pctile": 0.8268
+          },
+          "fga": {
+            "value": 6.47,
+            "pctile": 0.8189
+          },
+          "fg_pct": {
+            "value": 0.4405,
+            "pctile": 0.5354
+          },
+          "efg_pct": {
+            "value": 0.5765,
+            "pctile": 0.5728
+          },
+          "fg3m": {
+            "value": 1.76,
+            "pctile": 0.8386
+          },
+          "fg3a": {
+            "value": 4.23,
+            "pctile": 0.7776
+          },
+          "fg3_pct": {
+            "value": 0.4161,
+            "pctile": 0.8776
+          }
+        }
+      },
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 3.15,
+          "pctile": 0.3684
+        },
+        "d_fga": {
+          "value": 7.77,
+          "pctile": 0.4757
+        },
+        "d_fg_pct": {
+          "value": 0.406,
+          "pctile": 0.0607
+        },
+        "normal_fg_pct": {
+          "value": 0.451,
+          "pctile": 0.1498
+        },
+        "pct_plusminus": {
+          "value": -0.045,
+          "pctile": 0.0911
+        }
+      }
+    },
+    {
+      "id": 1642354,
+      "name": "KJ Simpson",
+      "team_id": 1610612766,
+      "team_tricode": "CHA",
+      "age": 22.0,
+      "gp": 36,
+      "w": 3,
+      "l": 33,
+      "mpg": 23.4,
+      "ppg": 7.8,
+      "rpg": 3.0,
+      "orpg": 1.1,
+      "drpg": 1.9,
+      "apg": 3.1,
+      "spg": 0.9,
+      "bpg": 0.2,
+      "tov": 1.6,
+      "fg_pct": 0.346,
+      "fg3_pct": 0.254,
+      "ft_pct": 0.82,
+      "off_rating": 101.0,
+      "def_rating": 116.4,
+      "net_rating": -15.4,
+      "ts_pct": 0.437,
+      "efg_pct": 0.4,
+      "usg_pct": 0.188,
+      "ast_pct": 0.21,
+      "tov_pct": 0.114,
+      "reb_pct": 0.06,
+      "pace": 99.1,
+      "pie": 0.06,
+      "min_total": 842.0833333333334,
+      "pts_total": 282,
+      "reb_total": 109,
+      "oreb_total": 39,
+      "dreb_total": 70,
+      "ast_total": 112,
+      "stl_total": 34,
+      "blk_total": 6,
+      "tov_total": 56,
+      "fgm_total": 104,
+      "fga_total": 301,
+      "fg3m_total": 33,
+      "fg3a_total": 130,
+      "ftm_total": 41,
+      "fta_total": 50,
+      "fta_rate": 0.16611295681063123,
+      "pos": "G",
+      "qualified": true,
+      "ppg_pctile": 0.5289982425307557,
+      "rpg_pctile": 0.45166959578207383,
+      "orpg_pctile": 0.6959578207381371,
+      "drpg_pctile": 0.36906854130052724,
+      "apg_pctile": 0.7785588752196837,
+      "spg_pctile": 0.6924428822495606,
+      "bpg_pctile": 0.2671353251318102,
+      "tov_pctile": 0.20210896309314588,
+      "fg_pct_pctile": 0.10193321616871705,
+      "fg3_pct_pctile": 0.23022847100175747,
+      "ft_pct_pctile": 0.7047451669595782,
+      "ast_pct_pctile": 0.7926186291739895,
+      "tov_pct_pctile": 0.28998242530755713,
+      "efg_pct_pctile": 0.08611599297012303,
+      "ts_pct_pctile": 0.09314586994727592,
+      "reb_pct_pctile": 0.2460456942003515,
+      "fta_rate_pctile": 0.30918727915194344,
+      "usg_pct_pctile": 0.6239015817223199,
+      "off_rating_pctile": 0.11599297012302284,
+      "def_rating_pctile": 0.15817223198594024,
+      "net_rating_pctile": 0.05799648506151142,
+      "ppg_p36": 12.000000000000002,
+      "ppg_p36_pctile": 0.28646748681898065,
+      "rpg_p36": 4.615384615384616,
+      "rpg_p36_pctile": 0.27943760984182775,
+      "orpg_p36": 1.6923076923076925,
+      "orpg_p36_pctile": 0.5799648506151143,
+      "drpg_p36": 2.923076923076923,
+      "drpg_p36_pctile": 0.1335676625659051,
+      "apg_p36": 4.76923076923077,
+      "apg_p36_pctile": 0.7592267135325131,
+      "spg_p36": 1.3846153846153846,
+      "spg_p36_pctile": 0.6625659050966608,
+      "bpg_p36": 0.3076923076923077,
+      "bpg_p36_pctile": 0.26537785588752194,
+      "tov_p36": 2.4615384615384617,
+      "tov_p36_pctile": 0.23198594024604569,
+      "per": 7.99,
+      "per_pctile": 0.029,
+      "stl_pct": 0.018945758131033677,
+      "blk_pct": 0.008424658731407198,
+      "stl_pct_pctile": 0.6892778993435449,
+      "blk_pct_pctile": 0.22975929978118162,
+      "shooting_tracking": {
+        "cs": {
+          "fgm": {
+            "value": 1.09,
+            "pctile": 0.2402
+          },
+          "fga": {
+            "value": 3.4,
+            "pctile": 0.3996
+          },
+          "fg_pct": {
+            "value": 0.319,
+            "pctile": 0.0453
+          },
+          "efg_pct": {
+            "value": 0.403,
+            "pctile": 0.0433
+          },
+          "fg3m": {
+            "value": 0.57,
+            "pctile": 0.374
+          },
+          "fg3a": {
+            "value": 2.4,
+            "pctile": 0.5138
+          },
+          "fg3_pct": {
+            "value": 0.238,
+            "pctile": 0.1222
+          }
+        },
+        "pullup": {
+          "fgm": {
+            "value": 1.4,
+            "pctile": 0.7391
+          },
+          "fga": {
+            "value": 3.09,
+            "pctile": 0.7411
+          },
+          "fg_pct": {
+            "value": 0.454,
+            "pctile": 0.5415
+          },
+          "efg_pct": {
+            "value": 0.495,
+            "pctile": 0.5711
+          },
+          "fg3m": {
+            "value": 0.26,
+            "pctile": 0.8024
+          },
+          "fg3a": {
+            "value": 0.74,
+            "pctile": 0.7905
+          },
+          "fg3_pct": {
+            "value": 0.346,
+            "pctile": 0.6554
+          }
+        },
+        "contested": {
+          "fgm": {
+            "value": 1.43,
+            "pctile": 0.5276
+          },
+          "fga": {
+            "value": 3.6,
+            "pctile": 0.628
+          },
+          "fg_pct": {
+            "value": 0.3972,
+            "pctile": 0.1319
+          },
+          "efg_pct": {
+            "value": 0.3972,
+            "pctile": 0.0906
+          },
+          "fg3m": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3a": {
+            "value": 0.09,
+            "pctile": 0.3366
+          },
+          "fg3_pct": {
+            "value": 0.0,
+            "pctile": 0.0
+          }
+        },
+        "uncontested": {
+          "fgm": {
+            "value": 1.54,
+            "pctile": 0.498
+          },
+          "fga": {
+            "value": 4.91,
+            "pctile": 0.6752
+          },
+          "fg_pct": {
+            "value": 0.3136,
+            "pctile": 0.0472
+          },
+          "efg_pct": {
+            "value": 0.4104,
+            "pctile": 0.0571
+          },
+          "fg3m": {
+            "value": 0.95,
+            "pctile": 0.5039
+          },
+          "fg3a": {
+            "value": 3.55,
+            "pctile": 0.6772
+          },
+          "fg3_pct": {
+            "value": 0.2676,
+            "pctile": 0.1755
+          }
+        }
+      },
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 4.18,
+          "pctile": 0.6235
+        },
+        "d_fga": {
+          "value": 7.85,
+          "pctile": 0.4838
+        },
+        "d_fg_pct": {
+          "value": 0.532,
+          "pctile": 0.9393
+        },
+        "normal_fg_pct": {
+          "value": 0.452,
+          "pctile": 0.1781
+        },
+        "pct_plusminus": {
+          "value": 0.08,
+          "pctile": 0.9534
+        }
+      }
+    },
+    {
+      "id": 1629610,
+      "name": "DaQuan Jeffries",
+      "team_id": 1610612766,
+      "team_tricode": "CHA",
+      "age": 27.0,
+      "gp": 47,
+      "w": 9,
+      "l": 38,
+      "mpg": 22.8,
+      "ppg": 6.7,
+      "rpg": 2.9,
+      "orpg": 0.8,
+      "drpg": 2.1,
+      "apg": 1.1,
+      "spg": 0.6,
+      "bpg": 0.5,
+      "tov": 0.7,
+      "fg_pct": 0.405,
+      "fg3_pct": 0.335,
+      "ft_pct": 0.8,
+      "off_rating": 106.6,
+      "def_rating": 118.2,
+      "net_rating": -11.6,
+      "ts_pct": 0.518,
+      "efg_pct": 0.5,
+      "usg_pct": 0.136,
+      "ast_pct": 0.073,
+      "tov_pct": 0.08900000000000001,
+      "reb_pct": 0.06,
+      "pace": 98.04,
+      "pie": 0.046,
+      "min_total": 1071.5066666666667,
+      "pts_total": 315,
+      "reb_total": 135,
+      "oreb_total": 37,
+      "dreb_total": 98,
+      "ast_total": 53,
+      "stl_total": 26,
+      "blk_total": 25,
+      "tov_total": 35,
+      "fgm_total": 118,
+      "fga_total": 291,
+      "fg3m_total": 55,
+      "fg3a_total": 164,
+      "ftm_total": 24,
+      "fta_total": 30,
+      "fta_rate": 0.10309278350515463,
+      "pos": "G-F",
+      "qualified": true,
+      "ppg_pctile": 0.45342706502636204,
+      "rpg_pctile": 0.4288224956063269,
+      "orpg_pctile": 0.5131810193321616,
+      "drpg_pctile": 0.4112478031634446,
+      "apg_pctile": 0.3339191564147627,
+      "spg_pctile": 0.4130052724077329,
+      "bpg_pctile": 0.6678383128295254,
+      "tov_pctile": 0.5729349736379613,
+      "fg_pct_pctile": 0.23550087873462214,
+      "fg3_pct_pctile": 0.48154657293497366,
+      "ft_pct_pctile": 0.6063268892794376,
+      "ast_pct_pctile": 0.17398945518453426,
+      "tov_pct_pctile": 0.6115992970123023,
+      "efg_pct_pctile": 0.30404217926186294,
+      "ts_pct_pctile": 0.2548330404217926,
+      "reb_pct_pctile": 0.2460456942003515,
+      "fta_rate_pctile": 0.1431095406360424,
+      "usg_pct_pctile": 0.21441124780316345,
+      "off_rating_pctile": 0.29173989455184535,
+      "def_rating_pctile": 0.08963093145869948,
+      "net_rating_pctile": 0.12302284710017575,
+      "ppg_p36": 10.578947368421053,
+      "ppg_p36_pctile": 0.1757469244288225,
+      "rpg_p36": 4.578947368421052,
+      "rpg_p36_pctile": 0.2741652021089631,
+      "orpg_p36": 1.263157894736842,
+      "orpg_p36_pctile": 0.4112478031634446,
+      "drpg_p36": 3.3157894736842106,
+      "drpg_p36_pctile": 0.2478031634446397,
+      "apg_p36": 1.736842105263158,
+      "apg_p36_pctile": 0.13884007029876977,
+      "spg_p36": 0.9473684210526314,
+      "spg_p36_pctile": 0.3181019332161687,
+      "bpg_p36": 0.7894736842105263,
+      "bpg_p36_pctile": 0.655536028119508,
+      "tov_p36": 1.1052631578947367,
+      "tov_p36_pctile": 0.8330404217926186,
+      "per": 8.1,
+      "per_pctile": 0.035,
+      "stl_pct": 0.0129628871422862,
+      "blk_pct": 0.021615900692426363,
+      "stl_pct_pctile": 0.28227571115973743,
+      "blk_pct_pctile": 0.6586433260393874,
+      "shooting_tracking": {
+        "cs": {
+          "fgm": {
+            "value": 1.79,
+            "pctile": 0.4606
+          },
+          "fga": {
+            "value": 4.53,
+            "pctile": 0.5472
+          },
+          "fg_pct": {
+            "value": 0.394,
+            "pctile": 0.1752
+          },
+          "efg_pct": {
+            "value": 0.512,
+            "pctile": 0.2067
+          },
+          "fg3m": {
+            "value": 1.06,
+            "pctile": 0.6181
+          },
+          "fg3a": {
+            "value": 3.28,
+            "pctile": 0.6811
+          },
+          "fg3_pct": {
+            "value": 0.325,
+            "pctile": 0.3299
+          }
+        },
+        "pullup": {
+          "fgm": {
+            "value": 0.66,
+            "pctile": 0.4723
+          },
+          "fga": {
+            "value": 1.6,
+            "pctile": 0.4921
+          },
+          "fg_pct": {
+            "value": 0.413,
+            "pctile": 0.3103
+          },
+          "efg_pct": {
+            "value": 0.447,
+            "pctile": 0.33
+          },
+          "fg3m": {
+            "value": 0.11,
+            "pctile": 0.5791
+          },
+          "fg3a": {
+            "value": 0.21,
+            "pctile": 0.4368
+          },
+          "fg3_pct": {
+            "value": 0.5,
+            "pctile": 0.8941
+          }
+        },
+        "contested": {
+          "fgm": {
+            "value": 1.14,
+            "pctile": 0.4311
+          },
+          "fga": {
+            "value": 2.66,
+            "pctile": 0.4902
+          },
+          "fg_pct": {
+            "value": 0.4286,
+            "pctile": 0.2323
+          },
+          "efg_pct": {
+            "value": 0.4455,
+            "pctile": 0.189
+          },
+          "fg3m": {
+            "value": 0.09,
+            "pctile": 0.6535
+          },
+          "fg3a": {
+            "value": 0.49,
+            "pctile": 0.748
+          },
+          "fg3_pct": {
+            "value": 0.1837,
+            "pctile": 0.3217
+          }
+        },
+        "uncontested": {
+          "fgm": {
+            "value": 1.37,
+            "pctile": 0.437
+          },
+          "fga": {
+            "value": 3.51,
+            "pctile": 0.4783
+          },
+          "fg_pct": {
+            "value": 0.3903,
+            "pctile": 0.2264
+          },
+          "efg_pct": {
+            "value": 0.5442,
+            "pctile": 0.3839
+          },
+          "fg3m": {
+            "value": 1.08,
+            "pctile": 0.565
+          },
+          "fg3a": {
+            "value": 3.0,
+            "pctile": 0.5728
+          },
+          "fg3_pct": {
+            "value": 0.36,
+            "pctile": 0.5143
+          }
+        }
+      },
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 3.62,
+          "pctile": 0.4818
+        },
+        "d_fga": {
+          "value": 8.18,
+          "pctile": 0.5243
+        },
+        "d_fg_pct": {
+          "value": 0.443,
+          "pctile": 0.2429
+        },
+        "normal_fg_pct": {
+          "value": 0.456,
+          "pctile": 0.3401
+        },
+        "pct_plusminus": {
+          "value": -0.014,
+          "pctile": 0.2996
+        }
+      }
+    },
+    {
+      "id": 1641733,
+      "name": "Nick Smith Jr.",
+      "team_id": 1610612766,
+      "team_tricode": "CHA",
+      "age": 21.0,
+      "gp": 60,
+      "w": 14,
+      "l": 46,
+      "mpg": 22.8,
+      "ppg": 9.9,
+      "rpg": 2.1,
+      "orpg": 0.2,
+      "drpg": 1.9,
+      "apg": 2.4,
+      "spg": 0.3,
+      "bpg": 0.1,
+      "tov": 1.4,
+      "fg_pct": 0.391,
+      "fg3_pct": 0.34,
+      "ft_pct": 0.935,
+      "off_rating": 102.1,
+      "def_rating": 116.4,
+      "net_rating": -14.3,
+      "ts_pct": 0.502,
+      "efg_pct": 0.482,
+      "usg_pct": 0.205,
+      "ast_pct": 0.169,
+      "tov_pct": 0.10099999999999999,
+      "reb_pct": 0.043,
+      "pace": 99.74,
+      "pie": 0.064,
+      "min_total": 1368.7466666666667,
+      "pts_total": 591,
+      "reb_total": 128,
+      "oreb_total": 13,
+      "dreb_total": 115,
+      "ast_total": 145,
+      "stl_total": 17,
+      "blk_total": 6,
+      "tov_total": 82,
+      "fgm_total": 222,
+      "fga_total": 568,
+      "fg3m_total": 104,
+      "fg3a_total": 306,
+      "ftm_total": 43,
+      "fta_total": 46,
+      "fta_rate": 0.08098591549295775,
+      "pos": "G",
+      "qualified": true,
+      "ppg_pctile": 0.6537785588752196,
+      "rpg_pctile": 0.28998242530755713,
+      "orpg_pctile": 0.06502636203866433,
+      "drpg_pctile": 0.36906854130052724,
+      "apg_pctile": 0.6994727592267135,
+      "spg_pctile": 0.1616871704745167,
+      "bpg_pctile": 0.10896309314586995,
+      "tov_pctile": 0.2548330404217926,
+      "fg_pct_pctile": 0.18101933216168717,
+      "fg3_pct_pctile": 0.507908611599297,
+      "ft_pct_pctile": 0.9560632688927944,
+      "ast_pct_pctile": 0.6695957820738138,
+      "tov_pct_pctile": 0.437609841827768,
+      "efg_pct_pctile": 0.23374340949033393,
+      "ts_pct_pctile": 0.19507908611599298,
+      "reb_pct_pctile": 0.050966608084358524,
+      "fta_rate_pctile": 0.09540636042402827,
+      "usg_pct_pctile": 0.7223198594024605,
+      "off_rating_pctile": 0.13708260105448156,
+      "def_rating_pctile": 0.15817223198594024,
+      "net_rating_pctile": 0.06502636203866433,
+      "ppg_p36": 15.631578947368421,
+      "ppg_p36_pctile": 0.6045694200351494,
+      "rpg_p36": 3.3157894736842106,
+      "rpg_p36_pctile": 0.0632688927943761,
+      "orpg_p36": 0.3157894736842105,
+      "orpg_p36_pctile": 0.0492091388400703,
+      "drpg_p36": 2.9999999999999996,
+      "drpg_p36_pctile": 0.14762741652021089,
+      "apg_p36": 3.7894736842105257,
+      "apg_p36_pctile": 0.616871704745167,
+      "spg_p36": 0.4736842105263157,
+      "spg_p36_pctile": 0.06678383128295255,
+      "bpg_p36": 0.15789473684210525,
+      "bpg_p36_pctile": 0.13884007029876977,
+      "tov_p36": 2.2105263157894735,
+      "tov_p36_pctile": 0.3216168717047452,
+      "per": 8.03,
+      "per_pctile": 0.032,
+      "stl_pct": 0.0064814435711431,
+      "blk_pct": 0.004323180138485272,
+      "stl_pct_pctile": 0.01312910284463895,
+      "blk_pct_pctile": 0.0700218818380744,
+      "shooting_tracking": {
+        "cs": {
+          "fgm": {
+            "value": 1.63,
+            "pctile": 0.4173
+          },
+          "fga": {
+            "value": 4.67,
+            "pctile": 0.5669
+          },
+          "fg_pct": {
+            "value": 0.35,
+            "pctile": 0.0787
+          },
+          "efg_pct": {
+            "value": 0.496,
+            "pctile": 0.1594
+          },
+          "fg3m": {
+            "value": 1.37,
+            "pctile": 0.75
+          },
+          "fg3a": {
+            "value": 3.97,
+            "pctile": 0.813
+          },
+          "fg3_pct": {
+            "value": 0.345,
+            "pctile": 0.4562
+          }
+        },
+        "pullup": {
+          "fgm": {
+            "value": 1.28,
+            "pctile": 0.7075
+          },
+          "fga": {
+            "value": 3.13,
+            "pctile": 0.7451
+          },
+          "fg_pct": {
+            "value": 0.41,
+            "pctile": 0.3004
+          },
+          "efg_pct": {
+            "value": 0.436,
+            "pctile": 0.2885
+          },
+          "fg3m": {
+            "value": 0.17,
+            "pctile": 0.7115
+          },
+          "fg3a": {
+            "value": 0.68,
+            "pctile": 0.7668
+          },
+          "fg3_pct": {
+            "value": 0.244,
+            "pctile": 0.3243
+          }
+        },
+        "contested": {
+          "fgm": {
+            "value": 1.31,
+            "pctile": 0.5
+          },
+          "fga": {
+            "value": 3.09,
+            "pctile": 0.5748
+          },
+          "fg_pct": {
+            "value": 0.4239,
+            "pctile": 0.2087
+          },
+          "efg_pct": {
+            "value": 0.4401,
+            "pctile": 0.1772
+          },
+          "fg3m": {
+            "value": 0.1,
+            "pctile": 0.6732
+          },
+          "fg3a": {
+            "value": 0.3,
+            "pctile": 0.624
+          },
+          "fg3_pct": {
+            "value": 0.3333,
+            "pctile": 0.6853
+          }
+        },
+        "uncontested": {
+          "fgm": {
+            "value": 2.37,
+            "pctile": 0.7402
+          },
+          "fga": {
+            "value": 6.35,
+            "pctile": 0.813
+          },
+          "fg_pct": {
+            "value": 0.3732,
+            "pctile": 0.1614
+          },
+          "efg_pct": {
+            "value": 0.5024,
+            "pctile": 0.2047
+          },
+          "fg3m": {
+            "value": 1.64,
+            "pctile": 0.7874
+          },
+          "fg3a": {
+            "value": 4.8,
+            "pctile": 0.8583
+          },
+          "fg3_pct": {
+            "value": 0.3417,
+            "pctile": 0.4143
+          }
+        }
+      },
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 3.4,
+          "pctile": 0.4291
+        },
+        "d_fga": {
+          "value": 6.98,
+          "pctile": 0.3947
+        },
+        "d_fg_pct": {
+          "value": 0.487,
+          "pctile": 0.7186
+        },
+        "normal_fg_pct": {
+          "value": 0.452,
+          "pctile": 0.1781
+        },
+        "pct_plusminus": {
+          "value": 0.036,
+          "pctile": 0.8097
+        }
+      }
+    },
+    {
+      "id": 203994,
+      "name": "Jusuf Nurki\u0107",
+      "team_id": 1610612766,
+      "team_tricode": "CHA",
+      "age": 30.0,
+      "gp": 51,
+      "w": 18,
+      "l": 33,
+      "mpg": 20.8,
+      "ppg": 8.9,
+      "rpg": 7.8,
+      "orpg": 1.7,
+      "drpg": 6.1,
+      "apg": 2.3,
+      "spg": 0.8,
+      "bpg": 0.7,
+      "tov": 1.9,
+      "fg_pct": 0.477,
+      "fg3_pct": 0.305,
+      "ft_pct": 0.664,
+      "off_rating": 106.1,
+      "def_rating": 115.1,
+      "net_rating": -9.0,
+      "ts_pct": 0.555,
+      "efg_pct": 0.523,
+      "usg_pct": 0.202,
+      "ast_pct": 0.167,
+      "tov_pct": 0.157,
+      "reb_pct": 0.181,
+      "pace": 99.79,
+      "pie": 0.116,
+      "min_total": 1062.8266666666666,
+      "pts_total": 453,
+      "reb_total": 398,
+      "oreb_total": 85,
+      "dreb_total": 313,
+      "ast_total": 115,
+      "stl_total": 40,
+      "blk_total": 34,
+      "tov_total": 97,
+      "fgm_total": 168,
+      "fga_total": 352,
+      "fg3m_total": 32,
+      "fg3a_total": 105,
+      "ftm_total": 85,
+      "fta_total": 128,
+      "fta_rate": 0.36363636363636365,
+      "pos": "C",
+      "qualified": true,
+      "ppg_pctile": 0.5922671353251318,
+      "rpg_pctile": 0.9279437609841827,
+      "orpg_pctile": 0.8523725834797891,
+      "drpg_pctile": 0.9437609841827768,
+      "apg_pctile": 0.6783831282952548,
+      "spg_pctile": 0.6045694200351494,
+      "bpg_pctile": 0.820738137082601,
+      "tov_pctile": 0.140597539543058,
+      "fg_pct_pctile": 0.6678383128295254,
+      "fg3_pct_pctile": 0.3427065026362039,
+      "ft_pct_pctile": 0.2126537785588752,
+      "ast_pct_pctile": 0.6590509666080844,
+      "tov_pct_pctile": 0.05272407732864675,
+      "efg_pct_pctile": 0.4235500878734622,
+      "ts_pct_pctile": 0.43409490333919154,
+      "reb_pct_pctile": 0.9666080843585237,
+      "fta_rate_pctile": 0.872791519434629,
+      "usg_pct_pctile": 0.7047451669595782,
+      "off_rating_pctile": 0.2530755711775044,
+      "def_rating_pctile": 0.22671353251318102,
+      "net_rating_pctile": 0.19156414762741653,
+      "ppg_p36": 15.403846153846155,
+      "ppg_p36_pctile": 0.5764499121265377,
+      "rpg_p36": 13.5,
+      "rpg_p36_pctile": 0.9595782073813708,
+      "orpg_p36": 2.942307692307692,
+      "orpg_p36_pctile": 0.8137082601054482,
+      "drpg_p36": 10.557692307692307,
+      "drpg_p36_pctile": 0.9859402460456942,
+      "apg_p36": 3.9807692307692304,
+      "apg_p36_pctile": 0.6467486818980668,
+      "spg_p36": 1.3846153846153846,
+      "spg_p36_pctile": 0.6625659050966608,
+      "bpg_p36": 1.2115384615384615,
+      "bpg_p36_pctile": 0.8260105448154658,
+      "tov_p36": 3.288461538461538,
+      "tov_p36_pctile": 0.07205623901581722,
+      "per": 15.63,
+      "per_pctile": 0.627,
+      "stl_pct": 0.018945758131033677,
+      "blk_pct": 0.03317209375491584,
+      "stl_pct_pctile": 0.6892778993435449,
+      "blk_pct_pctile": 0.8424507658643327,
+      "shooting_tracking": {
+        "cs": {
+          "fgm": {
+            "value": 2.45,
+            "pctile": 0.6535
+          },
+          "fga": {
+            "value": 5.02,
+            "pctile": 0.6122
+          },
+          "fg_pct": {
+            "value": 0.488,
+            "pctile": 0.6575
+          },
+          "efg_pct": {
+            "value": 0.545,
+            "pctile": 0.3366
+          },
+          "fg3m": {
+            "value": 0.57,
+            "pctile": 0.374
+          },
+          "fg3a": {
+            "value": 1.88,
+            "pctile": 0.4075
+          },
+          "fg3_pct": {
+            "value": 0.302,
+            "pctile": 0.2525
+          }
+        },
+        "pullup": {
+          "fgm": {
+            "value": 0.73,
+            "pctile": 0.5059
+          },
+          "fga": {
+            "value": 1.51,
+            "pctile": 0.4704
+          },
+          "fg_pct": {
+            "value": 0.481,
+            "pctile": 0.7055
+          },
+          "efg_pct": {
+            "value": 0.5,
+            "pctile": 0.587
+          },
+          "fg3m": {
+            "value": 0.06,
+            "pctile": 0.4289
+          },
+          "fg3a": {
+            "value": 0.16,
+            "pctile": 0.3972
+          },
+          "fg3_pct": {
+            "value": 0.375,
+            "pctile": 0.7275
+          }
+        },
+        "contested": {
+          "fgm": {
+            "value": 2.08,
+            "pctile": 0.7008
+          },
+          "fga": {
+            "value": 3.94,
+            "pctile": 0.6673
+          },
+          "fg_pct": {
+            "value": 0.5279,
+            "pctile": 0.685
+          },
+          "efg_pct": {
+            "value": 0.5279,
+            "pctile": 0.622
+          },
+          "fg3m": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3a": {
+            "value": 0.04,
+            "pctile": 0.2165
+          },
+          "fg3_pct": {
+            "value": 0.0,
+            "pctile": 0.0
+          }
+        },
+        "uncontested": {
+          "fgm": {
+            "value": 1.08,
+            "pctile": 0.3465
+          },
+          "fga": {
+            "value": 2.74,
+            "pctile": 0.3976
+          },
+          "fg_pct": {
+            "value": 0.3942,
+            "pctile": 0.248
+          },
+          "efg_pct": {
+            "value": 0.5055,
+            "pctile": 0.2146
+          },
+          "fg3m": {
+            "value": 0.61,
+            "pctile": 0.3602
+          },
+          "fg3a": {
+            "value": 1.97,
+            "pctile": 0.4035
+          },
+          "fg3_pct": {
+            "value": 0.3096,
+            "pctile": 0.2633
+          }
+        }
+      },
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 5.14,
+          "pctile": 0.8279
+        },
+        "d_fga": {
+          "value": 10.67,
+          "pctile": 0.8178
+        },
+        "d_fg_pct": {
+          "value": 0.482,
+          "pctile": 0.668
+        },
+        "normal_fg_pct": {
+          "value": 0.498,
+          "pctile": 0.9939
+        },
+        "pct_plusminus": {
+          "value": -0.016,
+          "pctile": 0.2834
+        }
+      }
+    },
+    {
+      "id": 1642275,
+      "name": "Tidjane Sala\u00fcn",
+      "team_id": 1610612766,
+      "team_tricode": "CHA",
+      "age": 19.0,
+      "gp": 60,
+      "w": 12,
+      "l": 48,
+      "mpg": 20.7,
+      "ppg": 5.9,
+      "rpg": 4.7,
+      "orpg": 1.2,
+      "drpg": 3.5,
+      "apg": 1.2,
+      "spg": 0.5,
+      "bpg": 0.2,
+      "tov": 1.0,
+      "fg_pct": 0.33,
+      "fg3_pct": 0.283,
+      "ft_pct": 0.713,
+      "off_rating": 99.4,
+      "def_rating": 111.2,
+      "net_rating": -11.9,
+      "ts_pct": 0.457,
+      "efg_pct": 0.414,
+      "usg_pct": 0.15,
+      "ast_pct": 0.092,
+      "tov_pct": 0.11199999999999999,
+      "reb_pct": 0.106,
+      "pace": 98.49,
+      "pie": 0.065,
+      "min_total": 1244.5033333333333,
+      "pts_total": 353,
+      "reb_total": 281,
+      "oreb_total": 71,
+      "dreb_total": 210,
+      "ast_total": 74,
+      "stl_total": 29,
+      "blk_total": 14,
+      "tov_total": 58,
+      "fgm_total": 114,
+      "fga_total": 345,
+      "fg3m_total": 58,
+      "fg3a_total": 205,
+      "ftm_total": 67,
+      "fta_total": 94,
+      "fta_rate": 0.27246376811594203,
+      "pos": "F",
+      "qualified": true,
+      "ppg_pctile": 0.37961335676625657,
+      "rpg_pctile": 0.7381370826010545,
+      "orpg_pctile": 0.7311072056239016,
+      "drpg_pctile": 0.7521968365553603,
+      "apg_pctile": 0.38488576449912126,
+      "spg_pctile": 0.3286467486818981,
+      "bpg_pctile": 0.2671353251318102,
+      "tov_pctile": 0.4147627416520211,
+      "fg_pct_pctile": 0.0913884007029877,
+      "fg3_pct_pctile": 0.28646748681898065,
+      "ft_pct_pctile": 0.3321616871704745,
+      "ast_pct_pctile": 0.31985940246045697,
+      "tov_pct_pctile": 0.3110720562390158,
+      "efg_pct_pctile": 0.0984182776801406,
+      "ts_pct_pctile": 0.11775043936731107,
+      "reb_pct_pctile": 0.7065026362038664,
+      "fta_rate_pctile": 0.6607773851590106,
+      "usg_pct_pctile": 0.31282952548330406,
+      "off_rating_pctile": 0.0984182776801406,
+      "def_rating_pctile": 0.5043936731107206,
+      "net_rating_pctile": 0.11423550087873462,
+      "ppg_p36": 10.260869565217392,
+      "ppg_p36_pctile": 0.15817223198594024,
+      "rpg_p36": 8.173913043478262,
+      "rpg_p36_pctile": 0.7240773286467487,
+      "orpg_p36": 2.0869565217391304,
+      "orpg_p36_pctile": 0.6836555360281195,
+      "drpg_p36": 6.086956521739131,
+      "drpg_p36_pctile": 0.7416520210896309,
+      "apg_p36": 2.0869565217391304,
+      "apg_p36_pctile": 0.2478031634446397,
+      "spg_p36": 0.8695652173913043,
+      "spg_p36_pctile": 0.2460456942003515,
+      "bpg_p36": 0.3478260869565218,
+      "bpg_p36_pctile": 0.30579964850615116,
+      "tov_p36": 1.7391304347826086,
+      "tov_p36_pctile": 0.5096660808435852,
+      "per": 7.54,
+      "per_pctile": 0.019,
+      "stl_pct": 0.011898302207895546,
+      "blk_pct": 0.009523527261590744,
+      "stl_pct_pctile": 0.1925601750547046,
+      "blk_pct_pctile": 0.2910284463894967,
+      "shooting_tracking": {
+        "cs": {
+          "fgm": {
+            "value": 1.25,
+            "pctile": 0.2894
+          },
+          "fga": {
+            "value": 3.69,
+            "pctile": 0.4291
+          },
+          "fg_pct": {
+            "value": 0.339,
+            "pctile": 0.063
+          },
+          "efg_pct": {
+            "value": 0.443,
+            "pctile": 0.0748
+          },
+          "fg3m": {
+            "value": 0.76,
+            "pctile": 0.4744
+          },
+          "fg3a": {
+            "value": 2.81,
+            "pctile": 0.5906
+          },
+          "fg3_pct": {
+            "value": 0.271,
+            "pctile": 0.1874
+          }
+        },
+        "pullup": {
+          "fgm": {
+            "value": 0.63,
+            "pctile": 0.4526
+          },
+          "fga": {
+            "value": 1.93,
+            "pctile": 0.5632
+          },
+          "fg_pct": {
+            "value": 0.325,
+            "pctile": 0.0791
+          },
+          "efg_pct": {
+            "value": 0.377,
+            "pctile": 0.1265
+          },
+          "fg3m": {
+            "value": 0.2,
+            "pctile": 0.753
+          },
+          "fg3a": {
+            "value": 0.58,
+            "pctile": 0.7411
+          },
+          "fg3_pct": {
+            "value": 0.353,
+            "pctile": 0.6622
+          }
+        },
+        "contested": {
+          "fgm": {
+            "value": 0.61,
+            "pctile": 0.2008
+          },
+          "fga": {
+            "value": 1.87,
+            "pctile": 0.3248
+          },
+          "fg_pct": {
+            "value": 0.3262,
+            "pctile": 0.0531
+          },
+          "efg_pct": {
+            "value": 0.3342,
+            "pctile": 0.0413
+          },
+          "fg3m": {
+            "value": 0.03,
+            "pctile": 0.4035
+          },
+          "fg3a": {
+            "value": 0.22,
+            "pctile": 0.5374
+          },
+          "fg3_pct": {
+            "value": 0.1364,
+            "pctile": 0.2611
+          }
+        },
+        "uncontested": {
+          "fgm": {
+            "value": 1.27,
+            "pctile": 0.4154
+          },
+          "fga": {
+            "value": 3.86,
+            "pctile": 0.5354
+          },
+          "fg_pct": {
+            "value": 0.329,
+            "pctile": 0.0689
+          },
+          "efg_pct": {
+            "value": 0.4495,
+            "pctile": 0.1024
+          },
+          "fg3m": {
+            "value": 0.93,
+            "pctile": 0.4921
+          },
+          "fg3a": {
+            "value": 3.2,
+            "pctile": 0.6201
+          },
+          "fg3_pct": {
+            "value": 0.2906,
+            "pctile": 0.2122
+          }
+        }
+      },
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 3.43,
+          "pctile": 0.4453
+        },
+        "d_fga": {
+          "value": 7.4,
+          "pctile": 0.4413
+        },
+        "d_fg_pct": {
+          "value": 0.464,
+          "pctile": 0.4615
+        },
+        "normal_fg_pct": {
+          "value": 0.459,
+          "pctile": 0.4636
+        },
+        "pct_plusminus": {
+          "value": 0.005,
+          "pctile": 0.5121
+        }
+      }
+    },
+    {
+      "id": 1630585,
+      "name": "Marcus Garrett",
+      "team_id": 1610612766,
+      "team_tricode": "CHA",
+      "age": 26.0,
+      "gp": 4,
+      "w": 1,
+      "l": 3,
+      "mpg": 19.8,
+      "ppg": 7.0,
+      "rpg": 1.5,
+      "orpg": 0.3,
+      "drpg": 1.3,
+      "apg": 3.3,
+      "spg": 0.8,
+      "bpg": 0.5,
+      "tov": 1.5,
+      "fg_pct": 0.407,
+      "fg3_pct": 0.375,
+      "ft_pct": 0.75,
+      "off_rating": 95.6,
+      "def_rating": 119.3,
+      "net_rating": -23.6,
+      "ts_pct": 0.487,
+      "efg_pct": 0.463,
+      "usg_pct": 0.193,
+      "ast_pct": 0.255,
+      "tov_pct": 0.125,
+      "reb_pct": 0.036,
+      "pace": 97.05,
+      "pie": 0.057,
+      "min_total": 79.38333333333334,
+      "pts_total": 28,
+      "reb_total": 6,
+      "oreb_total": 1,
+      "dreb_total": 5,
+      "ast_total": 13,
+      "stl_total": 3,
+      "blk_total": 2,
+      "tov_total": 6,
+      "fgm_total": 11,
+      "fga_total": 27,
+      "fg3m_total": 3,
+      "fg3a_total": 8,
+      "ftm_total": 3,
+      "fta_total": 4,
+      "fta_rate": 0.14814814814814814,
+      "pos": null,
+      "qualified": false,
+      "ppg_pctile": 0.47451669595782076,
+      "rpg_pctile": 0.18629173989455183,
+      "orpg_pctile": 0.1282952548330404,
+      "drpg_pctile": 0.23725834797891038,
+      "apg_pctile": 0.7943760984182777,
+      "spg_pctile": 0.6045694200351494,
+      "bpg_pctile": 0.6678383128295254,
+      "tov_pctile": 0.23022847100175747,
+      "fg_pct_pctile": 0.2565905096660808,
+      "fg3_pct_pctile": 0.7258347978910369,
+      "ft_pct_pctile": 0.4235500878734622,
+      "ast_pct_pctile": 0.8875219683655536,
+      "tov_pct_pctile": 0.1687170474516696,
+      "efg_pct_pctile": 0.17750439367311072,
+      "ts_pct_pctile": 0.15114235500878734,
+      "reb_pct_pctile": 0.019332161687170474,
+      "fta_rate_pctile": 0.26148409893992935,
+      "usg_pct_pctile": 0.6449912126537786,
+      "off_rating_pctile": 0.06854130052724078,
+      "def_rating_pctile": 0.05272407732864675,
+      "net_rating_pctile": 0.015817223198594025,
+      "ppg_p36": 12.727272727272727,
+      "ppg_p36_pctile": 0.34973637961335674,
+      "rpg_p36": 2.727272727272727,
+      "rpg_p36_pctile": 0.0210896309314587,
+      "orpg_p36": 0.5454545454545454,
+      "orpg_p36_pctile": 0.11247803163444639,
+      "drpg_p36": 2.3636363636363638,
+      "drpg_p36_pctile": 0.056239015817223195,
+      "apg_p36": 6.0,
+      "apg_p36_pctile": 0.8734622144112478,
+      "spg_p36": 1.4545454545454546,
+      "spg_p36_pctile": 0.7170474516695958,
+      "bpg_p36": 0.9090909090909091,
+      "bpg_p36_pctile": 0.7065026362038664,
+      "tov_p36": 2.727272727272727,
+      "tov_p36_pctile": 0.18804920913884007,
+      "stl_pct": 0.019902614602298002,
+      "blk_pct": 0.02489103716097581,
+      "stl_pct_pctile": 0.7352297592997812,
+      "blk_pct_pctile": 0.7199124726477024,
+      "shooting_tracking": {
+        "cs": {
+          "fgm": {
+            "value": 1.0,
+            "pctile": 0.2146
+          },
+          "fga": {
+            "value": 2.5,
+            "pctile": 0.2598
+          },
+          "fg_pct": {
+            "value": 0.4,
+            "pctile": 0.1949
+          },
+          "efg_pct": {
+            "value": 0.55,
+            "pctile": 0.3563
+          },
+          "fg3m": {
+            "value": 0.75,
+            "pctile": 0.4705
+          },
+          "fg3a": {
+            "value": 2.0,
+            "pctile": 0.4331
+          },
+          "fg3_pct": {
+            "value": 0.375,
+            "pctile": 0.6456
+          }
+        },
+        "pullup": {
+          "fgm": {
+            "value": 1.5,
+            "pctile": 0.7648
+          },
+          "fga": {
+            "value": 3.0,
+            "pctile": 0.7292
+          },
+          "fg_pct": {
+            "value": 0.5,
+            "pctile": 0.7648
+          },
+          "efg_pct": {
+            "value": 0.5,
+            "pctile": 0.587
+          },
+          "fg3m": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3a": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3_pct": {
+            "value": null,
+            "pctile": null
+          }
+        },
+        "contested": {
+          "fgm": {
+            "value": 0.75,
+            "pctile": 0.248
+          },
+          "fga": {
+            "value": 2.75,
+            "pctile": 0.5079
+          },
+          "fg_pct": {
+            "value": 0.2727,
+            "pctile": 0.0197
+          },
+          "efg_pct": {
+            "value": 0.2727,
+            "pctile": 0.0197
+          },
+          "fg3m": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3a": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3_pct": {
+            "value": null,
+            "pctile": null
+          }
+        },
+        "uncontested": {
+          "fgm": {
+            "value": 2.0,
+            "pctile": 0.6299
+          },
+          "fga": {
+            "value": 4.0,
+            "pctile": 0.5669
+          },
+          "fg_pct": {
+            "value": 0.5,
+            "pctile": 0.8189
+          },
+          "efg_pct": {
+            "value": 0.5938,
+            "pctile": 0.685
+          },
+          "fg3m": {
+            "value": 0.75,
+            "pctile": 0.4272
+          },
+          "fg3a": {
+            "value": 2.0,
+            "pctile": 0.4055
+          },
+          "fg3_pct": {
+            "value": 0.375,
+            "pctile": 0.6286
+          }
+        }
+      },
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 2.25,
+          "pctile": 0.1781
+        },
+        "d_fga": {
+          "value": 5.5,
+          "pctile": 0.2389
+        },
+        "d_fg_pct": {
+          "value": 0.409,
+          "pctile": 0.0769
+        },
+        "normal_fg_pct": {
+          "value": 0.44,
+          "pctile": 0.0263
+        },
+        "pct_plusminus": {
+          "value": -0.031,
+          "pctile": 0.1721
+        }
+      }
+    },
+    {
+      "id": 1631301,
+      "name": "Jaylen Sims",
+      "team_id": 1610612766,
+      "team_tricode": "CHA",
+      "age": 26.0,
+      "gp": 6,
+      "w": 0,
+      "l": 6,
+      "mpg": 18.6,
+      "ppg": 7.0,
+      "rpg": 1.0,
+      "orpg": 0.5,
+      "drpg": 0.5,
+      "apg": 2.0,
+      "spg": 0.5,
+      "bpg": 0.2,
+      "tov": 1.3,
+      "fg_pct": 0.429,
+      "fg3_pct": 0.4,
+      "ft_pct": 0.8,
+      "off_rating": 100.4,
+      "def_rating": 120.4,
+      "net_rating": -20.0,
+      "ts_pct": 0.607,
+      "efg_pct": 0.536,
+      "usg_pct": 0.159,
+      "ast_pct": 0.176,
+      "tov_pct": 0.145,
+      "reb_pct": 0.025,
+      "pace": 100.89,
+      "pie": 0.057,
+      "min_total": 111.80833333333334,
+      "pts_total": 42,
+      "reb_total": 6,
+      "oreb_total": 3,
+      "dreb_total": 3,
+      "ast_total": 12,
+      "stl_total": 3,
+      "blk_total": 1,
+      "tov_total": 8,
+      "fgm_total": 12,
+      "fga_total": 28,
+      "fg3m_total": 6,
+      "fg3a_total": 15,
+      "ftm_total": 12,
+      "fta_total": 15,
+      "fta_rate": 0.5357142857142857,
+      "pos": null,
+      "qualified": false,
+      "ppg_pctile": 0.47451669595782076,
+      "rpg_pctile": 0.08963093145869948,
+      "orpg_pctile": 0.27943760984182775,
+      "drpg_pctile": 0.03866432337434095,
+      "apg_pctile": 0.6080843585237259,
+      "spg_pctile": 0.3286467486818981,
+      "bpg_pctile": 0.2671353251318102,
+      "tov_pctile": 0.29349736379613356,
+      "fg_pct_pctile": 0.37082601054481545,
+      "fg3_pct_pctile": 0.8488576449912126,
+      "ft_pct_pctile": 0.6063268892794376,
+      "ast_pct_pctile": 0.6942003514938488,
+      "tov_pct_pctile": 0.08084358523725835,
+      "efg_pct_pctile": 0.5149384885764499,
+      "ts_pct_pctile": 0.7838312829525483,
+      "reb_pct_pctile": 0.008787346221441126,
+      "fta_rate_pctile": 0.9734982332155477,
+      "usg_pct_pctile": 0.40597539543058,
+      "off_rating_pctile": 0.10896309314586995,
+      "def_rating_pctile": 0.04569420035149385,
+      "net_rating_pctile": 0.029876977152899824,
+      "ppg_p36": 13.548387096774192,
+      "ppg_p36_pctile": 0.4270650263620387,
+      "rpg_p36": 1.9354838709677418,
+      "rpg_p36_pctile": 0.008787346221441126,
+      "orpg_p36": 0.9677419354838709,
+      "orpg_p36_pctile": 0.29173989455184535,
+      "drpg_p36": 0.9677419354838709,
+      "drpg_p36_pctile": 0.01054481546572935,
+      "apg_p36": 3.8709677419354835,
+      "apg_p36_pctile": 0.6309314586994728,
+      "spg_p36": 0.9677419354838709,
+      "spg_p36_pctile": 0.3374340949033392,
+      "bpg_p36": 0.3870967741935484,
+      "bpg_p36_pctile": 0.335676625659051,
+      "tov_p36": 2.5161290322580645,
+      "tov_p36_pctile": 0.22144112478031636,
+      "stl_pct": 0.013241658908786976,
+      "blk_pct": 0.01059876421048002,
+      "stl_pct_pctile": 0.29978118161925604,
+      "blk_pct_pctile": 0.3150984682713348,
+      "shooting_tracking": {
+        "cs": {
+          "fgm": {
+            "value": 1.0,
+            "pctile": 0.2146
+          },
+          "fga": {
+            "value": 2.83,
+            "pctile": 0.3091
+          },
+          "fg_pct": {
+            "value": 0.353,
+            "pctile": 0.0846
+          },
+          "efg_pct": {
+            "value": 0.5,
+            "pctile": 0.1673
+          },
+          "fg3m": {
+            "value": 0.83,
+            "pctile": 0.5039
+          },
+          "fg3a": {
+            "value": 2.33,
+            "pctile": 0.502
+          },
+          "fg3_pct": {
+            "value": 0.357,
+            "pctile": 0.5336
+          }
+        },
+        "pullup": {
+          "fgm": {
+            "value": 0.83,
+            "pctile": 0.5415
+          },
+          "fga": {
+            "value": 1.67,
+            "pctile": 0.5119
+          },
+          "fg_pct": {
+            "value": 0.5,
+            "pctile": 0.7648
+          },
+          "efg_pct": {
+            "value": 0.5,
+            "pctile": 0.587
+          },
+          "fg3m": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3a": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3_pct": {
+            "value": null,
+            "pctile": null
+          }
+        },
+        "contested": {
+          "fgm": {
+            "value": 1.0,
+            "pctile": 0.3701
+          },
+          "fga": {
+            "value": 2.0,
+            "pctile": 0.3563
+          },
+          "fg_pct": {
+            "value": 0.5,
+            "pctile": 0.5433
+          },
+          "efg_pct": {
+            "value": 0.5,
+            "pctile": 0.4488
+          },
+          "fg3m": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3a": {
+            "value": 0.17,
+            "pctile": 0.4764
+          },
+          "fg3_pct": {
+            "value": 0.0,
+            "pctile": 0.0
+          }
+        },
+        "uncontested": {
+          "fgm": {
+            "value": 1.0,
+            "pctile": 0.3169
+          },
+          "fga": {
+            "value": 2.67,
+            "pctile": 0.3839
+          },
+          "fg_pct": {
+            "value": 0.3745,
+            "pctile": 0.1752
+          },
+          "efg_pct": {
+            "value": 0.5618,
+            "pctile": 0.4941
+          },
+          "fg3m": {
+            "value": 1.0,
+            "pctile": 0.5256
+          },
+          "fg3a": {
+            "value": 2.33,
+            "pctile": 0.4567
+          },
+          "fg3_pct": {
+            "value": 0.4292,
+            "pctile": 0.9061
+          }
+        }
+      },
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 2.67,
+          "pctile": 0.2773
+        },
+        "d_fga": {
+          "value": 7.17,
+          "pctile": 0.415
+        },
+        "d_fg_pct": {
+          "value": 0.372,
+          "pctile": 0.0162
+        },
+        "normal_fg_pct": {
+          "value": 0.451,
+          "pctile": 0.1498
+        },
+        "pct_plusminus": {
+          "value": -0.079,
+          "pctile": 0.0243
+        }
+      }
+    },
+    {
+      "id": 1631217,
+      "name": "Moussa Diabat\u00e9",
+      "team_id": 1610612766,
+      "team_tricode": "CHA",
+      "age": 23.0,
+      "gp": 71,
+      "w": 15,
+      "l": 56,
+      "mpg": 17.5,
+      "ppg": 5.7,
+      "rpg": 6.2,
+      "orpg": 2.6,
+      "drpg": 3.5,
+      "apg": 0.8,
+      "spg": 0.6,
+      "bpg": 0.6,
+      "tov": 0.9,
+      "fg_pct": 0.596,
+      "fg3_pct": 0.0,
+      "ft_pct": 0.595,
+      "off_rating": 106.9,
+      "def_rating": 110.3,
+      "net_rating": -3.4,
+      "ts_pct": 0.609,
+      "efg_pct": 0.596,
+      "usg_pct": 0.13,
+      "ast_pct": 0.069,
+      "tov_pct": 0.136,
+      "reb_pct": 0.169,
+      "pace": 97.32,
+      "pie": 0.115,
+      "min_total": 1240.75,
+      "pts_total": 403,
+      "reb_total": 438,
+      "oreb_total": 187,
+      "dreb_total": 251,
+      "ast_total": 56,
+      "stl_total": 46,
+      "blk_total": 40,
+      "tov_total": 61,
+      "fgm_total": 167,
+      "fga_total": 280,
+      "fg3m_total": 0,
+      "fg3a_total": 6,
+      "ftm_total": 69,
+      "fta_total": 116,
+      "fta_rate": 0.4142857142857143,
+      "pos": "F",
+      "qualified": true,
+      "ppg_pctile": 0.36731107205623903,
+      "rpg_pctile": 0.8734622144112478,
+      "orpg_pctile": 0.9437609841827768,
+      "drpg_pctile": 0.7521968365553603,
+      "apg_pctile": 0.2179261862917399,
+      "spg_pctile": 0.4130052724077329,
+      "bpg_pctile": 0.7750439367311072,
+      "tov_pctile": 0.46572934973637964,
+      "fg_pct_pctile": 0.9261862917398945,
+      "fg3_pct_pctile": 0.0,
+      "ft_pct_pctile": 0.140597539543058,
+      "ast_pct_pctile": 0.15289982425307558,
+      "tov_pct_pctile": 0.11599297012302284,
+      "efg_pct_pctile": 0.8383128295254832,
+      "ts_pct_pctile": 0.7926186291739895,
+      "reb_pct_pctile": 0.9367311072056239,
+      "fta_rate_pctile": 0.9169611307420494,
+      "usg_pct_pctile": 0.1704745166959578,
+      "off_rating_pctile": 0.30052724077328646,
+      "def_rating_pctile": 0.5606326889279437,
+      "net_rating_pctile": 0.3866432337434095,
+      "ppg_p36": 11.725714285714286,
+      "ppg_p36_pctile": 0.2513181019332162,
+      "rpg_p36": 12.754285714285714,
+      "rpg_p36_pctile": 0.945518453427065,
+      "orpg_p36": 5.348571428571429,
+      "orpg_p36_pctile": 0.968365553602812,
+      "drpg_p36": 7.2,
+      "drpg_p36_pctile": 0.8629173989455184,
+      "apg_p36": 1.6457142857142857,
+      "apg_p36_pctile": 0.11247803163444639,
+      "spg_p36": 1.2342857142857142,
+      "spg_p36_pctile": 0.5746924428822495,
+      "bpg_p36": 1.2342857142857142,
+      "bpg_p36_pctile": 0.8347978910369068,
+      "tov_p36": 1.8514285714285714,
+      "tov_p36_pctile": 0.45518453427065025,
+      "per": 16.96,
+      "per_pctile": 0.725,
+      "stl_pct": 0.016888790105378592,
+      "blk_pct": 0.033794916739702016,
+      "stl_pct_pctile": 0.5689277899343544,
+      "blk_pct_pctile": 0.8468271334792122,
+      "shooting_tracking": {
+        "cs": {
+          "fgm": {
+            "value": 1.96,
+            "pctile": 0.5079
+          },
+          "fga": {
+            "value": 3.17,
+            "pctile": 0.3602
+          },
+          "fg_pct": {
+            "value": 0.617,
+            "pctile": 0.9173
+          },
+          "efg_pct": {
+            "value": 0.617,
+            "pctile": 0.752
+          },
+          "fg3m": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3a": {
+            "value": 0.07,
+            "pctile": 0.065
+          },
+          "fg3_pct": {
+            "value": 0.0,
+            "pctile": 0.0
+          }
+        },
+        "pullup": {
+          "fgm": {
+            "value": 0.4,
+            "pctile": 0.3162
+          },
+          "fga": {
+            "value": 0.77,
+            "pctile": 0.2549
+          },
+          "fg_pct": {
+            "value": 0.519,
+            "pctile": 0.8478
+          },
+          "efg_pct": {
+            "value": 0.519,
+            "pctile": 0.7194
+          },
+          "fg3m": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3a": {
+            "value": 0.01,
+            "pctile": 0.1225
+          },
+          "fg3_pct": {
+            "value": 0.0,
+            "pctile": 0.0
+          }
+        },
+        "contested": {
+          "fgm": {
+            "value": 1.86,
+            "pctile": 0.6378
+          },
+          "fga": {
+            "value": 3.03,
+            "pctile": 0.561
+          },
+          "fg_pct": {
+            "value": 0.6139,
+            "pctile": 0.8799
+          },
+          "efg_pct": {
+            "value": 0.6139,
+            "pctile": 0.874
+          },
+          "fg3m": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3a": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3_pct": {
+            "value": null,
+            "pctile": null
+          }
+        },
+        "uncontested": {
+          "fgm": {
+            "value": 0.48,
+            "pctile": 0.124
+          },
+          "fga": {
+            "value": 0.86,
+            "pctile": 0.0748
+          },
+          "fg_pct": {
+            "value": 0.5581,
+            "pctile": 0.9035
+          },
+          "efg_pct": {
+            "value": 0.5581,
+            "pctile": 0.4744
+          },
+          "fg3m": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3a": {
+            "value": 0.09,
+            "pctile": 0.0669
+          },
+          "fg3_pct": {
+            "value": 0.0,
+            "pctile": 0.0
+          }
+        }
+      },
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 4.13,
+          "pctile": 0.6073
+        },
+        "d_fga": {
+          "value": 8.77,
+          "pctile": 0.6073
+        },
+        "d_fg_pct": {
+          "value": 0.471,
+          "pctile": 0.5405
+        },
+        "normal_fg_pct": {
+          "value": 0.475,
+          "pctile": 0.8097
+        },
+        "pct_plusminus": {
+          "value": -0.004,
+          "pctile": 0.4049
+        }
+      }
+    },
+    {
+      "id": 1629006,
+      "name": "Josh Okogie",
+      "team_id": 1610612766,
+      "team_tricode": "CHA",
+      "age": 26.0,
+      "gp": 40,
+      "w": 11,
+      "l": 29,
+      "mpg": 15.6,
+      "ppg": 7.1,
+      "rpg": 2.8,
+      "orpg": 1.1,
+      "drpg": 1.7,
+      "apg": 0.8,
+      "spg": 1.2,
+      "bpg": 0.5,
+      "tov": 0.8,
+      "fg_pct": 0.443,
+      "fg3_pct": 0.348,
+      "ft_pct": 0.741,
+      "off_rating": 108.8,
+      "def_rating": 109.3,
+      "net_rating": -0.5,
+      "ts_pct": 0.567,
+      "efg_pct": 0.519,
+      "usg_pct": 0.185,
+      "ast_pct": 0.082,
+      "tov_pct": 0.099,
+      "reb_pct": 0.086,
+      "pace": 98.68,
+      "pie": 0.1,
+      "min_total": 625.0616666666666,
+      "pts_total": 283,
+      "reb_total": 113,
+      "oreb_total": 45,
+      "dreb_total": 68,
+      "ast_total": 33,
+      "stl_total": 48,
+      "blk_total": 19,
+      "tov_total": 31,
+      "fgm_total": 94,
+      "fga_total": 212,
+      "fg3m_total": 32,
+      "fg3a_total": 92,
+      "ftm_total": 63,
+      "fta_total": 85,
+      "fta_rate": 0.4009433962264151,
+      "pos": "G",
+      "qualified": true,
+      "ppg_pctile": 0.48154657293497366,
+      "rpg_pctile": 0.4094903339191564,
+      "orpg_pctile": 0.6959578207381371,
+      "drpg_pctile": 0.31985940246045697,
+      "apg_pctile": 0.2179261862917399,
+      "spg_pctile": 0.8840070298769771,
+      "bpg_pctile": 0.6678383128295254,
+      "tov_pctile": 0.523725834797891,
+      "fg_pct_pctile": 0.46748681898066785,
+      "fg3_pct_pctile": 0.5553602811950791,
+      "ft_pct_pctile": 0.4112478031634446,
+      "ast_pct_pctile": 0.24428822495606328,
+      "tov_pct_pctile": 0.4710017574692443,
+      "efg_pct_pctile": 0.40421792618629176,
+      "ts_pct_pctile": 0.5114235500878734,
+      "reb_pct_pctile": 0.5571177504393673,
+      "fta_rate_pctile": 0.9063604240282686,
+      "usg_pct_pctile": 0.5940246045694201,
+      "off_rating_pctile": 0.4007029876977153,
+      "def_rating_pctile": 0.6572934973637962,
+      "net_rating_pctile": 0.5571177504393673,
+      "ppg_p36": 16.384615384615383,
+      "ppg_p36_pctile": 0.6590509666080844,
+      "rpg_p36": 6.461538461538462,
+      "rpg_p36_pctile": 0.5659050966608085,
+      "orpg_p36": 2.5384615384615388,
+      "orpg_p36_pctile": 0.7680140597539543,
+      "drpg_p36": 3.923076923076923,
+      "drpg_p36_pctile": 0.36203866432337434,
+      "apg_p36": 1.8461538461538463,
+      "apg_p36_pctile": 0.17398945518453426,
+      "spg_p36": 2.769230769230769,
+      "spg_p36_pctile": 0.968365553602812,
+      "bpg_p36": 1.153846153846154,
+      "bpg_p36_pctile": 0.7943760984182777,
+      "tov_p36": 1.8461538461538463,
+      "tov_p36_pctile": 0.45694200351493847,
+      "per": 16.75,
+      "per_pctile": 0.715,
+      "stl_pct": 0.037891516262067354,
+      "blk_pct": 0.03159247024277699,
+      "stl_pct_pctile": 0.9846827133479212,
+      "blk_pct_pctile": 0.8183807439824945,
+      "shooting_tracking": {
+        "cs": {
+          "fgm": {
+            "value": 1.63,
+            "pctile": 0.4173
+          },
+          "fga": {
+            "value": 3.35,
+            "pctile": 0.3839
+          },
+          "fg_pct": {
+            "value": 0.485,
+            "pctile": 0.6516
+          },
+          "efg_pct": {
+            "value": 0.59,
+            "pctile": 0.5886
+          },
+          "fg3m": {
+            "value": 0.7,
+            "pctile": 0.4488
+          },
+          "fg3a": {
+            "value": 2.08,
+            "pctile": 0.4508
+          },
+          "fg3_pct": {
+            "value": 0.337,
+            "pctile": 0.4155
+          }
+        },
+        "pullup": {
+          "fgm": {
+            "value": 0.73,
+            "pctile": 0.5059
+          },
+          "fga": {
+            "value": 1.83,
+            "pctile": 0.5375
+          },
+          "fg_pct": {
+            "value": 0.397,
+            "pctile": 0.2431
+          },
+          "efg_pct": {
+            "value": 0.425,
+            "pctile": 0.2549
+          },
+          "fg3m": {
+            "value": 0.1,
+            "pctile": 0.5514
+          },
+          "fg3a": {
+            "value": 0.2,
+            "pctile": 0.4249
+          },
+          "fg3_pct": {
+            "value": 0.5,
+            "pctile": 0.8941
+          }
+        },
+        "contested": {
+          "fgm": {
+            "value": 1.15,
+            "pctile": 0.4331
+          },
+          "fga": {
+            "value": 2.33,
+            "pctile": 0.4213
+          },
+          "fg_pct": {
+            "value": 0.4936,
+            "pctile": 0.5098
+          },
+          "efg_pct": {
+            "value": 0.4936,
+            "pctile": 0.4232
+          },
+          "fg3m": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3a": {
+            "value": 0.08,
+            "pctile": 0.311
+          },
+          "fg3_pct": {
+            "value": 0.0,
+            "pctile": 0.0
+          }
+        },
+        "uncontested": {
+          "fgm": {
+            "value": 1.21,
+            "pctile": 0.3996
+          },
+          "fga": {
+            "value": 2.85,
+            "pctile": 0.4075
+          },
+          "fg_pct": {
+            "value": 0.4246,
+            "pctile": 0.4449
+          },
+          "efg_pct": {
+            "value": 0.5667,
+            "pctile": 0.5197
+          },
+          "fg3m": {
+            "value": 0.81,
+            "pctile": 0.4528
+          },
+          "fg3a": {
+            "value": 2.21,
+            "pctile": 0.437
+          },
+          "fg3_pct": {
+            "value": 0.3665,
+            "pctile": 0.5612
+          }
+        }
+      },
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 2.26,
+          "pctile": 0.1802
+        },
+        "d_fga": {
+          "value": 5.55,
+          "pctile": 0.2429
+        },
+        "d_fg_pct": {
+          "value": 0.408,
+          "pctile": 0.0729
+        },
+        "normal_fg_pct": {
+          "value": 0.461,
+          "pctile": 0.5182
+        },
+        "pct_plusminus": {
+          "value": -0.054,
+          "pctile": 0.0709
+        }
+      }
+    },
+    {
+      "id": 203552,
+      "name": "Seth Curry",
+      "team_id": 1610612766,
+      "team_tricode": "CHA",
+      "age": 34.0,
+      "gp": 68,
+      "w": 17,
+      "l": 51,
+      "mpg": 15.6,
+      "ppg": 6.5,
+      "rpg": 1.7,
+      "orpg": 0.4,
+      "drpg": 1.3,
+      "apg": 0.9,
+      "spg": 0.4,
+      "bpg": 0.1,
+      "tov": 0.5,
+      "fg_pct": 0.478,
+      "fg3_pct": 0.456,
+      "ft_pct": 0.846,
+      "off_rating": 106.2,
+      "def_rating": 114.1,
+      "net_rating": -8.0,
+      "ts_pct": 0.616,
+      "efg_pct": 0.599,
+      "usg_pct": 0.151,
+      "ast_pct": 0.087,
+      "tov_pct": 0.071,
+      "reb_pct": 0.049,
+      "pace": 99.09,
+      "pie": 0.083,
+      "min_total": 1062.0233333333333,
+      "pts_total": 444,
+      "reb_total": 113,
+      "oreb_total": 24,
+      "dreb_total": 89,
+      "ast_total": 60,
+      "stl_total": 27,
+      "blk_total": 7,
+      "tov_total": 32,
+      "fgm_total": 164,
+      "fga_total": 343,
+      "fg3m_total": 83,
+      "fg3a_total": 182,
+      "ftm_total": 33,
+      "fta_total": 39,
+      "fta_rate": 0.11370262390670553,
+      "pos": "G",
+      "qualified": true,
+      "ppg_pctile": 0.4288224956063269,
+      "rpg_pctile": 0.22847100175746923,
+      "orpg_pctile": 0.20738137082601055,
+      "drpg_pctile": 0.23725834797891038,
+      "apg_pctile": 0.2565905096660808,
+      "spg_pctile": 0.24077328646748683,
+      "bpg_pctile": 0.10896309314586995,
+      "tov_pctile": 0.7135325131810193,
+      "fg_pct_pctile": 0.680140597539543,
+      "fg3_pct_pctile": 0.9736379613356766,
+      "ft_pct_pctile": 0.7978910369068541,
+      "ast_pct_pctile": 0.28822495606326887,
+      "tov_pct_pctile": 0.8330404217926186,
+      "efg_pct_pctile": 0.8506151142355008,
+      "ts_pct_pctile": 0.8224956063268892,
+      "reb_pct_pctile": 0.11423550087873462,
+      "fta_rate_pctile": 0.15901060070671377,
+      "usg_pct_pctile": 0.3304042179261863,
+      "off_rating_pctile": 0.27065026362038663,
+      "def_rating_pctile": 0.30404217926186294,
+      "net_rating_pctile": 0.22144112478031636,
+      "ppg_p36": 15.0,
+      "ppg_p36_pctile": 0.5342706502636204,
+      "rpg_p36": 3.923076923076923,
+      "rpg_p36_pctile": 0.15641476274165203,
+      "orpg_p36": 0.9230769230769231,
+      "orpg_p36_pctile": 0.2618629173989455,
+      "drpg_p36": 3.0000000000000004,
+      "drpg_p36_pctile": 0.1546572934973638,
+      "apg_p36": 2.076923076923077,
+      "apg_p36_pctile": 0.24428822495606328,
+      "spg_p36": 0.9230769230769231,
+      "spg_p36_pctile": 0.29525483304042177,
+      "bpg_p36": 0.23076923076923078,
+      "bpg_p36_pctile": 0.18980667838312829,
+      "tov_p36": 1.153846153846154,
+      "tov_p36_pctile": 0.8172231985940246,
+      "per": 12.2,
+      "per_pctile": 0.325,
+      "stl_pct": 0.012630505420689117,
+      "blk_pct": 0.0063184940485553984,
+      "stl_pct_pctile": 0.2538293216630197,
+      "blk_pct_pctile": 0.12910284463894967,
+      "shooting_tracking": {
+        "cs": {
+          "fgm": {
+            "value": 1.45,
+            "pctile": 0.3504
+          },
+          "fga": {
+            "value": 3.03,
+            "pctile": 0.3406
+          },
+          "fg_pct": {
+            "value": 0.478,
+            "pctile": 0.6201
+          },
+          "efg_pct": {
+            "value": 0.643,
+            "pctile": 0.8642
+          },
+          "fg3m": {
+            "value": 1.0,
+            "pctile": 0.5768
+          },
+          "fg3a": {
+            "value": 2.25,
+            "pctile": 0.4843
+          },
+          "fg3_pct": {
+            "value": 0.444,
+            "pctile": 0.9593
+          }
+        },
+        "pullup": {
+          "fgm": {
+            "value": 0.75,
+            "pctile": 0.5119
+          },
+          "fga": {
+            "value": 1.64,
+            "pctile": 0.5059
+          },
+          "fg_pct": {
+            "value": 0.455,
+            "pctile": 0.5494
+          },
+          "efg_pct": {
+            "value": 0.505,
+            "pctile": 0.664
+          },
+          "fg3m": {
+            "value": 0.16,
+            "pctile": 0.6838
+          },
+          "fg3a": {
+            "value": 0.37,
+            "pctile": 0.6126
+          },
+          "fg3_pct": {
+            "value": 0.44,
+            "pctile": 0.8491
+          }
+        },
+        "contested": {
+          "fgm": {
+            "value": 1.06,
+            "pctile": 0.4075
+          },
+          "fga": {
+            "value": 2.24,
+            "pctile": 0.4075
+          },
+          "fg_pct": {
+            "value": 0.4732,
+            "pctile": 0.4154
+          },
+          "efg_pct": {
+            "value": 0.5513,
+            "pctile": 0.7185
+          },
+          "fg3m": {
+            "value": 0.35,
+            "pctile": 0.8917
+          },
+          "fg3a": {
+            "value": 0.83,
+            "pctile": 0.8524
+          },
+          "fg3_pct": {
+            "value": 0.4217,
+            "pctile": 0.8765
+          }
+        },
+        "uncontested": {
+          "fgm": {
+            "value": 1.38,
+            "pctile": 0.4449
+          },
+          "fga": {
+            "value": 2.86,
+            "pctile": 0.4094
+          },
+          "fg_pct": {
+            "value": 0.4825,
+            "pctile": 0.7776
+          },
+          "efg_pct": {
+            "value": 0.6364,
+            "pctile": 0.8583
+          },
+          "fg3m": {
+            "value": 0.88,
+            "pctile": 0.4803
+          },
+          "fg3a": {
+            "value": 1.88,
+            "pctile": 0.3858
+          },
+          "fg3_pct": {
+            "value": 0.4681,
+            "pctile": 0.9837
+          }
+        }
+      },
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 2.05,
+          "pctile": 0.1397
+        },
+        "d_fga": {
+          "value": 4.06,
+          "pctile": 0.1215
+        },
+        "d_fg_pct": {
+          "value": 0.504,
+          "pctile": 0.8441
+        },
+        "normal_fg_pct": {
+          "value": 0.457,
+          "pctile": 0.3785
+        },
+        "pct_plusminus": {
+          "value": 0.047,
+          "pctile": 0.8725
+        }
+      }
+    },
+    {
+      "id": 1631111,
+      "name": "Wendell Moore Jr.",
+      "team_id": 1610612766,
+      "team_tricode": "CHA",
+      "age": 23.0,
+      "gp": 36,
+      "w": 11,
+      "l": 25,
+      "mpg": 13.9,
+      "ppg": 4.2,
+      "rpg": 2.6,
+      "orpg": 0.8,
+      "drpg": 1.8,
+      "apg": 1.2,
+      "spg": 0.6,
+      "bpg": 0.1,
+      "tov": 0.8,
+      "fg_pct": 0.468,
+      "fg3_pct": 0.341,
+      "ft_pct": 0.818,
+      "off_rating": 99.6,
+      "def_rating": 112.0,
+      "net_rating": -12.4,
+      "ts_pct": 0.553,
+      "efg_pct": 0.524,
+      "usg_pct": 0.133,
+      "ast_pct": 0.13,
+      "tov_pct": 0.132,
+      "reb_pct": 0.09,
+      "pace": 100.72,
+      "pie": 0.083,
+      "min_total": 498.9866666666667,
+      "pts_total": 150,
+      "reb_total": 95,
+      "oreb_total": 30,
+      "dreb_total": 65,
+      "ast_total": 42,
+      "stl_total": 20,
+      "blk_total": 5,
+      "tov_total": 27,
+      "fgm_total": 59,
+      "fga_total": 126,
+      "fg3m_total": 14,
+      "fg3a_total": 41,
+      "ftm_total": 18,
+      "fta_total": 22,
+      "fta_rate": 0.1746031746031746,
+      "pos": "G",
+      "qualified": true,
+      "ppg_pctile": 0.26537785588752194,
+      "rpg_pctile": 0.37258347978910367,
+      "orpg_pctile": 0.5131810193321616,
+      "drpg_pctile": 0.3427065026362039,
+      "apg_pctile": 0.38488576449912126,
+      "spg_pctile": 0.4130052724077329,
+      "bpg_pctile": 0.10896309314586995,
+      "tov_pctile": 0.523725834797891,
+      "fg_pct_pctile": 0.6151142355008787,
+      "fg3_pct_pctile": 0.5166959578207382,
+      "ft_pct_pctile": 0.6906854130052724,
+      "ast_pct_pctile": 0.5043936731107206,
+      "tov_pct_pctile": 0.14235500878734622,
+      "efg_pct_pctile": 0.4288224956063269,
+      "ts_pct_pctile": 0.4253075571177504,
+      "reb_pct_pctile": 0.6028119507908611,
+      "fta_rate_pctile": 0.3498233215547703,
+      "usg_pct_pctile": 0.18980667838312829,
+      "off_rating_pctile": 0.10193321616871705,
+      "def_rating_pctile": 0.44991212653778556,
+      "net_rating_pctile": 0.1054481546572935,
+      "ppg_p36": 10.87769784172662,
+      "ppg_p36_pctile": 0.20913884007029876,
+      "rpg_p36": 6.7338129496402885,
+      "rpg_p36_pctile": 0.5940246045694201,
+      "orpg_p36": 2.0719424460431655,
+      "orpg_p36_pctile": 0.680140597539543,
+      "drpg_p36": 4.661870503597122,
+      "drpg_p36_pctile": 0.5377855887521968,
+      "apg_p36": 3.107913669064748,
+      "apg_p36_pctile": 0.4956063268892794,
+      "spg_p36": 1.553956834532374,
+      "spg_p36_pctile": 0.773286467486819,
+      "bpg_p36": 0.2589928057553957,
+      "bpg_p36_pctile": 0.20738137082601055,
+      "tov_p36": 2.0719424460431655,
+      "tov_p36_pctile": 0.36731107205623903,
+      "per": 10.69,
+      "per_pctile": 0.168,
+      "stl_pct": 0.021262865240584558,
+      "blk_pct": 0.007091259507731237,
+      "stl_pct_pctile": 0.8030634573304157,
+      "blk_pct_pctile": 0.17067833698030635,
+      "shooting_tracking": {
+        "cs": {
+          "fgm": {
+            "value": 1.08,
+            "pctile": 0.2343
+          },
+          "fga": {
+            "value": 2.28,
+            "pctile": 0.2205
+          },
+          "fg_pct": {
+            "value": 0.476,
+            "pctile": 0.6043
+          },
+          "efg_pct": {
+            "value": 0.555,
+            "pctile": 0.3839
+          },
+          "fg3m": {
+            "value": 0.36,
+            "pctile": 0.2756
+          },
+          "fg3a": {
+            "value": 1.0,
+            "pctile": 0.252
+          },
+          "fg3_pct": {
+            "value": 0.361,
+            "pctile": 0.5479
+          }
+        },
+        "pullup": {
+          "fgm": {
+            "value": 0.5,
+            "pctile": 0.3794
+          },
+          "fga": {
+            "value": 0.97,
+            "pctile": 0.3281
+          },
+          "fg_pct": {
+            "value": 0.514,
+            "pctile": 0.832
+          },
+          "efg_pct": {
+            "value": 0.514,
+            "pctile": 0.6897
+          },
+          "fg3m": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3a": {
+            "value": 0.11,
+            "pctile": 0.3379
+          },
+          "fg3_pct": {
+            "value": 0.0,
+            "pctile": 0.0
+          }
+        },
+        "contested": {
+          "fgm": {
+            "value": 0.92,
+            "pctile": 0.3425
+          },
+          "fga": {
+            "value": 1.58,
+            "pctile": 0.2559
+          },
+          "fg_pct": {
+            "value": 0.5823,
+            "pctile": 0.8445
+          },
+          "efg_pct": {
+            "value": 0.5823,
+            "pctile": 0.8228
+          },
+          "fg3m": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3a": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3_pct": {
+            "value": null,
+            "pctile": null
+          }
+        },
+        "uncontested": {
+          "fgm": {
+            "value": 0.7,
+            "pctile": 0.2008
+          },
+          "fga": {
+            "value": 1.75,
+            "pctile": 0.2303
+          },
+          "fg_pct": {
+            "value": 0.4,
+            "pctile": 0.2776
+          },
+          "efg_pct": {
+            "value": 0.5114,
+            "pctile": 0.2421
+          },
+          "fg3m": {
+            "value": 0.39,
+            "pctile": 0.2717
+          },
+          "fg3a": {
+            "value": 1.12,
+            "pctile": 0.25
+          },
+          "fg3_pct": {
+            "value": 0.3482,
+            "pctile": 0.4469
+          }
+        }
+      },
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 2.62,
+          "pctile": 0.2632
+        },
+        "d_fga": {
+          "value": 4.83,
+          "pctile": 0.168
+        },
+        "d_fg_pct": {
+          "value": 0.543,
+          "pctile": 0.9555
+        },
+        "normal_fg_pct": {
+          "value": 0.454,
+          "pctile": 0.2611
+        },
+        "pct_plusminus": {
+          "value": 0.089,
+          "pctile": 0.9676
+        }
+      }
+    },
+    {
+      "id": 1631209,
+      "name": "Isaiah Wong",
+      "team_id": 1610612766,
+      "team_tricode": "CHA",
+      "age": 24.0,
+      "gp": 20,
+      "w": 2,
+      "l": 18,
+      "mpg": 13.3,
+      "ppg": 6.0,
+      "rpg": 1.6,
+      "orpg": 0.7,
+      "drpg": 0.9,
+      "apg": 1.4,
+      "spg": 0.6,
+      "bpg": 0.0,
+      "tov": 0.9,
+      "fg_pct": 0.39,
+      "fg3_pct": 0.394,
+      "ft_pct": 0.735,
+      "off_rating": 100.0,
+      "def_rating": 102.6,
+      "net_rating": -2.6,
+      "ts_pct": 0.5,
+      "efg_pct": 0.452,
+      "usg_pct": 0.22,
+      "ast_pct": 0.187,
+      "tov_pct": 0.10800000000000001,
+      "reb_pct": 0.06,
+      "pace": 98.35,
+      "pie": 0.077,
+      "min_total": 265.50333333333333,
+      "pts_total": 120,
+      "reb_total": 32,
+      "oreb_total": 14,
+      "dreb_total": 18,
+      "ast_total": 28,
+      "stl_total": 11,
+      "blk_total": 0,
+      "tov_total": 18,
+      "fgm_total": 41,
+      "fga_total": 105,
+      "fg3m_total": 13,
+      "fg3a_total": 33,
+      "ftm_total": 25,
+      "fta_total": 34,
+      "fta_rate": 0.3238095238095238,
+      "pos": null,
+      "qualified": true,
+      "ppg_pctile": 0.39191564147627417,
+      "rpg_pctile": 0.210896309314587,
+      "orpg_pctile": 0.4358523725834798,
+      "drpg_pctile": 0.13884007029876977,
+      "apg_pctile": 0.44112478031634444,
+      "spg_pctile": 0.4130052724077329,
+      "bpg_pctile": 0.0,
+      "tov_pctile": 0.46572934973637964,
+      "fg_pct_pctile": 0.17750439367311072,
+      "fg3_pct_pctile": 0.8137082601054482,
+      "ft_pct_pctile": 0.4024604569420035,
+      "ast_pct_pctile": 0.7258347978910369,
+      "tov_pct_pctile": 0.3444639718804921,
+      "efg_pct_pctile": 0.14762741652021089,
+      "ts_pct_pctile": 0.18980667838312829,
+      "reb_pct_pctile": 0.2460456942003515,
+      "fta_rate_pctile": 0.8003533568904594,
+      "usg_pct_pctile": 0.789103690685413,
+      "off_rating_pctile": 0.10720562390158173,
+      "def_rating_pctile": 0.9138840070298769,
+      "net_rating_pctile": 0.43233743409490333,
+      "ppg_p36": 16.240601503759397,
+      "ppg_p36_pctile": 0.6432337434094904,
+      "rpg_p36": 4.330827067669173,
+      "rpg_p36_pctile": 0.22319859402460457,
+      "orpg_p36": 1.894736842105263,
+      "orpg_p36_pctile": 0.6432337434094904,
+      "drpg_p36": 2.4360902255639094,
+      "drpg_p36_pctile": 0.06502636203866433,
+      "apg_p36": 3.789473684210526,
+      "apg_p36_pctile": 0.6203866432337434,
+      "spg_p36": 1.6240601503759395,
+      "spg_p36_pctile": 0.81195079086116,
+      "bpg_p36": 0.0,
+      "bpg_p36_pctile": 0.0,
+      "tov_p36": 2.4360902255639094,
+      "tov_p36_pctile": 0.24253075571177504,
+      "stl_pct": 0.0222220922439192,
+      "blk_pct": 0.0,
+      "stl_pct_pctile": 0.8424507658643327,
+      "blk_pct_pctile": 0.0,
+      "shooting_tracking": {
+        "cs": {
+          "fgm": {
+            "value": 0.63,
+            "pctile": 0.1024
+          },
+          "fga": {
+            "value": 1.53,
+            "pctile": 0.1122
+          },
+          "fg_pct": {
+            "value": 0.414,
+            "pctile": 0.2677
+          },
+          "efg_pct": {
+            "value": 0.534,
+            "pctile": 0.2874
+          },
+          "fg3m": {
+            "value": 0.37,
+            "pctile": 0.2854
+          },
+          "fg3a": {
+            "value": 0.89,
+            "pctile": 0.2067
+          },
+          "fg3_pct": {
+            "value": 0.412,
+            "pctile": 0.8595
+          }
+        },
+        "pullup": {
+          "fgm": {
+            "value": 0.95,
+            "pctile": 0.5988
+          },
+          "fga": {
+            "value": 2.47,
+            "pctile": 0.6621
+          },
+          "fg_pct": {
+            "value": 0.383,
+            "pctile": 0.1877
+          },
+          "efg_pct": {
+            "value": 0.415,
+            "pctile": 0.2154
+          },
+          "fg3m": {
+            "value": 0.16,
+            "pctile": 0.6838
+          },
+          "fg3a": {
+            "value": 0.32,
+            "pctile": 0.5711
+          },
+          "fg3_pct": {
+            "value": 0.5,
+            "pctile": 0.8941
+          }
+        },
+        "contested": {
+          "fgm": {
+            "value": 0.84,
+            "pctile": 0.2933
+          },
+          "fga": {
+            "value": 2.16,
+            "pctile": 0.3858
+          },
+          "fg_pct": {
+            "value": 0.3889,
+            "pctile": 0.1181
+          },
+          "efg_pct": {
+            "value": 0.4005,
+            "pctile": 0.0945
+          },
+          "fg3m": {
+            "value": 0.05,
+            "pctile": 0.4961
+          },
+          "fg3a": {
+            "value": 0.11,
+            "pctile": 0.3858
+          },
+          "fg3_pct": {
+            "value": 0.4545,
+            "pctile": 0.9021
+          }
+        },
+        "uncontested": {
+          "fgm": {
+            "value": 1.16,
+            "pctile": 0.3819
+          },
+          "fga": {
+            "value": 2.73,
+            "pctile": 0.3957
+          },
+          "fg_pct": {
+            "value": 0.4249,
+            "pctile": 0.4528
+          },
+          "efg_pct": {
+            "value": 0.5311,
+            "pctile": 0.3189
+          },
+          "fg3m": {
+            "value": 0.58,
+            "pctile": 0.3504
+          },
+          "fg3a": {
+            "value": 1.42,
+            "pctile": 0.3012
+          },
+          "fg3_pct": {
+            "value": 0.4085,
+            "pctile": 0.8327
+          }
+        }
+      },
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 2.0,
+          "pctile": 0.1316
+        },
+        "d_fga": {
+          "value": 3.94,
+          "pctile": 0.1053
+        },
+        "d_fg_pct": {
+          "value": 0.508,
+          "pctile": 0.8644
+        },
+        "normal_fg_pct": {
+          "value": 0.458,
+          "pctile": 0.419
+        },
+        "pct_plusminus": {
+          "value": 0.05,
+          "pctile": 0.8826
+        }
+      }
+    },
+    {
+      "id": 201959,
+      "name": "Taj Gibson",
+      "team_id": 1610612766,
+      "team_tricode": "CHA",
+      "age": 40.0,
+      "gp": 37,
+      "w": 10,
+      "l": 27,
+      "mpg": 11.1,
+      "ppg": 2.9,
+      "rpg": 3.2,
+      "orpg": 1.4,
+      "drpg": 1.9,
+      "apg": 0.6,
+      "spg": 0.2,
+      "bpg": 0.5,
+      "tov": 0.7,
+      "fg_pct": 0.495,
+      "fg3_pct": 0.5,
+      "ft_pct": 0.6,
+      "off_rating": 96.6,
+      "def_rating": 110.4,
+      "net_rating": -13.8,
+      "ts_pct": 0.515,
+      "efg_pct": 0.5,
+      "usg_pct": 0.132,
+      "ast_pct": 0.081,
+      "tov_pct": 0.16699999999999998,
+      "reb_pct": 0.132,
+      "pace": 99.34,
+      "pie": 0.068,
+      "min_total": 409.0,
+      "pts_total": 107,
+      "reb_total": 120,
+      "oreb_total": 51,
+      "dreb_total": 69,
+      "ast_total": 21,
+      "stl_total": 9,
+      "blk_total": 18,
+      "tov_total": 25,
+      "fgm_total": 47,
+      "fga_total": 95,
+      "fg3m_total": 1,
+      "fg3a_total": 2,
+      "ftm_total": 12,
+      "fta_total": 20,
+      "fta_rate": 0.21052631578947367,
+      "pos": "F",
+      "qualified": true,
+      "ppg_pctile": 0.16695957820738136,
+      "rpg_pctile": 0.4938488576449912,
+      "orpg_pctile": 0.7961335676625659,
+      "drpg_pctile": 0.36906854130052724,
+      "apg_pctile": 0.1546572934973638,
+      "spg_pctile": 0.10193321616871705,
+      "bpg_pctile": 0.6678383128295254,
+      "tov_pctile": 0.5729349736379613,
+      "fg_pct_pctile": 0.7416520210896309,
+      "fg3_pct_pctile": 0.9771528998242531,
+      "ft_pct_pctile": 0.14411247803163443,
+      "ast_pct_pctile": 0.23725834797891038,
+      "tov_pct_pctile": 0.03163444639718805,
+      "efg_pct_pctile": 0.30404217926186294,
+      "ts_pct_pctile": 0.24253075571177504,
+      "reb_pct_pctile": 0.8453427065026362,
+      "fta_rate_pctile": 0.46113074204946997,
+      "usg_pct_pctile": 0.1827768014059754,
+      "off_rating_pctile": 0.07381370826010544,
+      "def_rating_pctile": 0.5518453427065027,
+      "net_rating_pctile": 0.070298769771529,
+      "ppg_p36": 9.405405405405405,
+      "ppg_p36_pctile": 0.11247803163444639,
+      "rpg_p36": 10.378378378378379,
+      "rpg_p36_pctile": 0.8629173989455184,
+      "orpg_p36": 4.54054054054054,
+      "orpg_p36_pctile": 0.945518453427065,
+      "drpg_p36": 6.162162162162161,
+      "drpg_p36_pctile": 0.7521968365553603,
+      "apg_p36": 1.9459459459459458,
+      "apg_p36_pctile": 0.20738137082601055,
+      "spg_p36": 0.6486486486486487,
+      "spg_p36_pctile": 0.10896309314586995,
+      "bpg_p36": 1.6216216216216217,
+      "bpg_p36_pctile": 0.8875219683655536,
+      "tov_p36": 2.27027027027027,
+      "tov_p36_pctile": 0.29349736379613356,
+      "per": 10.59,
+      "per_pctile": 0.163,
+      "stl_pct": 0.008875490295619381,
+      "blk_pct": 0.0444002284493082,
+      "stl_pct_pctile": 0.05470459518599562,
+      "blk_pct_pctile": 0.9059080962800875,
+      "shooting_tracking": {
+        "cs": {
+          "fgm": {
+            "value": 1.17,
+            "pctile": 0.2717
+          },
+          "fga": {
+            "value": 2.31,
+            "pctile": 0.2303
+          },
+          "fg_pct": {
+            "value": 0.506,
+            "pctile": 0.7303
+          },
+          "efg_pct": {
+            "value": 0.512,
+            "pctile": 0.2067
+          },
+          "fg3m": {
+            "value": 0.03,
+            "pctile": 0.0846
+          },
+          "fg3a": {
+            "value": 0.06,
+            "pctile": 0.063
+          },
+          "fg3_pct": {
+            "value": 0.5,
+            "pctile": 0.9837
+          }
+        },
+        "pullup": {
+          "fgm": {
+            "value": 0.14,
+            "pctile": 0.0909
+          },
+          "fga": {
+            "value": 0.33,
+            "pctile": 0.087
+          },
+          "fg_pct": {
+            "value": 0.417,
+            "pctile": 0.3182
+          },
+          "efg_pct": {
+            "value": 0.417,
+            "pctile": 0.2174
+          },
+          "fg3m": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3a": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3_pct": {
+            "value": null,
+            "pctile": null
+          }
+        },
+        "contested": {
+          "fgm": {
+            "value": 0.91,
+            "pctile": 0.3287
+          },
+          "fga": {
+            "value": 1.86,
+            "pctile": 0.3209
+          },
+          "fg_pct": {
+            "value": 0.4892,
+            "pctile": 0.4941
+          },
+          "efg_pct": {
+            "value": 0.4892,
+            "pctile": 0.3937
+          },
+          "fg3m": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3a": {
+            "value": 0.0,
+            "pctile": 0.0
+          },
+          "fg3_pct": {
+            "value": null,
+            "pctile": null
+          }
+        },
+        "uncontested": {
+          "fgm": {
+            "value": 0.3,
+            "pctile": 0.0472
+          },
+          "fga": {
+            "value": 0.63,
+            "pctile": 0.0433
+          },
+          "fg_pct": {
+            "value": 0.4762,
+            "pctile": 0.75
+          },
+          "efg_pct": {
+            "value": 0.5,
+            "pctile": 0.1949
+          },
+          "fg3m": {
+            "value": 0.03,
+            "pctile": 0.0866
+          },
+          "fg3a": {
+            "value": 0.06,
+            "pctile": 0.0531
+          },
+          "fg3_pct": {
+            "value": 0.5,
+            "pctile": 0.9878
+          }
+        }
+      },
+      "defense_tracking": {
+        "d_fgm": {
+          "value": 2.25,
+          "pctile": 0.1781
+        },
+        "d_fga": {
+          "value": 5.44,
+          "pctile": 0.2287
+        },
+        "d_fg_pct": {
+          "value": 0.413,
+          "pctile": 0.0891
+        },
+        "normal_fg_pct": {
+          "value": 0.48,
+          "pctile": 0.8623
+        },
+        "pct_plusminus": {
+          "value": -0.067,
+          "pctile": 0.0466
+        }
+      }
+    }
+  ]
+}
